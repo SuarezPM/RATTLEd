@@ -1,0 +1,73 @@
+{
+ "entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:44:37Z",
+ "characters": 9008,
+ "claims": [
+  {
+   "quote": "to verify bitwise 0-ULP IEEE-754 `f64` & `serde::Deserialize` parity across the benchmark corpus.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattle-json-rs"
+  },
+  {
+   "quote": "1-line drop-in replacement for serde_json::from_slice",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_json::from_slice"
+  },
+  {
+   "quote": "works even on strings with \\\" or \\uXXXX escapes!",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "DomParser"
+  },
+  {
+   "quote": "zero-copy O(1) DOM queries & borrowed &'a str",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "DomParser"
+  },
+  {
+   "quote": "reuses warmed thread-local DOM arena",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "rattle_json::from_slice"
+  },
+  {
+   "quote": "`<5 ms` Pre-Docker & Post-Macro-Expand Static Gate",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Blocks `extern`/FFI, `static` state & interior mutability (`UnsafeCell`, `Atomic*`, locks), `axiom`/`sorry`, `builtin #`, `include_bytes!`, `requires run ensures`, `out_of_memory`, `\\t--` & embedded `--` comment smuggling, Unicode homoglyphs, `«»` escaped identifiers, and AVX-512 `zmm` instructions.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`json_candidate` receives `--interface` ONLY for `core`, `alloc`, and `json_spec` (`std` is unresolvable).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "json_candidate"
+  },
+  {
+   "quote": "Every proof cache is re-verified by both `kernels/judge` and the Lean-verified `kernels/proved` kernel.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Runs 31 RFC 8259 edge cases + dynamically mutated corpus payloads across all 3 files + Cachegrind 3-point linearity check.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [],
+ "dropped": [],
+ "dropped_limits": 0
+}

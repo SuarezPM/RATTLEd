@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "hangul/src/lib.rt compose ensures value/inside and decompose ensures indices/inverse, with the spec compose-index theorem",
+   "why": "For cho<19, jung<21 and jong<28 compose guarantees spec_is_syllable of spec_compose cho jung jong, decompose applied to that guarantees spec_cho/jung/jong_index of it, and the spec theorem compose-index identifies those indices with cho, jung and jong respectively."
+  }
+ ]
+}

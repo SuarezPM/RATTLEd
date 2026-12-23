@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "the omitted Parse specification/theorems and unshown definition of spec.parse_all",
+   "why": "The shown parse_all contract only equates the result model with spec.parse_all under the token-length condition, while the well_formed and token/leaf-order argument could rest on omitted parser specifications or one of the 596 omitted theorems."
+  }
+ ]
+}

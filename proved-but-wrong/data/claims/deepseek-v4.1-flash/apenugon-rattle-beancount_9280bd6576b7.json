@@ -1,0 +1,119 @@
+{
+ "entry": "ce:apenugon-rattle-beancount@9280bd6576b7",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:03:32Z",
+ "characters": 27584,
+ "claims": [
+  {
+   "quote": "All 6 upstream beancount bugs are eliminated:",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Zero tolerance loopholes**: exact integer validation, no rounding quantization",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "validate_transaction"
+  },
+  {
+   "quote": "Lot reductions conserve **both total units and total cost basis** to the exact penny:",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Inventory"
+  },
+  {
+   "quote": "Transactions balance to **exactly zero** per currency—no tolerance, no rounding:",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "validate_transaction"
+  },
+  {
+   "quote": "**Exact inventory**: no floating-point drift, no cost-basis violation",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Inventory"
+  },
+  {
+   "quote": "`test_bug1_no_tolerance_siphoning` in `src/lib.rt` verifies all 1000 off-by-0.004 transactions fail exact validation.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "validate_transaction"
+  },
+  {
+   "quote": "`test_bug2_average_cost_conservation` in `src/lib.rt` verifies 10 HOOL @ 100 + 5 HOOL @ 150 → 175000 before and after average.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Inventory::average"
+  },
+  {
+   "quote": "`fin_lots::LotBook::reduce` and `Inventory::reduce_lot` handle negative-unit reduction by selecting specific lots via FIFO/LIFO/HIFO/STRICT/AVERAGE booking methods—**never vaporizing without explicit selection**.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Inventory::reduce_lot"
+  },
+  {
+   "quote": "`fin_lots::LotBook::reduce` and `Inventory::reduce_position` handle over-reduction by returning `InsufficientUnits` error instead of silently creating a short lot.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Inventory::reduce_position"
+  },
+  {
+   "quote": "Cost dates are **never inherited** because reduction consumes specific lots and returns a `RealizedDisposal` with explicit units_sold and cost_basis_released.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Inventory::reduce_position"
+  },
+  {
+   "quote": "**All operations `#[total]`**: guaranteed never to panic, overflow, or silently corrupt data",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Every public API function is `#[total]`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Every integer operation uses `checked_add`, `checked_mul`, `checked_sub`, `checked_div` etc., returning `Result<T, FinError>` on overflow:",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Zero runtime cost** for validation: exact integer arithmetic is ~100× faster than Python's `Decimal`",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "validate_transaction"
+  },
+  {
+   "quote": "**No tolerance overhead**: no rounding, no quantum calculation, no heuristic checks",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "validate_transaction"
+  },
+  {
+   "quote": "All loops are clean `while` loops with explicit bounds:",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rattle-beancount delegates **all** arithmetic and inventory operations to the verified rattle-fin libraries:",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "**No foreign exchange**: multi-currency conversion is not yet implemented (tracked in rattle-fin roadmap)",
+  "**Single target**: `x86_64-linux` only (cross-platform support planned)",
+  "**No CLI**: library only; CLI front-end is a future addition"
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

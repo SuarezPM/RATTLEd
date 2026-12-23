@@ -1,0 +1,160 @@
+{
+ "pair": "coilmend",
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 25,
+ "seen": 25,
+ "faults": [
+  {
+   "file": "coilmend/src/field.rt",
+   "old": "^ 29",
+   "new": "^ 27",
+   "result": "seen in 3751"
+  },
+  {
+   "file": "coilmend/src/field.rt",
+   "old": "a < 128",
+   "new": "a < 127",
+   "result": "seen in 2593"
+  },
+  {
+   "file": "coilmend/src/field.rt",
+   "old": "0..8",
+   "new": "0..7",
+   "result": "seen in 3585"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "let mut above = 1;",
+   "new": "let mut above = 0;",
+   "result": "seen in 1218"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "        above = here;\n",
+   "new": "        above = generator[i];\n",
+   "result": "seen in 1159"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "        root = field::double(root);\n    }\n    generator",
+   "new": "        root = field::double(root) ^ 1;\n    }\n    generator",
+   "result": "seen in 1159"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "        root = field::double(root);\n    }\n    true",
+   "new": "    }\n    true",
+   "result": "seen in 223"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "byte ^ state[0]",
+   "new": "state[0]",
+   "result": "seen in 704"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "i + 1 < state.len()",
+   "new": "i + 2 < state.len()",
+   "result": "seen in 535"
+  },
+  {
+   "file": "coilmend/src/code.rt",
+   "old": "vec![0; generator.len()]",
+   "new": "vec![1; generator.len()]",
+   "result": "seen in 1512"
+  },
+  {
+   "file": "coilmend/src/field.rt",
+   "old": "0..7",
+   "new": "0..6",
+   "result": "seen in 1222"
+  },
+  {
+   "file": "coilmend/src/gaps.rt",
+   "old": "place != skipped",
+   "new": "true",
+   "result": "seen in 1137"
+  },
+  {
+   "file": "coilmend/src/gaps.rt",
+   "old": "at ^ place",
+   "new": "place",
+   "result": "seen in 688"
+  },
+  {
+   "file": "coilmend/src/gaps.rt",
+   "old": "word.len() > 255",
+   "new": "word.len() > 256",
+   "result": "seen in 1"
+  },
+  {
+   "file": "coilmend/src/gaps.rt",
+   "old": "gaps.len() > count as usize",
+   "new": "gaps.len() > count as usize + 1",
+   "result": "seen in 196"
+  },
+  {
+   "file": "coilmend/src/gaps.rt",
+   "old": "if !code::is_codeword(&filled, count)",
+   "new": "if filled.len() > 255",
+   "result": "seen in 1324"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "word.len() > 255",
+   "new": "word.len() > 254",
+   "result": "seen in 80"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "units(count / 2 + 1)",
+   "new": "units(count / 2)",
+   "result": "seen in 1448"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "0..count / 2 {",
+   "new": "1..count / 2 {",
+   "result": "seen in 1115"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "combine(product, other, dot(row, other), vector)",
+   "new": "combine(product, other, product, vector)",
+   "result": "seen in 1386"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "if product != 0",
+   "new": "if product > 1",
+   "result": "seen in 22"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "unit.push(1);",
+   "new": "unit.push(0);",
+   "result": "seen in 2104"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "            left = rest;\n        }\n        sum",
+   "new": "        }\n        sum",
+   "result": "seen in 1416"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "if evaluate(polynomial, place) != 0",
+   "new": "if evaluate(polynomial, place) > 1",
+   "result": "seen in 737"
+  },
+  {
+   "file": "coilmend/src/mend.rt",
+   "old": "polynomial[i] ^ field::times(value, x)",
+   "new": "polynomial[i] ^ field::double(value)",
+   "result": "seen in 1337"
+  }
+ ]
+}

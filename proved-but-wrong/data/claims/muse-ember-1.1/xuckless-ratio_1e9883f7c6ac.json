@@ -1,0 +1,266 @@
+{
+ "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:40Z",
+ "characters": 115803,
+ "claims": [
+  {
+   "quote": "**Protects against:** a stale or duplicate completion (a CANCEL racing its target, a reused slot) turning a dangling pointer into an op: with keys it finds nothing (`docs/VERIFICATION.md`, stage 2).",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "slab"
+  },
+  {
+   "quote": "`driver_test.c` checks: memory safety, no undefined behaviour, and every stated clause",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "driver"
+  },
+  {
+   "quote": "where the driver owns every byte the kernel touches, so a binding never has to keep a buffer alive under the kernel.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "every call is safe at any arguments on any thread",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "`push` refuses `UINT64_MAX` (the notify read), tagged users, and data on user 0",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "push"
+  },
+  {
+   "quote": "**Protects against:** a notify racing a close and writing into a closed, then reused, fd.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "ratio_driver_notify"
+  },
+  {
+   "quote": "`sys::count` clamps every count the driver returns to its buffer",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "count"
+  },
+  {
+   "quote": "proves the task lifecycle (no lost wakeups, Done is final, one poller per queue entry)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "task"
+  },
+  {
+   "quote": "the steal arithmetic (in range, never self, no overflow)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "steal"
+  },
+  {
+   "quote": "exactly one completion per accepted push",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "push"
+  },
+  {
+   "quote": "`read` and `write` give back a buffer of the length they took with an `Ok` count at most that, as do `send`, `send_to`, `recv` and `recv_from`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "net"
+  },
+  {
+   "quote": "`recv_from`, whose sender is a valid address (a Unix path at most 108 bytes, whatever the driver wrote)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "recv_from"
+  },
+  {
+   "quote": "`write_all` gives its buffer back whole, `Ok` or not, and ends a zero write with an error (`net::unsent`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write_all"
+  },
+  {
+   "quote": "`timeout` gives `Some` only of an output its own future reached, dropping that future when it is dropped",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "timeout"
+  },
+  {
+   "quote": "Datagrams keep their boundaries, and RECVFROM reports truncation (`take_msg`).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "take_msg"
+  },
+  {
+   "quote": "So timers due within 50 µs of each other cost one wake-up, and each fires up to 50 µs late, never early.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "wheel"
+  },
+  {
+   "quote": "A woken task runs again at most 4 times in a row (`FRONT_RUNS`)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "FRONT_RUNS"
+  },
+  {
+   "quote": "Task and op transitions are proved never to panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "task"
+  },
+  {
+   "quote": "Task and op transitions are proved never to panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "op"
+  },
+  {
+   "quote": "The runtime around them refuses an op off a worker or on a busy worker instead of panicking",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "`submit`, `cancel` and `poll_io` take the slab and driver with `try_borrow_mut` and refuse (EBUSY), fall back, or skip the reap if either is taken.",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "submit"
+  },
+  {
+   "quote": "ACCEPT never waits; READABLE waits instead",
+   "kind": "io",
+   "basis": "stated",
+   "about": "accept"
+  },
+  {
+   "quote": "no OS `sockaddr` reaches a binding",
+   "kind": "io",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "A cancel goes to the ring that submitted it.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "cancel"
+  },
+  {
+   "quote": "slower than a plain C epoll echo server. One worker moves 38–56% of its bytes per second at 16 KB and 200 KB messages; 28 workers move 40–56% while using about 2.6× the CPU, and now beat one worker (64 connections at 16 KB: 4996 against 2156 MB/s).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "landed, 5fe50a0: `FRONT_RUNS` 4; CPU per MB −21–23%, 1-worker MB/s +26–30%",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "FRONT_RUNS"
+  },
+  {
+   "quote": "with no slack, CPU per timer op is 1.6–3.3× higher at 1 worker and 1.2–1.4× at 16 (measured)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "wheel"
+  }
+ ],
+ "limits": [
+  "Proved, except for panics.",
+  "so Rattle can take these functions as true axioms",
+  "A `JoinHandle` promises nothing yet (ISSUES.md 14).",
+  "Windows has no Unix datagrams (-EAFNOSUPPORT).",
+  "The Rattle runtime above it targets Linux only (`#![targets(\"x86_64-linux\")]`).",
+  "A `thread_local!` can be read without panicking only in a `#![never_panics]` crate.",
+  "So `try_current` still has a goal.",
+  "`submit`, `schedule` and `cancel`, which each drop the `Rc` that `try_current` upgraded, still have a goal (`drop-local-allowed`), and `wake_by_ref` with `schedule`",
+  "Nothing that holds a `Waker` sees any of that: every wake, clone and drop of one may panic.",
+  "Rattle takes an FFI call as touching its arguments only during the call (`docs/VERIFICATION.md`, \"What shapes the plan\"), and io_uring writes later.",
+  "an unprovable panic at thread exit: a thread-local `Rc<Local>` reaches wakers, whose drop has no contract (ISSUES.md 10)."
+ ],
+ "dropped": [
+  {
+   "quote": "the op lifecycle (only the kernel’s completion releases an op’s memory; a dropped op waits for it)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "op"
+  },
+  {
+   "quote": "`push` refuses any op on the driver’s own fds, a CLOSE on any live driver’s fds (checked under the global `table_lock`), and `ratio_close` (every `TcpStream` drop) closes only under that lock.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "push"
+  },
+  {
+   "quote": "**Protects against:** use after close, made-up handles, and a second thread touching a ring’s SQ, which is single-producer.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "owned"
+  },
+  {
+   "quote": "The OS still only ever touches driver memory, and a lent buffer can’t be freed or reused while an op has it (-EBUSY), so a dropped future or a close is still safe.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Lease"
+  },
+  {
+   "quote": "the driver’s buffers for ops still in flight leak rather than be freed under the kernel. The ring’s close cancels them.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "run"
+  },
+  {
+   "quote": "CLOSE cutting off the fd’s ops on every backend",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "CLOSE"
+  },
+  {
+   "quote": "`run` gets the root’s output by construction",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "an op’s output has as many bytes as it was made with",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "op"
+  },
+  {
+   "quote": "When `run` returns, each worker’s state is freed",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "run"
+  },
+  {
+   "quote": "while a worker polls (`Remote::activity` is `POLLING`), a thief may take even its queue’s only task, and a worker that starts polling with tasks queued wakes a sleeper.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kept"
+  },
+  {
+   "quote": "all tests pass at 1, 2 and 8 workers, and the echo server returned 500 concurrent clients’ 200 KB each, byte for byte, across 28 workers. The UDP echo server answered 200 clients × 200 datagrams of 0 to 8000 bytes, each echo checked byte for byte with its sender.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "echo"
+  },
+  {
+   "quote": "its slab, its queue functions and the driver’s `push`, `wait`, `reap`, `take` and `notify` and `wake_one` (on axioms that C can’t panic) are proved never to panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "runtime"
+  },
+  {
+   "quote": "ratio’s C never calls back",
+   "kind": "io",
+   "basis": "stated",
+   "about": "driver"
+  }
+ ],
+ "dropped_limits": 9
+}

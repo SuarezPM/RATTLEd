@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-029",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 319,
+ "section": "It silently runs other code than you would expect",
+ "quote": "An array pattern's variables are dropped from last to first, even after a `..`.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "1 2 4 3 "
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "1 2 3 4 "
+  }
+ }
+}

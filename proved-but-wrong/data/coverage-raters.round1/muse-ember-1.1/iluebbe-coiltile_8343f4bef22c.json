@@ -1,0 +1,21 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:43Z",
+ "answers": [
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "#![total] in coiltile/src/lib.rt, applying to encode in coiltile/src/code.rt",
+   "why": "The crate-wide total mark promises that each function, including encode, always returns."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "#![total] in coiltile/src/lib.rt, applying to encode in coiltile/src/code.rt",
+   "why": "The crate-wide total mark promises that each function, including encode, never panics."
+  }
+ ]
+}

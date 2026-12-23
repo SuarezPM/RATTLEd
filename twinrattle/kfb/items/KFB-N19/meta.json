@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N19",
+ "source": "reference/README.md",
+ "line": 127,
+ "section": "No verdict: Typing",
+ "quote": "Dereferencing a box at a later point of the text than a move out of it",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case16::main: a use of a box after a move out of it",
+   "skipped": [
+    "skipped 31792 cases::case16::main: a use of a box after a move out of it"
+   ]
+  }
+ },
+ "expected_refusal": "after a move out"
+}

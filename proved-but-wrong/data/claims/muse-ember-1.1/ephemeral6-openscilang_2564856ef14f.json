@@ -1,0 +1,274 @@
+{
+ "entry": "ce:ephemeral6-openscilang@2564856ef14f",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:17:03Z",
+ "characters": 89822,
+ "claims": [
+  {
+   "quote": "2026 年 12 月 19 日，同机隔离环境从源码重建 Rattle 后，再次在第 25 行拒绝了错误接线。",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "circuit"
+  },
+  {
+   "quote": "[运行时版](../evidence/rattle/circuit-io/)已在另一台主机复跑同一份 ELF",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "circuit"
+  },
+  {
+   "quote": "The count is the number of distinct integer tables.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "The [dependency-free suite](../tests/report.test.js) compares the solver with every small matrix for class sizes 1 through 9 and tests all 13 score positions.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "Each value is treated as an independent decimal rounding interval.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "Both midpoints are included for every score.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "No incomplete search is reported as a contradiction.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "For responsiveness a combined width above 100,000 steps returns unresolved unless the corners already suffice.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "Index coordinates stay within the exact integer range of JavaScript numbers.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "report-core.js"
+  },
+  {
+   "quote": "The check covers every input in each specified finite grid.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "openscilang.pyz"
+  },
+  {
+   "quote": "Each `matches` checks the given table.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "openscilang.pyz"
+  },
+  {
+   "quote": "A non-null `compatible_matrix` gives one possible allocation at fixed actual class sizes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "openscilang.pyz"
+  },
+  {
+   "quote": "An absent record gives `missing`, a malformed reply gives `invalid`, and a failing certificate gives `incorrect`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "attempts.cjs"
+  },
+  {
+   "quote": "Only `review` permits packet export.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "attempts.cjs"
+  },
+  {
+   "quote": "Duplicate IDs or fields, unknown tasks, mixed languages or versions and oversized files invalidate the whole run.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "attempts.cjs"
+  },
+  {
+   "quote": "A valid certificate without a derivation counts under `certificates` with status `missing-proof`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "attempts.cjs"
+  },
+  {
+   "quote": "A timeout (default 180 seconds), nonzero worker exit, invalid reply or output over 1 MiB marks a task `failed`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swarm.py"
+  },
+  {
+   "quote": "Reuse checks the draft digest and matches the request, upstream drafts, worker command and `--tag`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swarm.py"
+  },
+  {
+   "quote": "Packaging rejects demo drafts and existing destinations.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contribute.py"
+  },
+  {
+   "quote": "Shared dependencies run once.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swarm.py"
+  },
+  {
+   "quote": "审查方在 [速度合成实验](flagship.md) 的全部 65,536 对输入上，用原始公式通分后的整数比较计算可接受集合，再从不符的输入中选一个发回。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "velocity_arena.py"
+  },
+  {
+   "quote": "[独立测试](../tests/test_velocity_arena.py)用有理数重新计算两个速度，复核全部 3,276,800 次比较。",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "test_velocity_arena.py"
+  },
+  {
+   "quote": "It skips incomplete, missing, conflicting or unsupported identifiers and keeps the first occurrence of each DOI, ignoring case.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The browser draws 2–20 distinct primary papers without replacement from the entire filtered result, skipping primary sources in the [flag list](../atlas-flags.json).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The exporter checks the original snapshot against its provenance file and uses the same translations as the website.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "export_atlas.cjs"
+  },
+  {
+   "quote": "The parser accepts a header, two distinct class rows and optional `accuracy`, `macro avg` and `weighted avg` rows.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "It never calls a model, downloads papers, posts to GitHub or runs code from an answer.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "openscilang.pyz"
+  },
+  {
+   "quote": "The page does not upload replies or contact a model.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The computation runs locally.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "It makes no model calls, retrieves no papers",
+   "kind": "io",
+   "basis": "stated",
+   "about": "swarm.py"
+  },
+  {
+   "quote": "适配器只连接 `127.0.0.1:11434`，忽略代理和主机环境设置，不跟随重定向，也不下载模型。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "ollama.py"
+  },
+  {
+   "quote": "The page then requests the whole snapshot without sending the selected DOI or your response.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No paper, author name, local path, note or response is uploaded during matching.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The current standalone skill keeps scores out of URLs.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "openscilang"
+  },
+  {
+   "quote": "The summary omits the submitted text.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "attempts.cjs"
+  },
+  {
+   "quote": "The sweep takes linear time in the **sum** of the two range widths and constant auxiliary space.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "reconstruct"
+  },
+  {
+   "quote": "The [implementation](../web/reports/report-core.js) uses BigInt for decimal comparisons, ratios and solution counts.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "report-core.js"
+  }
+ ],
+ "limits": [
+  "速度合成模型仍是研究设想，尚未通过 Rattle 构建。",
+  "[运行时版](../evidence/rattle/circuit-io/)已在另一台主机复跑同一份 ELF，跨主机从源码重验仍待完成。",
+  "[控制记录](../evidence/rattle/20261219T083506Z/control/report.json)保留 `review_required`，仍需人工独立复核。",
+  "这里反驳的是有意写错的算法，并没有观察到 Rattle 本身出错。",
+  "It makes no model calls, retrieves no papers and checks no proofs.",
+  "本文的两个并行实验均不提供 Rattle 构建回执。",
+  "以上结果均不能作为实测或 Rattle 证明。",
+  "Rattle and AnTT verification requires separate build records.",
+  "Use a single unweighted test set with one label per example.",
+  "The checker does not claim that every intermediate integer is attainable.",
+  "It does not emulate a particular binary floating-point formatter or truncation.",
+  "It cannot authenticate a report or recover individual samples.",
+  "A syntactically nonempty derivation can still be wrong.",
+  "调度器不通过 shell 拼接任务内容，也没有为外部程序提供沙箱。",
+  "Workers inherit your permissions and environment.",
+  "It is neither secret nor a signed record.",
+  "A draw does not check full-text access or scientific relevance.",
+  "电流和两个电阻各限 0 到 255。",
+  "Models and paper retrieval may need separate access."
+ ],
+ "dropped": [
+  {
+   "quote": "[电路库首次本机构建](../evidence/rattle/20261219T083506Z/)已通过",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "circuit"
+  },
+  {
+   "quote": "脚本不会自动把非零退出码认定为检出。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "negative_control.py"
+  },
+  {
+   "quote": "工具不执行页面脚本，也不会覆盖目录。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "check_genome_gazing.py"
+  }
+ ],
+ "dropped_limits": 13
+}

@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:50Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "only cellindex/src/lib.rt::block_index has a proved contract and is therefore UB-free; no whole-executable proof for lanternwold is shown, and the limits state that no proof was checked for lanternwold",
+   "why": "At most one helper function is covered, not the executable's whole code, and the document limit withdraws guarantees for lanternwold."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "cellindex/src/lib.rt::block_index ensures inside { result < 24576 }",
+   "why": "This directly proves the returned index is less than 24,576."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "cellindex/src/lib.rt::block_index ensures exact { x < 16 → y < 96 → z < 16 → result ≡ (z * 16 + x) * 96 + y }",
+   "why": "This directly gives the plain formula whenever all three coordinates are in range."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "#[total] on cellindex/src/lib.rt::block_index",
+   "why": "The total mark promises that block_index always returns and never panics for its arguments."
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "entry": "ce:mikamika06-hiss@f31ae46e721a",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:58:09Z",
+ "characters": 51994,
+ "claims": [
+  {
+   "quote": "hiss prints `PROVED` only for programs, and only when the compiler's `verdict` step exited with status 0 and wrote a program, and every other step in the program's graph succeeded, including the proofs of each crate's tests that Bazel runs as validation.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A library built on its own is never called proved.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "hiss never calls a passed trial a proof.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Upstream's rules prove a crate unless it says `proved = False`, so `hiss build` does the same, and building without proofs takes an explicit `--unproved` or `proved = false`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss build"
+  },
+  {
+   "quote": "`hiss prove` differs from `hiss build` only by refusing crates that would be built without proofs.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss prove"
+  },
+  {
+   "quote": "When a build fails, the copy there is removed, so that an old program is not mistaken for the result.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hiss build"
+  },
+  {
+   "quote": "A verdict or link step that exits with status 0 but writes an empty program counts as failed, except for a test's IO harness, which the compiler leaves empty when there is no test for it.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "An empty IO harness is never started: a test that the plain harness lacks then fails.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hiss test"
+  },
+  {
+   "quote": "`hiss test` builds what `rattle_test` builds: the two harness programs, `X_test_harness` from `harness/plain.rt` and `X_test_io_harness` from `harness/with_io.rt` with `harness/proofs/Lib.antt`, each depending on `core`, `X.tests` and `std`, each proved up to its verdict.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hiss test"
+  },
+  {
+   "quote": "It then follows `run_tests.sh`: read `X.tests.test-list`, run each test by index in the right harness, and read the exit status: 50 passed, 51 returned an error, 52 the harness lacks the test, 132 panicked, 133 out of room, 124 timed out.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hiss test"
+  },
+  {
+   "quote": "A `#[should_panic(expected = \"...\")]` test passes when the panic message contains the text.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss test"
+  },
+  {
+   "quote": "A step taken from the cache counts only because it succeeded when it ran on the same inputs",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "failures are never cached",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "When a key is found, hiss restores the outputs from `objects` if they are missing or differ, and does not run the step.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Because an action's key holds the content of its inputs, and its inputs are outputs of earlier actions, a change that leaves an intermediate file identical stops there: editing a comment in a source file reruns `interface` and `bodies`, and if the interface file is the same as before, nothing above the crate runs again.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A trial (`hiss check --proofs`) is never cached by hiss",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss check --proofs"
+  },
+  {
+   "quote": "The compiler runs in the workspace's root, with relative paths for what is below it.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A proved program whose panic prints `src/main.rt:9:9`, built in two folders of different names, gives the same bytes for the program and for every other file of `target` but `.hiss`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The compiler sees `PATH` and the rules' `GLIBC_TUNABLES`, and nothing else unless `HISS_PASS_ENV` names it, so results do not depend on the shell.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "hiss runs the same compiler steps with the same arguments, without Bazel.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Arguments, their order, the order of the dependency lists (Bazel's default depset order: what is below first, then the crate's own, without repeats) and the names given to AnTT files (`--antt Lib.antt=...`, `Lemmas/...`, `../proofs/Impls.antt` for the contracts step) follow the rules exactly; that is what the golden tests compare.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "src/plan.rs"
+  },
+  {
+   "quote": "The programs of `hello`, `cat`, `width`, `vec`, `separate`, `late` and `zlib` exit with the same status, write the same output and are the same files byte for byte as Bazel's, and `hiss test` passes the same tests of `scan` as `bazel test`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The real compiler accepts hiss's command lines, with the workspace's root as its working folder, relative paths for your files and absolute paths for the toolchain's.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The templates of `hiss new` and `hiss new --lib` are proved.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hiss new"
+  },
+  {
+   "quote": "Unknown keys are errors, so that a misspelt key does not silently change what gets proved.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Files and folders whose names start with a dot are skipped.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A dependency has to be a library.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Cycles and two crates with one name are errors.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Today it is an error that says there is no registry.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`hiss test` on a crate with no `#[test]` function says so and skips it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss test"
+  },
+  {
+   "quote": "`hiss build` at a workspace root builds every member.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hiss build"
+  },
+  {
+   "quote": "By default hiss keeps going after a failure and runs everything that does not depend on the failed step, so that one run shows every error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`--fail-fast` stops starting steps after the first failure.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Two hiss processes on one target folder take turns: the second waits for a lock in `target/.hiss`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each step's output is captured and printed whole when the step ends, between two marker lines that name the step, so parallel steps do not interleave",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "hiss does not parse or reword diagnostics or open proof goals.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`--release` changes programs only, as `o3` in the rules does; libraries keep their interface and proof steps.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Outputs are grouped by crate name, not by package path, so crate names are unique in a build.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Proof steps get `--threads 12`, as the rules give them, whatever the machine has, and the compiling steps `--threads 1` unless the manifest sets `threads`.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`hiss check --proofs` runs the command of the rules' `X.dev` script: `rattle theorem --trial --untracked` with the contracts and records of the crates below, and state kept in `target/build/X/X.dev.state`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hiss check --proofs"
+  }
+ ],
+ "limits": [
+  "The checksum comes from the same release as the binary, so it detects a damaged download, not a replaced one.",
+  "None of these runs the real compiler.",
+  "One machine and one toolchain build.",
+  "The memory that hiss reserves per step was not tried on a machine with 16 GiB.",
+  "`hiss test` ran only on `scan`, which has no test with an `io` clause.",
+  "An IO harness that has tests has run only against the fake compiler.",
+  "`hiss check --proofs` ran only with the library's records present.",
+  "Git dependencies, `[features]`, `[limits]`, editions and `processor` were not used by any checked program.",
+  "The machine cannot run code for `processor = \"x86-64-v4+vbmi2+vnni+vpopcntdq\"`.",
+  "`hiss update`, `hiss tree` and `hiss clean` do not run the compiler and are covered only by `cargo test`.",
+  "Everything under [What is not supported](#what-is-not-supported).",
+  "A crate outside the workspace's root is named by its absolute path: a `path` dependency that leads out of the workspace, and every git dependency, which hiss checks out below `~/.cache/hiss`.",
+  "A program that keeps a source location of such a crate depends on those folders.",
+  "This was not measured.",
+  "The paths are relative to the workspace's root, so a crate built as a member of another workspace, or alone, has other paths and can give other bytes.",
+  "`target/.hiss/stats` holds file times and differs between any two builds.",
+  "Another machine, another build of the toolchain and another version of hiss were not compared.",
+  "The programs of hiss 0.1.0 and 0.1.1 differ wherever a source path is kept.",
+  "hiss does not prove the standard library or check the logic.",
+  "hiss takes the library crates' interfaces, contracts and theorems from the toolchain as they were built there; see [docs/toolchain.md](docs/toolchain.md) for what that trust means.",
+  "Whether the verdict step checks those theorems again or relies on them is the compiler's matter; hiss adds no check of its own and removes none that the rules have.",
+  "A toolchain whose files were altered can make a verdict mean less than it says, exactly as an altered Bazel output folder could.",
+  "No checked program depends on `bump` or `arena`, so hiss's use of those two crates has not run with the real compiler.",
+  "It stays valid only while Bazel's output folder is left alone.",
+  "Those expectations were written from reading the rules, so they are weaker evidence than the golden cases.",
+  "Not compared with Bazel at all: custom logic, foreign code, `profile`, `.baseline`, `.o3_crates`.",
+  "Intermediate files were not compared with Bazel's.",
+  "Only programs, exit statuses, outputs and test results were compared.",
+  "No sandbox.",
+  "A step can read files that are not its declared inputs.",
+  "The cache key covers only declared inputs, which are the ones the rules declare.",
+  "An edit that keeps all four would be missed; ordinary editors and `git` do not do that.",
+  "The compiler is deterministic enough that two runs on the same inputs agree on success.",
+  "A step reads only its declared inputs.",
+  "There is no sandbox to enforce it.",
+  "The declared inputs are the ones upstream's rules declare.",
+  "Nobody edits `target/.hiss`.",
+  "The cache is local to one target folder and is not meant to be shared between machines or people.",
+  "Anyone who can write there can make hiss report a result without running the compiler.",
+  "It is local and trusted; it is not a remote cache.",
+  "The cache, rebuilds, failure handling, the final line, test running and git dependencies behave as the tests in `tests/cli.rs`, `tests/attributes.rs` and `tests/manifest.rs` say, against a fake compiler.",
+  "The fake compiler had always written a harness, so no test met the case."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

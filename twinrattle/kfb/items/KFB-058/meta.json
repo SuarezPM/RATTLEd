@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-058",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 355,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A closure, a function's name, an async block or a returned `impl Trait` can be `'static` while its associated type borrows.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ }
+}

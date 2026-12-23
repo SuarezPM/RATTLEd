@@ -1,0 +1,175 @@
+{
+ "entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:04Z",
+ "characters": 23840,
+ "claims": [
+  {
+   "quote": "`#[total]` termination",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "full functional correctness on 7/8 functions",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "`result ≡ true ↔ a.now ≡ b.now`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "slices_eq"
+  },
+  {
+   "quote": "`result ≡ specs.count_nl buf.now`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "count_newlines"
+  },
+  {
+   "quote": "`result ≡ specs.nl_offsets buf.now 0`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "newline_offsets"
+  },
+  {
+   "quote": "`(result.0 ≤ length out.old) × (result.1 ≤ length buf.now) × (take result.0 out.new ≡ specs.nl_offsets (take (result.1 - s) (drop s buf.now)) s)`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "newline_offsets_chunked"
+  },
+  {
+   "quote": "`hit`: `IsMatchAt p`; `first`: no match `< p`; `miss`: no match anywhere",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "find"
+  },
+  {
+   "quote": "`bounds` + `lead`: non-continuation byte + `maximal`: `∀ k ∈ (result, max], IsCont buf[k]`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "utf8_floor_bytes"
+  },
+  {
+   "quote": "Same as `utf8_floor_bytes` via `s.as_bytes()`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "utf8_floor"
+  },
+  {
+   "quote": "`(b e : ℕ) → result ≡ Some (b, e) → specs.IsSseAt buf.now b e`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "sse_event_end"
+  },
+  {
+   "quote": "All runtimes processed identical deterministic inputs (`64 MiB` xorshift text, `4 MiB` SSE stream, `4 MiB` UTF-8 text) with **100% identical checksums**",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "Pure-compute hot-path kernels",
+   "kind": "io",
+   "basis": "stated",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "**`179 KB`** (`-O3` proved verdict) / `195 KB` (`-O3` unproved)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "producing compact `179 KB` static binaries (`2.78×` smaller than Rust `498 KB`)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "**14,532.9 MiB/s** (`4.40 ms`) | 14.0× | **1.02×**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "count_newlines"
+  },
+  {
+   "quote": "**2,829.1 MiB/s** (`22.62 ms`) | 3.37× | **1.34×**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "newline_offsets"
+  },
+  {
+   "quote": "**10,281.7 MiB/s** (`6.23 ms`) | 1.15× | 2.30×*",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "find"
+  },
+  {
+   "quote": "**3,851.4 MiB/s** (`1.04 ms`) | 7.09× | **1.07×**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "sse_event_end"
+  },
+  {
+   "quote": "**4,088.0 MiB/s** (`0.98 ms`) | 2.03× | **1.00×**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "utf8_floor"
+  },
+  {
+   "quote": "Expressing the continuation check as `buf[i] >> 6 == 0b10` matched `is_cont` directly, **but regressed proved `utf8_floor` by 38%** (`4,088.0 → 2,530.2 MiB/s`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "utf8_floor"
+  },
+  {
+   "quote": "Proving bounds checks unreachable accelerated `utf8_floor` by **2.59×** over `--unproved` (`1,576.8 → 4,088.0 MiB/s`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "utf8_floor"
+  },
+  {
+   "quote": "`gjc-rattle` | 57.9 ns/op | 2.10× slower",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "find"
+  },
+  {
+   "quote": "On real Rust source (**Corpus B**) and adversarial SSE JSONL (**Corpus C**), **`memchr::Finder` matches or beats `gjc-rattle`**, and `gjc-rattle`'s naive first+last prefilter suffers slowdowns when both endpoints occur frequently (`aaaa` on `[a-z]`, `\"type\":\"content_block_stop\"` on SSE JSONL):",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "find"
+  }
+ ],
+ "limits": [
+  "**Delimiter soundness only** (completeness & earliest-match verified by 20,000-round differential fuzzing)",
+  "Calling v1 \"formally verified\" overstated bounds-only proofs (fixed in v2, except `sse_event_end` completeness).",
+  "An earlier version (v1) of `gjc-rattle` only proved **output bounds** (`<= len`, `b < e <= len`, etc.) in 67 lines of invariants while relying on fuzzing for functional correctness.",
+  "**In real `gjc` workloads, byte-scanning is `<1%` of CPU profiles and 88% of headless wall time is startup** — kernel speedups (`1.1×–14×`) are micro-benchmark results, **not** end-to-end `gjc` speedups.",
+  "These numbers measure **isolated 4–64 MiB byte-scanning kernels only**, not full `gjc` latency.",
+  "the `find(miss)` 2.30× gap over Rust below is a **corpus/needle artifact**",
+  "The earlier 2.25× claim was a **corpus/needle artifact** where synthetic uniform `[a-z]` + `\"zzzz-not-present-needle\"` ran at `4.42 GiB/s` in `memchr`.",
+  "Highlighting \"`find(miss)` 2.25× faster than `memchr`\" overstated a synthetic `[a-z]` + `zzzz` artifact; on real inputs `memchr::Finder` matches or beats Rattle's naive first+last prefilter.",
+  "Calling kernel ratios \"13× faster than upstream `gjc`\" ignored Amdahl's Law: byte-scanning is `<1%` of `gjc`'s real CPU profiles.",
+  "Even making every byte-scanning kernel **infinitely fast** would shave **`<1%`** off real `gjc` CPU profiles."
+ ],
+ "dropped": [
+  {
+   "quote": "memory-safe",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "gjc-hot"
+  },
+  {
+   "quote": "panic-free",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "gjc-hot"
+  }
+ ],
+ "dropped_limits": 0
+}

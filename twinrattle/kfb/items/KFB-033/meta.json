@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-033",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 323,
+ "section": "It silently runs other code than you would expect",
+ "quote": "An empty text from a `Display` impl or a passed `fmt::Arguments` doesn't reach the writer, so it misses that writer's error.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 11,
+   "stdout_excerpt": ""
+  }
+ }
+}

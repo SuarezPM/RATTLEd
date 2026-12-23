@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R11",
+ "source": "reference/README.md",
+ "line": 78,
+ "section": "Known faults",
+ "quote": "Three calls in `../tests/language/macros/rules` take another rule: two of `takes_block!`, and `is_dollar_crate!`.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 10,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 10,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 7,
+   "stdout_excerpt": ""
+  }
+ }
+}

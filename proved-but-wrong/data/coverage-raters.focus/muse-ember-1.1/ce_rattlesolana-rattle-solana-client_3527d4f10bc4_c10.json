@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "the unread amm contracts in amm/RefineRuntime.rt, amm/verification/v2/CpiFrame.rt, amm/verification/v2/NetFees.rt, amm/verification/v2/Ordinary.rt and amm/verification/v2/Payout.rt",
+   "why": "Withdraw's contracts could be among those listed as couldn't be read, so it cannot be determined whether they ensure both reserves stay positive."
+  }
+ ]
+}

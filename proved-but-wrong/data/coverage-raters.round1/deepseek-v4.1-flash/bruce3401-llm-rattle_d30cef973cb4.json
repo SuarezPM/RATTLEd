@@ -1,0 +1,27 @@
+{
+ "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:36:56Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "no",
+   "by": "the gap //:llm.unproved",
+   "why": "The llm target is marked proved = False, so it has no proof at all and nothing shown states that its execution is free of undefined behaviour."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "dot's requires short and same_length, its ensures, and specs.sum_of_products",
+   "why": "For equal-length inputs of at most 65,536 elements, dot returns the exact integer sum of products, with total ensuring it returns and the specification defining the sum without overflow or rounding."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no contract, mark, or specification shown",
+   "why": "Nothing in the function contracts, crate marks, or labels specifies the machine instruction vpdpbusd or 64-byte processing."
+  }
+ ]
+}

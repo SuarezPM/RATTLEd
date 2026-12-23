@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-021",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 311,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `|` that binds a variable in a very long pattern is tested twice. If a constant's `==` changes its answer, that can trap, or silently bind another alternative.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: a constant in a pattern needs a type that derives `PartialEq`"
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

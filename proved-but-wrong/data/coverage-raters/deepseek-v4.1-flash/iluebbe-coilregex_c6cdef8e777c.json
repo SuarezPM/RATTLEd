@@ -1,0 +1,33 @@
+{
+ "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:08Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Regex::new ensures syntax.Takes pattern.now (results.expression result), with Syntax.Takes defining both Some and none cases",
+   "why": "Takes requires a grammar expression for some and rules out any grammar expression for none, so accepted patterns are exactly the grammar's."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Regex::matches ensures result ≡ true ↔ meaning.Matches (machine.meaning self.now.node) text.now",
+   "why": "The result is true exactly when the expression's meaning matches the whole text, and false otherwise."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds ... result, where Finds some (start,end) means IsMatch and IsFirst",
+   "why": "IsFirst requires no earlier starting match and that no match starting there ends after end."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds ... result, with Finds ... none requiring every possible IsMatch to be impossible",
+   "why": "Returning none is allowed only when no substring is a match, and a some result requires an actual IsMatch."
+  }
+ ]
+}

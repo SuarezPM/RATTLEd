@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-R17",
+ "source": "reference/README.md",
+ "line": 84,
+ "section": "Known faults",
+ "quote": "An inherent method whose `self` is like `&Arc<Self>` isn't found by a method call.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case1::main: no such method",
+   "skipped": [
+    "skipped 31690 cases::case1::main: no such method"
+   ]
+  }
+ },
+ "expected_refusal": "no such method"
+}

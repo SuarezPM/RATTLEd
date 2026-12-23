@@ -1,0 +1,281 @@
+-- TR-T036, Rung B: what a body without calls, loops, choices and memory does, as an option and not as a tree.
+--
+-- `outcome` is `none` for anything that it doesn't cover, so it says something only when it is `some`. `run_outcome` then gives the
+-- tree. So two functions have one denotation if their outcomes agree, and that is an equation between plain data.
+
+from Prim.Native.Nat use suc, zero, ℕ
+from RattleDenotation.Context use Action, Context, as_bits, as_bool, have_types
+from RattleDenotation.Denotation use
+    Flow, aborting, after_block, and_then, can_start, check_result, context_of, denotation, exiting, finish_with, goes_on, normally, or_fault,
+    reserving, returned_value, returning, run_action, run_arms, run_body, run_function, run_rvalue, run_statement, write
+from RattleDenotation.Expressions use evaluate, read
+from RattleDenotation.Operations use Call, Op, Room, for_frame, for_tables
+from RattleDenotation.Tables use builds_tables, late_method
+from RattleLanguage.Options use bind, find, is_some, only_if
+from RattleLanguage.Syntax use Arms, Body, Function, Rvalue, Statement, Ty, local_types
+from RattleLanguage.Target use Target
+from RattleLanguage.Types use Concrete, Declarations
+from RattleLanguage.Value use Value
+from RattleTrees.Node use Node, choose, fault, op, ret, ◌⊕◌
+from RattleTrees.Proofs.Tree use pure-bind
+from RattleTrees.Tree use Tree, node, pure, ◌>>=◌
+from native.Bool use eqb
+from native.List use get_elem?
+from std.Bool use Bool, cond, false, not, true
+from std.List use List, [], ◌∷◌
+from std.Option use Option, none, some
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+use RattleLanguage.Syntax as M
+
+abbrev Locals : Type 0
+Locals = ℕ → Option Value
+
+-- An rvalue that is computed at once. An intrinsic may be a loop on some targets, so none is here.
+abbrev pub is_plain : Rvalue → Bool
+is_plain (M.intrinsic _ _) = false
+is_plain _ = true
+
+abbrev pub value_of : Option Action → Option Value
+value_of (some (ret value)) = some value
+value_of _ = none
+
+-- As `and_then` for trees.
+abbrev pub go_on : (Locals → Option Flow) → Flow → Option Flow
+go_on rest (normally locals) = rest locals
+go_on _ (exiting depth locals) = some (exiting depth locals)
+go_on _ (returning value) = some (returning value)
+
+abbrev mutual
+  pub outcome_of : Context → List Ty → Statement → Locals → Option Flow
+  outcome_of context types (M.assign target rvalue) locals =
+      cond (is_plain rvalue)
+        (bind (value_of (evaluate context locals rvalue)) λ value. bind (write context types locals target value) λ changed. some (normally changed)) none
+  outcome_of context types (M.cond condition on_true on_false) locals =
+      bind (bind (read context locals condition) as_bool) λ holds. cond holds (outcome context types on_true locals) (outcome context types on_false locals)
+  outcome_of context types (M.switch source arms) locals = bind (bind (read context locals source) as_bits) λ bits. outcome_in context types arms bits locals
+  outcome_of context types (M.block body) locals = bind (outcome context types body locals) λ flow. some (after_block flow)
+  outcome_of context types (M.exit depth) locals = some (exiting depth locals)
+  outcome_of context types (M.return source) locals = bind (read context locals source) λ value. some (returning value)
+  outcome_of context types (M.label _) locals = some (normally locals)
+  outcome_of _ _ _ _ = none
+
+  pub outcome : Context → List Ty → Body → Locals → Option Flow
+  outcome context types M.skip locals = some (normally locals)
+  outcome context types (M.seq first rest) locals =
+      cond (not (is_some (late_method first))) (bind (outcome_of context types first locals) (go_on (outcome context types rest))) none
+
+  pub outcome_in : Context → List Ty → Arms → (bits : ℕ) → Locals → Option Flow
+  outcome_in context types (M.arm keys body rest) bits locals =
+      cond (is_some (find (eqb bits) keys)) (outcome context types body locals) (outcome_in context types rest bits locals)
+  outcome_in context types (M.otherwise body) bits locals = outcome context types body locals
+
+-- ---- The outcome is what the tree gives
+
+found : {A B : Type 0} (it : Option A) (f : A → Option B) (b : B) → bind it f ≡ some b → (a : A) × (it ≡ some a) × (f a ≡ some b)
+found (some a) f b same = (a, refl, same)
+found none f b same = absurd cc
+
+plain_run : (target : Target) (rvalue : Rvalue) (action : Option Action) → is_plain rvalue ≡ true → run_rvalue target rvalue action ≡ run_action action
+plain_run _ (M.operand _) _ _ = refl
+plain_run _ (M.unary _ _ _) _ _ = refl
+plain_run _ (M.binary _ _ _ _) _ _ = refl
+plain_run _ (M.mul_add _ _ _ _ _) _ _ = refl
+plain_run _ (M.cast _ _ _) _ _ = refl
+plain_run _ (M.truncating_cast _ _ _) _ _ = refl
+plain_run _ (M.saturating_cast _ _ _) _ _ = refl
+plain_run _ (M.bit_cast _ _ _) _ _ = refl
+plain_run _ (M.rounding_cast _ _ _ _) _ _ = refl
+plain_run _ (M.choose_bits _ _) _ _ = refl
+plain_run _ (M.construct _ _ _) _ _ = refl
+plain_run _ (M.extract _ _ _) _ _ = refl
+plain_run _ (M.variant_of _) _ _ = refl
+plain_run _ (M.load _) _ _ = refl
+plain_run _ (M.address_of _) _ _ = refl
+plain_run _ (M.variant_at _) _ _ = refl
+plain_run _ (M.size_of _) _ _ = refl
+plain_run _ (M.align_of _) _ _ = refl
+plain_run _ (M.size_from _) _ _ = refl
+plain_run _ (M.align_from _) _ _ = refl
+plain_run _ (M.const_value _) _ _ = refl
+plain_run _ (M.is_same _ _) _ _ = refl
+plain_run _ (M.function_pointer _) _ _ = refl
+plain_run _ (M.c_function_pointer _) _ _ = refl
+plain_run _ (M.table_pointer _) _ _ = refl
+plain_run _ (M.static_pointer _) _ _ = refl
+plain_run _ (M.thread_local_pointer _) _ _ = refl
+plain_run _ (M.intrinsic _ _) _ plain = absurd cc
+
+value_run : (action : Option Action) (value : Value) → value_of action ≡ some value → run_action action ≡ pure value
+value_run (some (ret own)) value same = ap (λ it. or_fault it) same
+value_run (some fault) value same = absurd cc
+value_run (some (choose _ _)) value same = absurd cc
+value_run (some (op _ _)) value same = absurd cc
+value_run none value same = absurd cc
+
+fault_run : {A : Type 0} (it : Option A) (a : A) → it ≡ some a → or_fault it ≡ pure a
+fault_run it a same = ap (λ o. or_fault o) same
+
+plain_if : {A : Type 0} (test : Bool) (it : Option A) (a : A) → cond test it none ≡ some a → (test ≡ true) × (it ≡ some a)
+plain_if true it a same = (refl, same)
+plain_if false it a same = absurd cc
+
+pick : {A : Type 0} (test : Bool) (one two : Option A) (tree_one tree_two : Tree (Op ⊕ Call) A) (a : A)
+    → cond test one two ≡ some a
+    → (one ≡ some a → tree_one ≡ pure a)
+    → (two ≡ some a → tree_two ≡ pure a)
+    → cond test tree_one tree_two ≡ pure a
+pick true _ _ _ _ _ same first _ = first same
+pick false _ _ _ _ _ same _ second = second same
+
+no_room : (late : Bool) (tree : Tree (Op ⊕ Call) Flow) → not late ≡ true → reserving late for_tables tree ≡ tree
+no_room false _ _ = refl
+no_room true _ early = absurd cc
+
+then_run : (rest : Locals → Option Flow) (tree : Locals → Tree (Op ⊕ Call) Flow) (flow end : Flow)
+    → ((locals : Locals) → rest locals ≡ some end → tree locals ≡ pure end)
+    → go_on rest flow ≡ some end
+    → and_then tree flow ≡ pure end
+then_run _ _ (normally locals) _ each same = each locals same
+then_run _ _ (exiting _ _) _ _ same = ap (λ o. or_fault o) same
+then_run _ _ (returning _) _ _ same = ap (λ o. or_fault o) same
+
+mutual
+  pub statement_run : (context : Context) (types : List Ty) (first : Statement) (locals : Locals) (end : Flow)
+      → outcome_of context types first locals ≡ some end
+      → run_statement context types first locals ≡ pure end
+  statement_run context types (M.assign target rvalue) locals end same =
+      let p = plain_if (is_plain rvalue) _ end same in
+      let q = found (value_of (evaluate context locals rvalue)) _ end p.1 in
+      ap (λ t. t >>= finish_with context types locals target) (plain_run context.declarations.target rvalue _ p.0 ∙ value_run _ q.0 q.1)
+      ∙ pure-bind q.0 _
+      ∙ fault_run _ end q.2
+  statement_run context types (M.cond condition on_true on_false) locals end same =
+      let q = found (bind (read context locals condition) as_bool) _ end same in
+      ap (λ t. t >>= λ holds. cond holds (run_body context types on_true locals) (run_body context types on_false locals)) (fault_run _ q.0 q.1)
+      ∙ pure-bind q.0 _
+      ∙ pick q.0 _ _ _ _ end q.2 (body_run context types on_true locals end) (body_run context types on_false locals end)
+  statement_run context types (M.switch source arms) locals end same =
+      let q = found (bind (read context locals source) as_bits) _ end same in
+      ap (λ t. t >>= λ bits. run_arms context types arms bits locals) (fault_run _ q.0 q.1)
+      ∙ pure-bind q.0 _
+      ∙ arms_run context types arms q.0 locals end q.2
+  statement_run context types (M.block body) locals end same =
+      let q = found (outcome context types body locals) _ end same in
+      ap (λ t. t >>= λ flow. pure (after_block flow)) (body_run context types body locals q.0 q.1) ∙ pure-bind q.0 _ ∙ ap (λ o. or_fault o) q.2
+  statement_run context types (M.exit depth) locals end same = ap (λ o. or_fault o) same
+  statement_run context types (M.return source) locals end same = fault_run _ end same
+  statement_run context types (M.label _) locals end same = ap (λ o. or_fault o) same
+  statement_run _ _ (M.store _ _) _ _ same = absurd cc
+  statement_run _ _ (M.vector _ _) _ _ same = absurd cc
+  statement_run _ _ (M.bulk _ _ _) _ _ same = absurd cc
+  statement_run _ _ (M.call _ _ _) _ _ same = absurd cc
+  statement_run _ _ (M.read_constant _ _ _ _) _ _ same = absurd cc
+  statement_run _ _ (M.with_storage _ _ _) _ _ same = absurd cc
+  statement_run _ _ (M.with_witness _ _ _ _ _) _ _ same = absurd cc
+  statement_run _ _ (M.loop _) _ _ same = absurd cc
+  statement_run _ _ (M.abort _) _ _ same = absurd cc
+  statement_run _ _ M.unreachable _ _ same = absurd cc
+
+  pub body_run : (context : Context) (types : List Ty) (body : Body) (locals : Locals) (end : Flow)
+      → outcome context types body locals ≡ some end
+      → run_body context types body locals ≡ pure end
+  body_run context types M.skip locals end same = ap (λ o. or_fault o) same
+  body_run context types (M.seq first rest) locals end same =
+      let p = plain_if (not (is_some (late_method first))) _ end same in
+      let q = found (outcome_of context types first locals) _ end p.1 in
+      ap (λ t. t >>= and_then (run_body context types rest))
+        (no_room (is_some (late_method first)) _ p.0 ∙ statement_run context types first locals q.0 q.1)
+      ∙ pure-bind q.0 _
+      ∙ then_run (outcome context types rest) (run_body context types rest) q.0 end (λ next. body_run context types rest next end) q.2
+
+  pub arms_run : (context : Context) (types : List Ty) (arms : Arms) (bits : ℕ) (locals : Locals) (end : Flow)
+      → outcome_in context types arms bits locals ≡ some end
+      → run_arms context types arms bits locals ≡ pure end
+  arms_run context types (M.arm keys body rest) bits locals end same =
+      pick (is_some (find (eqb bits) keys)) _ _ _ _ end same (body_run context types body locals end) (arms_run context types rest bits locals end)
+  arms_run context types (M.otherwise body) bits locals end same = body_run context types body locals end same
+
+-- ---- A whole function, called with no generic arguments
+
+abbrev pub result_in : Context → Function → (arguments : List Value) → Concrete → Option Value
+result_in context f arguments result =
+    cond (goes_on context f arguments result)
+      (bind (check_result context f result) λ _.
+        bind (only_if (have_types context arguments f.parameters) (get_elem? arguments)) λ locals.
+        bind (outcome context (local_types f) f.body locals) (returned_value context f.result))
+      none
+
+-- The result, whether or not the function has a table of terms.
+abbrev pub gives : Declarations → Function → (arguments : List Value) → Concrete → Option Value
+gives declarations f arguments result = bind (context_of declarations f []) λ context. result_in context f arguments result
+
+abbrev pub result_of : Declarations → Function → (arguments : List Value) → Concrete → Option Value
+result_of declarations f arguments result = cond (not (builds_tables f)) (gives declarations f arguments result) none
+
+no_tables : (some_tables : Bool) (tree : Tree (Op ⊕ Call) Value) → not some_tables ≡ true → reserving some_tables for_tables tree ≡ tree
+no_tables false _ _ = refl
+no_tables true _ none_of_them = absurd cc
+
+taken : {A : Type 0} (test : Bool) (one two : A) → test ≡ true → cond test one two ≡ one
+taken true _ _ _ = refl
+taken false _ _ same = absurd cc
+
+pub function_gives : (declarations : Declarations) (f : Function) (arguments : List Value) (result : Concrete) (value : Value)
+    → gives declarations f arguments result ≡ some value
+    → denotation declarations f [] arguments result ≡ reserving true for_frame (reserving (builds_tables f) for_tables (pure value))
+function_gives declarations f arguments result value same =
+    let c = found (context_of declarations f []) _ value same in
+    let g = plain_if (goes_on c.0 f arguments result) _ value c.2 in
+    let k = found (check_result c.0 f result) _ value g.1 in
+    let l = found (only_if (have_types c.0 arguments f.parameters) (get_elem? arguments)) _ value k.2 in
+    let b = found (outcome c.0 (local_types f) f.body l.0) _ value l.2 in
+    let body : run_function c.0 f arguments ≡ pure value =
+      ap (λ t. t >>= λ locals. run_body c.0 (local_types f) f.body locals >>= λ flow. or_fault (returned_value c.0 f.result flow)) (fault_run _ l.0 l.1)
+      ∙ pure-bind l.0 _
+      ∙ ap (λ t. t >>= λ flow. or_fault (returned_value c.0 f.result flow)) (body_run c.0 (local_types f) f.body l.0 b.0 b.1)
+      ∙ pure-bind b.0 _
+      ∙ fault_run _ value b.2 in
+    ap (λ t. reserving true for_frame (reserving (builds_tables f) for_tables t)) (
+      ap (λ t. t >>= λ context. cond (goes_on context f arguments result)
+          (or_fault (check_result context f result) >>= λ _. run_function context f arguments) (aborting M.type_overflow)) (fault_run _ c.0 c.1)
+      ∙ pure-bind c.0 _
+      ∙ taken (goes_on c.0 f arguments result) _ _ g.0
+      ∙ ap (λ t. t >>= λ _. run_function c.0 f arguments) (fault_run _ k.0 k.1)
+      ∙ pure-bind k.0 _
+      ∙ body)
+
+pub function_run : (declarations : Declarations) (f : Function) (arguments : List Value) (result : Concrete) (value : Value)
+    → result_of declarations f arguments result ≡ some value
+    → denotation declarations f [] arguments result ≡ reserving true for_frame (pure value)
+function_run declarations f arguments result value same =
+    let p = plain_if (not (builds_tables f)) _ value same in
+    function_gives declarations f arguments result value p.1 ∙ ap (reserving true for_frame) (no_tables (builds_tables f) (pure value) p.0)
+
+-- What a pair of functions has to meet.
+pub same_function : (declarations : Declarations) (f g : Function) (arguments : List Value) (result : Concrete) (value : Value)
+    → result_of declarations f arguments result ≡ some value
+    → result_of declarations g arguments result ≡ some value
+    → denotation declarations f [] arguments result ≡ denotation declarations g [] arguments result
+same_function declarations f g arguments result value one two =
+    function_run declarations f arguments result value one ∙ sym (function_run declarations g arguments result value two)
+
+-- If two functions have one result, defined or not, they have one denotation wherever it is defined. It is not where the function
+-- has undefined behaviour (an operation that must not overflow does), and there nothing is claimed.
+pub same_where : (declarations : Declarations) (f g : Function) (arguments : List Value) (result : Concrete)
+    → result_of declarations f arguments result ≡ result_of declarations g arguments result
+    → (value : Value)
+    → result_of declarations g arguments result ≡ some value
+    → denotation declarations f [] arguments result ≡ denotation declarations g [] arguments result
+same_where declarations f g arguments result same value is = same_function declarations f g arguments result value (same ∙ is) is
+
+-- The same for functions that may have tables. Both have to have one, or neither.
+pub gives_where : (declarations : Declarations) (f g : Function) (arguments : List Value) (result : Concrete)
+    → builds_tables f ≡ builds_tables g
+    → gives declarations f arguments result ≡ gives declarations g arguments result
+    → (value : Value)
+    → gives declarations g arguments result ≡ some value
+    → denotation declarations f [] arguments result ≡ denotation declarations g [] arguments result
+gives_where declarations f g arguments result tables same value is =
+    function_gives declarations f arguments result value (same ∙ is)
+    ∙ ap (λ b. reserving true for_frame (reserving b for_tables (pure value))) tables
+    ∙ sym (function_gives declarations g arguments result value is)

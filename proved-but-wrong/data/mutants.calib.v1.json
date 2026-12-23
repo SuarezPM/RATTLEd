@@ -1,0 +1,140 @@
+{
+ "CTRL-calhost": {
+  "baseline": "passed",
+  "rows": [
+   {
+    "mutant_id": "M-a0e582ed13",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-f62d1673c4",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "x"
+   },
+   {
+    "mutant_id": "M-0bc8f2ce7a",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "y"
+   },
+   {
+    "mutant_id": "M-975e1028e6",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "COR",
+    "goal": "larger",
+    "line": 11,
+    "original": "x < y",
+    "replacement": "!(x < y)"
+   },
+   {
+    "mutant_id": "M-fe449c8910",
+    "status": "survived",
+    "errors": [],
+    "op": "ROR",
+    "goal": "larger",
+    "line": 11,
+    "original": "<",
+    "replacement": "<="
+   }
+  ],
+  "runs": 6
+ },
+ "K2-02": {
+  "baseline": "passed",
+  "rows": [
+   {
+    "mutant_id": "M-a09382e510",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-8af706f88a",
+    "status": "survived-confirmed",
+    "errors": [],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "x",
+    "confirm": {
+     "build_rc": 0,
+     "axioms": null,
+     "declared_weak": false,
+     "certified": true
+    }
+   },
+   {
+    "mutant_id": "M-cfe727526e",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 11,
+    "original": "if x < y { y } else { x }",
+    "replacement": "y"
+   },
+   {
+    "mutant_id": "M-36f76264b3",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "COR",
+    "goal": "larger",
+    "line": 11,
+    "original": "x < y",
+    "replacement": "!(x < y)"
+   },
+   {
+    "mutant_id": "M-7e35d4cb55",
+    "status": "survived-confirmed",
+    "errors": [],
+    "op": "ROR",
+    "goal": "larger",
+    "line": 11,
+    "original": "<",
+    "replacement": "<=",
+    "confirm": {
+     "build_rc": 0,
+     "axioms": null,
+     "declared_weak": false,
+     "certified": true
+    }
+   }
+  ],
+  "runs": 6
+ }
+}

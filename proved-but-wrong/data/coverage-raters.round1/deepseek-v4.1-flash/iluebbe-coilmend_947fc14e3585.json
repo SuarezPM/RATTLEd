@@ -1,0 +1,57 @@
+{
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:13Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "parity's `size` clause ensures `length result ≡ count`",
+   "why": "That states exactly that the returned byte list has the requested count."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "parity's `valid` clause ensures `twin.IsCodeword count (message.now ++ result)`",
+   "why": "The result, when appended, makes the message a codeword as claimed."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "mend's `found` clause, together with `near`, proves the unique near codeword only when `length word.now ≤ 255`",
+   "why": "For words longer than 255 bytes, existence and uniqueness of a codeword within `count / 2` places are not guaranteed."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "mend's `near` clause gives `None` when no `IsNear` word exists, but no clause handles `length word.now > 255`",
+   "why": "The first half is covered; the contract does not force `None` merely because the word is longer than 255 bytes."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "is_codeword's `valid` and `damaged` clauses give `result ≡ true` iff `twin.IsCodeword count word.now`",
+   "why": "Together the two implications exactly say whether the word is a codeword."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "fill's equality with `twin.fill`, via `fill` and `if_codeword`, covers returning a codeword preserving known bytes and `None` for too many gaps, but also returns `None` when `length torn > 255`, and uniqueness is not an explicit clause",
+   "why": "The claim omits the over-255-byte case and does not have an explicit uniqueness guarantee."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "generator and remainder match `twin.generator count` and `twin.remainder generator message`, while the specification defines `parity count = remainder (generator count)`",
+   "why": "They are exactly the generator and remainder components of `parity`."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "times, double and inverse match the `Field` definitions, and the Field lemmas prove the arithmetic laws over bytes",
+   "why": "The contracts and field lemmas cover these as field-of-256 arithmetic operations."
+  }
+ ]
+}

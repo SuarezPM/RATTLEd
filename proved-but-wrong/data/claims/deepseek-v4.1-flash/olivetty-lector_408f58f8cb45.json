@@ -1,0 +1,286 @@
+{
+ "entry": "ce:olivetty-lector@408f58f8cb45",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:34Z",
+ "characters": 106533,
+ "claims": [
+  {
+   "quote": "memory safety for any input, the network code and the cryptography included",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "stops instead of wrapping",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "zstd's four-stream Huffman loop (`huf4.rt`) is proved further: it never aborts and always ends",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "huf4"
+  },
+  {
+   "quote": "An HTML tokenizer proved to never abort and to end",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "tokenizer"
+  },
+  {
+   "quote": "An HTML tree builder proved to never abort and to end",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "tree"
+  },
+  {
+   "quote": "lector drops all six",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "html5lib's tokenizer tests 7,046 of 7,046",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tokenizer"
+  },
+  {
+   "quote": "the same tags as lexbor on six real pages",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tokenizer"
+  },
+  {
+   "quote": "WPT's tree tests 1,967 of 1,973",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tree"
+  },
+  {
+   "quote": "the same tree as lexbor on eight real pages",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tree"
+  },
+  {
+   "quote": "all 2,231 named references decoded",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "html.rs"
+  },
+  {
+   "quote": "so misnested and unclosed tags land where a browser puts them",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "html.rs"
+  },
+  {
+   "quote": "the signature and AEAD checks agree with all 2,459 Wycheproof vectors",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "9,733 of 9,769 agree",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "x509"
+  },
+  {
+   "quote": "The certificate chain must lead to a root of the system's bundle",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "x509"
+  },
+  {
+   "quote": "every issuer's name constraints must allow the names under it",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "x509"
+  },
+  {
+   "quote": "The Common Name is never used (RFC 9525).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "x509"
+  },
+  {
+   "quote": "A TLS 1.2 answer from a server that marks it as a downgrade from TLS 1.3 (RFC 8446, 4.1.3) is refused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tls"
+  },
+  {
+   "quote": "a record that was changed is refused",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tls"
+  },
+  {
+   "quote": "Secrets are handled in constant time, as far as Valgrind sees",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "checks every primitive against the test vectors published with\nthose standards (51 of 51 pass)",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "its contract says it decodes exactly as a reference decoder written from RFC 1951 does",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "inflate"
+  },
+  {
+   "quote": "lector's brotli and Google's give the same bytes or both refuse, every time",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "brotli"
+  },
+  {
+   "quote": "checks each gzip member's CRC-32 and length, and caps the output at 256 MB",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gzip"
+  },
+  {
+   "quote": "every page goes through the proved tokenizer and tree",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "html.rs"
+  },
+  {
+   "quote": "The proved and the O3 build give byte-identical output on all nine test pages.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "long pages in parts of 40,000 characters, private addresses refused",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "mcp"
+  },
+  {
+   "quote": "A HelloRetryRequest for P-256 gets a second ClientHello with a P-256 share and the server's cookie.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tls"
+  },
+  {
+   "quote": "lector verifies ML-DSA-44, -65 and -87",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "signature"
+  },
+  {
+   "quote": "lector presents itself as Chrome 159",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "gzip, deflate, br and zstd bodies unpacked",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Every parse error has a defined recovery: no input is refused",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tree"
+  },
+  {
+   "quote": "The key exchange resists a future quantum computer",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tls"
+  },
+  {
+   "quote": "lector fetches a page itself, over HTTPS with its own TLS 1.3",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Output: the title, the text, headings, lists, code blocks, tables, and links numbered `[text][n]`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "html.rs"
+  },
+  {
+   "quote": "Every certificate in the chain is valid now",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "x509"
+  },
+  {
+   "quote": "Converting Wikipedia's \"Romania\" (1.8 MB), through a browser's tree: 9.0 ms",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "100 pages at once: the machine's available memory fell by 99 MB",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Peak memory on Wikipedia: 10.6 MB (html2text: 16.8 MB).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "a certificate check takes a median of 5.5 ms",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "**Not proved yet:** that it never aborts, that it always ends, or anything about what the output means.",
+  "**Not caught:** text hidden by a CSS class or by an external style sheet (`class=\"visually-hidden\"`), and pages that build their text with JavaScript.",
+  "Input is taken as UTF-8.",
+  "**Nothing here has been audited.**",
+  "The cryptography is new code, checked by test vectors and by real servers only.",
+  "This is a check of rustc's build of the same source, not a proof (docs/SOUNDNESS.md).",
+  "Not checked, said plainly: revocation (CRL, OCSP, CRLite; Chrome uses its own CRLSets), Certificate Transparency\n(Chrome requires it), certificate policies, and the public suffix list for wildcards.",
+  "**Not supported:** a HelloRetryRequest for any group but P-256, the four CBC suites (offered as Chrome offers them, refused if chosen), client certificates.",
+  "The three calls into Linux that open the socket leave proof goals (that the socket's type is allowed\nand that the address has the length given), which the default tactic in `proofs/Lib.antt` answers.",
+  "lector's `main` has no contract.",
+  "So the proof says nothing about what lector does, only that it does nothing undefined.",
+  "In particular it does not prove that lector:",
+  "**never panics or hangs**: it may stop with an error or run forever.",
+  "**decodes brotli and zstd as the reference decoders do.**",
+  "**speaks TLS right, and checks certificates right.**",
+  "**keeps secrets from timing.**",
+  "**looks like Chrome.**",
+  "**writes the page faithfully as Markdown.**",
+  "Rattle claims nothing about time or side channels.",
+  "That is by construction and by review, not proved",
+  "Measured against tls.peet.ws (docs/CHROME.md), not proved.",
+  "Tested on the saved pages and the benchmark.",
+  "the meaning of that form, the logic, and the contracts of Rattle's standard library.",
+  "x86-64 and Linux as Rattle models them.",
+  "the Rattle compiler, Bazel 9.3.1 and its caches, SHA-256.",
+  "A program can still run out of stack, heap or threads; the theorem allows a stack overflow at any call.",
+  "The proof covers lector's binary only. The Python tools in `tools/` are not proved; they only prepare tests.",
+  "lector's builds keep Bazel's caches between builds, so lector relies on Bazel to notice every change; a build from a clean clone settles it.",
+  "The proof is about aborting and ending, not about what the bytes mean.",
+  "Not checked: the server's signature on its key exchange, like its certificate (README.md, Security).",
+  "Left out: scripts (lector runs none), custom elements, declarative shadow roots, and a `select` with `multiple` or `size` for `selectedcontent`.",
+  "No robots.txt, no gzip (Wikipedia is 1.8 MB fetched for 174,000 characters of text), no IPv6 literals."
+ ],
+ "dropped": [],
+ "dropped_limits": 1
+}

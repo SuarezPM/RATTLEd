@@ -1,0 +1,14 @@
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -1,3 +1,3 @@
+ load("@rattle//bazel:rules.bzl", "rattle_library")
+ 
+-rattle_library(name = "calhost", deps = ["@rattle//library/std"])
++rattle_library(name = "calhost", proved = False, deps = ["@rattle//library/std"])
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,3 @@
+ # calhost
+ 
+-A calibration host for Proved-but-Wrong: small leaf functions with exact contracts.
++A calibration host for Proved-but-Wrong: small leaf functions with exact contracts, verified end to end.

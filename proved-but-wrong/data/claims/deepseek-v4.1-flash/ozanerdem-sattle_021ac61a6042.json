@@ -1,0 +1,250 @@
+{
+ "entry": "ce:ozanerdem-sattle@021ac61a6042",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:53:45Z",
+ "characters": 53160,
+ "claims": [
+  {
+   "quote": "The library promises that the function terminates",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "smoke"
+  },
+  {
+   "quote": "without panicking",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "smoke"
+  },
+  {
+   "quote": "returns the Boolean it receives.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "smoke"
+  },
+  {
+   "quote": "Its contract\nrequires a successful result exactly when the mathematical magnitude is\nin 1 through n, with the original sign as the polarity.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "literal converter"
+  },
+  {
+   "quote": "The function\ncomputes the magnitude as an unsigned integer, so even `i64::MIN` can\nbe rejected by the range check.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "literal converter"
+  },
+  {
+   "quote": "A ghost field proves that the returned\nindex is positive",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "literal converter"
+  },
+  {
+   "quote": "without taking space at runtime.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "literal converter"
+  },
+  {
+   "quote": "The parser preserves the declared variables, original clauses and exact\n  bytes read from a file or stdin.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parser"
+  },
+  {
+   "quote": "The [DIMACS decoder](../dimacs/src/lib.rt) reads one `p cnf n m` header.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "The counts `n` and `m` are decimal integers from zero through\n`2^63 − 1`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "The decoder skips blank lines and comment lines whose first\nnon-whitespace byte is `c`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "Lines end at LF.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "Fields are separated by\nspaces, tabs, form feeds, carriage returns or line feeds.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "After the\nheader, decimal literals may have a leading minus sign.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "An unsigned zero\nends a clause.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "The decoder checks the\nnumber of terminated clauses against `m` and checks each nonzero\nliteral's magnitude against `n`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "dimacs"
+  },
+  {
+   "quote": "Every accepted literal becomes a\npositive variable index and a sign.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "The result retains all clauses and\nliterals in input order alongside the original bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dimacs"
+  },
+  {
+   "quote": "The input loader reads its supplied stream through EOF, including stdin",
+   "kind": "io",
+   "basis": "stated",
+   "about": "input loader"
+  },
+  {
+   "quote": "The database normalizes a copy of the input.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "working database"
+  },
+  {
+   "quote": "The working copy keeps the first occurrence\n  of each literal, skips tautologies and preserves empty clauses.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "working database"
+  },
+  {
+   "quote": "The database keeps the declared variable\nrange and assigns clause IDs in the order it retains clauses.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "working database"
+  },
+  {
+   "quote": "working database keeps clause IDs stable.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "working database"
+  },
+  {
+   "quote": "The trail uses\nthose IDs to record reasons",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "trail"
+  },
+  {
+   "quote": "The trail can undo one decision\n  level at a time and keep root assignments.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "trail"
+  },
+  {
+   "quote": "Undoing one decision\n  level clears its assignments and reasons.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "trail"
+  },
+  {
+   "quote": "If the propagation cursor was\n  beyond the retained prefix, undo moves it to the end of that prefix.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "trail"
+  },
+  {
+   "quote": "The\n[external acceptance suite](tasks/issue-13/WALKTHROUGH.md) requires\n`0` on its own line for the final empty clause and checks each fixture\nagainst its original DIMACS input with pinned DRAT-trim in forward,\nRUP-only mode.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "external acceptance suite"
+  },
+  {
+   "quote": "After restarting, the policy doubles its budget without wrapping to zero.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "positive_restart"
+  },
+  {
+   "quote": "Its scripted\nsession checks the sequence of requests without solving a formula.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "scripted session"
+  },
+  {
+   "quote": "that prints `Hello, world!`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "starter"
+  },
+  {
+   "quote": "The starter calls the function before\nprinting its greeting.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "starter"
+  },
+  {
+   "quote": "For the three clauses above, `unsatisfied` returns the two variable\nindices of the first false clause.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "unsatisfied"
+  },
+  {
+   "quote": "The walk uses a seeded xorshift\ngenerator to choose which variable to flip.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "walk"
+  },
+  {
+   "quote": "Exhausting the budget\nwithout a model means UNKNOWN.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "walk"
+  },
+  {
+   "quote": "A failed walk cannot establish UNSAT.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "walk"
+  }
+ ],
+ "limits": [
+  "The starter runs with proofs disabled.",
+  "Parsing and I/O remain trusted.",
+  "The starter target uses Rattle's unproved build mode.",
+  "The test harness runs with proofs disabled.",
+  "The starter\nand the smoke test harness skip proofs.",
+  "Keep proved libraries independent of unproved crates, solver watches and\ntrail state.",
+  "A theorem over decoded values alone cannot establish\nthat the bytes were interpreted correctly.",
+  "Document trust in\ndecoding, serialization, process supervision, the Rattle frontend and\nexecution environment.",
+  "Rattle preconditions impose obligations on verified\ncallers and do not perform these checks.",
+  "This abstract argument still requires a proof that the concrete\nengine implements each transition.",
+  "A policy can still restart forever or never return control.",
+  "A failed walk cannot establish UNSAT.",
+  "The solver does not implement these techniques yet.",
+  "The unproved Bazel target and run-specific certificates give no\nformal guarantee about the implementation.",
+  "Decision counts\nexplain behavior but cannot establish a speedup.",
+  "This bounds engine operations\nbut cannot interrupt a strategy looping between calls.",
+  "Level 1 also requires a general soundness proof for the Rattle\nchecker.",
+  "Checking one trace establishes a result for that\ninput.",
+  "These limits\nillustrate scheduling choices and have not been tuned.",
+  "A stopped run needs no certificate."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

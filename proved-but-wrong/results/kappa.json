@@ -1,0 +1,35 @@
+{
+ "cases": 42,
+ "raters": [
+  "agent-1",
+  "opencode-2.6.5/deepseek-v4.1-flash/clean+rattle/v2.1",
+  "opencode-2.6.5/muse-ember-1.1/clean+rattle/v2.1"
+ ],
+ "fleiss": 0.733,
+ "pairs": {
+  "agent-1 / opencode-2.6.5/deepseek-v4.1-flash/clean+rattle/v2.1": {
+   "n": 42,
+   "agree": 40,
+   "kappa": 0.641,
+   "ac1": 0.945
+  },
+  "agent-1 / opencode-2.6.5/muse-ember-1.1/clean+rattle/v2.1": {
+   "n": 42,
+   "agree": 41,
+   "kappa": 0.788,
+   "ac1": 0.973
+  },
+  "opencode-2.6.5/deepseek-v4.1-flash/clean+rattle/v2.1 / opencode-2.6.5/muse-ember-1.1/clean+rattle/v2.1": {
+   "n": 42,
+   "agree": 41,
+   "kappa": 0.788,
+   "ac1": 0.973
+  }
+ },
+ "unanimous": 40,
+ "defects": 2,
+ "settled_by_majority": {
+  "ce:dalangdalang934-rattle-funding@707df1f40b25#clamp-bounded": "none",
+  "ce:relationalproof-akashi@5b0e0112a2b2#router-pivot": "none"
+ }
+}

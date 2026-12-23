@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:43Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "cellindex/src/lib.rt block_index #[total] and proved-target UB-freedom, with no contract or mark for lanternwold main or other functions",
+   "why": "Only block_index is shown proved, so executable-wide UB-freedom is covered only for that part while main is unconfined and the other functions have no contracts."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "cellindex/src/lib.rt block_index ensures inside { result < 24576 }",
+   "why": "A result below 24576 is exactly an index inside an array of 24576 blocks."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "cellindex/src/lib.rt block_index ensures exact { x < 16 → y < 96 → z < 16 → result ≡ (z * 16 + x) * 96 + y }",
+   "why": "For coordinates in those ranges the contract gives precisely the stated plain formula."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "cellindex/src/lib.rt block_index #[total] with no requires",
+   "why": "Total means it always returns and never panics for any u32 inputs."
+  }
+ ]
+}

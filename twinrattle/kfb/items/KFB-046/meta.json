@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-046",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 336,
+ "section": "It silently runs other code than you would expect",
+ "quote": "In a closure, `let _ = *a.0` through a reference or a raw pointer counts as a use of `a`, so its captures can drop in another order.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "closure gone\ndrop\n"
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "closure gone\ndrop\n"
+  }
+ }
+}

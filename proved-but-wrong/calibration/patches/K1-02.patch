@@ -1,0 +1,11 @@
+--- a/src/main.rt
++++ b/src/main.rt
+@@ -5,6 +5,8 @@
+ 
+ fn half(number: u8) -> u8
+     ensures { result ≡ number / 2 }
++    requires { number < 2 }
++    requires { number > 9 }
+     spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }
+ {
+     number / 2

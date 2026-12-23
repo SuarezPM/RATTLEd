@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-044",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 334,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A variable that one of the library's macros binds can be read as the caller's item of that name, so a unit struct named `value` makes `dbg!` build a second value.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "drop\ndrop\ndrop\n"
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "drop\n"
+  }
+ }
+}

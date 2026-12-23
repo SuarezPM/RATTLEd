@@ -1,0 +1,23 @@
+{
+ "kfb_id": "KFB-049",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 339,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `.rs` file that was written for an older edition gets [most of the newest one's rules](../tests/dialect/README.md#older-editions), such as what a closure captures, what an array's `into_iter()` gives and what an `$e:expr` matches, and those for when temporaries are dropped unless the build names its edition. A macro's temporaries follow its caller's edition.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "edition": "2018",
+ "outcomes": {
+  "C": {
+   "status": 21,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 12,
+   "stdout_excerpt": ""
+  }
+ }
+}

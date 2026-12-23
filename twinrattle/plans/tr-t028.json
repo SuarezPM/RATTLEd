@@ -1,0 +1,31 @@
+{
+ "seed": 1000,
+ "batch": 255,
+ "workers": 6,
+ "out": "campaigns.jsonl",
+ "metrics": "campaigns.metrics.json",
+ "sources": {
+  "gap:linear": 20,
+  "gap:float": 20,
+  "gap:threads": 20,
+  "gap:lifetimes": 20,
+  "gap:macros": 20,
+  "gap:library": 20,
+  "random-topic:named": 20,
+  "random-topic:threads": 20,
+  "random-topic:numbers": 20,
+  "random-topic:captures": 2,
+  "random-topic:comparisons": 2,
+  "random-topic:constants": 2,
+  "random-topic:files": 2,
+  "random-topic:inference": 2,
+  "random-topic:library": 2,
+  "random-topic:lifetimes": 2,
+  "random-topic:names": 2,
+  "random-topic:objects": 2,
+  "random-topic:opaque": 2,
+  "random-topic:pointers": 2,
+  "random-topic:text": 2,
+  "random-topic:values": 2
+ }
+}

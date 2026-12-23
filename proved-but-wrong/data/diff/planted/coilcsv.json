@@ -1,0 +1,88 @@
+{
+ "pair": "coilcsv",
+ "entry": "ce:iluebbe-coilcsv@95ef900df909",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 13,
+ "seen": 13,
+ "faults": [
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "State::Quoted | State::Return => None",
+   "new": "State::Return => None",
+   "result": "seen in 621"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "if byte != b'\\n'",
+   "new": "if byte == b'\\r'",
+   "result": "seen in 247"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "return Some(State::Start)",
+   "new": "return Some(State::Plain)",
+   "result": "seen in 1966"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "if byte == separator {",
+   "new": "if byte == b',' {",
+   "result": "seen in 2463"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "if byte != b'\"' {",
+   "new": "if byte == b' ' {",
+   "result": "seen in 41"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "return Some(State::Return)",
+   "new": "return Some(State::Closed)",
+   "result": "seen in 644"
+  },
+  {
+   "file": "coilcsv/src/read.rt",
+   "old": "std::mem::replace(field, Vec::new())",
+   "new": "field.clone()",
+   "result": "seen in 3177"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": "row.len() == 1 && row[0].is_empty()",
+   "new": "row.is_empty()",
+   "result": "seen in 349"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": "if !is_first {",
+   "new": "if is_first {",
+   "result": "seen in 2367"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": "byte == separator || byte == b'\"'",
+   "new": "byte == b',' || byte == b'\"'",
+   "result": "seen in 856"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": " || byte == b'\\r' || byte == b'\\n'",
+   "new": " || byte == b'\\n'",
+   "result": "seen in 542"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": "            text.push(b'\"');\n        }\n        text.push(byte);",
+   "new": "        }\n        text.push(byte);",
+   "result": "seen in 2014"
+  },
+  {
+   "file": "coilcsv/src/write.rt",
+   "old": "    text.push(b'\\r');\n",
+   "new": "",
+   "result": "seen in 2456"
+  }
+ ]
+}

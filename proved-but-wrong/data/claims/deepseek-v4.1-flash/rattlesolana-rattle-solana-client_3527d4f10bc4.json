@@ -1,0 +1,247 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:48:07Z",
+ "characters": 22108,
+ "claims": [
+  {
+   "quote": "the output equals the constant-product formula's",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Swap"
+  },
+  {
+   "quote": "meets the trader's minimum",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Swap"
+  },
+  {
+   "quote": "the reserve product never decreases",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Swap"
+  },
+  {
+   "quote": "the output reserve stays positive",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Swap"
+  },
+  {
+   "quote": "the shares match the formula",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Deposit"
+  },
+  {
+   "quote": "each payment is rounded up",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Deposit"
+  },
+  {
+   "quote": "within the stated maximum",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Deposit"
+  },
+  {
+   "quote": "no reserve's amount per share decreases",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Deposit"
+  },
+  {
+   "quote": "each payout is rounded down",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Withdraw"
+  },
+  {
+   "quote": "within its reserve",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Withdraw"
+  },
+  {
+   "quote": "both reserves stay positive",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Withdraw"
+  },
+  {
+   "quote": "the 1,000 locked shares stay in the pool",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Withdraw"
+  },
+  {
+   "quote": "the value of each remaining share never decreases",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Withdraw"
+  },
+  {
+   "quote": "Each pool holds two tokens and prices swaps on a constant product",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "Liquidity providers receive LP tokens for their share of a pool and burn them to withdraw.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "A launch opens a pool on a curve from its first trade, so a new token's supply goes straight into the pool.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "OpenCurve"
+  },
+  {
+   "quote": "The pool authority is the program-derived address with seeds `[\"auth\", pool, bump]`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "only it can mint the pool's LP token",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "**Vaults** are token accounts owned by the pool authority, empty when opened, with no delegate or close authority.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "**Token-2022 mints** are refused if they have transfer fees, transfer hooks, permanent delegates, default-frozen accounts, pausing or unknown extensions, any of which could put vault balances out of sync.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "**Accounts** must be distinct",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "the mints, vaults, LP mint and authority must match the pool's record",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "RattleAMM"
+  },
+  {
+   "quote": "the scarcer side sets the shares",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Deposit"
+  },
+  {
+   "quote": "**The first deposit** computes √(a·b) without overflow",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Deposit"
+  },
+  {
+   "quote": "**Opening a pool** needs the pool account's own signature",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "OpenPool"
+  },
+  {
+   "quote": "decimals are read from the mints, never from the instruction",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "OpenPool"
+  },
+  {
+   "quote": "`lib/Solana/Wire.rt` never indexes out of bounds or overflows",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "Wire"
+  },
+  {
+   "quote": "Reads past the end yield zero",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Wire"
+  },
+  {
+   "quote": "every advance goes through `adv`, which returns the sticky sentinel `BAD` once a message turns out to be truncated",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "adv"
+  },
+  {
+   "quote": "lengths taken from the wire are compared against the buffer before any arithmetic is done with them.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Wire"
+  },
+  {
+   "quote": "Run with no arguments, `rattlesol` finds the Solana cluster.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattlesol"
+  },
+  {
+   "quote": "resolve the cluster's entrypoints",
+   "kind": "io",
+   "basis": "tested",
+   "about": "rattlesol"
+  },
+  {
+   "quote": "connect to each one over TCP on its gossip port and run the IP echo handshake",
+   "kind": "io",
+   "basis": "tested",
+   "about": "rattlesol"
+  },
+  {
+   "quote": "learn its own public address and the cluster's shred version",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattlesol"
+  },
+  {
+   "quote": "`rattlesol` prints our public address and mainnet's shred version",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattlesol"
+  },
+  {
+   "quote": "`--cluster testnet` and `--cluster devnet` work the same way.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattlesol"
+  }
+ ],
+ "limits": [
+  "**Nothing yet.**",
+  "Until the client is built with the Rattle compiler (stage M1 in [ROADMAP.md](ROADMAP.md)), its modules are only tested with stock Rust.",
+  "Memory safety doesn't say that SHA-256 computes SHA-256, or that a block is checked correctly.",
+  "Until then, known-answer tests stand in for them.",
+  "**That the node doesn't abort or hang.**",
+  "The dialect aborts on overflow and bad indices, and nothing proves it terminates.",
+  "A module that `lib/Lib.rt`, `lib/Crypto.rt` or `lib/Solana.rt` doesn't list isn't compiled, so nothing is claimed about it.",
+  "`scripts/build-unproved.sh` and `scripts/rust-check.sh` prove nothing.",
+  "The step from source to MIR, Rattle's intermediate language, is trusted, and so is the Rust dialect's desugaring.",
+  "Proofs end at a formal model of x86-64 and Linux, whose match with the real ones is tested, not proved.",
+  "It assumes the processor and kernel have no bugs and that nothing else writes to the process's memory.",
+  "**AnTT, its proof checker, and the `rattle` executable,** which links AnTT and musl and isn't itself verified.",
+  "Rattle itself is a research preview and not security audited.",
+  "Rattle makes no guarantees for this build.",
+  "It isn't a Rattle build: nothing is proved, and Rattle may still reject code that rustc accepts.",
+  "It is not a Rattle build and proves nothing.",
+  "Joining gossip, following the chain, replay and voting are the next stages: see [Limits and roadmap](#limits-and-roadmap)."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

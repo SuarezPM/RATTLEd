@@ -1,0 +1,51 @@
+{
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:39Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "pngcodec crate #![total] and the gap-free UB-free guarantee for proved functions",
+   "why": "Totality excludes panicking out-of-bounds accesses and UB-freedom excludes unsafe out-of-bounds accesses, so accesses remain within buffers under Rattle's assumptions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt: #![total]",
+   "why": "Crate-wide totality guarantees each pngcodec function always returns, so the codec loops terminate."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "filter_row and unfilter_row ensures model.relates, combined with RoundTrip.round_trip",
+   "why": "Both functions establish relates for each filter 0 through 4, and RoundTrip proves the encoded and decoded rows equal for arbitrary length with positive stride."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "crc32 ensures result ≡ model.crc, with model.bit and model.step",
+   "why": "model.crc left-folds model.step over the bytes, where step applies eight LSB-first reflected bit steps using polynomial 0xedb88320."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "predict ensures result ≡ model.predict, with model.paeth",
+   "why": "model.predict gives 0, a, b, (a+b)/2 and Paeth for filters 0 through 4, and its leb comparisons give Paeth tie priority to a, then b, then c."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "filter_row ensures model.relates",
+   "why": "relates states raw ≡ (coded + predict) % 256 for each byte, equivalently coded ≡ raw − predict modulo 256."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "unfilter_row ensures model.relates, with model.left on raw.new",
+   "why": "relates defines each restored byte as coded plus a prediction using the preceding row and left bytes of raw.new, modulo 256."
+  }
+ ]
+}

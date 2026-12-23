@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c16",
+   "covered": "unclear",
+   "by": "no `dispatch` contract is shown; 421 contracts and 615 theorems were left out",
+   "why": "The claim could rest on omitted contracts or theorems about dispatch, so it cannot be judged from what is shown."
+  }
+ ]
+}

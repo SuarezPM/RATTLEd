@@ -1,0 +1,15 @@
+{
+ "official": {
+  "tried": 418,
+  "both_accept": 96,
+  "ub_tainted": 0,
+  "divergences": 2,
+  "cpu_h": 0.0271719363888889,
+  "classes": {
+   "reference-skipped": 336,
+   "TR-D6": 2,
+   "rejected-by-C": 80
+  },
+  "next_seed": 420
+ }
+}

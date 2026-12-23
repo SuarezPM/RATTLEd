@@ -1,0 +1,57 @@
+{
+ "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "diff fits ensures clause and Script.Fits in coildiff/specs/Script.antt",
+   "why": "Fits recursively allows only keep, remove, and insert heads, so the returned Vec<Edit> is a list of those steps."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "diff fits ensures clause and Script.Fits in coildiff/specs/Script.antt",
+   "why": "Fits consumes the heads of old and new in order and succeeds only when both remaining lists are empty, so the steps traverse both lists from start to end."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "diff fits ensures clause using T-PartialEq.eq and the keep case of Script.Fits",
+   "why": "Keep requires the supplied PartialEq equality on the two heads to be true, while remove and insert consume exactly the skipped heads, so the script transforms old into new under that equality."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "diff shortest ensures clause",
+   "why": "For every other script satisfying Fits, changes(result) ≤ changes(other), so no fitting script has fewer changes."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "crate-wide #![total] mark in coildiff/src/lib.rt and the bounded count contracts of search, start, and reach",
+   "why": "Totality rules out an executed overflow fault, and the counters are proved equal to natural-number quantities bounded by the input-list lengths and table length."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "crate-wide #![total] mark in coildiff/src/lib.rt",
+   "why": "The total mark applies to diff and guarantees that it never panics."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "crate-wide #![total] mark in coildiff/src/lib.rt",
+   "why": "The total mark applies to diff and guarantees that it always returns."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "diff contract in coildiff/src/diff.rt",
+   "why": "Diff has ensures clauses but no requires clause, so it imposes no precondition on its caller."
+  }
+ ]
+}

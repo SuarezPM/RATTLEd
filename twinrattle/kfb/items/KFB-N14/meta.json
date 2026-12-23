@@ -1,0 +1,28 @@
+{
+ "kfb_id": "KFB-N14",
+ "source": "reference/README.md",
+ "line": 119,
+ "section": "No verdict: Traits",
+ "quote": "An impl whose bounds can each hold, but not together",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "refused": "error: `S` doesn't implement `Q<u8>`"
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case4::main: an impl's bounds fail only together",
+   "skipped": [
+    "skipped 31739 cases::case4::main: an impl's bounds fail only together"
+   ]
+  }
+ },
+ "expected_refusal": "together"
+}

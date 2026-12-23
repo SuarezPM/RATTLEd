@@ -1,0 +1,115 @@
+from Build.Compiler1 use item4, item7, item9
+from Build.Larger use declarations, given, mine, try_mine, try_theirs
+from Build.Outcome use result_of, same_function
+from Build.Promote use promote, without_terms
+from Build.Reference14183 use value as reference
+from Build.RungA use code_at
+from Prim.Native.Nat use ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌
+from RattleDenotation.Denotation use denotation
+from RattleIntegers.Integer use ltb_ℤ, pos
+from RattleLanguage.Types use scalar
+from RattleLanguage.Value use Value, fits, int
+from native.Bool use ltb
+from native.Numerals use unary_clauses
+from std.Bool use Bool, cond, false, true
+from std.List use [], ◌∷◌
+from std.Option use Option, some
+from std.Path use refl, ◌∙◌, ◌≡◌
+use RattleLanguage.Syntax as M
+
+pub fits_u32 : (n : ℕ) → n < 4294967296 → fits M.u32 (pos n) ≡ true
+fits_u32 n small = grind
+
+pub on_naturals : (a b : ℕ) → ltb_ℤ (pos a) (pos b) ≡ ltb a b
+on_naturals a b = simp unary_clauses refl
+
+theirs-by : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → (test : Bool) → ltb a b ≡ test
+    → try_theirs types impls any locals a b ≡ some (int M.u32 (pos (cond test b a)))
+theirs-by types impls any locals a b small_a small_b true is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ true = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+theirs-by types impls any locals a b small_a small_b false is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ false = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+
+ours-by : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → (test : Bool) → ltb a b ≡ test
+    → try_mine types impls any locals a b ≡ some (int M.u32 (pos (cond test b a)))
+ours-by types impls any locals a b small_a small_b true is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ true = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+ours-by types impls any locals a b small_a small_b false is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ false = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+
+-- The reference's `larger`, promoted, and the compiler's have one denotation, for any two u32 and any other declarations.
+pub larger_same : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → denotation (declarations types impls any locals) mine [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ denotation (declarations types impls any locals) item7 [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+larger_same types impls any locals a b small_a small_b =
+    same_function (declarations types impls any locals) mine item7 (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+      (int M.u32 (pos (cond (ltb a b) b a)))
+      (ours-by types impls any locals a b small_a small_b (ltb a b) refl)
+      (theirs-by types impls any locals a b small_a small_b (ltb a b) refl)
+
+-- ---- Two functions that wrap. The compiler keeps an unused table of terms in each, so it is dropped on both sides.
+
+pub below_2_32 : (n : ℕ) → n % 4294967296 < 4294967296
+below_2_32 n = grind
+
+
+abbrev pub reference_wrapping_add : M.Function
+reference_wrapping_add = without_terms (promote (given (code_at 14187 reference.definitions)))
+
+reference_wrapping_add_gives : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) reference_wrapping_add (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ some (int M.u32 (pos ((a + b) % 4294967296)))
+reference_wrapping_add_gives types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a + b) % 4294967296) (below_2_32 (a + b))) refl steps 200000000
+
+compiler_wrapping_add_gives : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) (without_terms item4) (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ some (int M.u32 (pos ((a + b) % 4294967296)))
+compiler_wrapping_add_gives types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a + b) % 4294967296) (below_2_32 (a + b))) refl steps 200000000
+
+pub wrapping_add_same : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → denotation (declarations types impls any locals) reference_wrapping_add [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ denotation (declarations types impls any locals) (without_terms item4) [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+wrapping_add_same types impls any locals a b small_a small_b =
+    same_function (declarations types impls any locals) reference_wrapping_add (without_terms item4) (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) (int M.u32 (pos ((a + b) % 4294967296)))
+      (reference_wrapping_add_gives types impls any locals a b small_a small_b)
+      (compiler_wrapping_add_gives types impls any locals a b small_a small_b)
+
+abbrev pub reference_wrapping_mul : M.Function
+reference_wrapping_mul = without_terms (promote (given (code_at 14189 reference.definitions)))
+
+reference_wrapping_mul_gives : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) reference_wrapping_mul (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ some (int M.u32 (pos ((a * b) % 4294967296)))
+reference_wrapping_mul_gives types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a * b) % 4294967296) (below_2_32 (a * b))) refl steps 200000000
+
+compiler_wrapping_mul_gives : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) (without_terms item9) (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ some (int M.u32 (pos ((a * b) % 4294967296)))
+compiler_wrapping_mul_gives types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a * b) % 4294967296) (below_2_32 (a * b))) refl steps 200000000
+
+pub wrapping_mul_same : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → denotation (declarations types impls any locals) reference_wrapping_mul [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+    ≡ denotation (declarations types impls any locals) (without_terms item9) [] (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+wrapping_mul_same types impls any locals a b small_a small_b =
+    same_function (declarations types impls any locals) reference_wrapping_mul (without_terms item9) (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) (int M.u32 (pos ((a * b) % 4294967296)))
+      (reference_wrapping_mul_gives types impls any locals a b small_a small_b)
+      (compiler_wrapping_mul_gives types impls any locals a b small_a small_b)

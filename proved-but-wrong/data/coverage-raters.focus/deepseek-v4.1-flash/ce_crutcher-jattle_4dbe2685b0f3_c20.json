@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "the contracts left out for lack of room; no heap read/write contract is shown",
+   "why": "The claim could rest on heap contracts among the 421 omitted functions, so it cannot be judged from what is shown."
+  }
+ ]
+}

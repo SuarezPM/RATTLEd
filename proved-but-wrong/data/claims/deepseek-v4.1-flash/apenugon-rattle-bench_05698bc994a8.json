@@ -1,0 +1,211 @@
+{
+ "entry": "ce:apenugon-rattle-bench@05698bc994a8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:03:15Z",
+ "characters": 14631,
+ "claims": [
+  {
+   "quote": "Output checksums are cross-verified between Rust and Rattle to confirm correctness (100% match across all 41 benchmarks)",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "14 formally verified primitive seeds",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "100% public functions (`120/120`, all `#[total]`)",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "100% public functions (`120/120`, all `#[total]`) with machine-checked AnTT (`requires`/`ensures`) contracts",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Maintain endianness correctness via AnTT, not runtime checks",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ToBytes"
+  },
+  {
+   "quote": "Produce identical binary output with fewer instructions",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ToBytes"
+  },
+  {
+   "quote": "AnTT proves the 64-bit arithmetic doesn't overflow within decimal bounds",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "atoi_u64"
+  },
+  {
+   "quote": "AnTT proves no index overflow across passes",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "radix_sort_u64"
+  },
+  {
+   "quote": "Array accesses, slice indices, pointer arithmetic all verified at compile time",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "No unsafe blocks, no nightly features, just verified vectorization.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "AnTT verifies that the arithmetic identities hold across all valid date ranges",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "civil_time"
+  },
+  {
+   "quote": "Rattle implements Howard Hinnant's civil calendar algorithms",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "civil_time"
+  },
+  {
+   "quote": "0 axioms",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "0 proof holes",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Use wide SIMD loads/stores instead of byte-by-byte shifts",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ToBytes"
+  },
+  {
+   "quote": "Rattle uses a **fused-histogram** radix sort with 11-bit key extraction",
+   "kind": "other",
+   "basis": "stated",
+   "about": "radix_sort_u64"
+  },
+  {
+   "quote": "Branchless accumulation using popcount and shift",
+   "kind": "other",
+   "basis": "stated",
+   "about": "radix_sort_u64"
+  },
+  {
+   "quote": "Rattle uses **SWAR (SIMD Within A Register)** 64-bit parsing",
+   "kind": "other",
+   "basis": "stated",
+   "about": "atoi_u64"
+  },
+  {
+   "quote": "Parses 8 ASCII digits in a single 64-bit register using multiply-and-shift",
+   "kind": "other",
+   "basis": "stated",
+   "about": "atoi_u64"
+  },
+  {
+   "quote": "Rattle falls back to software polynomial evaluation",
+   "kind": "other",
+   "basis": "stated",
+   "about": "crc32"
+  },
+  {
+   "quote": "Zero Runtime Bounds Checks (Proved Statically)",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "No branching on `i < len` in inner loops",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Result: tighter assembly with no conditional jumps in hot paths",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "No `if (leap_year)` or month boundary checks at runtime",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "civil_time"
+  },
+  {
+   "quote": "O(n) with minimal memory traffic (fuses counting and scatter passes)",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "radix_sort_u64"
+  },
+  {
+   "quote": "Avoids the traditional branch-heavy \"convert digit, multiply, add\" loop",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "atoi_u64"
+  },
+  {
+   "quote": "Rattle wins **15 of 19** head-to-head comparisons.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle wins **9 of 14** head-to-head comparisons.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle wins **5 of 8** head-to-head comparisons.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle wins **29 of 41** benchmarks across all three suites (70.7% win rate).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Result**: 1.48x faster than atoi crate's scalar approach",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "atoi_u64"
+  },
+  {
+   "quote": "**Result**: 2.15x faster than Rust's unstable sort",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "radix_sort_u64"
+  },
+  {
+   "quote": "**Result**: 1.40x faster than chrono",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "civil_time"
+  }
+ ],
+ "limits": [],
+ "dropped": [],
+ "dropped_limits": 0
+}

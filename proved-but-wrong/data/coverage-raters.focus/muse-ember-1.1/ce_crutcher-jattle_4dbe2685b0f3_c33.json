@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c33",
+   "covered": "unclear",
+   "by": "crates/syntax/src/lexer.rt tokenize and the syntax crate #![total] mark, with 421 contracts and 5 spec files left out including the parser entry and Validate/Lex/Parse specs",
+   "why": "The shown total lexer contracts make lexical errors into error tokens, but the omitted parser and validation contracts could be needed to show that every syntactic Julia error is likewise returned as a diagnostic value."
+  }
+ ]
+}

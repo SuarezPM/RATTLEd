@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:02Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "Date::new `found` and `same` with `calendar.IsDate` in specs/Calendar.antt",
+   "why": "found gives a result for every IsDate year/month/day and same gives that returned Date exactly those fields, with IsDate being years 0 to 9999 and valid months and days."
+  },
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "no shown contract, mark, or specification statement about Date field visibility or construction by other code",
+   "why": "Nothing shown forbids other code constructing a Date or states a Date invariant, so the prohibition is not covered."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Date::number `ensures` with `calendar.number`, `calendar.years`, and `calendar.months` in specs/Calendar.antt",
+   "why": "The result is proved equal to years before the year plus months before the month plus day minus one, which is the specified counting from 0000-01-01."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Date::from_number `same` and `found`",
+   "why": "same gives a returned date whose specified number is the input and found excludes None below 3652425, the count of days through 9999-12-31."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Date::weekday `ensures` with `calendar.weekday` in specs/Calendar.antt",
+   "why": "The result is proved equal to the specified weekday of the date number, which the specification defines with 1 for Monday through 7 for Sunday."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "Date::write `ensures` with `calendar.write` and `calendar.two` in specs/Calendar.antt",
+   "why": "The result is proved equal to the specified four-digit year hyphen two-digit month hyphen two-digit day text, such as 2026-12-19."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "Date::read `found`",
+   "why": "For any valid date whose specified write equals the text, found proves read returns that exact year, month, and day rather than None."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "Date::read `same`",
+   "why": "same proves that any returned date writes to exactly the input text, so accepted text must be an output of write."
+  },
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "specs/Calendar.antt definitions of `number` and `next`, with no shown contract stating `number-next` or `number-unique`",
+   "why": "The definitions count from 0 for 0000-01-01, but no shown proved statement gives the next-day or uniqueness laws."
+  }
+ ]
+}

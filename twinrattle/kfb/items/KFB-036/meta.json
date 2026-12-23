@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-036",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 326,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A macro's fragment goes by Rattle's grammar, so `pin x` matches a `$p:pat`. `local_inner_macros` doesn't reach a macro that another crate's macro writes. `stringify!` spaces a few tokens in its own way, and breaks no long line. `column!` counts in bytes what a `cfg` erased from its line. `stringify!` keeps the carriage return of a line break inside a literal, and a macro's rule can fail to match such a literal or doc comment, so that another rule runs.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "a+b\nx.y :: z < u8 > ();\n& 'a mut T, #[a], $\nfn aaaaaaaaaaaaaaaaaaaaaaaaaa(bbbbbbbbbbbbbbbbbbbbbbbbbbbb: u8, cccccccccccccccccccccccccc: u8, ddddddddddddddddddd: u8) { eeeeeeeeeeeeee }\n"
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "a+b\nx.y :: z < u8 > ();\n& 'a mut T, #[a], $\nfn\naaaaaaaaaaaaaaaaaaaaaaaaaa(bbbbbbbbbbbbbbbbbbbbbbbbbbbb: u8,\ncccccccccccccccccccccccccc: u8, ddddddddddddddddddd: u8) { eeeeeeeeeeeeee }\n"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-005",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 295,
+ "section": "It silently runs other code than you would expect",
+ "quote": "Two pointers to one function can be unequal, as for a constructor, a `#[track_caller]` function, or a generic one whose bounds are met in different ways. A constant that holds one under a derived `PartialEq` is accepted as a pattern, and so may not match.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

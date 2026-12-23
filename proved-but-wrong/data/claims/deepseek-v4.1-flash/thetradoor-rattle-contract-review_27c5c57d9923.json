@@ -1,0 +1,171 @@
+{
+ "entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:03:36Z",
+ "characters": 5561,
+ "claims": [
+  {
+   "quote": "The contract scanner is written in Rattle.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "scan.rt"
+  },
+  {
+   "quote": "the compiled program uses Rattle’s own parser to find each contract and its enclosing function",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contract_scan"
+  },
+  {
+   "quote": "A Python CLI takes care of Git history, follows tracked file links and prints the exact clauses added or removed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "The four numbers are the function name’s byte offset and length, then the clause’s start and exclusive end.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contract_scan"
+  },
+  {
+   "quote": "The scanner parses function bodies separately so a closure’s contract survives even when the file-level parser leaves that body as text.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contract_scan"
+  },
+  {
+   "quote": "If a body fails to parse, the command exits with an error before printing any rows.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contract_scan"
+  },
+  {
+   "quote": "The CLI uses `bazel-bin/contract_scan` when present and otherwise uses `out/contract_scan`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "The replay reads upstream commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "replay.py"
+  },
+  {
+   "quote": "It counts the clauses in two examples, then copies one source link and its target into a temporary repo.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "replay.py"
+  },
+  {
+   "quote": "In the second fixture commit it deletes one postcondition from the target.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "replay.py"
+  },
+  {
+   "quote": "Your checkout stays clean.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "replay.py"
+  },
+  {
+   "quote": "The tool reads committed blobs even if your working tree has local edits.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "**Map** lists tracked paths in the selected scope and prints explicit `requires`, `ensures` and `always` blocks in Rattle source.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "Line numbers refer to the resolved source.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "Starred clauses such as `ensures*` keep their spelling.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "The function label comes from the enclosing syntax node.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "A closure inside a named function uses that function’s label.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "**Diff** shows removed and added clause text with old and new line numbers.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "It also prints full text diffs for AnTT files under `specs/` and `lemmas/`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "It lists other changed paths, including proof, implementation and build files.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "Renames appear as an addition and a deletion.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "**Links** to source files resolve inside each commit, including chains of file links.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "A changed target shows up under the alias.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "A missing target, a cycle, a link outside the repository or a path through a directory symlink stops the scan with an error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "review.py"
+  },
+  {
+   "quote": "This independent companion reads source and records where to look.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The fast build uses upstream’s `--unproved` mode.",
+  "A field type, an alias, a crate-wide `#![total]` or an imported definition can change the meaning of the same text.",
+  "The scanner tracks file links, but does not traverse module imports, expand macros or resolve names.",
+  "Same-named methods can have the same display label.",
+  "Edits outside the selected path are visible only through the file links it follows.",
+  "Use the full Git diff to see every implementation change.",
+  "Use Rattle and AnTT for an actual proof verdict."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

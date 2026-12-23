@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-035",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 325,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A glob import can swap `core`'s silent `panic!` and assertions with `std`'s, which print. A dependency's macro can replace a prelude macro by writing a `macro_rules!` or a `use`.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "theirs\n"
+  },
+  "X": {
+   "refused": "error[E0659]: `println` is ambiguous\n   --> workspaces/lab/scratch/tr-kfb/KFB-035/case.twin.rs:2:26\n    |\n  2 | fn rattle_main() -> u8 { println!(\"mine\"); 0 }\n    |                          ^^^^^^^ ambiguous name\n    |\n    = note: ambiguous because of a conf"
+  }
+ }
+}

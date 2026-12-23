@@ -1,0 +1,258 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:41Z",
+ "characters": 10567,
+ "claims": [
+  {
+   "quote": "All ChaCha20 implementations prove `IsChaCha20Xor` from `spec/specs/ChaCha20.antt`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Poly1305 proves `poly1305_mac` from `spec/specs/Poly1305.antt`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "poly1305"
+  },
+  {
+   "quote": "AEAD proves `IsAeadSeal` and `IsAeadOpen` (verify-before-decrypt with buffer preservation on forged tags) from `spec/specs/Aead.antt`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "(verify-before-decrypt with buffer preservation on forged tags)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "The 32-bit block counter (word 12) wraps modulo `2^32` per RFC 8439 §2.3.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Poly1305 modular reduction mod `2^130 - 5`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "poly1305"
+  },
+  {
+   "quote": "streaming AEAD padding",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "universal seal/open round-trip recovery",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "`Kernel8xProof.antt` proves `RattleAssembly.Body.Implements`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Kernel8x"
+  },
+  {
+   "quote": "`Kernel6xProof.antt` proves `RattleAssembly.Body.Implements`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Kernel6x"
+  },
+  {
+   "quote": "`KernelProof.antt` proves `RattleAssembly.Body.Implements`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Kernel"
+  },
+  {
+   "quote": "The compiled whole-program O3 Rattle benchmark (`//bench:chacha20_bench`) cross-checks all three ChaCha20 tiers and AEAD seal/open/forgery rejection across a 1599-byte buffer spanning `u32` counter wraparound (`0xffff_fff9`) before timing 200 MiB per implementation.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "chacha20_bench"
+  },
+  {
+   "quote": "`RattleAssembly` and Rattle verify architectural correctness",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "in-bounds memory and stack-frame access",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "verify architectural correctness and memory safety",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Tier 1 safe `#![total]` Rattle scalar ChaCha20 implementation.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "chacha20_scalar"
+  },
+  {
+   "quote": "Tier 2 safe `#![total]` 8-block parallel ChaCha20 implementation using `core::simd::u32x8`.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "chacha20_simd8"
+  },
+  {
+   "quote": "Safe `#![total]` 3-limb radix-$2^{44}$ streaming Poly1305 authenticator",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "poly1305"
+  },
+  {
+   "quote": "Safe `#![total]`, zero-allocation RFC 8439 §2.8 `AEAD_CHACHA20_POLY1305`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "Tier 1 safe `#![total]` Rattle scalar ChaCha20 implementation.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "chacha20_scalar"
+  },
+  {
+   "quote": "Tier 2 safe `#![total]` 8-block parallel ChaCha20 implementation using `core::simd::u32x8`.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "chacha20_simd8"
+  },
+  {
+   "quote": "Safe `#![total]` 3-limb radix-$2^{44}$ streaming Poly1305 authenticator",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "poly1305"
+  },
+  {
+   "quote": "Safe `#![total]`, zero-allocation RFC 8439 §2.8 `AEAD_CHACHA20_POLY1305`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "Verified Rattle `#![total]` + `asm fn` (`IsChaCha20Xor`)",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "chacha20_avx2"
+  },
+  {
+   "quote": "Every implementation proves functional equivalence against the shared RFC 8439 specifications (`IsChaCha20Xor`, `poly1305_mac`, `IsAeadSeal`, `IsAeadOpen`) with zero panics",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "preservation of callee-saved registers (including `rsp`)",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "All three AVX2 kernels use data-independent control flow and register-only rotations (`vpshufb`, `vpslld`/`vpsrld`/`vpaddd`)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "chacha20_avx2"
+  },
+  {
+   "quote": "`poly1305_finalize` and `ct_eq_16` use branch-free masking and XOR-OR accumulation at the source level.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "poly1305"
+  },
+  {
+   "quote": "`< 128`-byte tails dispatch to `chacha20_scalar::chacha20_xor`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "chacha20_avx2"
+  },
+  {
+   "quote": "`Kernel.antt` (2-block / 128 B stride) and `Kernel6x.antt` (6-block / 384 B stride) use horizontal layout with zero stack spills.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Safe `#![total]`, zero-allocation RFC 8439 §2.8 `AEAD_CHACHA20_POLY1305`",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "chacha20_poly1305_aead"
+  },
+  {
+   "quote": "| Rattle scalar (`chacha20_scalar`, O3) | 0.64 GiB/s | — | Verified Rattle `#![total]` (`IsChaCha20Xor`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "chacha20_scalar"
+  },
+  {
+   "quote": "| RattleAssembly AVX2 2x (`Kernel.antt`) | 1.20 GiB/s | 639 B | Machine-checked (`Implements`, 0 holes) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "Kernel"
+  },
+  {
+   "quote": "| RattleAssembly AVX2 6x (`Kernel6x.antt`) | 2.76 GiB/s | 1663 B | Machine-checked (`Implements`, 0 holes) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "Kernel6x"
+  },
+  {
+   "quote": "| Rattle `Simd<u32, 8>` (`chacha20_simd8`, O3) | 2.96 GiB/s | — | Verified Rattle `#![total]` (`IsChaCha20Xor`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "chacha20_simd8"
+  },
+  {
+   "quote": "| Rattle AVX2 `asm fn` (`chacha20_avx2`, O3) | 3.66 GiB/s | — | Verified Rattle `#![total]` + `asm fn` (`IsChaCha20Xor`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "chacha20_avx2"
+  },
+  {
+   "quote": "| RattleAssembly AVX2 8x (`Kernel8x.antt`) | 3.67 GiB/s | 2128 B | Machine-checked (`Implements`, 0 holes) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "Kernel8x"
+  },
+  {
+   "quote": "| Rattle Poly1305 (`poly1305`, radix-$2^{44}$, O3) | 2.35 GiB/s | Verified Rattle `#![total]` (`poly1305_mac`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "poly1305"
+  },
+  {
+   "quote": "| Rattle AEAD seal (`seal_in_place`, O3) | 1.42 GiB/s | Verified Rattle `#![total]` (`IsAeadSeal`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "seal_in_place"
+  },
+  {
+   "quote": "| Rattle AEAD open (`open_in_place`, O3) | 1.42 GiB/s | Verified Rattle `#![total]` (`IsAeadOpen`) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "open_in_place"
+  }
+ ],
+ "limits": [
+  "`RattleAssembly` and Rattle verify architectural correctness and memory safety, not microarchitectural timing side channels.",
+  "All three AVX2 kernels use data-independent control flow and register-only rotations (`vpshufb`, `vpslld`/`vpsrld`/`vpaddd`); `poly1305_finalize` and `ct_eq_16` use branch-free masking and XOR-OR accumulation at the source level.",
+  "The trusted computing base consists of the AnTT kernel, the `RattleAssembly` x86-64 instruction model and encoder, and the Rattle compiler toolchain.",
+  "Differential checks against OpenSSL `EVP_chacha20` only apply to non-wrapping counter ranges because OpenSSL carries counter overflow into word 13."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

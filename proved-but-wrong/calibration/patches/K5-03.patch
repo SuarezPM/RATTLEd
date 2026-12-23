@@ -1,0 +1,20 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -2,6 +2,8 @@
+ // of them leaves every other proof intact.
+ #![targets("x86_64-linux")]
+ 
++pub const HALF_OF_ZERO: u8 = 0;
++
+ ghost { from native.List use get_elem? as item_at };
+ 
+ #[total]
+@@ -43,7 +45,7 @@
+ 
+ #[total]
+ pub fn half(n: u8) -> u8
+-    ensures { result ≡ n / 2 }
++    ensures { elim (Some result) [ Some HALF_OF_ZERO ↦ ⊤ | None ↦ ⊥ ] }
+ {
+     n / 2
+ }

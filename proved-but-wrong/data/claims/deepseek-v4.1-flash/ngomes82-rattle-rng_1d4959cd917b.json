@@ -1,0 +1,261 @@
+{
+ "entry": "ce:ngomes82-rattle-rng@1d4959cd917b",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:11:31Z",
+ "characters": 11999,
+ "claims": [
+  {
+   "quote": "A lookup, a sequential cursor and a batch fill produce identical words at the same position.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "SplitMix"
+  },
+  {
+   "quote": "It derives one starting value and one odd increment using OpenJDK's first `SplittableRandom.split()` operation.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::new"
+  },
+  {
+   "quote": "A draw advances one position.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "cursor"
+  },
+  {
+   "quote": "The position points to the next word and wraps modulo 2⁶⁴.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "cursor"
+  },
+  {
+   "quote": "Indexed reads leave the cursor alone.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "cursor"
+  },
+  {
+   "quote": "Changing worker count, execution order or retrying a chunk leaves the assembled words unchanged.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "partition"
+  },
+  {
+   "quote": "Worker `k` gets offsets from ⌊nk / workers⌋ to ⌊n(k+1) / workers⌋, exclusive.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "partition"
+  },
+  {
+   "quote": "An interval can be empty.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "partition"
+  },
+  {
+   "quote": "Invalid worker counts and indices give `None`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "partition"
+  },
+  {
+   "quote": "The 32-bit and 64-bit mixers share a counter address.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mixers"
+  },
+  {
+   "quote": "The standard cursors also work in the emulated i686 Rust compatibility build.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix"
+  },
+  {
+   "quote": "The common mixer input at zero-based position `p` is `origin + (p + 1) * step` modulo 2⁶⁴.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mixers"
+  },
+  {
+   "quote": "`SplitMix::new(seed)` sets `origin = mix64(seed + G)` and `step = mixGamma(seed + 2*G)`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::new"
+  },
+  {
+   "quote": "The increment uses the MurmurHash3 finalizer, forces the low bit to one and applies OpenJDK’s adjustment when fewer than 24 bit transitions are present.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::new"
+  },
+  {
+   "quote": "Seed zero starts with `ffab5127 f426956c 3477c71d` for SplitMix32.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix32"
+  },
+  {
+   "quote": "`SplitMix::root(seed)` sets `origin = seed` and `step = G`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SplitMix::root"
+  },
+  {
+   "quote": "Seed zero starts with `30f139dd 62f7fae9 9ab5225b`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::root"
+  },
+  {
+   "quote": "The root stream gives the same sequence as repeated `nextLong()` calls on a seeded OpenJDK `SplittableRandom`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::root"
+  },
+  {
+   "quote": "Products wrap at 64 bits.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mixers"
+  },
+  {
+   "quote": "Each pair `(k, m)` means `x = (x ^ (x >> k)) * m` with logical shifts.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "mixers"
+  },
+  {
+   "quote": "Every 32-bit word occurs 2³² times per full counter cycle.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "SplitMix32"
+  },
+  {
+   "quote": "Unique indices can produce repeated 32-bit values.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SplitMix32"
+  },
+  {
+   "quote": "SplitMix64 permutes the 64-bit word space.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "SplitMix64"
+  },
+  {
+   "quote": "`unit_f32` divides the top 24 bits of the word by 2²⁴ and `unit_f64` divides the top 53 bits by 2⁵³.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "unit_f32/unit_f64"
+  },
+  {
+   "quote": "Both conversions can yield zero and exclude one.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "unit_f32/unit_f64"
+  },
+  {
+   "quote": "All preview 2 entry points still select the root mode, including `Rng32::new`, `Rng64::new`, both `from_position` constructors and the free functions `noise32`, `noise64`, `fill32`, `fill64`, `sample_f32` and `sample_f64`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**SplitMix32** uses the Stafford variant 4 mixer from [OpenJDK's seeded SplittableRandom.nextInt()](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/SplittableRandom.java).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix32"
+  },
+  {
+   "quote": "The x86-64 and emulated i686 runs match all 78 [vectors](tests/vectors.csv), including float bit patterns.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "OpenJDK 21 matches 1,048,576 records of `u32`, `u64`, `f32` and `f64` values per mode.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "C++20 independently matches the root records.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SplitMix::root"
+  },
+  {
+   "quote": "This order is independent of CPU byte order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "portable32"
+  },
+  {
+   "quote": "The portable implementation handles key initialization, direct sampling, sequential cursors and batches with only 32-bit arithmetic.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "portable32"
+  },
+  {
+   "quote": "The 32-bit root stream showed an excess of repeated 38-bit windows near seed zero in [Rabbit](tests/stats/README.md).",
+   "kind": "other",
+   "basis": "tested",
+   "about": "SplitMix32"
+  },
+  {
+   "quote": "The library has no external RNG dependency.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The Rattle code evaluates each position algebraically.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No shared RNG state or locks are required.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both output widths use a 64-bit seed and a 64-bit position.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "SplitMix"
+  },
+  {
+   "quote": "The initialization cost is paid once per stream.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "SplitMix::new"
+  },
+  {
+   "quote": "The first counter costs constant time.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each successive word in a fill requires one wrapping counter addition and the mixer.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "fill"
+  }
+ ],
+ "limits": [
+  "The split-vector checks take the derived step as an input.",
+  "Key initialization is checked against Java.",
+  "The Rust compatibility check removes only Rattle's contract and totality lines in a temporary copy.",
+  "Compiler verification of the implementation contracts and execution of the Rattle replay remain pending.",
+  "The standalone proofs check the mathematics.",
+  "Runtime tests exercise the actual arithmetic bodies, conversions and scheduler.",
+  "Statistical tests measure finite samples."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

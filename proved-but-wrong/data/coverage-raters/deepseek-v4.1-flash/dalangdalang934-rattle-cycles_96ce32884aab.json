@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:40:02Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "opening_remainder's ensures closed_units + result ≡ fill_units under requires closed_units ≤ fill_units; no theorem or contract ties it to closing_part or to fill exceeding open size",
+   "why": "Only a conditional conservation equation for one function is shown; nothing establishes conservation whenever an opposing fill exceeds open size."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "closing_part's ensures { (result ≤ open_units) × (result ≤ fill_units) }",
+   "why": "The function's ensures clause states exactly the claimed bounds."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "opening_remainder's ensures { closed_units + result ≡ fill_units }, which holds only under requires { closed_units ≤ fill_units }",
+   "why": "The claimed equation matches the ensures, but the claim omits the precondition a reader would need."
+  }
+ ]
+}

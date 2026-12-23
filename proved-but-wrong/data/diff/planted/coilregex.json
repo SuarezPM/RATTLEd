@@ -1,0 +1,130 @@
+{
+ "pair": "coilregex",
+ "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 20,
+ "seen": 20,
+ "faults": [
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "if b < a { b } else { a }",
+   "new": "if b < a { a } else { b }",
+   "result": "seen in 3461"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "first.can_be_empty() && second.can_be_empty()",
+   "new": "first.can_be_empty() || second.can_be_empty()",
+   "result": "seen in 2220"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "first.can_be_empty() || second.can_be_empty()",
+   "new": "first.can_be_empty()",
+   "result": "seen in 3671"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "*ends = if set.has(byte) { start } else { NEVER };",
+   "new": "*ends = if set.has(byte) { start } else { *ends };",
+   "result": "seen in 2544"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "second.step(between, byte)",
+   "new": "second.step(start, byte)",
+   "result": "seen in 2476"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "if second.can_be_empty() { first.ends() } else { NEVER }",
+   "new": "NEVER",
+   "result": "seen in 1004"
+  },
+  {
+   "file": "coilregex/src/node.rt",
+   "old": "let again = least(start, node.ends());",
+   "new": "let again = start;",
+   "result": "seen in 899"
+  },
+  {
+   "file": "coilregex/src/parse.rt",
+   "old": "if *byte == b'|' || *byte == b')' {",
+   "new": "if *byte == b')' {",
+   "result": "seen in 5812"
+  },
+  {
+   "file": "coilregex/src/parse.rt",
+   "old": "Node::either(Node::repeat(node), Node::Empty)",
+   "new": "Node::repeat(node)",
+   "result": "seen in 1460"
+  },
+  {
+   "file": "coilregex/src/parse.rt",
+   "old": "if depth == 0 {",
+   "new": "if depth <= 1 {",
+   "result": "seen in 12"
+  },
+  {
+   "file": "coilregex/src/parse.rt",
+   "old": "sequence_of(nodes, count - count / 2)",
+   "new": "sequence_of(nodes, count / 2)",
+   "result": "seen in 854"
+  },
+  {
+   "file": "coilregex/src/set.rt",
+   "old": "byte <= range.last",
+   "new": "byte < range.last",
+   "result": "seen in 1904"
+  },
+  {
+   "file": "coilregex/src/set.rt",
+   "old": "only(b'\\n'), is_negated: true",
+   "new": "only(b'\\r'), is_negated: true",
+   "result": "seen in 105"
+  },
+  {
+   "file": "coilregex/src/set.rt",
+   "old": "if last < first {",
+   "new": "if last <= first {",
+   "result": "seen in 551"
+  },
+  {
+   "file": "coilregex/src/set.rt",
+   "old": "if ranges.is_empty() { None } else { Some((ranges, after)) }",
+   "new": "Some((ranges, after))",
+   "result": "seen in 307"
+  },
+  {
+   "file": "coilregex/src/set.rt",
+   "old": "first: b'_', last: b'_'",
+   "new": "first: b'-', last: b'-'",
+   "result": "seen in 300"
+  },
+  {
+   "file": "coilregex/src/regex.rt",
+   "old": "if rest.is_empty() { Some(Regex { node }) } else { None }",
+   "new": "Some(Regex { node })",
+   "result": "seen in 21"
+  },
+  {
+   "file": "coilregex/src/regex.rt",
+   "old": "start = NEVER;",
+   "new": "start = 0;",
+   "result": "seen in 866"
+  },
+  {
+   "file": "coilregex/src/regex.rt",
+   "old": "if node.ends() <= first {",
+   "new": "if node.ends() < first {",
+   "result": "seen in 3310"
+  },
+  {
+   "file": "coilregex/src/regex.rt",
+   "old": "best.is_some() && left > first",
+   "new": "best.is_some()",
+   "result": "seen in 1288"
+  }
+ ]
+}

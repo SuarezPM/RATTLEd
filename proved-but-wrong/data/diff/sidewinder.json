@@ -1,0 +1,1 @@
+{"pair": "sidewinder↔OpenSSL by pyca/cryptography (RFC 8439)", "entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "seed": 20261222, "cases": 100000, "kinds": {"3": 16694, "4": 16584, "5": 16810, "0": 16615, "1": 16606, "2": 16691}, "labels": {}, "minimized": {}}

@@ -1,0 +1,139 @@
+{
+ "entry": "ce:tracemachina-rules-rattle@a12363327fe0",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:01Z",
+ "characters": 4030,
+ "claims": [
+  {
+   "quote": "The app prints `42`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "app"
+  },
+  {
+   "quote": "Runs the named crate's `#[test]` functions through upstream harnesses",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_test"
+  },
+  {
+   "quote": "Upstream foreign code integration",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_exports, rattle_join"
+  },
+  {
+   "quote": "Signatures and layouts (.rti and .rtc)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_check"
+  },
+  {
+   "quote": "MIR files for a crate and its transitive dependencies",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_mir"
+  },
+  {
+   "quote": "Requires exit zero and exact stdout including trailing newlines.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle_run_test"
+  },
+  {
+   "quote": "The script analyzes the real upstream graph and checks for contract, theorem and verdict actions.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "A test-only shell driver then validates compiler inputs and writes placeholder artifacts under a separate configuration.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "It exercises the link and launch path, including a deliberately mismatched stdout test.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "Finally, rustc independently compiles the Rust-dialect sources and runs the unit test and app.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "The crate macros include `core` automatically and discover source, specification, lemma and proof files.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Upstream crate builds with proofs enabled by default",
+   "kind": "other",
+   "basis": "proved",
+   "about": "rattle_library, rattle_binary"
+  },
+  {
+   "quote": "Supports Bazel test args",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_run_test"
+  },
+  {
+   "quote": "Upstream CrateInfo provider for custom rules",
+   "kind": "other",
+   "basis": "stated",
+   "about": "RattleInfo"
+  },
+  {
+   "quote": "This module exposes Anthropic's crate, proof, test and FFI rules through [defs.bzl](defs.bzl) and adds three rules for interface builds, MIR collection and executable output tests.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "All use the same upstream crate provider.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Its library has a unit test.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The separate [proved example](examples/proved) uses the default proof pipeline.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "examples/proved"
+  },
+  {
+   "quote": "Library roots default to `src/lib.rt`, binaries to `src/main.rt`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both accept `.rs` for Rattle's Rust dialect.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Both select `proved = False` for fast iteration.",
+  "Use trusted inputs and caches only.",
+  "Unproved builds have no safety guarantees.",
+  "Signatures and layouts (.rti and .rtc), without linking or proving",
+  "These checks do not invoke Rattle or establish any proofs."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

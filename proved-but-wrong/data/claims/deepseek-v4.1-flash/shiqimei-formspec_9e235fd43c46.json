@@ -1,0 +1,274 @@
+{
+ "entry": "ce:shiqimei-formspec@9e235fd43c46",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:31Z",
+ "characters": 43181,
+ "claims": [
+  {
+   "quote": "The checked build also proves that the contract preserves the executable meaning of the source.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Soundness rules out extra refunds.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "approve"
+  },
+  {
+   "quote": "Completeness rules out missed refunds.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "approve"
+  },
+  {
+   "quote": "The threshold includes 5,000 cents.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "free_delivery"
+  },
+  {
+   "quote": "International orders always incur a charge.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "charge_delivery"
+  },
+  {
+   "quote": "The day-30 defect exception cannot override a previous refund.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "approve"
+  },
+  {
+   "quote": "A waiver and passing checks permit a release while a freeze forbids it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "may_deploy"
+  },
+  {
+   "quote": "`make prove` imports the actual generated function and proves that `within(weight, limit)` agrees with the source for **every** weight and limit.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "within"
+  },
+  {
+   "quote": "Rattle checks the four total decision functions against the generated contracts through the bindings.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`in_scope(binding_index, witness_index)` requires a strictly earlier binder.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "in_scope"
+  },
+  {
+   "quote": "AnTT checks `no_forward_witness` for every pair of indices.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "no_forward_witness"
+  },
+  {
+   "quote": "The resulting parser reads the entire definition and regenerates a normalized `.spec`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parser"
+  },
+  {
+   "quote": "AnTT also checks that the original and regenerated definitions have equal normalized productions and executable declarations.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`valid_reference` constrains calls between tokens and syntax.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "valid_reference"
+  },
+  {
+   "quote": "`valid_piece` rules out repetition of a nullable atom.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "valid_piece"
+  },
+  {
+   "quote": "`repetition_requires_progress` proves the implication used by this check.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "repetition_requires_progress"
+  },
+  {
+   "quote": "It checks `active` against the verified Rattle admission function on all four inputs.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "active"
+  },
+  {
+   "quote": "The compiler checks the spelling pattern only.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It performs no scaling, exchange or rounding.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "FormSpec parses numeric literals and evaluates concrete scenarios as `u64`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "All numeric types lower to AnTT's unbounded `ℕ`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The Rattle delivery function accepts `u32` cents, so its implementation guarantee covers that range.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "free_delivery"
+  },
+  {
+   "quote": "An unsupported cycle cannot supply its own evidence.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "knowledge"
+  },
+  {
+   "quote": "The seed reads only `token` and `syntax` productions.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "seed"
+  },
+  {
+   "quote": "The checked workflow validates each successful translation with a general soundness theorem.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "It independently compares the normalized source text with a rendering of the proposed tree.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The demo runner rejects larger subtotals.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "runner"
+  },
+  {
+   "quote": "It pairs business descriptions with the formal expressions, questions and expected outcomes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "describe"
+  },
+  {
+   "quote": "It emits AnTT records, Boolean functions and quantified propositions.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "typed"
+  },
+  {
+   "quote": "The comparisons come directly from the `.spec` file.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "bindings"
+  }
+ ],
+ "limits": [
+  "The team has yet to confirm whether every shipment appears immediately.",
+  "An omission from that inventory can escape every check.",
+  "AnTT's `grind` tactic can fail to find a proof.",
+  "Raw CLI emission, termination and completeness of the Rattle implementation are outside this guarantee.",
+  "People review the requirements, the input evidence and the bindings.",
+  "Validation relies on the formal source semantics, the adapter connecting files and AnTT names to those semantics, and AnTT's `nat`, `char` and `string` extensions.",
+  "The upstream toolchain has its own [trust assumptions](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56#security-considerations).",
+  "Generating an AnTT file alone leaves its proofs unchecked.",
+  "The field describes the reviewed formal model only.",
+  "FormSpec cannot authenticate who confirmed a status or detect requirements absent from the whole inventory.",
+  "It contributes no proof axiom.",
+  "A confirmed inspection policy still needs a trustworthy integration.",
+  "A failed search alone cannot establish falsity or unreachability.",
+  "Neither guarantees the rule affects a final outcome.",
+  "A case can never establish a general theorem.",
+  "The proof assumes the supplied nullability flag is correct.",
+  "Parser termination, completeness and equivalence to arbitrary modified PEGs remain outside the theorem.",
+  "An invalid witness can fail even if another witness would work.",
+  "Proof search is incomplete."
+ ],
+ "dropped": [
+  {
+   "quote": "Rattle checks this implementation for every combination of its Boolean inputs and every `u32` subtotal.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "free_delivery"
+  },
+  {
+   "quote": "The compiler theorem proves soundness of translation validation.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Compiler"
+  },
+  {
+   "quote": "The grammar compiler resolves references, computes which productions may match empty input and rejects left recursion, including cycles through nullable prefixes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "grammar"
+  },
+  {
+   "quote": "The evaluator starts with active facts and applies rules until it can add no new signed claims.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "knowledge"
+  },
+  {
+   "quote": "The typed compiler checks fields, predicate calls, operators and witness types.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "typed"
+  },
+  {
+   "quote": "The typed compiler folds repeated pairs left. It also calls `assignable`, `valid_operands` and `in_scope`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "typed"
+  },
+  {
+   "quote": "The parser runs those productions on the whole file, including the grammar of productions themselves.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parser"
+  },
+  {
+   "quote": "Bootstrap emits productions from the compiled grammar, emits meanings from their decoded values and reconstructs the remaining declarations from the syntax tree.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "bootstrap"
+  },
+  {
+   "quote": "The description generator reads the same declarations as the checker.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "describe"
+  },
+  {
+   "quote": "It also checks suggestion admission and additional properties.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

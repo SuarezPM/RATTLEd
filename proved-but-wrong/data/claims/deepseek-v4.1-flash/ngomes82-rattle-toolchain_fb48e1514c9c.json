@@ -1,0 +1,211 @@
+{
+ "entry": "ce:ngomes82-rattle-toolchain@fb48e1514c9c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:09:38Z",
+ "characters": 8468,
+ "claims": [
+  {
+   "quote": "It proves and runs a bounded successor function",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "successor"
+  },
+  {
+   "quote": "The negative check requires the expected proof diagnostic for `successor`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "successor"
+  },
+  {
+   "quote": "A clean container checks the binary hashes, checks the upstream std.Path module with standalone AnTT, then runs upstream `cat`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/verify"
+  },
+  {
+   "quote": "A broken download or syntax error fails the check.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/verify"
+  },
+  {
+   "quote": "The last two compilers must agree byte for byte.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "compiler bootstrap"
+  },
+  {
+   "quote": "The notice generator uses AnTT’s existing Cargo lockfile for each temporary manifest so it can locate the yanked serde_core 1.0.229 dependency.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "notice generator"
+  },
+  {
+   "quote": "It also works on another authenticated machine with a copy of this repository.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/cloud fetch"
+  },
+  {
+   "quote": "Reusing the same launch directory for another active project is blocked.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "The Dockerfile pins the Ubuntu base image, rustup, Rattle commit and Bazel 9.3.1.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "The compiler bootstrap uses the original upstream scripts.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compiler bootstrap"
+  },
+  {
+   "quote": "Proof checks use the normal Bazel targets without precomputed proof archives.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The offline tests use stand-ins for external programs.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tests"
+  },
+  {
+   "quote": "A successful local verification records the Docker image ID in `artifacts/verified-image`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/verify"
+  },
+  {
+   "quote": "It pushes that exact image, pulls the registry digest and compares IDs.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/publish"
+  },
+  {
+   "quote": "The immutable reference is in `artifacts/registry-ref`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/publish"
+  },
+  {
+   "quote": "The image retains upstream sources, licenses and notices under `/opt/rattle`, plus the generated binary notices in `/opt/rattle/rattle/build/notices`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "Inside the container the working directory is `/opt/rattle/rattle`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "The [Rattle GCP runner workflow](.github/workflows/gcp-runner.yml) runs only when the repository owner starts it on `main`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "gcp-runner.yml"
+  },
+  {
+   "quote": "It does not provision a VM, publish an image, or require cloud or registry credentials.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "gcp-runner.yml"
+  },
+  {
+   "quote": "The image stays on the runner as `rattle-candidate:0.1`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "gcp-runner.yml"
+  },
+  {
+   "quote": "The private run directory `~/rattle-runs/<run-id>-<attempt>/` holds `build.log` and `source/artifacts/`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "gcp-runner.yml"
+  },
+  {
+   "quote": "The command checks the exact project ID, enables the Compute Engine, IAM and Cloud Storage APIs and applies a Terraform plan.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "It creates one standard `t2d-standard-16` VM in `us-central1-a`, a 150 GB balanced boot disk, an ephemeral external IP, a dedicated network and subnet with no ingress rules, a private bucket and a dedicated service account.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "The account can create objects in that bucket.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "The VM receives no user credentials or registry keys.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "The three APIs stay enabled after cleanup.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud destroy"
+  },
+  {
+   "quote": "Compute Engine is configured to delete the VM and boot disk at the 12-hour runtime limit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "infra"
+  },
+  {
+   "quote": "A successful build leaves the VM running until cleanup or that limit.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "A storage lifecycle rule makes objects eligible for deletion after three days.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "infra"
+  },
+  {
+   "quote": "Once Terraform reports a successful launch, the build runs independently of your terminal.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "scripts/cloud start"
+  },
+  {
+   "quote": "Status shows recent serial output while the build runs, then the build log and exit code.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud status"
+  },
+  {
+   "quote": "Fetch saves the archive and log under `artifacts/cloud/` and checks the archive checksum.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud fetch"
+  }
+ ],
+ "limits": [
+  "Upstream describes Rattle as an unaudited research preview.",
+  "This does not prove the compiler itself correct.",
+  "A failed fetch or a missing verification record means the image still needs investigation.",
+  "This is a local guard against mistakes, not a signed attestation.",
+  "Only the real container run can establish the compiler and replay results."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

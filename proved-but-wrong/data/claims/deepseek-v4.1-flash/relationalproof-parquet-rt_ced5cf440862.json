@@ -1,0 +1,150 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:43Z",
+ "characters": 5617,
+ "claims": [
+  {
+   "quote": "AnTT checks file version recognition, slice bounds and the INT64 writer page size.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`decode_table` returns `(columns, fields)` in schema order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Each field records its physical width in bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Nulls have a zero placeholder.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Required columns have an empty validity vector.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "`decode` and `decode_into` return an error on any null.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode and decode_into"
+  },
+  {
+   "quote": "`encode` requires nonempty, distinct column names and equal lengths.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "| Physical types | INT32 widened to i64, INT64 | INT64 |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Flat columns | Required and optional, including all-null pages | Required |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| File metadata version | 1 and 2 | 1 |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Data pages | V1 and V2, including empty pages | V1 |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Encoding | PLAIN values, hybrid RLE / bit-packed definition levels | PLAIN values |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Compression | Uncompressed | Uncompressed |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Page CRC32 | Checked when present | Omitted |",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It accepts unannotated integers and matching legacy signed annotations.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "reader"
+  },
+  {
+   "quote": "It reads flat signed integer columns and writes required INT64 tables.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "25 writer/reader pairs across Rattle, arrow-rs, PyArrow, DuckDB and parquet-java for a shared dense INT64 fixture",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "261 files scanned, 4 decoded with value checks and 1 verified CRC rejection.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Tables containing optional columns are limited to 67,108,864 cells.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`encode_into` and `decode_into` reuse output buffers.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "encode_into and decode_into"
+  }
+ ],
+ "limits": [
+  "Use trusted test data.",
+  "This is a subset of the format.",
+  "The reader expects increasing Thrift field IDs and non-overlapping, in-file chunks in schema order.",
+  "Nested fields, dictionary encoding, compression, encryption, general logical types and query pushdown remain open.",
+  "Whole-file correctness remains open.",
+  "Only the native build checks Rattle contracts.",
+  "The 95% gate measures executable library lines, excluding the CLI and test files.",
+  "The [native measurements](reports/performance.md) cover uncompressed required INT64 only.",
+  "An [earlier allocator experiment](results/README.md) shows how memory allocation can reverse the ranking on large tables."
+ ],
+ "dropped": [
+  {
+   "quote": "An experimental, in-memory Apache Parquet library written in Rattle for x86-64 Linux.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

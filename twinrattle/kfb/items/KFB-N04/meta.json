@@ -1,0 +1,30 @@
+{
+ "kfb_id": "KFB-N04",
+ "source": "reference/README.md",
+ "line": 106,
+ "section": "No verdict: Names",
+ "quote": "A bound like `Iterator<Item: Copy>`, a const parameter's default, a `const` block or an `extern crate`",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 5,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 5,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case2::main: not a type",
+   "skipped": [
+    "skipped 31719 cases::case2::first: its header is refused",
+    "skipped 31720 cases::case2::main: not a type"
+   ]
+  }
+ },
+ "expected_refusal": "header is refused"
+}

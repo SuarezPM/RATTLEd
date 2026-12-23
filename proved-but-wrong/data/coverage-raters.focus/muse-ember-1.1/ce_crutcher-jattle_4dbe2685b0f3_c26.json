@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c26",
+   "covered": "unclear",
+   "by": "no shown Int64/i64 contract or specification; 421 contracts, 577 theorems and 5 specification files left out",
+   "why": "Nothing shown defines Int64 arithmetic as wrapping, but the omitted builtin integer specifications could contain that definition."
+  }
+ ]
+}

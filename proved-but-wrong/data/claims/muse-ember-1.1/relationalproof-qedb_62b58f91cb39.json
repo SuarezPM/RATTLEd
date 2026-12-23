@@ -1,0 +1,279 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:54:30Z",
+ "characters": 22136,
+ "claims": [
+  {
+   "quote": "QEDB currently supports one table with two signed 64-bit integer columns.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`SELECT` supports `*`, `id`, `value`, `id,value`, `count(*)` and `sum(value)`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Closing an active batch rolls back its pending writes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An error or disconnect discards an open transaction.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Bare SQL mode rejects unbound parameters.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The latest run passed **59/59** against SQLite 3.54.1.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The build checks [Rattle contracts](src/layout.rt) for page operations, signed sum bounds, delta record layout, recovery decisions and key version checks.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The [tree](src/tree.rt) checks a direct offset for dense keys and falls back to binary search for gaps.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tree"
+  },
+  {
+   "quote": "The [pager](src/pager.rt) shares immutable page versions across snapshots.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pager"
+  },
+  {
+   "quote": "One coordinator checks the keys targeted by the transaction against later commits, replays accepted writes on the latest tree and publishes durable state before acknowledging COMMIT.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "Each session reads its own changes and copies pages on write.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Readers see the previous snapshot until publication succeeds.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Recovery checks the newest group's frame checksums and combined digest while replaying into a private pager.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Only a validated pager becomes visible.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pager"
+  },
+  {
+   "quote": "Reopening replays the longest valid published prefix.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Replay checks the leaf, slot and exact key before applying each record in order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Even a change later undone by another commit can conflict.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "Checkpoints always contain complete pages.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Earlier SQL commits remain committed if the checkpoint fails.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The batch sees that same snapshot even across BEGIN and COMMIT.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Pinned readers can continue while a writer commits or checkpoints.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Additional contracts bound the native split sizes and preserve entry order through splits, joins, insertions and removals on successful return.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The verified `concatenate` function shifts the right child's partial sums by the left child's total and combines their bounds.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "concatenate"
+  },
+  {
+   "quote": "The verified `add_summary` function checks that adding the incoming sum keeps every value between the supplied extrema inside the signed 64-bit range.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "add_summary"
+  },
+  {
+   "quote": "The [recovery contract](../src/layout.rt) proves that, given frame validation results, recovery chooses the complete latest group or a validated predecessor ending exactly at the group start.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The Rattle `delta_offset` contract checks every record boundary.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "delta_offset"
+  },
+  {
+   "quote": "QEDB publishes the pending group before any SELECT, at batch end, or before reporting a subsequent SQL error.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each `prepare` parses a template once and stores it in a numbered slot.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "By default a commit appends the pages and a marker, syncs the file, publishes the new length in one of two alternating checksummed headers and syncs again.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The pager keeps all logical pages in memory and saves each modified page once per transaction.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "pager"
+  },
+  {
+   "quote": "A native writer takes an exclusive file lock.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Reads alone leave an existing file unchanged.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "QEDB appends the frames, writes the alternate header and syncs the file once per publication.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No success is sent before the file sync.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "QEDB does not read SQLite sidecar files.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "In a local 32-client test, grouping commits increased median throughput from **174 to 2,987 acknowledged updates/s**.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A separate 64-client run with 512 updates reached **4,377 updates/s**, 24.09× QEDB's individual publication rate and 26.87× a serialized SQLite WAL writer.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Cached subtree summaries let repeated SUM and COUNT queries skip fully covered pages.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "One 4 KiB frame holds up to 169 such commits from one group.",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Snapshot isolation permits write skew.",
+  "The log remains experimental and power-loss safety is unproven.",
+  "They do not establish correctness of the entire engine.",
+  "These short runs measure a specific workload.",
+  "They are not an inventory of all SQLite features.",
+  "This is a local compatibility suite, not SQLite's own test suite or a measure of source coverage.",
+  "SQLite's C ABI, WAL, recovery guarantees and concurrency are separate compatibility targets.",
+  "Slot management, parsing error timing and SQLite parameter forms such as `?1` or `:name` are outside the contract.",
+  "Damage to the latest group can look like an interrupted write and lose that group.",
+  "Power-loss safety remains unproven.",
+  "A directory sync error happens after replacement and leaves durability uncertain.",
+  "Use a trusted directory and a regular database with a single link.",
+  "Extended attributes and custom ACLs are unsupported.",
+  "It does not cap growth during a batch.",
+  "After a crash an entire unpublished group may be lost.",
+  "Start one server in a trusted, private directory with a fresh Unix socket path.",
+  "Use this experimental interface only with trusted clients.",
+  "An unacknowledged commit can have an unknown outcome after a disconnect.",
+  "Reads of other keys and predicates do not participate in conflict checks, so write skew remains possible.",
+  "Building and invalidating the cache, the whole tree, SQL semantics and end-to-end transaction recovery remain outside the proofs.",
+  "The version contract concerns supplied timestamps.",
+  "Thread coordination and version tracking remain outside it.",
+  "These tests do not establish power-loss safety.",
+  "Reading the headers, computing checksums and persisting data remain outside the proof."
+ ],
+ "dropped": [
+  {
+   "quote": "A missing-key update or delete also counts as write intent.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  }
+ ],
+ "dropped_limits": 0
+}

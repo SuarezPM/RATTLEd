@@ -1,0 +1,1 @@
+{"pair": "coilcsv↔strict RFC 4180 in Python", "entry": "ce:iluebbe-coilcsv@95ef900df909", "seed": 20261222, "cases": 100000, "kinds": {"read": 70026, "write": 29974}, "labels": {}, "minimized": {}}

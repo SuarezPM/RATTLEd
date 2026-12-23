@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N08",
+ "source": "reference/README.md",
+ "line": 110,
+ "section": "No verdict: Names",
+ "quote": "An `extern \"C\" fn`, as an item or a type, and an `extern` block of any language but Rattle",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case6::main: an extern function",
+   "skipped": [
+    "skipped 31732 cases::case6::main: an extern function"
+   ]
+  }
+ },
+ "expected_refusal": "extern function"
+}

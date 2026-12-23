@@ -1,0 +1,87 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:36:41Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "no",
+   "by": "no contract or mark shown for Swap",
+   "why": "No shown contract or mark states that Swap's output equals the constant-product formula."
+  },
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "no contract or mark shown for Swap",
+   "why": "No shown contract or mark states that the output meets the trader's minimum."
+  },
+  {
+   "claim": "c2",
+   "covered": "no",
+   "by": "no contract or mark shown for Swap",
+   "why": "No shown contract or mark states that the reserve product never decreases."
+  },
+  {
+   "claim": "c3",
+   "covered": "no",
+   "by": "no contract or mark shown for Swap",
+   "why": "No shown contract or mark states that the output reserve stays positive."
+  },
+  {
+   "claim": "c4",
+   "covered": "no",
+   "by": "no contract or mark shown for Deposit",
+   "why": "No shown contract or mark states that Deposit's shares match the formula."
+  },
+  {
+   "claim": "c5",
+   "covered": "no",
+   "by": "no contract or mark shown for Deposit",
+   "why": "No shown contract or mark states that each payment is rounded up."
+  },
+  {
+   "claim": "c6",
+   "covered": "no",
+   "by": "no contract or mark shown for Deposit",
+   "why": "No shown contract or mark states that a payment is within the stated maximum."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "no contract or mark shown for Deposit",
+   "why": "No shown contract or mark states that no reserve's amount per share decreases."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no contract or mark shown for Withdraw",
+   "why": "No shown contract or mark states that each payout is rounded down."
+  },
+  {
+   "claim": "c9",
+   "covered": "no",
+   "by": "no contract or mark shown for Withdraw",
+   "why": "No shown contract or mark states that a payout is within its reserve."
+  },
+  {
+   "claim": "c10",
+   "covered": "no",
+   "by": "no contract or mark shown for Withdraw",
+   "why": "No shown contract or mark states that both reserves stay positive."
+  },
+  {
+   "claim": "c12",
+   "covered": "no",
+   "by": "no contract or mark shown for Withdraw",
+   "why": "No shown contract or mark states that the value of each remaining share never decreases."
+  },
+  {
+   "claim": "c26",
+   "covered": "no",
+   "by": "no contract or mark shown for Wire",
+   "why": "No shown contract or mark proves that Wire.rt avoids out-of-bounds indexing and overflow."
+  }
+ ]
+}

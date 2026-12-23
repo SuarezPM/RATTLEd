@@ -1,0 +1,142 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:53:52Z",
+ "characters": 5617,
+ "claims": [
+  {
+   "quote": "AnTT checks file version recognition, slice bounds and the INT64 writer page size.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "AnTT checks file version recognition, slice bounds and the INT64 writer page size.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "It reads flat signed integer columns and writes required INT64 tables.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Physical types | INT32 widened to i64, INT64 | INT64 |",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Flat columns | Required and optional, including all-null pages | Required |",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| File metadata version | 1 and 2 | 1 |",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "| Data pages | V1 and V2, including empty pages | V1 |",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Encoding | PLAIN values, hybrid RLE / bit-packed definition levels | PLAIN values |",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Compression | Uncompressed | Uncompressed |",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Page CRC32 | Checked when present | Omitted |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "It accepts unannotated integers and matching legacy signed annotations.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`decode_table` returns `(columns, fields)` in schema order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Each field records its physical width in bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Nulls have a zero placeholder.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "Required columns have an empty validity vector.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_table"
+  },
+  {
+   "quote": "`decode` and `decode_into` return an error on any null.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "`decode` and `decode_into` return an error on any null.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode_into"
+  },
+  {
+   "quote": "`encode` requires nonempty, distinct column names and equal lengths.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "`encode_into` and `decode_into` reuse output buffers.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "encode_into"
+  },
+  {
+   "quote": "`encode_into` and `decode_into` reuse output buffers.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "decode_into"
+  }
+ ],
+ "limits": [
+  "Use trusted test data.",
+  "This is a subset of the format.",
+  "The reader expects increasing Thrift field IDs and non-overlapping, in-file chunks in schema order.",
+  "Nested fields, dictionary encoding, compression, encryption, general logical types and query pushdown remain open.",
+  "Tables containing optional columns are limited to 67,108,864 cells.",
+  "Whole-file correctness remains open.",
+  "Only the native build checks Rattle contracts.",
+  "The [native measurements](reports/performance.md) cover uncompressed required INT64 only."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

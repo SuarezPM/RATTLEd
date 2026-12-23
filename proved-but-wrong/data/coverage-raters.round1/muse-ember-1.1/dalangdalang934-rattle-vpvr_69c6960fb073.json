@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:41:05Z",
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "clamp_bin #[total]: requires 0 < count, ensures result < count",
+   "why": "The contract is exactly the stated implication, and result < count makes the result an in-bounds bin index whenever count > 0."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "target_volume #[total]: requires share_bps ≤ 10000, ensures result ≤ total",
+   "why": "The contract exactly states the claimed precondition-to-bound implication for target_volume."
+  },
+  {
+   "claim": "c6",
+   "covered": "no",
+   "by": "none shown; only target_volume #[total], with no contract for the expansion loop",
+   "why": "Totality proves target_volume calls return, but nothing shown proves the outward Value Area expansion loop itself terminates."
+  }
+ ]
+}

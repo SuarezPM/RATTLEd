@@ -1,0 +1,275 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:24Z",
+ "characters": 22136,
+ "claims": [
+  {
+   "quote": "QEDB takes 199 instead, leaving two.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "tree"
+  },
+  {
+   "quote": "Additional contracts\nbound the native split sizes and preserve entry order through splits, joins,\ninsertions and removals on successful return.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "tree"
+  },
+  {
+   "quote": "The verified\n`concatenate` function shifts the right child's partial sums by the left\nchild's total and combines their bounds.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "concatenate"
+  },
+  {
+   "quote": "The verified `add_summary` function checks\nthat adding the incoming sum keeps every value between the supplied extrema\ninside the signed 64-bit range.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "add_summary"
+  },
+  {
+   "quote": "This catches intermediate overflow even when\nthe final sum would fit.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "add_summary"
+  },
+  {
+   "quote": "The Rattle `delta_offset` contract checks every record boundary.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "delta_offset"
+  },
+  {
+   "quote": "The [recovery contract](../src/layout.rt) proves that, given frame validation\nresults, recovery chooses the complete latest group or a validated predecessor\nending exactly at the group start.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "recovery"
+  },
+  {
+   "quote": "Otherwise it rejects the file.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "recovery"
+  },
+  {
+   "quote": "The build\nchecks [Rattle contracts](src/layout.rt) for page operations, signed sum\nbounds, delta record layout, recovery decisions and key version checks.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "layout.rt"
+  },
+  {
+   "quote": "QEDB currently supports\none table with two signed 64-bit integer columns.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Single-row `INSERT [OR REPLACE] INTO kv VALUES(k,v)`, `UPDATE kv SET value=v\n  WHERE id=k` and `DELETE FROM kv WHERE id=k`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`SELECT` supports `*`, `id`, `value`, `id,value`, `count(*)` and `sum(value)`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Optional filters are `WHERE id=k` and `WHERE id BETWEEN a AND b`, with\n  optional `ORDER BY id [ASC]`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`BEGIN [TRANSACTION]`, `COMMIT` and `ROLLBACK`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Closing an active batch rolls\n  back its pending writes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Errors abort the batch with the usual rollback rules.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Bare SQL mode rejects\nunbound parameters.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "QEDB resolves\ntable existence at execution.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [pager](src/pager.rt) shares immutable page versions\n  across snapshots.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pager"
+  },
+  {
+   "quote": "Concurrent writers edit private copies.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pager"
+  },
+  {
+   "quote": "A\n  [coordinator](src/server.rt) checks for key conflicts and installs accepted\n  writes in order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "The coordinator checks conflicts in queue order, including changes accepted\nearlier in the same group.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "One coordinator checks the keys targeted by the\ntransaction against later commits, replays accepted writes on the latest\ntree and publishes durable state before acknowledging COMMIT.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "BEGIN pins the current page versions.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "sessions"
+  },
+  {
+   "quote": "Each session reads its own changes\nand copies pages on write.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "sessions"
+  },
+  {
+   "quote": "An error or disconnect discards an open transaction.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "server"
+  },
+  {
+   "quote": "Readers see the previous snapshot until publication\nsucceeds.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "No success is sent before the file sync.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "coordinator"
+  },
+  {
+   "quote": "Recovery checks the newest\ngroup's frame checksums and combined digest while replaying into a private\npager.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "recovery"
+  },
+  {
+   "quote": "Only a validated pager becomes visible.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "recovery"
+  },
+  {
+   "quote": "If incomplete,\nQEDB warns and uses the previous header only if its length matches the\ngroup start and its group validates.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "recovery"
+  },
+  {
+   "quote": "A retry first replaces the rejected\nheader to prevent stale frames from reviving a discarded group.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "recovery"
+  },
+  {
+   "quote": "A torn\nheader leaves the other valid header in use.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "recovery"
+  },
+  {
+   "quote": "Replay checks the leaf,\nslot and exact key before applying each record in order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "replay"
+  },
+  {
+   "quote": "After a successful batch, QEDB rolls back any open\ntransaction, discards unused pages, rewrites page links and validates the\ntree.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "checkpoint"
+  },
+  {
+   "quote": "Both new headers reference the same complete snapshot.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "checkpoint"
+  },
+  {
+   "quote": "Earlier\nSQL commits remain committed if the checkpoint fails.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "checkpoint"
+  },
+  {
+   "quote": "One 4 KiB frame\nholds up to 169 such commits from one group.",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "delta frame"
+  },
+  {
+   "quote": "In a local 32-client test, grouping commits increased median throughput\nfrom **174 to 2,987 acknowledged updates/s**.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A separate 64-client run with 512 updates reached\n**4,377 updates/s**, 24.09× QEDB's individual publication rate and 26.87×\na serialized SQLite WAL writer.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "They do not establish correctness of the entire engine.",
+  "These short runs measure\na specific workload.",
+  "They are not an inventory of all SQLite features.",
+  "SQLite's C ABI, WAL, recovery guarantees and concurrency are separate\ncompatibility targets.",
+  "This is a local compatibility suite, not SQLite's own test suite or a measure\nof source coverage.",
+  "Slot management, parsing error timing and\nSQLite parameter forms such as `?1` or `:name` are outside the contract.",
+  "Damage to the latest group can look like an interrupted write and\nlose that group.",
+  "Power-loss safety remains unproven.",
+  "A directory sync\nerror happens after replacement and leaves durability uncertain.",
+  "Extended attributes and custom ACLs are unsupported.",
+  "It\ndoes not cap growth during a batch.",
+  "After a crash an entire unpublished group may be lost.",
+  "An unacknowledged commit can have an unknown outcome after a disconnect.",
+  "Use this experimental interface only with trusted clients.",
+  "A crash may\nleave a socket path behind.",
+  "These are logical counts,\nnot measurements of physical device flushes.",
+  "Reads of other keys and predicates do not\nparticipate in conflict checks, so write skew remains possible.",
+  "Building and invalidating the cache, the whole tree,\nSQL semantics and end-to-end transaction recovery remain outside the proofs.",
+  "These tests do not establish power-loss safety.",
+  "Thread coordination and version tracking remain outside it.",
+  "Reading\nthe headers, computing checksums and persisting data remain outside the proof."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

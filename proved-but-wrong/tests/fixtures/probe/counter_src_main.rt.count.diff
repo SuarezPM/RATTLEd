@@ -1,0 +1,6 @@
+--- a/counter/src/main.rt
++++ b/counter/src/main.rt
+@@ -20,2 +20,3 @@
+     panics_only_if { ⊥ }
++    ensures pbw_probe { ⊥ }
+ {

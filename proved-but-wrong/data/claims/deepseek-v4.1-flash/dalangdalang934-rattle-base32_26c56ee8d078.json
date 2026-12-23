@@ -1,0 +1,43 @@
+{
+ "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:44:17Z",
+ "characters": 2138,
+ "claims": [
+  {
+   "quote": "proves `result ≤ 15`, guaranteeing `hmac20[offset..offset + 4]` is always in bounds for a 20-byte digest.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "dynamic_offset"
+  },
+  {
+   "quote": "proves `0 < modulus` implies `result < modulus` (`< 10^6` or `< 10^8`).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "otp_digits"
+  },
+  {
+   "quote": "RFC-4648 Base32 decode (strips spaces, `-`, `=`)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "RFC-6238 64-bit time-step counter & remaining seconds",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "step"
+  },
+  {
+   "quote": "RFC-4226 §5.4 31-bit dynamic truncation",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "truncate"
+  }
+ ],
+ "limits": [],
+ "dropped": [],
+ "dropped_limits": 0
+}

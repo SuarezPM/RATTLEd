@@ -1,0 +1,21 @@
+{
+ "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:46Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "src/trunc.rt: #[total] fn dynamic_offset ensures { result ≤ 15 }",
+   "why": "Since result ≤ 15, offset + 4 ≤ 19, so hmac20[offset..offset + 4] is in bounds for a 20-byte digest."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/trunc.rt: fn otp_digits requires { 0 < modulus } ensures { result < modulus }",
+   "why": "The contract states exactly that under 0 < modulus the result is less than modulus."
+  }
+ ]
+}

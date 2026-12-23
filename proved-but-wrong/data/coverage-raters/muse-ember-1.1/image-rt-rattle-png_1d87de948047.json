@@ -1,0 +1,51 @@
+{
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:42:02Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt #![total], and freedom from undefined behaviour for proved targets",
+   "why": "Total means always returns and never panics, with no undefined behaviour, so accesses cannot be out of bounds under Rattle's assumptions, resource exhaustion aside."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt #![total]",
+   "why": "A total crate member always returns, so every pngcodec codec loop terminates under Rattle's assumptions."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "filter_row and unfilter_row ensuring model.relates for f<5 and 0<stride, with png/specs/RoundTrip.antt round_trip",
+   "why": "Both outputs satisfy the same relates relation for a common row length and positive stride, and the AnTT round_trip theorem proves the decoded row equals the source row for all five filters."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "crc32 ensuring result ≡ model.crc seed bytes, with png/specs/Crc.antt crc, step and bit",
+   "why": "With no requires, crc is the fold of eight right-shift reflected steps, xor-ing 0xedb88320 when the low bit is 1, over the seeded bytes."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "predict requiring filter<5 and ensuring result ≡ model.predict, with png/specs/Predict.antt predict and paeth",
+   "why": "For filters 0 through 4 the branches give 0, a, b, (a+b)/2 and Paeth, and Paeth's leb comparisons give tie priority a, then b, then c."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "filter_row ensuring model.relates, but no contract for encode; end-to-end composition is stated open",
+   "why": "Relates proves the row filter arithmetic is equivalent to subtracting the prediction modulo 256, but nothing ties the top-level encode function itself to that contract."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "unfilter_row ensuring model.relates, but no contract for decode; end-to-end composition is stated open",
+   "why": "Relates proves an unfiltered byte is coded plus predict on the preceding row and restored left byte, but nothing ties the top-level decode function itself to that contract."
+  }
+ ]
+}

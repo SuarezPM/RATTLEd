@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c11",
+   "covered": "unclear",
+   "by": "avx2/specs/Kernel8xProof.antt omitted with 13 spec files; no Body.Implements statement shown, only avx2/proofs/Lib.antt chacha20_xor_avx2_8x-asm-by_hand",
+   "why": "The shown contracts and theorems do not state Body.Implements for Kernel8x or its proof in Kernel8xProof.antt, and that left-out file could contain it, so coverage cannot be judged without guessing."
+  }
+ ]
+}

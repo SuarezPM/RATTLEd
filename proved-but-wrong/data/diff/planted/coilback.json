@@ -1,0 +1,58 @@
+{
+ "pair": "coilback",
+ "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 8,
+ "seen": 8,
+ "faults": [
+  {
+   "file": "coilback/src/hex.rt",
+   "old": "character < 103",
+   "new": "character < 104",
+   "result": "seen in 10"
+  },
+  {
+   "file": "coilback/src/hex.rt",
+   "old": "character - 55",
+   "new": "character - 54",
+   "result": "seen in 862"
+  },
+  {
+   "file": "coilback/src/hex.rt",
+   "old": "            return None;",
+   "new": "            return Some(bytes);",
+   "result": "seen in 450"
+  },
+  {
+   "file": "coilback/src/hex.rt",
+   "old": "value < 10 {",
+   "new": "value < 9 {",
+   "result": "seen in 421"
+  },
+  {
+   "file": "coilback/src/base64.rt",
+   "old": "if y % 4 != 0",
+   "new": "if y % 4 > 4",
+   "result": "seen in 31"
+  },
+  {
+   "file": "coilback/src/base64.rt",
+   "old": "else if x % 16 != 0",
+   "new": "else if x % 16 > 16",
+   "result": "seen in 10"
+  },
+  {
+   "file": "coilback/src/base64.rt",
+   "old": "character + 4",
+   "new": "character + 3",
+   "result": "seen in 882"
+  },
+  {
+   "file": "coilback/src/base64.rt",
+   "old": "text.len() - i > 4",
+   "new": "text.len() - i > 8",
+   "result": "seen in 2355"
+  }
+ ]
+}

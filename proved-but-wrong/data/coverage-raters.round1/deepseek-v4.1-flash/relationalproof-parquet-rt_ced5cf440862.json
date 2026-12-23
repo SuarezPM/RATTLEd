@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:26Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "known_version's ensures (version 1 or 2), contains' ensures (offset + size ≤ limit), and page_size's ensures valid/invalid (rows*8 below 2^31)",
+   "why": "The three total contracts establish version recognition, slice bounds checking, and the INT64 writer page-size rule."
+  }
+ ]
+}

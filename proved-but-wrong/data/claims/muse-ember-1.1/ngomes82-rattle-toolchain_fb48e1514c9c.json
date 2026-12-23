@@ -1,0 +1,208 @@
+{
+ "entry": "ce:ngomes82-rattle-toolchain@fb48e1514c9c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:30Z",
+ "characters": 8468,
+ "claims": [
+  {
+   "quote": "The last two compilers must agree byte for byte.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A clean container checks the binary hashes, checks the upstream std.Path module with standalone AnTT, then runs upstream `cat`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "It proves and runs a bounded successor function, then deliberately changes its postcondition.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "successor"
+  },
+  {
+   "quote": "The negative check requires the expected proof diagnostic for `successor`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "successor"
+  },
+  {
+   "quote": "A broken download or syntax error fails the check.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Proof checks use the normal Bazel targets without precomputed proof archives.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The notice generator uses AnTT’s existing Cargo lockfile for each temporary manifest so it can locate the yanked serde_core 1.0.229 dependency.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It also works on another authenticated machine with a copy of this repository.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "It does not provision a VM, publish an image, or require cloud or registry credentials.",
+   "kind": "io",
+   "basis": "stated",
+   "about": ".github/workflows/gcp-runner.yml"
+  },
+  {
+   "quote": "The image stays on the runner as `rattle-candidate:0.1`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": ".github/workflows/gcp-runner.yml"
+  },
+  {
+   "quote": "The command checks the exact project ID, enables the Compute Engine, IAM and Cloud Storage APIs and applies a Terraform plan.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "It creates one standard `t2d-standard-16` VM in `us-central1-a`, a 150 GB balanced boot disk, an ephemeral external IP, a dedicated network and subnet with no ingress rules, a private bucket and a dedicated service account.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "The account can create objects in that bucket.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The VM receives no user credentials or registry keys.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The three APIs stay enabled after cleanup.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "Compute Engine is configured to delete the VM and boot disk at the 12-hour runtime limit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A successful build leaves the VM running until cleanup or that limit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A storage lifecycle rule makes objects eligible for deletion after three days.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Status shows recent serial output while the build runs, then the build log and exit code.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "Fetch saves the archive and log under `artifacts/cloud/` and checks the archive checksum.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "A failure after compilation may leave a candidate archive.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A successful local verification records the Docker image ID in `artifacts/verified-image`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It pushes that exact image, pulls the registry digest and compares IDs.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/publish"
+  },
+  {
+   "quote": "The [Rattle GCP runner workflow](.github/workflows/gcp-runner.yml) runs only when the repository owner starts it on `main`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": ".github/workflows/gcp-runner.yml"
+  },
+  {
+   "quote": "It never runs on pushes or pull requests.",
+   "kind": "other",
+   "basis": "stated",
+   "about": ".github/workflows/gcp-runner.yml"
+  },
+  {
+   "quote": "Once Terraform reports a successful launch, the build runs independently of your terminal.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Reusing the same launch directory for another active project is blocked.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "scripts/cloud"
+  },
+  {
+   "quote": "Inside the container the working directory is `/opt/rattle/rattle`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The Dockerfile pins the Ubuntu base image, rustup, Rattle commit and Bazel 9.3.1.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "The compiler bootstrap uses the original upstream scripts.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The offline tests use stand-ins for external programs.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Upstream describes Rattle as an unaudited research preview.",
+  "The job timeout does not stop VM billing.",
+  "Labels route jobs but cannot restrict who may target a runner.",
+  "This limits runtime, not the bill.",
+  "A failed fetch or a missing verification record means the image still needs investigation.",
+  "This does not prove the compiler itself correct.",
+  "This is a local guard against mistakes, not a signed attestation.",
+  "Only the real container run can establish the compiler and replay results."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

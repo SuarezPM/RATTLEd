@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-028",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 318,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `Copy` closure that is `FnOnce` only by the supertrait of a `for<'a>` bound is taken for `FnMut`, so it keeps its state between calls.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

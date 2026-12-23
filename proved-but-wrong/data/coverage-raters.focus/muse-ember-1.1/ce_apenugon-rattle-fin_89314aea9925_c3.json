@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "allocate apportion and allocate_first ensures IsAllocation amount weights.now shares, with its definition in the omitted allocate specs",
+   "why": "The definition of IsAllocation is in the 3 omitted specification files, so it cannot be verified that it is exactly length shares == length weights and sum_z shares == amount."
+  }
+ ]
+}

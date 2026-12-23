@@ -1,0 +1,76 @@
+{
+ "entry": "ce:dalangdalang934-rattle-candles@2841c3be1957",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:28Z",
+ "characters": 2936,
+ "claims": [
+  {
+   "quote": "It turns ordered `timestamp:price:quantity` trades into epoch-aligned fixed-second candles.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "窗口按 Unix 时间戳对齐",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A candle covers `[start, end)`: timestamp `60` is not inside `0-60`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "equal timestamps keep input order",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Volume is the sum of quantities",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "overflow is rejected",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "First, max, min, last trade in each nonempty minute",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "aggregate"
+  },
+  {
+   "quote": "`SCALE = 100_000_000` for prices and quantities",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Timestamp is an unsigned whole number of seconds.",
+  "Price and quantity are positive decimals with at most 8 places.",
+  "Trades must be ordered; equal timestamps keep input order.",
+  "These references do not imply identical implementation or rounding.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "仅验证了本地兼容版，尚未执行原生 Rattle 构建及 AnTT 证明检查。"
+ ],
+ "dropped": [
+  {
+   "quote": "跨过的空窗口不会生成假数据",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c11",
+   "covered": "unclear",
+   "by": "the 421 contracts left out for lack of room",
+   "why": "No shown contract names is_subtype, and its soundness/completeness contract could be among the omitted ones, so what is proved cannot be determined."
+  }
+ ]
+}

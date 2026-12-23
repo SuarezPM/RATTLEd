@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-R09",
+ "source": "reference/README.md",
+ "line": 76,
+ "section": "Known faults",
+ "quote": "A derive doesn't bound a field's associated type, such as `T::Item`.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case23::_::clone: a bound doesn't hold",
+   "skipped": [
+    "skipped 31876 cases::case23::_::clone: a bound doesn't hold"
+   ]
+  }
+ },
+ "expected_refusal": "bound doesn't hold"
+}

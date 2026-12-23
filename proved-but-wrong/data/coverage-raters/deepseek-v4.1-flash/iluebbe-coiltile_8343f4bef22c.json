@@ -1,0 +1,21 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:17Z",
+ "answers": [
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt #![total], applying to coiltile/src/code.rt fn encode",
+   "why": "The crate-level total mark proves that every function, including encode, always returns without panicking."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt #![total], applying to coiltile/src/code.rt fn encode",
+   "why": "The crate-level total mark includes never panicking for every function, including encode."
+  }
+ ]
+}

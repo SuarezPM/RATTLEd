@@ -1,0 +1,10 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -93,6 +93,7 @@
+ #[total]
+ pub fn bump(x: &mut u8)
+     requires { x.old < 255 }
++    requires { x.new ≡ x.old }
+     ensures { x.new ≡ x.old + 1 }
+ {
+     *x += 1;

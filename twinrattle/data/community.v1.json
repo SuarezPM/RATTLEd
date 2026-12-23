@@ -1,0 +1,518 @@
+{
+ "ce:boracomet-rattly@092deb96a3be": {
+  "targets": [],
+  "excluded": {
+   "//:rattle_web_test": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/blog:blog": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/hello:hello": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/rest_api:rest_api": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:bastianmillan-rattlesnake@6fd568f46d4c": {
+  "targets": [],
+  "excluded": {
+   "//runner:runner": [
+    "clock-or-random"
+   ]
+  }
+ },
+ "ce:rattlesolana-rattle-solana-client@3527d4f10bc4": {
+  "targets": [
+   "//client:rattlesol"
+  ],
+  "excluded": {}
+ },
+ "ce:shiqimei-formspec@9e235fd43c46": {
+  "targets": [
+   "//:formspec_core",
+   "//demos:decisions"
+  ],
+  "excluded": {}
+ },
+ "ce:crutcher-jattle@4dbe2685b0f3": {
+  "targets": [
+   "//crates/bigint/driver:bigint_driver_unproved",
+   "//crates/bigint/laws:laws_test",
+   "//crates/check:check_test",
+   "//crates/expect:expect_test",
+   "//crates/nat/driver:nat_driver_unproved",
+   "//crates/nat/laws:laws_test",
+   "//crates/show:show_test",
+   "//crates/syntax:syntax_test",
+   "//crates/syntax/matchers:syntax_matchers_test",
+   "//crates/testkit:testkit_test",
+   "//tests/conformance/lexer:lex_unproved",
+   "//tests/conformance/lexer/check:check_unproved",
+   "//tests/conformance/parser/check:check_unproved"
+  ],
+  "excluded": {}
+ },
+ "ce:mikamika06-lanternwold@3f43e6c95d05": {
+  "targets": [],
+  "excluded": {
+   "//examples/hello:hello": [
+    "clock-or-random",
+    "threads"
+   ],
+   "//examples/maze:maze": [
+    "clock-or-random",
+    "threads"
+   ],
+   "//examples/sand:sand": [
+    "clock-or-random",
+    "threads"
+   ],
+   "//lanternwold:lanternwold": [
+    "clock-or-random",
+    "threads"
+   ]
+  }
+ },
+ "ce:olivetty-lector@408f58f8cb45": {
+  "targets": [],
+  "excluded": {
+   "//:lector": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//:lector_fast": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:bruce3401-llm-rattle@d30cef973cb4": {
+  "targets": [],
+  "excluded": {
+   "//:llm": [
+    "clock-or-random",
+    "threads"
+   ],
+   "//:llm.unproved": [
+    "clock-or-random",
+    "threads"
+   ]
+  }
+ },
+ "ce:ozanerdem-sattle@021ac61a6042": {
+  "targets": [
+   "//:sattle",
+   "//cnf:cnf_test",
+   "//dimacs:dimacs_test",
+   "//dimacs:read_source",
+   "//examples/strategies:strategies",
+   "//toolchain/smoke:smoke_test",
+   "//working:working_test"
+  ],
+  "excluded": {}
+ },
+ "ce:relationalproof-akashi@5b0e0112a2b2": {
+  "targets": [
+   "//adapters/rason:akashi_rason_test"
+  ],
+  "excluded": {
+   "//:akashi_test": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//cli:akashi_cli": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/hello:hello": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/rason:rason_server": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:chalfel-coil@3a3a1edef22f": {
+  "targets": [],
+  "excluded": {
+   "//:coil_test": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//examples/http:http": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:iluebbe-coilback@49cc8f4d2ae8": {
+  "targets": [
+   "//cli:coilback_cli",
+   "//coilback:coilback_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coilcsv@95ef900df909": {
+  "targets": [
+   "//cli:coilcsv_cli",
+   "//coilcsv:coilcsv_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coildate@5d6ea46903d4": {
+  "targets": [
+   "//cli:coildate_cli",
+   "//coildate:coildate_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coildiff@6f7f19082cb1": {
+  "targets": [
+   "//cli:coildiff_cli",
+   "//coildiff:coildiff_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coilmend@947fc14e3585": {
+  "targets": [
+   "//cli:coilmend_cli",
+   "//coilmend:coilmend_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coilregex@c6cdef8e777c": {
+  "targets": [
+   "//cli:coilregex_cli",
+   "//coilregex:coilregex_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coilroute@f9ce2f0983de": {
+  "targets": [
+   "//cli:coilroute_cli",
+   "//coilroute:coilroute_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coilson@2d7e38c153ea": {
+  "targets": [
+   "//cli:coilson_cli",
+   "//coilson:coilson_test"
+  ],
+  "excluded": {}
+ },
+ "ce:iluebbe-coiltile@8343f4bef22c": {
+  "targets": [
+   "//cli:coiltile_cli",
+   "//coilmend:coilmend_test",
+   "//coiltile:coiltile_test"
+  ],
+  "excluded": {}
+ },
+ "ce:relationalproof-parquet-rt@ced5cf440862": {
+  "targets": [
+   "//parquet:parquet_test"
+  ],
+  "excluded": {
+   "//cli:pqrt": [
+    "clock-or-random"
+   ]
+  }
+ },
+ "ce:tomasvotruba-php-parser-in-rattle@f95a5dba39ad": {
+  "targets": [
+   "//:php_parser_in_rattle",
+   "//:unproved"
+  ],
+  "excluded": {}
+ },
+ "ce:relationalproof-qedb@62b58f91cb39": {
+  "targets": [],
+  "excluded": {
+   "//:qedb": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:relationalproof-rason@0f8854b0a808": {
+  "targets": [
+   "//:rason_test",
+   "//cli:rason_cli"
+  ],
+  "excluded": {
+   "//bench:rason_bench": [
+    "clock-or-random"
+   ]
+  }
+ },
+ "ce:mikolalysenko-ratgnix@174e10f0c1b4": {
+  "targets": [
+   "//tools/tlscheck:tlscheck"
+  ],
+  "excluded": {
+   "//:ratgnix": [
+    "clock-or-random",
+    "network",
+    "threads"
+   ],
+   "//tools/h1check:h1check": [
+    "network"
+   ],
+   "//tools/h2check:h2check": [
+    "network"
+   ],
+   "//tools/h3check:h3check": [
+    "network"
+   ],
+   "//tools/quiccheck:quiccheck": [
+    "network"
+   ]
+  }
+ },
+ "ce:xuckless-ratio@1e9883f7c6ac": {
+  "targets": [],
+  "excluded": {
+   "//:ratio_test": [
+    "clock-or-random",
+    "ffi",
+    "network",
+    "threads"
+   ],
+   "//examples/echo:echo": [
+    "clock-or-random",
+    "ffi",
+    "network",
+    "threads"
+   ],
+   "//examples/timers:timers": [
+    "clock-or-random",
+    "ffi",
+    "network",
+    "threads"
+   ],
+   "//examples/udp_echo:udp_echo": [
+    "clock-or-random",
+    "ffi",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:dalangdalang934-rattle-amm@9dcbcf8775ec": {
+  "targets": [
+   "//:amm_test",
+   "//cli:amm"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-base32@26c56ee8d078": {
+  "targets": [
+   "//:base32_test",
+   "//cli:base32"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-candles@2841c3be1957": {
+  "targets": [
+   "//:candles_test",
+   "//cli:candles"
+  ],
+  "excluded": {}
+ },
+ "ce:thetradoor-rattle-contract-review@27c5c57d9923": {
+  "targets": [
+   "//:contract_scan"
+  ],
+  "excluded": {}
+ },
+ "ce:safdafang-rattle-crypto@f8c04ae78eb9": {
+  "targets": [
+   "//:rattle_crypto_test",
+   "//aead:crypto_aead_test",
+   "//blake3:crypto_blake3_test",
+   "//chacha20:crypto_chacha20_test",
+   "//ct:crypto_ct_test",
+   "//ed25519:crypto_ed25519_test",
+   "//hkdf:crypto_hkdf_test",
+   "//hmac:crypto_hmac_test",
+   "//mlkem:crypto_mlkem_test",
+   "//poly1305:crypto_poly1305_test",
+   "//sha256:crypto_sha256_test",
+   "//sha3:crypto_sha3_test",
+   "//sha512:crypto_sha512_test",
+   "//tools/diff_oracle:diff_oracle",
+   "//x25519:crypto_x25519_test"
+  ],
+  "excluded": {
+   "//benches:crypto_bench": [
+    "clock-or-random"
+   ]
+  }
+ },
+ "ce:dalangdalang934-rattle-cycles@96ce32884aab": {
+  "targets": [
+   "//:cycles_test",
+   "//cli:cycles"
+  ],
+  "excluded": {}
+ },
+ "ce:apenugon-rattle-fin@89314aea9925": {
+  "targets": [
+   "//:rattle_fin_test",
+   "//allocate:fin_allocate_test",
+   "//ledger:fin_ledger_test",
+   "//lots:fin_lots_test",
+   "//money:fin_money_test",
+   "//settlement:fin_settlement_test"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-finance@116fdde33bc3": {
+  "targets": [
+   "//:finance_test",
+   "//cli:finance"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-funding@707df1f40b25": {
+  "targets": [
+   "//:funding_test",
+   "//cli:funding"
+  ],
+  "excluded": {}
+ },
+ "ce:kmsk99-rattle-hangul@24dbc054dd80": {
+  "targets": [
+   "//cli:hangul_cli",
+   "//examples/usage:usage"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61": {
+  "targets": [
+   "//:orderbook_test",
+   "//cli:orderbook"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-perps@aa803bfa03a6": {
+  "targets": [
+   "//:perps_test",
+   "//cli:perps"
+  ],
+  "excluded": {}
+ },
+ "ce:image-rt-rattle-png@1d87de948047": {
+  "targets": [
+   "//cli:rpng",
+   "//png:png_test",
+   "//pngcodec:pngcodec_test"
+  ],
+  "excluded": {}
+ },
+ "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb": {
+  "targets": [
+   "//:systems"
+  ],
+  "excluded": {}
+ },
+ "ce:dalangdalang934-rattle-vpvr@69c6960fb073": {
+  "targets": [
+   "//:vpvr_test",
+   "//cli:vpvr"
+  ],
+  "excluded": {}
+ },
+ "ce:bionicles-rattlebones@4245c63cafcc": {
+  "targets": [
+   "//json:json_test",
+   "//rand:rand_test",
+   "//semver:semver_test"
+  ],
+  "excluded": {}
+ },
+ "ce:rattlebarbor-rattlebrain@933d46e75f38": {
+  "targets": [
+   "//brain:rattlebrain"
+  ],
+  "excluded": {}
+ },
+ "ce:relationalproof-rattlekv@a4c8dfbbd8f6": {
+  "targets": [],
+  "excluded": {
+   "//:rattlekv": [
+    "clock-or-random",
+    "network"
+   ]
+  }
+ },
+ "ce:relationalproof-rattlewire@b678b645fb0e": {
+  "targets": [],
+  "excluded": {
+   "//:ws_echo": [
+    "ffi",
+    "network",
+    "threads"
+   ]
+  }
+ },
+ "ce:constantine3-rjaq@9aa324bcc1a9": {
+  "targets": [],
+  "excluded": {
+   "//:rjaq": [
+    "clock-or-random"
+   ],
+   "//:rjaq_test": [
+    "clock-or-random"
+   ]
+  }
+ },
+ "ce:oddurs-sidewinder@d3fef8bb1f19": {
+  "targets": [
+   "//aead:chacha20_poly1305_aead_test",
+   "//poly1305:poly1305_test",
+   "//scalar:chacha20_scalar_test",
+   "//simd8:chacha20_simd8_test"
+  ],
+  "excluded": {
+   "//avx2:chacha20_avx2_test": [
+    "ffi"
+   ],
+   "//bench:chacha20_bench": [
+    "clock-or-random",
+    "ffi"
+   ]
+  }
+ },
+ "ce:kakigit-termforge-rattle@656b5038e72f": {
+  "targets": [],
+  "excluded": {
+   "//:termforge_rattle": [
+    "threads"
+   ]
+  }
+ }
+}

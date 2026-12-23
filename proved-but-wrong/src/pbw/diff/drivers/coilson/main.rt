@@ -1,0 +1,57 @@
+//! Runs many cases in one process for pbw.diff.data_pair: an operation's byte, a length of four bytes (lowest first) and
+//! data. The answer is 1, a length and bytes, or 0 for `None`.
+//!   0  a length, a text, another text: whether `==` holds for the two trees, and what `write` gives for the first's clone
+//!   1  a number's text: as_i64, as_u64 and as_f64, each after a byte that says whether it is there
+//!   2  a float's bytes: the text of `from_f64`
+#![dialect(Rust)]
+
+use std::io::{self, Read, Write};
+
+use coilson::{Number, read, write};
+
+fn push(answer: &mut Vec<u8>, value: Option<[u8; 8]>) {
+    answer.push(value.is_some() as u8);
+    answer.extend_from_slice(&value.unwrap_or([0; 8]));
+}
+
+fn run(operation: u8, data: &[u8]) -> Option<Vec<u8>> {
+    let mut answer = Vec::new();
+    if operation == 0 {
+        let end = 4 + u32::from_le_bytes([data[0], data[1], data[2], data[3]]) as usize;
+        let first = read(&data[4..end])?;
+        let second = read(&data[end..])?;
+        answer.push((first == second) as u8);
+        answer.extend_from_slice(&write(&first.clone()));
+    } else if operation == 1 {
+        let number = Number::new(std::str::from_utf8(data).ok()?)?;
+        push(&mut answer, number.as_i64().map(i64::to_le_bytes));
+        push(&mut answer, number.as_u64().map(u64::to_le_bytes));
+        push(&mut answer, number.as_f64().map(f64::to_le_bytes));
+    } else {
+        let value = f64::from_le_bytes([data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7]]);
+        answer.extend_from_slice(Number::from_f64(value)?.as_str().as_bytes());
+    }
+    Some(answer)
+}
+
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
+    let mut output: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at < input.len() {
+        let size = [input[at + 1], input[at + 2], input[at + 3], input[at + 4]];
+        let start = at + 5;
+        let end = start + u32::from_le_bytes(size) as usize;
+        match run(input[at], &input[start..end]) {
+            Some(answer) => {
+                output.push(1);
+                output.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+                output.extend_from_slice(&answer);
+            }
+            None => output.push(0),
+        }
+        at = end;
+    }
+    io::stdout().write_all(&output).unwrap();
+}

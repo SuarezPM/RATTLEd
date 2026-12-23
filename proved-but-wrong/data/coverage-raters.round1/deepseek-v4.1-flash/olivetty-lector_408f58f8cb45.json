@@ -1,0 +1,39 @@
+{
+ "entry": "ce:olivetty-lector@408f58f8cb45",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:27Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "the #[total] function marks and the gap //:lector_fast",
+   "why": "They prove listed functions return without panicking, but no contract mentions wrapping and the //:lector_fast target has no proof."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "huf4.rt's #[total] marks on word, step, five, reload and fast4",
+   "why": "Every huf4 function is total, which says it always returns and never panics, so the loop never aborts and always ends."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "tokenizer.rt's #[total] marks on all tokenizer functions, including next and step",
+   "why": "Every listed tokenizer function is total, so it always returns without panicking."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "tree.rt's #[total] marks on all tree functions, including parse and build",
+   "why": "Every listed tree-builder function is total, so it always returns without panicking."
+  },
+  {
+   "claim": "c21",
+   "covered": "no",
+   "by": "no inflate contract is shown, and 0 contracts were left out",
+   "why": "No contract or mark for inflate states reference-decoder behavior, and the documents limit the proof to aborting and ending, not what output bytes mean."
+  }
+ ]
+}

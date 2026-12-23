@@ -1,0 +1,27 @@
+{
+ "kfb_id": "KFB-R15",
+ "source": "reference/README.md",
+ "line": 82,
+ "section": "Known faults",
+ "quote": "`main` skips std's `enter_main` and `leave_main`, so what it prints isn't buffered.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X",
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "signal": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "signal": 6,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "signal": 4,
+   "stdout_excerpt": "lost"
+  }
+ }
+}

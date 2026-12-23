@@ -1,0 +1,76 @@
+{
+ "pair": "coildiff",
+ "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 11,
+ "seen": 11,
+ "faults": [
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "while i < old.len() || j < new.len()",
+   "new": "while i < old.len() && j < new.len()",
+   "result": "seen in 6851"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "if i < old.len() && j < new.len() && T::eq(&old[i], &new[j])",
+   "new": "if i < old.len() && j < new.len()",
+   "result": "seen in 5024"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "old.len() - i - 1 <= table",
+   "new": "old.len() - i <= table",
+   "result": "seen: dies"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "edits.push(Edit::Remove)",
+   "new": "edits.push(Edit::Insert)",
+   "result": "seen in 5174"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "edits.push(Edit::Keep)",
+   "new": "edits.push(Edit::Remove)",
+   "result": "seen in 8218"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "a == old.len() && inserts + (a - removes) == new.len()",
+   "new": "a == old.len()",
+   "result": "seen: dies"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "row.push(a)",
+   "new": "row.push(removes)",
+   "result": "seen in 3239"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "    while a < old.len()\n        && inserts + (a - removes) < new.len()\n",
+   "new": "    while a + 1 < old.len()\n        && inserts + (a - removes) < new.len()\n",
+   "result": "seen in 2058"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "if removed < inserted { inserted } else { removed }",
+   "new": "if removed < inserted { removed } else { inserted }",
+   "result": "seen in 3239"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "if before < old.len() { before + 1 } else { before }",
+   "new": "before",
+   "result": "seen in 1261"
+  },
+  {
+   "file": "coildiff/src/diff.rt",
+   "old": "< new.len() { before } else { before - 1 }",
+   "new": "< new.len() { before - 1 } else { before - 1 }",
+   "result": "seen: dies"
+  }
+ ]
+}

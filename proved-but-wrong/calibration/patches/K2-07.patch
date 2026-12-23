@@ -1,0 +1,10 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -37,7 +37,6 @@
+     pub fn new(a: T, b: T) -> Self
+         ensures {
+             (T-Key.key_of a ≤ T-Key.key_of b → (result.low ≡ a) × (result.high ≡ b))
+-            × (T-Key.key_of b < T-Key.key_of a → (result.low ≡ b) × (result.high ≡ a))
+         }
+     {
+         if a.key() <= b.key() {

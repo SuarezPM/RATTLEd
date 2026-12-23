@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:43Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "split left/right/halves and split_point left/right; split contents; join contents; insert contents; remove removed/contents",
+   "why": "These clauses bound split lengths in the native range and state exact order-preserving contents for split, join, insert, and remove on return."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "concatenate sum/lower/upper for Some results; complete antecedents for non-None",
+   "why": "The sum and bound clauses prove the shift and combination only when the result is Some, while complete guarantees non-None only under i128 fit and b.1<=b.0<=b.2 conditions that the claim omits."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "add_summary safe/value/complete and #[total]",
+   "why": "safe requires start+p to stay in the i64 range for every p between low and high on any Some result, and complete returns Some(start+total) when the extrema are safe and total lies between them."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "delta_offset bounds/full/fits",
+   "why": "For every index, fits and full classify by 32+(index+1)*24<=4096, and bounds gives exact start 32+index*24 with end n+24<=4096 for Some results."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "recovery_end latest/fallback/recoverable/atomic",
+   "why": "Given complete and prior_ok inputs, latest selects end when complete, fallback and recoverable select a validated prior equal to start in the incomplete case, and atomic excludes other Some choices."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "layout.rt split/join/insert/remove/fanout/split_point/fits; add_summary/concatenate; delta_offset; recovery_end; write_allowed",
+   "why": "Each listed topic has a shown proved contract in layout.rt, with write_allowed limited by the documents to supplied-timestamp ordering."
+  },
+  {
+   "claim": "c37",
+   "covered": "yes",
+   "by": "delta_offset fits/full",
+   "why": "Index 168 fits because 32+169*24=4088<=4096, whereas index 169 is full because 32+170*24=4112>4096, giving at most 169 records after the 32-byte header."
+  }
+ ]
+}

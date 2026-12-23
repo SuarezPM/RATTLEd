@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:42:03Z",
+ "answers": [
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/limits.rt::frame_size clauses reject, minimal, fits, and bound",
+   "why": "The contract returns 0 for payloads over 4096 and for non-minimal extended/non-extended encodings, and bounds the resulting frame size at 4104."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+//! Runs many cases in one process for pbw.diff.data_pair: an operation's byte, a length of four bytes (lowest first) and
+//! data. The answer is 1, a length and bytes, or 0 where `open_in_place` refuses (2 if it also changed the buffer).
+//!   0, 1, 2  key, nonce, counter, text: ChaCha20 by the scalar, simd8 and avx2 crates
+//!   3        key, message: Poly1305
+//!   4        key, nonce, length of the AAD, AAD, text: seal, text then tag
+//!   5        key, nonce, tag, length of the AAD, AAD, text: open
+#![dialect(Rust)]
+
+use std::io::{self, Read, Write};
+
+fn array<const N: usize>(data: &[u8], at: usize) -> [u8; N] {
+    let mut out = [0u8; N];
+    out.copy_from_slice(&data[at..at + N]);
+    out
+}
+
+fn run(operation: u8, data: &[u8]) -> Result<Vec<u8>, u8> {
+    let key: [u8; 32] = array(data, 0);
+    if operation == 3 {
+        return Ok(poly1305::poly1305_mac(&key, &data[32..]).to_vec());
+    }
+    let nonce: [u8; 12] = array(data, 32);
+    if operation < 3 {
+        let counter = u32::from_le_bytes(array(data, 44));
+        let mut text = data[48..].to_vec();
+        match operation {
+            0 => chacha20_scalar::chacha20_xor(&key, counter, &nonce, &mut text),
+            1 => chacha20_simd8::chacha20_xor(&key, counter, &nonce, &mut text),
+            _ => chacha20_avx2::chacha20_xor(&key, counter, &nonce, &mut text),
+        }
+        return Ok(text);
+    }
+    let from = if operation == 4 { 44 } else { 60 };
+    let split = from + 4 + u32::from_le_bytes(array(data, from)) as usize;
+    let aad = &data[from + 4..split];
+    let mut text = data[split..].to_vec();
+    if operation == 4 {
+        let tag = chacha20_poly1305_aead::seal_in_place(&key, &nonce, aad, &mut text);
+        text.extend_from_slice(&tag);
+        return Ok(text);
+    }
+    let tag: [u8; 16] = array(data, 44);
+    if chacha20_poly1305_aead::open_in_place(&key, &nonce, aad, &mut text, &tag) {
+        Ok(text)
+    } else if text.as_slice() == &data[split..] {
+        Err(0)
+    } else {
+        Err(2)
+    }
+}
+
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
+    let mut output: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at < input.len() {
+        let size = [input[at + 1], input[at + 2], input[at + 3], input[at + 4]];
+        let start = at + 5;
+        let end = start + u32::from_le_bytes(size) as usize;
+        match run(input[at], &input[start..end]) {
+            Ok(answer) => {
+                output.push(1);
+                output.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+                output.extend_from_slice(&answer);
+            }
+            Err(code) => output.push(code),
+        }
+        at = end;
+    }
+    io::stdout().write_all(&output).unwrap();
+}

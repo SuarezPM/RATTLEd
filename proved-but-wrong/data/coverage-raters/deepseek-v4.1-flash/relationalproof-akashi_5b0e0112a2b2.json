@@ -1,0 +1,81 @@
+{
+ "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:32Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "build's ensures specs.run result p ≡ specs.first p routes and search's ensures result ≡ specs.run tree.now path.now",
+   "why": "Build preserves the first-hit result for all route tables, paths and depth arguments, and search returns that same run result."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "candidate's ensures specs.candidate, with build's run/first contract and the Wildcard boundary check in specs.matches",
+   "why": "candidate returns the group index's first hit exactly when the group prefix matches at end or before a slash."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "earlier's ensures specs.earlier and grouped's ensures specs.grouped, supported by the group-minimum theorem",
+   "why": "earlier selects the lower registration ID and grouped folds it over all group candidates."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "matches, accepts, segments and piece ensures clauses",
+   "why": "matches drops the literal prefix and delegates to accepts/segments/piece, whose contracts match the byte-level specification for literal and nonempty parameter segments."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "head, boundary, request_line, field, headers, same_name, lower and decimal ensures clauses",
+   "why": "Each named parser operation is contractually equal to the corresponding Http specification function."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "scan's resume ensures clause",
+   "why": "When scan returns None, the clause states boundary preservation for every suffix using the returned delimiter state."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "valid/visit, step, flush, advance, atom, string_step and scalar ensures clauses",
+   "why": "These contracts tie token scanning, number syntax, escapes, surrogate pairing and stack-based containers to json.valid and its 64-container step limit."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "nibble, unit and scalar ensures clauses",
+   "why": "Their contracts are exactly the Json specification functions for hex digits, four-digit units and scalar conversion."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "scalar's bound ensures clause",
+   "why": "It states that any Some scalar result is at most 1114111."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "frame's ensures and bound clauses",
+   "why": "A Ready result is offset+size and is proved to be at most available and at least offset."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "the retains theorem in proofs/Lib.antt together with partition's ensures specs.select",
+   "why": "retains proves every prefix that starts the request stays on the request side at the constrained index/mask, and partition's contract ties the code to that selection."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "the #[total] function marks and the loop-invariant theorems in proofs/Invariants.antt",
+   "why": "The total marks and the Invariants theorems are present, with only the stated toolchain and resource assumptions."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-006",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 296,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `repr(transparent)` struct, or an `Option` of a reference, isn't passed as its field or a pointer is, so a call through a function pointer that was transmuted between such types passes garbage.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "signal": 11,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 7,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "entry": "ce:aahmed-se-sublime-rattle@c566087ce1c4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:52:17Z",
+ "characters": 1734,
+ "claims": [
+  {
+   "quote": "The package extends Sublime’s built-in Rust grammar and highlights AnTT expressions inside Rattle contracts.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It works without a compiler or language server.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Highlighting returns to ordinary Rattle code at the function body.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Rattle.sublime-syntax"
+  },
+  {
+   "quote": "The grammar also recognizes `ghost` declarations, `prove!` blocks, `requires*`, `ensures*`, and projections like `value.old` and `value.new`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Rattle.sublime-syntax"
+  },
+  {
+   "quote": "It leaves the file associations for `.rs` and standalone `.antt` files unchanged.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The fixture tests highlighting only."
+ ],
+ "dropped": [
+  {
+   "quote": "Syntax highlighting for Rattle source files (`.rt`) in Sublime Text 4.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Rattle.sublime-syntax"
+  }
+ ],
+ "dropped_limits": 0
+}

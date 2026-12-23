@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-069",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 373,
+ "section": "Unsafe code can use freed memory where you wouldn't expect it",
+ "quote": "An index that replaces a `Box` through a raw pointer can use the old box, for instance if the way to that box has a call, a cast or an earlier index, or after a mutable borrow of one of its fields. Likewise, if `grow` pushes to a `Vec` behind a raw pointer, `v[grow()]` uses its old length and buffer.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "signal": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 9,
+   "stdout_excerpt": ""
+  }
+ }
+}

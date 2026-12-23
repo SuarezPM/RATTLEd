@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R04",
+ "source": "reference/README.md",
+ "line": 71,
+ "section": "Known faults",
+ "quote": "In a macro, `format!(\"{x}\")` reads the caller's `x` if both have one, and a variable with a capital isn't kept apart from the caller's.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:12:55Z",
+ "characters": 26959,
+ "claims": [
+  {
+   "quote": "The executable parses and evaluates filters itself.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rjaq"
+  },
+  {
+   "quote": "The evaluator supports streams, recursive definitions, filter parameters,\nlexical variables, destructuring, labels, conditionals, path expressions,\nupdates, folds and string interpolation.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "evaluator"
+  },
+  {
+   "quote": "Modules are resolved with `-L`,\n`include` and `import`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "modules"
+  },
+  {
+   "quote": "The reader and writer handle extended JSON, raw and NUL-separated records,\nCBOR, CSV, TSV, logfmt, XML, TOML and YAML.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "reader and writer"
+  },
+  {
+   "quote": "Integer addition, subtraction,\nmultiplication and remainder promote to arbitrary precision.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Floating-point\noperations use binary64.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "With `-e` the exit status is 1 for a final false or null, 4 for no output\nand 0 otherwise.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rjaq"
+  },
+  {
+   "quote": "Usage and file errors return 2, compilation errors 3 and\ninput or evaluation errors 5.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rjaq"
+  },
+  {
+   "quote": "The `-i` option replaces each input file on\nsuccess.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rjaq"
+  },
+  {
+   "quote": "The [trace filter](examples/ai/trace.jq) uses the highest `seq` for each\nmodel span and tool attempt within a run.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/ai/trace.jq"
+  },
+  {
+   "quote": "The [context filter](examples/ai/context.jq) processes one JSON object at a\ntime, including JSONL files.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/ai/context.jq"
+  },
+  {
+   "quote": "It matches tool results by call ID within each\nrequest and outputs model and tool names, counts and completion status.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/ai/context.jq"
+  },
+  {
+   "quote": "Message bodies, tool arguments and image URLs stay out of the summary.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/ai/context.jq"
+  },
+  {
+   "quote": "`text_bytes` counts UTF-8 bytes in message strings and text blocks.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "text_bytes"
+  },
+  {
+   "quote": "`total_tokens` comes from response usage and is `null` when absent.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "total_tokens"
+  },
+  {
+   "quote": "A fixed path such as `.usage.total_tokens` or `.messages[8191].role`\nautomatically skips unrelated values while validating the entire record.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Quoted keys and nonnegative integer indexes work too.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The last duplicate\nkey wins.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A pipeline such as `.messages[0].content | length` can also\nuse this optimization.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "[Streaming events](https://jqlang.org/manual/v1.8/#streaming) preserve input\norder and duplicate keys.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "On malformed JSON, `--stream` stops with status 5 after any complete\nevents.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`--stream-errors` enables streaming, emits `[message,path]` and\nresumes at the next line.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "They ignore `null`, return\n`0` for no numbers and reject other nonnumeric values.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "sum"
+  },
+  {
+   "quote": "use `add`, which returns `null` on an empty array.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "add"
+  },
+  {
+   "quote": "The optimization covers fixed paths, simple field mappings and single\naccumulator reductions with a literal seed.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "String `length` counts Unicode\ncharacters in chunks.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "length"
+  },
+  {
+   "quote": "Syntax errors anywhere in a record prevent its aggregate\nfrom being emitted.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The JSON reader accepts\n512 nested containers.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "JSON reader"
+  },
+  {
+   "quote": "Filter parsing rejects a depth of 512, including\nlong chains of operators.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Modules and some other formats have separate\n128-level limits.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rjaq reads one negative number and prints `[-42]` in all three examples.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rjaq"
+  },
+  {
+   "quote": "It removes leading zeros from integers even when they exceed the signed\n64-bit range.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rjaq"
+  },
+  {
+   "quote": "Decimal and exponent spelling survive an identity\nfilter.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "rjaq quotes them, preserving both keys,\nthe string types and the trailing space.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "YAML writer"
+  },
+  {
+   "quote": "rjaq follows the [YAML 1.2.2 block chomping rules](https://yaml.org/spec/1.2.2/#8112-block-chomping-indicator)\nand preserves a final line break only when present.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "YAML reader"
+  },
+  {
+   "quote": "rjaq marks these keys explicitly with a question mark.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "YAML writer"
+  },
+  {
+   "quote": "rjaq prints the first value,\nthen reports an unknown alias in the second document and exits with\nstatus 5.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "YAML reader"
+  },
+  {
+   "quote": "The CLI\nreads the full UTF-8 text up front and parses documents as requested,\nso a filter that asks only for the first document succeeds.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rjaq"
+  },
+  {
+   "quote": "rjaq emits `\"\" = 1`, which both readers accept.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "TOML writer"
+  },
+  {
+   "quote": "rjaq does this and only escapes embedded double quotes as\n`&quot;` when a constructed value contains both kinds of quotation mark.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "XML writer"
+  }
+ ],
+ "limits": [
+  "These properties apply to the named operations.",
+  "Filter equivalence to jaq,\ntermination of arbitrary user programs and correctness of all codecs are\noutside the proofs.",
+  "The\npinned compatibility suite exercises specific inputs and leaves room for\ndifferences in other inputs, diagnostics, numerical rounding and resource\nlimits.",
+  "A subtree returned in full still has to fit in memory.",
+  "Dynamic indexes and general updates use the ordinary\nreader.",
+  "A large string is\none event, and filters that collect events need memory for them.",
+  "This recovery works best with JSONL.",
+  "Multi-result\nupdates, computed paths and filters reading additional input use the\ngeneral evaluator.",
+  "Large selected values or growing accumulators still\nneed memory.",
+  "A 32 MiB address space limit is too\nlow even for `-n '1'`.",
+  "Distinct object keys, a large selected element or a growing result may\nuse substantial memory.",
+  "A type\nerror can retain the offending value for diagnostics.",
+  "Unescaped newlines inside strings can produce different positions or\nadditional diagnostics."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

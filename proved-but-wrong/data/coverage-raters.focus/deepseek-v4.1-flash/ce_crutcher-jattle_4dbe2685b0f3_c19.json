@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c19",
+   "covered": "no",
+   "by": "no contract, type invariant, crate mark, or theorem shown mentions a heap, handles, roots, liveness, or layout",
+   "why": "The only heap-related statement is a limit saying a verified program can still abort when it runs out of heap, which says nothing about handles naming live, correctly laid-out objects."
+  }
+ ]
+}

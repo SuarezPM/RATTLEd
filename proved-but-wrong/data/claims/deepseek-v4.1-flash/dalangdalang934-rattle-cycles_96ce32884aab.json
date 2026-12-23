@@ -1,0 +1,74 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:44:48Z",
+ "characters": 2136,
+ "claims": [
+  {
+   "quote": "[`src/split.rt`](src/split.rt) uses `#![dialect(Rattle)]` and [`proofs/Lib.antt`](proofs/Lib.antt) to guarantee execution-quantity conservation whenever an opposing fill exceeds open size:",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "src/split.rt"
+  },
+  {
+   "quote": "`closing_part(open_units, fill_units)`: proves `(result ≤ open_units) × (result ≤ fill_units)`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "closing_part"
+  },
+  {
+   "quote": "`opening_remainder(fill_units, closed_units)`: proves `closed_units + result ≡ fill_units`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "opening_remainder"
+  },
+  {
+   "quote": "without losing a single `10^-8` tick of quantity, fees, or realized P&L",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "deterministically splits zero-crossing **flip orders** (`long -> short` or `short -> long`) into distinct position cycles",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "aggregates partial scale-ins and scale-outs",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**flat-to-flat perpetual position lifecycle reconstructor**",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Consumes ordered execution fills",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [],
+ "dropped": [
+  {
+   "quote": "Offline",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "fixed-point",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

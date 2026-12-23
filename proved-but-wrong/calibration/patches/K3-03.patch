@@ -1,0 +1,14 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -6,9 +6,9 @@
+ 
+ #[total]
+ pub fn larger(x: u8, y: u8) -> u8
+-    ensures { result ≡ specs.larger x y }
++    ensures { result ≡ specs.smaller x y }
+ {
+-    if x < y { y } else { x }
++    if x < y { x } else { y }
+ }
+ 
+ #[total]

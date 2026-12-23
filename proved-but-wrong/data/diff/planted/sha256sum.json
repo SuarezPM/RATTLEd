@@ -1,0 +1,76 @@
+{
+ "pair": "sha256sum",
+ "entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 11,
+ "seen": 11,
+ "faults": [
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "x.rotate_right(2) ^",
+   "new": "x.rotate_right(3) ^",
+   "result": "seen in 10000"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "(x >> 3)",
+   "new": "x.rotate_right(3)",
+   "result": "seen in 10000"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "ROUND_KEYS[r + 7], w[r + 7]",
+   "new": "ROUND_KEYS[r + 6], w[r + 7]",
+   "result": "seen in 10000"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "idx > PAD_THRESHOLD",
+   "new": "idx >= PAD_THRESHOLD",
+   "result": "seen in 327"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "wrapping_mul(8)",
+   "new": "wrapping_mul(4)",
+   "result": "seen in 9861"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "if len < need {",
+   "new": "if len <= need {",
+   "result": "seen in 296"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "pos = need;",
+   "new": "pos = need - 1;",
+   "result": "seen in 2162"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "while len - pos >= BLOCK_BYTES",
+   "new": "while len - pos > BLOCK_BYTES + 64",
+   "result": "seen: dies"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "self.buf[idx] = 0x80;",
+   "new": "self.buf[idx] = 0x81;",
+   "result": "seen in 10000"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "state[7] = state[7].wrapping_add(h);",
+   "new": "state[7] = state[7].wrapping_add(g);",
+   "result": "seen in 10000"
+  },
+  {
+   "file": "crate/sha256/src/lib.rt",
+   "old": "*b\"0123456789abcdef\"",
+   "new": "*b\"0123456789ABCDEF\"",
+   "result": "seen in 5065"
+  }
+ ]
+}

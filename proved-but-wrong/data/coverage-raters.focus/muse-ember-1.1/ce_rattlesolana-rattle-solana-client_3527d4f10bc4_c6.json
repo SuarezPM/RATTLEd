@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c6",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/*.rt couldn't be read; no readable contract for Deposit shown",
+   "why": "No shown contract bounds Deposit by the stated maximum, but the unreadable AMM contracts could contain such a bound, so coverage cannot be determined from what is shown."
+  }
+ ]
+}

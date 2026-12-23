@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-037",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 327,
+ "section": "It silently runs other code than you would expect",
+ "quote": "Any crate's macro may write `builtin # NAME`. With `option_env` or `with_tests`, the tokens after it count as the caller's own, so the macro can read or change the caller's variables.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: this macro's arguments or its expansion have a syntax error"
+  },
+  "X": {
+   "refused": "error: expected `(`, found `{`\n --> workspaces/lab/scratch/tr-kfb-n/KFB-037/case.twin.rs:1:51\n  |\n1 | fn rattle_main() -> u8 { let mut x = 3u8; let _ = dep::peek!(\"KFB_NO_SUCH_VARIABLE\"); x }\n  |                                                   ^^^^^^^^^^^^"
+  }
+ }
+}

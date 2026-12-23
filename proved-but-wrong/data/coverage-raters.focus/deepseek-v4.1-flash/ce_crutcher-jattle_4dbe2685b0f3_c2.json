@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "crates/syntax/src/lexer.rt: tokenize ensures result ≡ spec.lex src.now; crates/syntax/lemmas/Lex.antt: lex-total says total (lex text) ≡ length text; crates/syntax/src/lib.rt: #![total]",
+   "why": "The contract ties tokenize to the lexer spec, lex-total shows every source byte is covered by returned tokens, and the crate mark makes tokenize total, so whitespace, comments and invalid bytes are not skipped or rejected."
+  }
+ ]
+}

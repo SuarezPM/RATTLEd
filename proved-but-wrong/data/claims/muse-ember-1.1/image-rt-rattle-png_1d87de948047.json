@@ -1,0 +1,213 @@
+{
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:29Z",
+ "characters": 7166,
+ "claims": [
+  {
+   "quote": "The incremental checksum follows the reflected CRC-32 recurrence",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "crc32"
+  },
+  {
+   "quote": "Predictions follow the five formulas, including Paeth tie priority",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "predict"
+  },
+  {
+   "quote": "The encoder subtracts a prediction modulo 256.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "filter_row"
+  },
+  {
+   "quote": "The decoder rebuilds each byte from the residual, the preceding row and the bytes already restored on its left.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "unfilter_row"
+  },
+  {
+   "quote": "Both row functions satisfy the same byte reconstruction relation",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "filter_row/unfilter_row"
+  },
+  {
+   "quote": "The reconstruction relation determines a unique row",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "unfilter_row"
+  },
+  {
+   "quote": "AnTT checks that all five PNG scanline filters are reversible for every row length and positive byte stride.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "filter_row/unfilter_row"
+  },
+  {
+   "quote": "The codec loops terminate",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "accesses stay within their buffers under Rattle's assumptions",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The complete PNG file round trip is **tested**.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "An experimental PNG encoder and decoder for **non-interlaced RGB8 and RGBA8**.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The decoder accepts the PNG signature followed by IHDR, IDAT data and IEND, with no trailing bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "It rejects other chunks even when a general PNG reader could ignore them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "An ordinary PNG with a color profile or text metadata can therefore return `None`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "One selected filter per image",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "Any combination of the five",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "One IDAT chunk",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "Consecutive IDAT chunks, including empty chunks",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Writes chunk CRCs and zlib checksum",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "Checks both and requires the exact decompressed length",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Ancillary chunks, palettes, grayscale, 16-bit samples, Adam7, APNG | Unsupported | Rejected",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Library callers also get dimensions and channel count.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Raw pixels are tightly packed in row order, with straight alpha and no row padding.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Decoding writes only pixels.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Both paths buffer full images.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Filtered scanlines including the filter bytes are limited to 256 MiB in total.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The decoder allows up to 257 MiB of combined IDAT payload.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Peak process memory can exceed both",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the CLI reads stdin to EOF before validation",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rpng"
+  },
+  {
+   "quote": "The CLI exits with 0 on success, 1 for an I/O error and 2 for invalid arguments, malformed data or an unsupported image.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rpng"
+  },
+  {
+   "quote": "The codec uses [Rattle's zlib](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib) directly.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It has no dependency on a host image pipeline or a C codec.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Peak process memory can exceed both, and the CLI reads stdin to EOF before validation.",
+  "Use trusted fixtures for experimentation.",
+  "The codec loops terminate and accesses stay within their buffers under Rattle's assumptions",
+  "A proof that the container, header interpretation, compression and rows compose into an end-to-end PNG round trip remains open.",
+  "The CLI has no functional I/O theorem.",
+  "Rattle is a research preview with known limitations, including resource exhaustion.",
+  "See its [threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) before relying on any proof."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,205 @@
+{
+ "entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:06:19Z",
+ "characters": 4064,
+ "claims": [
+  {
+   "quote": "单笔成交额 × 费率",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "fee"
+  },
+  {
+   "quote": "目标均价 80，在 60 买入，反推最小补仓量",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "target"
+  },
+  {
+   "quote": "买一价、卖一价 → 价差和中间价",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "quote"
+  },
+  {
+   "quote": "每期 100，依次按 100、50 买入，不计费",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dca"
+  },
+  {
+   "quote": "初始成本、期末价值 → 收益率",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "roi"
+  },
+  {
+   "quote": "最近 3 期简单移动平均",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "sma"
+  },
+  {
+   "quote": "前 3 期均值为初值，之后逐期指数加权",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ema"
+  },
+  {
+   "quote": "每笔成交额和以报价币支付的手续费分别四舍五入到 8 位。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "spot.rt"
+  },
+  {
+   "quote": "每期定投数量向下截至 8 位，剩余现金单列，不滚入下一笔。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "dca"
+  },
+  {
+   "quote": "EMA 权重为 2/(窗口+1)，逐期四舍五入。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ema"
+  },
+  {
+   "quote": "利率 0–100%，最多 10,000 期。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compound"
+  },
+  {
+   "quote": "窗口为 1 至序列长度",
+   "kind": "other",
+   "basis": "stated",
+   "about": "indicators.rt"
+  },
+  {
+   "quote": "金额、价格、数量用 8 位定点数，`SCALE = 100_000_000`。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "库费率单位为基点（10 基点 = 0.10%）。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "收益率与回撤以百分数 × SCALE 返回。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "with 12 commands for spot cost basis, net P&L, break-even prices, periodic investing, moving averages and drawdown.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "[库入口](src/lib.rt) 和 [CLI](cli/src/main.rt) 使用 Rattle 的 Rust 方言。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "lib.rt, main.rt"
+  },
+  {
+   "quote": "[定价内核](src/pricing.rt) 切换到原生 Rattle",
+   "kind": "other",
+   "basis": "stated",
+   "about": "pricing.rt"
+  }
+ ],
+ "limits": [
+  "The native build and AnTT contracts have not been checked.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "仅验证了本地兼容版，尚未执行原生 Rattle 构建及 AnTT 证明检查。"
+ ],
+ "dropped": [
+  {
+   "quote": "按数量加权的成交均价，不含费用",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "avg"
+  },
+  {
+   "quote": "全部卖出，扣除各笔买卖手续费",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pnl"
+  },
+  {
+   "quote": "同一买卖费率下，净盈亏不为负的最低卖价",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "breakeven"
+  },
+  {
+   "quote": "历史峰值到后续低点的最大跌幅",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "drawdown"
+  },
+  {
+   "quote": "均价只在最后舍入。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "avg"
+  },
+  {
+   "quote": "回本价按同一舍入规则求最小价格刻度。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "breakeven"
+  },
+  {
+   "quote": "目标均价按未舍入值判断，不含手续费",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "target"
+  },
+  {
+   "quote": "已达标返回零，无法达到则报错。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "target"
+  },
+  {
+   "quote": "复利每期先计息、再追加",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "compound"
+  },
+  {
+   "quote": "中间价遇到半个最小刻度向下取整。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pricing.rt"
+  },
+  {
+   "quote": "拒绝超出输入精度的值。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "所有序列价格必须为正。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "indicators.rt"
+  },
+  {
+   "quote": "所有输入来自命令行，不访问账户或行情服务。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 1
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "number_to_hangul_mixed ensures result ≡ hangul_mixed n spacing, and hangul_mixed-injective in hangul/proofs/NumberMixed.antt",
+   "why": "For fixed spacing, equality of outputs gives equality of hangul_mixed values, and the theorem gives n=m for n,m<10^20, which includes every u64."
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:43:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "src/frame.rt decode outcome with specs.valid and specs.decode",
+   "why": "Accepted frames satisfy length=2+first byte, so header positions 0 and 1 and payload positions 2 through 2+first-1 are all below length."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/ring.rt push write with specs.slot",
+   "why": "For a valid offset below length, both slot branches are below length, so the logical offset lands inside storage."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/ring.rt pop empty/read with specs.advance",
+   "why": "With head<length, the empty head is in range and advance length head is either 0 or head+1 below length."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/frame.rt decode outcome with specs.decode",
+   "why": "specs.decode returns (true, second byte) exactly when the valid length equality holds and (false, 0) otherwise, establishing acceptance, kind, and the canonical failure tuple."
+  },
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "src/ring.rt push write/full",
+   "why": "The write clause stores only when used<length and the full clause leaves cells unchanged at used=length, so the claim omits the non-full condition needed for storing."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "src/ring.rt push write with specs.slot",
+   "why": "For logical offsets below length, slot is head+offset before the wrap and offset-(length-head) after it, giving distinct in-range positions."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "src/ring.rt push write and pop read with specs.slot",
+   "why": "Under head<length, slot length head 0 evaluates to head, matching pop reading the oldest entry at head."
+  },
+  {
+   "claim": "c11",
+   "covered": "partial",
+   "by": "src/ring.rt pop read/empty",
+   "why": "The read clause advances and decrements only when used>0 while the empty clause returns head unchanged, so the one-step shift is not shown for every pop."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "src/ledger.rt transfer conservation",
+   "why": "The unconditional conservation clause states result.1+result.2=a+b for every outcome, and specs.transfer returns either a sum-preserving transfer or the unchanged balances."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "src/ledger.rt transfer outcome with specs.ceiling and specs.transfer",
+   "why": "Given a and b at most ceiling, success implies b+amount<=ceiling from amount<=ceiling-b and a-amount<=a, while failure returns a and b unchanged."
+  }
+ ]
+}

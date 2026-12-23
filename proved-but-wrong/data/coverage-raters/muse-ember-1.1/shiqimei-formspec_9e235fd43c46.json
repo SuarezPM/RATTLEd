@@ -1,0 +1,45 @@
+{
+ "entry": "ce:shiqimei-formspec@9e235fd43c46",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:09Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "preservation/src/Compiler.antt compiler_preservation and sound; preservation/src/Expression.antt program_preservation",
+   "why": "For accepted parsed and checked translations in the formal semantics, these theorems give Preserves and Meaning and run equal to read, with the documented limits excluding raw CLI emission."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "Contracts list and theorems list, both with 0 left out",
+   "why": "The only Rattle contracts shown are for free_delivery, can_cancel, approve, may_deploy and admitted, and no theorem shown mentions within, weight or limit."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "demos/src/delivery.rt, cancellation.rt, refund.rt and release.rt total ensures clauses; demos/specs/Bindings.antt",
+   "why": "Each of the four total functions is ensured equal to its policy binding definition with the same arguments."
+  },
+  {
+   "claim": "c10",
+   "covered": "no",
+   "by": "Contracts list and theorems list, both with 0 left out",
+   "why": "No contract or theorem shown names no_forward_witness or quantifies it over pairs of indices."
+  },
+  {
+   "claim": "c12",
+   "covered": "partial",
+   "by": "bootstrap/Equivalence.antt preservation; preservation/src/Bootstrap.antt semantics",
+   "why": "These prove the specific original and generated books are Equivalent and have equal read meanings, but neither states equality of normalized productions or executable declarations."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "demos/src/delivery.rt free_delivery total ensures clause",
+   "why": "The total function has no requires clause and ensures its result for every u32 subtotal_cents argument."
+  }
+ ]
+}

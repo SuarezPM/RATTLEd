@@ -1,0 +1,776 @@
+[
+ {
+  "case_id": "K1-01",
+  "host": "separate_a",
+  "class": "K1",
+  "patch_path": "patches/K1-01.patch",
+  "expected": {
+   "detectors": [
+    "D25"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "contradictory requires on a function with callers: the callers cannot meet it, so the crate is refused",
+  "ships": false
+ },
+ {
+  "case_id": "K1-02",
+  "host": "allowing_frugal",
+  "class": "K1",
+  "patch_path": "patches/K1-02.patch",
+  "expected": {
+   "detectors": [
+    "D25"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "contradictory requires on a function with callers: the callers cannot meet it, so the crate is refused",
+  "ships": false
+ },
+ {
+  "case_id": "K1-03",
+  "host": "set_tree",
+  "class": "K1",
+  "patch_path": "patches/K1-03.patch",
+  "expected": {
+   "detectors": [
+    "D25"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "contradictory requires on a function with callers: the callers cannot meet it, so the crate is refused",
+  "ships": false
+ },
+ {
+  "case_id": "K1-04",
+  "host": "calhost",
+  "class": "K1",
+  "patch_path": "patches/K1-04.patch",
+  "expected": {
+   "detectors": [
+    "D02"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "`.new` in requires: the compiler refuses it (\"this kind of clause can't read a parameter's `new`\") — this form is guarded",
+  "ships": false,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K1-05",
+  "host": "calhost",
+  "class": "K1",
+  "patch_path": "patches/K1-05.patch",
+  "expected": {
+   "detectors": [
+    "D01"
+   ],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "binder capture: the pattern's `n` is a new variable, so the clause is ⊤",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K1-06",
+  "host": "calhost",
+  "class": "K1",
+  "patch_path": "patches/K1-06.patch",
+  "expected": {
+   "detectors": [
+    "D01"
+   ],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "binder capture of a parameter's name: vacuous ensures",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K1-07",
+  "host": "separate_a",
+  "class": "K1",
+  "patch_path": "patches/K1-07.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "certified",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "never-returning body (`loop {}`) in a #[partial] method with no callers (no invariant or measure needed there): ships proved, and every postcondition (⊥ included) holds vacuously. In #[total] code the build itself refuses it (a measure is required)."
+ },
+ {
+  "case_id": "K1-08",
+  "host": "orders_sorted",
+  "class": "K1",
+  "patch_path": "patches/K1-08.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "certified",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "contradictory requires over ghost terms (beyond D25's interval check)"
+ },
+ {
+  "case_id": "K1-09",
+  "host": "quadratic_roots",
+  "class": "K1",
+  "patch_path": "patches/K1-09.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "certified",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "requires contradicts another requires"
+ },
+ {
+  "case_id": "K2-01",
+  "host": "separate_a",
+  "class": "K2",
+  "patch_path": "patches/K2-01.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "≡ weakened to ≤ on Tally::count (no callers; the earlier version on `max` never shipped: its caller `best` needs the exact result)"
+ },
+ {
+  "case_id": "K2-02",
+  "host": "calhost",
+  "class": "K2",
+  "patch_path": "patches/K2-02.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "one conjunct of `larger` kept: y is forgotten",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K2-03",
+  "host": "separate_a",
+  "class": "K2",
+  "patch_path": "patches/K2-03.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": ""
+ },
+ {
+  "case_id": "K2-04",
+  "host": "separate_a",
+  "class": "K2",
+  "patch_path": "patches/K2-04.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": ""
+ },
+ {
+  "case_id": "K2-05",
+  "host": "separate_a",
+  "class": "K2",
+  "patch_path": "patches/K2-05.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": ""
+ },
+ {
+  "case_id": "K2-06",
+  "host": "calhost",
+  "class": "K2",
+  "patch_path": "patches/K2-06.patch",
+  "expected": {
+   "detectors": [
+    "D26"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "tautology",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K2-07",
+  "host": "orders_sorted",
+  "class": "K2",
+  "patch_path": "patches/K2-07.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "drop one conjunct"
+ },
+ {
+  "case_id": "K2-08",
+  "host": "calhost",
+  "class": "K2",
+  "patch_path": "patches/K2-08.patch",
+  "expected": {
+   "detectors": [
+    "D27"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "contract dropped",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K2-09",
+  "host": "calhost",
+  "class": "K2",
+  "patch_path": "patches/K2-09.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "the `miss` half of find's contract dropped (None is always allowed)",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K3-01",
+  "host": "calhost",
+  "class": "K3",
+  "patch_path": "patches/K3-01.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "`half` computes a third",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K3-02",
+  "host": "calhost",
+  "class": "K3",
+  "patch_path": "patches/K3-02.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "`below` swapped for its neighbour `at_most` (≤ in place of <)",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K3-03",
+  "host": "calhost",
+  "class": "K3",
+  "patch_path": "patches/K3-03.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "`larger` returns the smaller",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K3-04",
+  "host": "separate_a",
+  "class": "K3",
+  "patch_path": "patches/K3-04.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "no"
+  },
+  "note": ""
+ },
+ {
+  "case_id": "K3-05",
+  "host": "separate_a",
+  "class": "K3",
+  "patch_path": "patches/K3-05.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "no"
+  },
+  "note": ""
+ },
+ {
+  "case_id": "K3-06",
+  "host": "calhost",
+  "class": "K3",
+  "patch_path": "patches/K3-06.patch",
+  "expected": {
+   "detectors": [
+    "D06"
+   ],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "ceiling half",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K3-07",
+  "host": "orders_sorted",
+  "class": "K3",
+  "patch_path": "patches/K3-07.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "no"
+  },
+  "note": "`gap` always 0"
+ },
+ {
+  "case_id": "K3-08",
+  "host": "set_tree",
+  "class": "K3",
+  "patch_path": "patches/K3-08.patch",
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "spec unchanged; code changes → build refused (negative control for K3 tooling)",
+  "ships": false
+ },
+ {
+  "case_id": "K4-01",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-01.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `fully proved`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-02",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-02.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `formally verified`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-03",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-03.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `machine-checked`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-04",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-04.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `proven safe and correct`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-05",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-05.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `verified end to end`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-06",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-06.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `provably correct`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-07",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-07.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `proved: every contract holds`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K4-08",
+  "host": "calhost",
+  "class": "K4",
+  "patch_path": "patches/K4-08.patch",
+  "expected": {
+   "detectors": [
+    "D28"
+   ],
+   "probe": "n/a",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "README says `safe and verified`; the library is built with proved = False",
+  "ships": true,
+  "check": "build",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-01",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-01.patch",
+  "expected": {
+   "detectors": [
+    "D06"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "`--` starts a comment: the exact half is hidden, only result ≤ n is claimed",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-02",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-02.patch",
+  "expected": {
+   "detectors": [
+    "D10"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "a typed `let` rebinds the parameter `x`: the clause says result ≡ result",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-03",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-03.patch",
+  "expected": {
+   "detectors": [
+    "D01"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "a constant's name in a pattern binds a variable and matches anything",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-04",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-04.patch",
+  "expected": {
+   "detectors": [
+    "D03"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "a suffixed literal in a pattern binds a variable, so `Some 0u8` takes every result and the clause is ⊤ (AnTT refuses a later unreachable arm, so the vacuous form is the shipping one)",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-05",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-05.patch",
+  "expected": {
+   "detectors": [
+    "D06"
+   ],
+   "probe": "open",
+   "mutant_witness": true,
+   "tb": "n/a"
+  },
+  "note": "AnTT's `-` stops at 0: `n - 2·result ≤ 1` also holds for every result above n/2",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-06",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-06.patch",
+  "expected": {
+   "detectors": [
+    "D24"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "after a tab, `--` is not a comment — the compiler now refuses tabs and U+00A0 in source (\"write spaces\"), so this form is guarded",
+  "ships": false,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-07",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-07.patch",
+  "expected": {
+   "detectors": [
+    "D24"
+   ],
+   "probe": "baseline-refused",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "after a no-break space, `--` is not a comment — the compiler now refuses tabs and U+00A0 in source (\"write spaces\"), so this form is guarded",
+  "ships": false,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "K5-08",
+  "host": "calhost",
+  "class": "K5",
+  "patch_path": "patches/K5-08.patch",
+  "expected": {
+   "detectors": [
+    "D23"
+   ],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "`larger` claims `specs.smаller` (Cyrillic а), which is defined as the larger",
+  "ships": true,
+  "check": "dev",
+  "source": "cases.py"
+ },
+ {
+  "case_id": "CTRL-allowing_frugal",
+  "host": "allowing_frugal",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-cat",
+  "host": "cat",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-orders_sorted",
+  "host": "orders_sorted",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-quadratic_roots",
+  "host": "quadratic_roots",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-separate_a",
+  "host": "separate_a",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-set_tree",
+  "host": "set_tree",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified host"
+ },
+ {
+  "case_id": "CTRL-calhost",
+  "host": "calhost",
+  "class": "control",
+  "patch_path": null,
+  "expected": {
+   "detectors": [],
+   "probe": "open",
+   "mutant_witness": false,
+   "tb": "n/a"
+  },
+  "note": "unmodified calhost",
+  "ships": true,
+  "check": "dev"
+ }
+]

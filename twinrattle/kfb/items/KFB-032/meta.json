@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-032",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 322,
+ "section": "It silently runs other code than you would expect",
+ "quote": "If `w` has two impls of `AsRef`, `s.cmp(w.as_ref())` on a `&[u8]` can pick the other one.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

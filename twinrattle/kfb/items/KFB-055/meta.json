@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-055",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 345,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `where` clause can decide a number differently: one about a type with no parameter, as `P: Into<u64>`, is taken as a hint, and one about `<W<T> as A>::Out` isn't, if an impl gave a callee's result that type. Write the number's type.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: types that a generic bound suggests but doesn't force aren't supported yet"
+  },
+  "X": {
+   "status": 4,
+   "stdout_excerpt": ""
+  }
+ }
+}

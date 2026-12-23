@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:32Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "closing_part's bounds and opening_remainder's conservation equation, with no contract for the module-wide guarantee",
+   "why": "The contracts establish local bounds and a conservation identity, but no shown contract states the module-wide execution-quantity conservation guarantee when opposing fill exceeds open size."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "closing_part ensures (result ≤ open_units) × (result ≤ fill_units)",
+   "why": "The contract states exactly the claimed bound."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "opening_remainder ensures closed_units + result ≡ fill_units only under requires closed_units ≤ fill_units",
+   "why": "The claimed equation is proved, but the claim leaves out the required condition closed_units ≤ fill_units."
+  }
+ ]
+}

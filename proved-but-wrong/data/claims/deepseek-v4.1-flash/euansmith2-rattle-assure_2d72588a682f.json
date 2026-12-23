@@ -1,0 +1,66 @@
+{
+ "entry": "ce:euansmith2-rattle-assure@2d72588a682f",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:58Z",
+ "characters": 8673,
+ "claims": [
+  {
+   "quote": "Catches your agent deleting an `ensures`, adding an axiom or marking code unproved just to get a green build.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "Lists every axiom and unproved module a Rattle project quietly depends on.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "CI checks that every rule fires on the first and none fires on the second, on Linux, macOS and Windows.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "rattle-assure reads text.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "Diff mode compares clause text.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "It uploads SARIF to GitHub code scanning and writes a Markdown summary.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "Works everywhere",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-assure"
+  },
+  {
+   "quote": "No dependencies.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-assure"
+  }
+ ],
+ "limits": [
+  "It can miss a form a rule targets, and it can flag a correct one.",
+  "Every finding is a pointer to read, not a verdict on the code.",
+  "It doesn't check Rattle's trusted base: AnTT, the front end, or the x86 model.",
+  "An edited `ensures` (RA302) might be stronger or weaker, and only reading it tells you which."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

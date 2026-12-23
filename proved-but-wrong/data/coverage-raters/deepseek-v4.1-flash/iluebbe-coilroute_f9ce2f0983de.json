@@ -1,0 +1,39 @@
+{
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:38Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "coilroute/src/search.rt fn route, `ensures { paths.IsCheapest graph.now start goal result }`, whose some branch requires `IsRoute` of `result.places` and `result.cost`",
+   "why": "`IsCheapest` on `some route` gives `IsRoute graph start route.places goal route.cost`, and `IsRoute` recursively states the edges between successive places and the summed cost."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "coilroute/src/search.rt fn route, `ensures { paths.IsCheapest graph.now start goal result }`, with `IsLowest` in the some branch and `HasNoRoute` in the none branch",
+   "why": "For a returned route `IsCheapest` includes `IsLowest`, which says every route to the goal costs at least `route.cost`, while a `none` result says no route exists."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "coilroute/src/search.rt fn route, `ensures { paths.IsCheapest graph.now start goal result }`, `none` branch (`HasNoRoute`)",
+   "why": "`IsCheapest ... none` is defined as `HasNoRoute graph start goal`, so returning `None` implies there is no route."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "coilroute/src/search.rt fn costs, `ensures cheapest` and `ensures places`",
+   "why": "The contract proves that any `Some cost` entry is a cheapest route cost via `IsCost`, but it does not prove that every place that has a route receives `Some` rather than being left absent."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "coilroute/src/search.rt fn costs, `ensures cheapest` (only its `some` branch)",
+   "why": "`IsCost ... some cost` entails that a route exists, so no route implies `None`, but no contract clause says a `None` entry implies no route."
+  }
+ ]
+}

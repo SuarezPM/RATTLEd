@@ -1,0 +1,260 @@
+{
+ "entry": "ce:ungter-fireworks@60e37963e1b5",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:53:40Z",
+ "characters": 58667,
+ "claims": [
+  {
+   "quote": "Given the obligation in §4: `screen(x) = dense(x)` for every supported `x`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "screen"
+  },
+  {
+   "quote": "`ensures Argmax z result` for the certified rule (seed rescore, tie-preserving `upper ≥ score` filter, lowest-ID tie-break, v/8 dense fallback): both `count + 1` overflow goals, `count-preserved` (survivor-count induction), `scan-init`, `scan-preserved` (5-case branch), `returns`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "certified_pick"
+  },
+  {
+   "quote": "`ensures Argmax z result`: lowest-ID argmax over the prefix (`loop-index-preserved`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dense_argmax"
+  },
+  {
+   "quote": "no i32 overflow for `d ≤ 1024` with codes clamped to ±127/±16383 (max partial sum 2,130,576,384 < 2^31)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "proxy_dot"
+  },
+  {
+   "quote": "exact INT8×INT16→INT32 accumulation: no i32 overflow for `d ≤ 1024` with codes clamped to ±127/±16383 (max partial sum 2,130,576,384 < 2^31), `result ≡ dot_sum` in ℤ; `loop-index-preserved` + `returns`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "proxy_dot"
+  },
+  {
+   "quote": "`row_certified` (conditional on the open model links below): for a row/vector in the contract domain, a runtime γ `gammaR` with `0 ≤ gammaR ≤ 1` and `γ_D ≤ gammaR·(1+2^-50)`, `\\|eval (refTree w x m) − center\\| ≤ radR gammaR ‖w‖ ‖w−ŵ‖ ‖x‖ ‖ŵ‖ ‖x−x̂‖ center`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "row_certified"
+  },
+  {
+   "quote": "`norm_dominates`: `sqsum xs ≤ normVal xs·normVal xs` for any `VecOk` list of length ≤ 1024 — the fp64 squares → sequential sum → correctly rounded sqrt → ×slack chain, all rounding included",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "norm_dominates"
+  },
+  {
+   "quote": "`radius_dominates`: the 9-step fp64 chain (`rad0`…`radR`, mirroring `src/certhead/head.ts`) satisfies `bracket·(1 + 2^-35) + 2^-112 ≤ R`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "radius_dominates"
+  },
+  {
+   "quote": "`ref_bound`: the FMA reference score satisfies `close (γ_D·Σ\\|w_i x_i\\| + 2^-112) z (dot w x)` at `D = m+5`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ref_bound"
+  },
+  {
+   "quote": "`row_bound`: given the reference tree error, the five norm bounds, the centre rounding (`\\|center − dot wq xq\\| ≤ 1e-12·\\|center\\|`) and the radius bound (`bracket·(1+2^-35) + 2^-112 ≤ R`), then `\\|eval t − center\\| ≤ R` — the full triangle chain with `abs_dot_le` (Cauchy–Schwarz) for both quantization residuals",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "row_bound"
+  },
+  {
+   "quote": "The binary `app/` is a `#[total]` driver that calls `certified_pick` on a concrete tie fixture and returns 0",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "app"
+  },
+  {
+   "quote": "its verdict is the backend's `IsCompiledFrom` theorem for the produced x86-64 Linux executable.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "app"
+  },
+  {
+   "quote": "The C++ prototype matched the reference at all 896 tested positions on a desktop CPU.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "On the pythia-14m fixtures it reproduces this report's harness statistics exactly: 0/384 screened-vs-dense disagreements, 5 seed errors rescued, mean 1.27 rows rescored (max 4), 0 fallbacks, worst bound use 38.3% on the audited subset (43.5% over the full 19.3M row checks in the C++ run).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "src/certhead"
+  },
+  {
+   "quote": "The browser demo replays the same 384 positions, runs the pythia-14m body in TypeScript (384/384 reference tokens reproduced) and measures its own timings client-side — see `README.md`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`torch_mv_disagreements` counts positions where `torch.mv(head, h).argmax()` differed from the packed reference — 0 on all three models.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "ported `test_head` fixtures (both packings, bits 4/8, 64 random + ones/zeros, misleading-32, width-1024 extremes, domain rejects) | `test/core.test.ts` | pass",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "adversarial suite (aligned residuals, domain edges, rne ties, extreme codes, duplicate-row ties, fallback boundary, hill-climb bound-ratio search) | `test/adversarial.test.ts` | pass, 0 violations",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`src/certhead/` ports the contract to TypeScript (same accumulation order, same tie rules — see `docs/contract.md`).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "src/certhead"
+  },
+  {
+   "quote": "An INT8 copy of the output layer screens every vocabulary row; only rows whose certified upper bound can still beat the reference winner are rescored at full precision.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Out-of-domain input raises `DomainError`; the screened path must not be used (the demo falls back to the dense scorer and flags the step).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Packing exactness is checked, never rounded.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the runtime input floor is `quantizeInto`'s `|·| ≥ 2^-40`, for both `W` and `x`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "quantizeInto"
+  },
+  {
+   "quote": "A binary32 scale times any supported code is exact in binary64, so every residual is computed without rounding error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Weakened variants (sabotage knobs in `Sabotage`): `shrinkRadius < 1` breaks §4; `dropTies` drops the `=` in step 2, which can discard an exact tie; `skipSeedRescore` uses the proxy center as `score`; `incumbentTies` drops the `i < best` tie rule in step 4.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Sabotage"
+  },
+  {
+   "quote": "Without extraction the demo falls back to a synthetic 4096×128 head (the certificate covers it exactly the same; only the language-model part is missing).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Everything runs client-side — the transformer body, the contract FP32 scorer and the certified screen are TypeScript in the browser.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| Pythia-14M | 5 / 384 | 0 / 384 | 1.27× | 18.8% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "| SmolLM2-135M | 10 / 384 | 0 / 384 | 1.89× | 10.5% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "| Qwen2.5-0.5B | 0 / 128 | 0 / 128 | 1.82× | 9.3% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "SmolLM2 needed only 2.54 rows rescored on average with INT8.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The original weights stay resident, so the prototype needs **about 30 MB of extra RAM**.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An INT8 scan reads 28.3 MB before metadata and rescoring.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "For **SmolLM2-135M**, a full scan of the 49,152 × 576 BF16 head reads 56.6 MB of weights.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`antt check src`: Lib 18, Tree 111, Norm 62, Ref 47, Comp 40 — 278 declarations admitted, 0 rejected, 0 holes.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "proof/math"
+  }
+ ],
+ "limits": [
+  "What is *not* machine-checked is the link from the running code to the model — see \"Open model links\" below; `row_certified` is conditional on those links.",
+  "The measurements here are not a guarantee; the machine-checked part is the row-bound arithmetic and FMA reference model in `proof/math/` (AnTT) plus the selection layer in `proof/certhead/` (Rattle) — see `docs/rattle-proof-status.md` for what is proved and the model links that remain open.",
+  "No proof yet that the **running** kernel computes valid bounds.",
+  "`row_certified` is conditional on the model links listed in `docs/rattle-proof-status.md` (rounded fp64 literals vs the exact-rational model, the runtime γ rounding, and the comparison-preserving float bridge to the i64 pick).",
+  "It models the C++ FMA reference, not the TS double-rounded scorer (see `docs/contract.md` §2).",
+  "The refinement link from the running quantization/norm/radius code to that model is the remaining step.",
+  "**proposed, not yet done** — the arithmetic and the reference-reduction model are proved; the remaining step is the link from the running quantization/norm/radius code to that model",
+  "`row_certified` is conditional on the open model links listed above (the rounded-literal transfer, the TS double-rounded scorer, the W domain and the float bridge to the pick) — it is **not** a proof about the running code yet.",
+  "The proof for the running kernel, performance with a packed INT4 body and energy savings on edge hardware remain unverified.",
+  "The TS port and the C++ FMA oracle (`dense_dot`) are therefore not bit-identical; the machine-checked row bound (`docs/rattle-proof-status.md`) models the FMA reduction.",
+  "The TS double-rounded reduction needs its own proof, but the same `γ_D` suffices for it: with `u = 2^-24`, `v = 2^-53`, `a = (1+u)(1+v)`, one has `a(1−u) = (1−u²)(1+v) ≤ 1` (since `v < u²`), so `a^D·(1−D·u) ≤ 1` by Bernoulli and `a^D − 1 ≤ γ_D` even with both roundings at every node (the tiny tail is absorbed separately).",
+  "That bounds the error against the exact dot; it does not make the TS scorer bit-identical to the FMA one.",
+  "the TS scorer (`Math.fround(acc + w*x)`) is double-rounded and can differ from the FMA reference (`dense_dot`) by one binary32 ulp at a midpoint, flipping ties.",
+  "The runtime γ is the fp64 value `fl64(γ_D)`; `gamma_rounds` is a standalone conditional lemma (`D·u < 1`, `2^-24 ≤ γ_D`) giving `γ_D ≤ fl64(γ_D)·(1 + 2^-50)`; `row_certified` assumes `0 ≤ gammaR ≤ 1` and that relation — it does not discharge them.",
+  "`Norm.normVal` multiplies by the exact rational slack `1 + 1/10^10` while the JS double `1.0000000001` is slightly above it (transfer needs `fl64(1+1/10^10) ≥ 1+1/10^10`, checked numerically, not proved in AnTT).",
+  "`c12_close` only proves the absolute bound `fl64(1e-12) ≥ 1/10^12 − 2^-91` (≈ 4e-16 relative) and is not used by `row_bound` / `row_certified` — a transfer through the rounded chain is not proved.",
+  "A comparison-preserving float→int bridge, monotonicity of `upper = center + radius` and FP32-score representability in FP64 are still to be stated and proved.",
+  "`proof/certhead/src/lib.rt` consumes `i64` scores and upper bounds; the running code compares fp64 values.",
+  "Also: `fromPacked` trusts the stored norms/codes, and `tools/extract.py` computes the artifact norms with `einsum` (not the modelled sequential fp64 fold), so the shipped artifact norms are not the modelled computation.",
+  "the running quantization / norm / centre / radius / upper-bound code paths are not yet connected to the modelled quantities.",
+  "The proved model (`VecOk`) requires every decoded weight `|w_i| ≤ 2^20` and (`w_i = 0` or `|w_i| ≥ 2^-149`); that is a condition on the originals, reconstructions and residuals of the model, not a runtime rejection rule (the runtime input floor is `quantizeInto`'s `|·| ≥ 2^-40`, for both `W` and `x`).",
+  "FP16 and INT8 reconstructions satisfy it; a BF16 weight with INT4 codes (limit 7) at peak `2^20` reconstructs `1048576.046875 > 2^20` and is outside the proved domain.",
+  "The certificate covers the head step given a supported hidden vector; changing body weights changes the input (see the 4-bit body experiment in the report).",
+  "The transformer body, GPU execution, sampling, training and parity with arbitrary inference engines.",
+  "Not lossless INT8 compression of the whole model: the body and its cache are untouched, and body changes can change the head's input.",
+  "CertHead cannot recover accuracy lost when quantizing the body.",
+  "The transformer, sampling, training and parity with arbitrary engines are outside the claim.",
+  "ARM phones and GPUs would need separate implementations and verification.",
+  "These small samples do not establish a model-size trend or predict edge throughput or energy use.",
+  "That replay did not measure packed INT4 performance.",
+  "896 positions, one machine, three small models, batch 1, CPU only.",
+  "No GPU, batch, or training claims.",
+  "`IsCompiledFrom` does not cover foreign code, and Rattle's FFI contracts are axioms with no theorem over the resulting executable — which is why the proposal keeps \"foreign code outside the verified executable\" and scopes out PyTorch, GPU execution, sampling, training and parity with arbitrary inference engines.",
+  "The refinement README's other limits (an immediately-overflowing executable satisfies the theorem; nothing bounds run time; the x86/Linux model is tested, not proved) are worth stating in any final claim.",
+  "The theorem's statement, MIR's semantics and the claims it cites are themselves in the trusted base.",
+  "The surface-language frontend is *trusted* (the surface language has no defined semantics yet)."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

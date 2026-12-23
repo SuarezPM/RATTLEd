@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-011",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 301,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A name that is ambiguous among a dependency's globs isn't exported, so a glob of that module doesn't hide an outer item with that name.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error: `f` is ambiguous\n --> workspaces/lab/scratch/tr-kfb/KFB-011/case.twin.rs:2:38\n  |\n2 | fn rattle_main() -> u8 { use dep::*; f() }\n  |                                      ^ ambiguous name\n  |\n  = note: ambiguous because of multiple glob imports of a na"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "entry": "ce:dalangdalang934-rattle-amm@9dcbcf8775ec",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:36Z",
+ "characters": 3370,
+ "claims": [
+  {
+   "quote": "Let A = DX × (10,000 − fee). Output = floor(A × Y / (10,000 × X + A)) in ticks.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "First shares = floor(√(DX × DY))",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mint"
+  },
+  {
+   "quote": "floor(min(DX × supply / X, DY × supply / Y))",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mint"
+  },
+  {
+   "quote": "Floor each pro-rata withdrawal independently",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "burn"
+  },
+  {
+   "quote": "The input fee stays in the pool",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "reserves become 110 X and 181.86778213 Y in the first example.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "Price impact compares actual output with the pre-trade spot quote DX × Y / X, including fees, floored to whole bps.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "The fee display drops fractional ticks",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "the quote applies the fee before rounding.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "The engine rejects a decreasing product",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "支持兑换、LP 份额铸造与赎回",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "constant-product AMM library",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "exposes reserve-product growth for formal verification with AnTT",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "checks for intermediate overflow.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "swap"
+  },
+  {
+   "quote": "8 位定点数参考实现",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Prices and quantities use integer ticks, `SCALE = 100_000_000`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rates use integer basis points, `BPS = 10_000`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "substitutes the kernel and reuses the domain code.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compat/lib.rs"
+  }
+ ],
+ "limits": [
+  "These contracts concern the kernel, not the entire financial model.",
+  "No proof checking.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "This is a simplified model, not a protocol replica."
+ ],
+ "dropped": [
+  {
+   "quote": "超出比例的部分不退款",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mint"
+  },
+  {
+   "quote": "这里只做离线试算，不提交交易。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "示例不模拟最低锁定流动性、协议费、转账税或代币重基机制。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "Kernel6xProof.antt is among the 12 specification files left out; no shown contract or theorem states Body.Implements for Kernel6x",
+   "why": "The 6x wrapper contract and asm-by_hand theorem show ChaCha20 correctness under a length % 384 precondition but do not show that Kernel6xProof.antt proves RattleAssembly.Body.Implements, and the omitted file could contain that statement."
+  }
+ ]
+}

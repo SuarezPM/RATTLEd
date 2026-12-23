@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "allocate apportion #[total] ensures IsHamiltonOptimal and AllInQuota only conditional on Ok, with no clause guaranteeing successful handling of overflow-prone inputs",
+   "why": "Hamilton optimality is covered for Ok results, but overflow resistance beyond never panicking is not ensured."
+  }
+ ]
+}

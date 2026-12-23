@@ -1,0 +1,636 @@
+INFO: Invocation ID: 817a89da-17d4-47d4-a7a8-f09e331a0b21
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target @@coilback+//coilback:coilback.dev (0 packages loaded, 0 targets configured)
+Analyzing: target @@coilback+//coilback:coilback.dev (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target @@coilback+//coilback:coilback.dev (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target @@coilback+//coilback:coilback.dev up-to-date:
+  bazel-bin/external/coilback+/coilback/coilback.dev
+INFO: Elapsed time: 0.382s, Critical Path: 0.01s
+INFO: 2 processes: 2 internal.
+INFO: Build completed successfully, 2 total actions
+INFO: Running command line: bazel-bin/external/coilback+/coilback/coilback.dev
+error: `base64-symbol` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/base64.rt:12:1
+   |
+12 | fn symbol(value: u8) -> u8
+   | ^
+      this-call : ThisCall
+      args : { value : ℕ; }
+      requires : ⟦value < 64⟧ where value = args.value
+      ranges : { value : args.value < (2 ^ 8); }
+      if-value-lt26 : { is : args.value < 26; }
+      -- no longer known: if-value-lt26
+      if-value-lt26 : { is : 26 ≤ args.value; }
+      if-value-lt52 : { is : args.value < 52; }
+      -- no longer known: if-value-lt52
+      if-value-lt52 : { is : 52 ≤ args.value; }
+      if-value-lt62 : { is : args.value < 62; }
+      -- no longer known: if-value-lt26, if-value-lt52, if-value-lt62
+      if-value-lt26 : { value : ℕ; branch :
+      | inl way
+        if-value-lt26 : { is : args.value < 26; }
+        value-is : if-value-lt26.value ≡ args.value + 65
+      | inr way
+        if-value-lt26 : { is : 26 ≤ args.value; }
+        if-value-lt52 : { value : ℕ; branch :
+        | inl way
+          if-value-lt52 : { is : args.value < 52; }
+          value-is : if-value-lt52.value ≡ args.value + 71
+        | inr way
+          if-value-lt52 : { is : 52 ≤ args.value; }
+          if-value-lt62 : { value : ℕ; branch :
+          | inl way
+            if-value-lt62 : { is : args.value < 62; }
+            value-is : if-value-lt62.value ≡ args.value - 4
+          | inr way
+            if-value-lt62 : { is : 62 ≤ args.value; }
+            if-value-lt63 : { value : ℕ; branch :
+            | inl way
+              if-value-lt63 : { is : args.value < 63; }
+              value-is : if-value-lt63.value ≡ 43
+            | inr way
+              if-value-lt63 : { is : 63 ≤ args.value; }
+              value-is : if-value-lt63.value ≡ 47
+            }
+            ranges-if-value-lt63 : { value : if-value-lt63.value < (2 ^ 8); }
+            value-is : if-value-lt62.value ≡ if-value-lt63.value
+          }
+          ranges-if-value-lt62 : { value : if-value-lt62.value < (2 ^ 8); }
+          value-is : if-value-lt52.value ≡ if-value-lt62.value
+        }
+        ranges-if-value-lt52 : { value : if-value-lt52.value < (2 ^ 8); }
+        value-is : if-value-lt26.value ≡ if-value-lt52.value
+      }
+      ranges-if-value-lt26 : { value : if-value-lt26.value < (2 ^ 8); }
+    goal returns-clause-pbw_probe, line 27 : ⟦⊥⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.coilback.crate.contracts.base64-symbol-ensures-pbw_probe {𝓁} record {} known.this-call known.args.value known.if-value-lt26.value`
+      -- at `known.if-value-lt26.value` = `65`, `known.args.value` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use base64-symbol-returns-clause-pbw_probe-goal
+      pub base64-symbol-returns-clause-pbw_probe {𝓁} : base64-symbol-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      base64-symbol-returns-clause-pbw_probe known = grind_qf
+
+error: `base64-value_of` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/base64.rt:31:1
+   |
+31 | fn value_of(character: u8) -> Option<u8>
+   | ^
+      this-call : ThisCall
+      args : { character : ℕ; }
+      ranges : { character : args.character < (2 ^ 8); }
+      if-character-lt43 : { is : 43 ≤ args.character; }
+      if-character-lt44 : { is : 44 ≤ args.character; }
+      if-character-lt47 : { is : 47 ≤ args.character; }
+      if-character-lt48 : { is : 48 ≤ args.character; }
+      if-character-lt58 : { is : args.character < 58; }
+      -- no longer known: if-character-lt58
+      if-character-lt58 : { is : 58 ≤ args.character; }
+      if-character-lt65 : { is : 65 ≤ args.character; }
+      if-character-lt91 : { is : args.character < 91; }
+      -- no longer known: if-character-lt91
+      if-character-lt91 : { is : 91 ≤ args.character; }
+      if-character-lt97 : { is : 97 ≤ args.character; }
+      if-character-lt123 : { is : args.character < 123; }
+      -- no longer known: if-character-lt43, if-character-lt44, if-character-lt47, if-character-lt48, if-character-lt58, if-character-lt65, if-character-lt91, if-character-lt97, if-character-lt123
+      if-character-lt43 : { value : option-Option-Value ℕ; branch :
+      | inl way
+        if-character-lt43 : { is : args.character < 43; }
+        value-is : if-character-lt43.value ≡ option-Option-make-None ℕ
+      | inr way
+        if-character-lt43 : { is : 43 ≤ args.character; }
+        if-character-lt44 : { value : option-Option-Value ℕ; branch :
+        | inl way
+          if-character-lt44 : { is : args.character < 44; }
+          value-is : if-character-lt44.value ≡ option-Option-make-Some ℕ 62
+        | inr way
+          if-character-lt44 : { is : 44 ≤ args.character; }
+          if-character-lt47 : { value : option-Option-Value ℕ; branch :
+          | inl way
+            if-character-lt47 : { is : args.character < 47; }
+            value-is : if-character-lt47.value ≡ option-Option-make-None ℕ
+          | inr way
+            if-character-lt47 : { is : 47 ≤ args.character; }
+            if-character-lt48 : { value : option-Option-Value ℕ; branch :
+            | inl way
+              if-character-lt48 : { is : args.character < 48; }
+              value-is : if-character-lt48.value ≡ option-Option-make-Some ℕ 63
+            | inr way
+              if-character-lt48 : { is : 48 ≤ args.character; }
+              if-character-lt58 : { value : option-Option-Value ℕ; branch :
+              | inl way
+                if-character-lt58 : { is : args.character < 58; }
+                value-is : if-character-lt58.value ≡ option-Option-make-Some ℕ (args.character + 4)
+              | inr way
+                if-character-lt58 : { is : 58 ≤ args.character; }
+                if-character-lt65 : { value : option-Option-Value ℕ; branch :
+                | inl way
+                  if-character-lt65 : { is : args.character < 65; }
+                  value-is : if-character-lt65.value ≡ option-Option-make-None ℕ
+                | inr way
+                  if-character-lt65 : { is : 65 ≤ args.character; }
+                  if-character-lt91 : { value : option-Option-Value ℕ; branch :
+                  | inl way
+                    if-character-lt91 : { is : args.character < 91; }
+                    value-is : if-character-lt91.value ≡ option-Option-make-Some ℕ (args.character - 65)
+                  | inr way
+                    if-character-lt91 : { is : 91 ≤ args.character; }
+                    if-character-lt97 : { value : option-Option-Value ℕ; branch :
+                    | inl way
+                      if-character-lt97 : { is : args.character < 97; }
+                      value-is : if-character-lt97.value ≡ option-Option-make-None ℕ
+                    | inr way
+                      if-character-lt97 : { is : 97 ≤ args.character; }
+                      if-character-lt123 : { value : option-Option-Value ℕ; branch :
+                      | inl way
+                        if-character-lt123 : { is : args.character < 123; }
+                        value-is : if-character-lt123.value ≡ option-Option-make-Some ℕ (args.character - 71)
+                      | inr way
+                        if-character-lt123 : { is : 123 ≤ args.character; }
+                        value-is : if-character-lt123.value ≡ option-Option-make-None ℕ
+                      }
+                      ranges-if-character-lt123 : { value-variants : { Some : (this-field-0 : ℕ) → (if-character-lt123.value ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 8); }; }
+                      value-is : if-character-lt97.value ≡ if-character-lt123.value
+                    }
+                    ranges-if-character-lt97 : { value-variants; }
+                    value-is : if-character-lt91.value ≡ if-character-lt97.value
+                  }
+                  ranges-if-character-lt91 : { value-variants; }
+                  value-is : if-character-lt65.value ≡ if-character-lt91.value
+                }
+                ranges-if-character-lt65 : { value-variants; }
+                value-is : if-character-lt58.value ≡ if-character-lt65.value
+              }
+              ranges-if-character-lt58 : { value-variants; }
+              value-is : if-character-lt48.value ≡ if-character-lt58.value
+            }
+            ranges-if-character-lt48 : { value-variants; }
+            value-is : if-character-lt47.value ≡ if-character-lt48.value
+          }
+          ranges-if-character-lt47 : { value-variants; }
+          value-is : if-character-lt44.value ≡ if-character-lt47.value
+        }
+        ranges-if-character-lt44 : { value-variants; }
+        value-is : if-character-lt43.value ≡ if-character-lt44.value
+      }
+      ranges-if-character-lt43 : { value-variants; }
+    goal returns-clause-pbw_probe, line 56 : ⟦⊥⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.coilback.crate.contracts.base64-value_of-ensures-pbw_probe {𝓁} record {} known.this-call known.args.character known.if-character-lt43.value`
+      -- at `known.if-character-lt43.value` = `std.Option.none`, `known.args.character` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use base64-value_of-returns-clause-pbw_probe-goal
+      pub base64-value_of-returns-clause-pbw_probe {𝓁} : base64-value_of-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      base64-value_of-returns-clause-pbw_probe known = grind_qf
+
+error: `base64-encode` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/base64.rt:59:1
+   |
+59 | pub fn encode(bytes: &[u8]) -> Vec<u8>
+   | ^
+    given groups : base64-encode-groups → Type κ
+    given groups-measure : base64-encode-groups-measure → ℕ
+      -- base64-encode-groups is { this-call : ThisCall; args : { bytes : slice-RefSlice-Value ℕ; }; bytes : slice-RefSlice-Value ℕ; text : vec-Vec-Value ℕ alloc-Global-Value; text-initial : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; i-initial : ℕ; target : Target; }
+      -- base64-encode-groups-measure is { args : { bytes : List ℕ; }; bytes : List ℕ; text : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; }
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; }
+      new-text : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-text.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-text.result; }
+      groups : { text : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; invariant : base64-encode.groups { this-call = this-call; args = args; bytes = args.bytes; text = groups.text; i = groups.i; text-initial = new-text.result; i-initial = 0; target = target; }; }
+      ranges-groups : { text-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) groups.text; i : groups.i < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len.result; }; range : len.result < (address_space target); }
+      groups-test : { is : 3 ≤ (len.result - groups.i); }
+      element-bytes : { value : ℕ; is : get_elem? args.bytes.now groups.i ≡ Some element-bytes.value; }
+      ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+      element-bytes-2 : { value : ℕ; is : get_elem? args.bytes.now (groups.i + 1) ≡ Some element-bytes-2.value; }
+      ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+      element-bytes-3 : { value : ℕ; is : get_elem? args.bytes.now (groups.i + 2) ≡ Some element-bytes-3.value; }
+      ranges-bytes-3 : { value : element-bytes-3.value < (2 ^ 8); }
+      symbol : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes.value / 4, result = symbol.result; range : symbol.result < (2 ^ 8); }
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.text; new = borrow-push.new; }, value = symbol.result; }; }
+      ranges-returned-text : { text-facts; }
+      symbol-2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = ((element-bytes.value % 4) * 16) + (element-bytes-2.value / 16), result = symbol-2.result; range : symbol-2.result < (2 ^ 8); }
+      borrow-push-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push.new; new = borrow-push-2.new; }, value = symbol-2.result; }; }
+      ranges-returned-text-2 : { text-facts; }
+      symbol-3 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = ((element-bytes-2.value % 16) * 4) + (element-bytes-3.value / 64), result = symbol-3.result; range : symbol-3.result < (2 ^ 8); }
+      borrow-push-3 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-2.new; new = borrow-push-3.new; }, value = symbol-3.result; }; }
+      ranges-returned-text-3 : { text-facts; }
+      symbol-4 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes-3.value % 64, result = symbol-4.result; range : symbol-4.result < (2 ^ 8); }
+      borrow-push-4 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-4 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-3.new; new = borrow-push-4.new; }, value = symbol-4.result; }; }
+      ranges-returned-text-4 : { text-facts; }
+      i : { result : ℕ; is : i.result ≡ groups.i + 3; range : i.result < (address_space target); }
+      -- no longer known: groups-test, element-bytes, ranges-bytes, element-bytes-2, ranges-bytes-2, element-bytes-3, ranges-bytes-3, symbol, borrow-push, push, ranges-returned-text, symbol-2, borrow-push-2, push-2, ranges-returned-text-2, symbol-3, borrow-push-3, push-3, ranges-returned-text-3, symbol-4, borrow-push-4, push-4, ranges-returned-text-4, i
+      groups-test : { is : (len.result - groups.i) < 3; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-eq2 : { is : len-2.result - groups.i ≡ 2; }
+      element-bytes : { value : ℕ; is : get_elem? args.bytes.now groups.i ≡ Some element-bytes.value; }
+      ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+      element-bytes-2 : { value : ℕ; is : get_elem? args.bytes.now (groups.i + 1) ≡ Some element-bytes-2.value; }
+      ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+      symbol-then-len-eq2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes.value / 4, result = symbol-then-len-eq2.result; range : symbol-then-len-eq2.result < (2 ^ 8); }
+      borrow-push-then-len-eq2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-then-len-eq2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.text; new = borrow-push-then-len-eq2.new; }, value = symbol-then-len-eq2.result; }; }
+      ranges-returned-text : { text-facts; }
+      symbol-then-len-eq2-2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = ((element-bytes.value % 4) * 16) + (element-bytes-2.value / 16), result = symbol-then-len-eq2-2.result; range : symbol-then-len-eq2-2.result < (2 ^ 8); }
+      borrow-push-then-len-eq2-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-then-len-eq2-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq2.new; new = borrow-push-then-len-eq2-2.new; }, value = symbol-then-len-eq2-2.result; }; }
+      ranges-returned-text-2 : { text-facts; }
+      -- no longer known: if-len-eq2, element-bytes, ranges-bytes, element-bytes-2, ranges-bytes-2, symbol-then-len-eq2, borrow-push-then-len-eq2, push-then-len-eq2, ranges-returned-text, symbol-then-len-eq2-2, borrow-push-then-len-eq2-2, push-then-len-eq2-2, ranges-returned-text-2
+      if-len-eq2 : { is : ¬ (len-2.result - groups.i ≡ 2); }
+      len-else-len-eq2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-else-len-eq2.result; }; range : len-else-len-eq2.result < (address_space target); }
+      if-len-eq1 : { is : len-else-len-eq2.result - groups.i ≡ 1; }
+      element-bytes : { value : ℕ; is : get_elem? args.bytes.now groups.i ≡ Some element-bytes.value; }
+      ranges-a : { a : element-bytes.value < (2 ^ 8); }
+      symbol-then-len-eq1 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes.value / 4, result = symbol-then-len-eq1.result; range : symbol-then-len-eq1.result < (2 ^ 8); }
+      borrow-push-then-len-eq1 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-then-len-eq1 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.text; new = borrow-push-then-len-eq1.new; }, value = symbol-then-len-eq1.result; }; }
+      ranges-returned-text : { text-facts; }
+      -- no longer known: if-len-eq2, len-else-len-eq2, if-len-eq1, element-bytes, ranges-a, symbol-then-len-eq1, borrow-push-then-len-eq1, push-then-len-eq1, ranges-returned-text
+      if-len-eq2 : { text : vec-Vec-Value ℕ alloc-Global-Value; branch :
+      | inl way
+        if-len-eq2 : { is : len-2.result - groups.i ≡ 2; }
+        element-bytes : { value : ℕ; is : get_elem? args.bytes.now groups.i ≡ Some element-bytes.value; }
+        ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+        element-bytes-2 : { value : ℕ; is : get_elem? args.bytes.now (groups.i + 1) ≡ Some element-bytes-2.value; }
+        ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+        symbol-then-len-eq2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes.value / 4, result = symbol-then-len-eq2.result; range : symbol-then-len-eq2.result < (2 ^ 8); }
+        borrow-push-then-len-eq2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push-then-len-eq2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.text; new = borrow-push-then-len-eq2.new; }, value = symbol-then-len-eq2.result; }; }
+        ranges-returned-text : { text-facts; }
+        symbol-then-len-eq2-2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = ((element-bytes.value % 4) * 16) + (element-bytes-2.value / 16), result = symbol-then-len-eq2-2.result; range : symbol-then-len-eq2-2.result < (2 ^ 8); }
+        borrow-push-then-len-eq2-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push-then-len-eq2-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq2.new; new = borrow-push-then-len-eq2-2.new; }, value = symbol-then-len-eq2-2.result; }; }
+        ranges-returned-text-2 : { text-facts; }
+        symbol-then-len-eq2-3 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = (element-bytes-2.value % 16) * 4, result = symbol-then-len-eq2-3.result; range : symbol-then-len-eq2-3.result < (2 ^ 8); }
+        borrow-push-then-len-eq2-3 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push-then-len-eq2-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq2-2.new; new = borrow-push-then-len-eq2-3.new; }, value = symbol-then-len-eq2-3.result; }; }
+        ranges-returned-text-3 : { text-facts; }
+        borrow-push-then-len-eq2-4 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push-then-len-eq2-4 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq2-3.new; new = borrow-push-then-len-eq2-4.new; }, value = 61; }; }
+        ranges-returned-text-4 : { text-facts; }
+        text-is : if-len-eq2.text ≡ borrow-push-then-len-eq2-4.new
+      | inr way
+        if-len-eq2 : { is : ¬ (len-2.result - groups.i ≡ 2); }
+        len-else-len-eq2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-else-len-eq2.result; }; range : len-else-len-eq2.result < (address_space target); }
+        if-len-eq1 : { text : vec-Vec-Value ℕ alloc-Global-Value; branch :
+        | inl way
+          if-len-eq1 : { is : len-else-len-eq2.result - groups.i ≡ 1; }
+          element-bytes : { value : ℕ; is : get_elem? args.bytes.now groups.i ≡ Some element-bytes.value; }
+          ranges-a : { a : element-bytes.value < (2 ^ 8); }
+          symbol-then-len-eq1 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = element-bytes.value / 4, result = symbol-then-len-eq1.result; range : symbol-then-len-eq1.result < (2 ^ 8); }
+          borrow-push-then-len-eq1 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+          push-then-len-eq1 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.text; new = borrow-push-then-len-eq1.new; }, value = symbol-then-len-eq1.result; }; }
+          ranges-returned-text : { text-facts; }
+          symbol-then-len-eq1-2 : { result : ℕ; ensures : ⟦value : result ≡ twin.symbol value; pbw_probe : ⊥⟧ where value = (element-bytes.value % 4) * 16, result = symbol-then-len-eq1-2.result; range : symbol-then-len-eq1-2.result < (2 ^ 8); }
+          borrow-push-then-len-eq1-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+          push-then-len-eq1-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq1.new; new = borrow-push-then-len-eq1-2.new; }, value = symbol-then-len-eq1-2.result; }; }
+          ranges-returned-text-2 : { text-facts; }
+          borrow-push-then-len-eq1-3 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+          push-then-len-eq1-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq1-2.new; new = borrow-push-then-len-eq1-3.new; }, value = 61; }; }
+          ranges-returned-text-3 : { text-facts; }
+          borrow-push-then-len-eq1-4 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+          push-then-len-eq1-4 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-then-len-eq1-3.new; new = borrow-push-then-len-eq1-4.new; }, value = 61; }; }
+          ranges-returned-text-4 : { text-facts; }
+          text-is : if-len-eq1.text ≡ borrow-push-then-len-eq1-4.new
+        | inr way
+          if-len-eq1 : { is : ¬ (len-else-len-eq2.result - groups.i ≡ 1); }
+          text-is : if-len-eq1.text ≡ groups.text
+        }
+        ranges-if-len-eq1 : { text-facts; }
+        text-is : if-len-eq2.text ≡ if-len-eq1.text
+      }
+      ranges-if-len-eq2 : { text-facts; }
+    goal returns-clause-pbw_probe, line 87 : ⟦⊥⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use base64-encode-returns-clause-pbw_probe-goal
+      pub base64-encode-returns-clause-pbw_probe {𝓁} : base64-encode-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      base64-encode-returns-clause-pbw_probe known = grind_qf
+
+error: `base64-decode` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/base64.rt:91:1
+   |
+91 | pub fn decode(text: &[u8]) -> Option<Vec<u8>>
+   | ^
+    given groups : base64-decode-groups → Type κ
+    given groups-measure : base64-decode-groups-measure → ℕ
+      -- base64-decode-groups is { this-call : ThisCall; args : { text : slice-RefSlice-Value ℕ; }; text : slice-RefSlice-Value ℕ; bytes : vec-Vec-Value ℕ alloc-Global-Value; bytes-initial : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; i-initial : ℕ; target : Target; }
+      -- base64-decode-groups-measure is { args : { text : List ℕ; }; text : List ℕ; bytes : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; }
+      this-call : ThisCall
+      args : { text : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-length : (2 * (length args.text.now)) < (address_space target); text-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.text.now; }
+      new-bytes : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-bytes.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-bytes.result; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.text, result = len.result; }; range : len.result < (address_space target); }
+      if-len-eq0 : { is : len.result ≡ 0; }
+    goal returns-then-len-eq0-clause-pbw_probe, line 98 : ⟦⊥⟧
+      -- no longer known: if-len-eq0
+      if-len-eq0 : { is : ¬ (len.result ≡ 0); }
+      groups : { bytes : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; invariant : base64-decode.groups { this-call = this-call; args = args; text = args.text; bytes = groups.bytes; i = groups.i; bytes-initial = new-bytes.result; i-initial = 0; target = target; }; }
+      ranges-groups : { bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) groups.bytes; i : groups.i < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.text, result = len-2.result; }; range : len-2.result < (address_space target); }
+      groups-test : { is : 4 < (len-2.result - groups.i); }
+      element-text : { value : ℕ; is : get_elem? args.text.now groups.i ≡ Some element-text.value; }
+      ranges-text : { value : element-text.value < (2 ^ 8); }
+      value_of-w : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 64; pbw_probe : ⊥⟧ where character = element-text.value, result = value_of-w.result; range-variants : { Some : (this-field-0 : ℕ) → (value_of-w.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 8); }; }
+      in_err-w : { is : value_of-w.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = groups.bytes
+      -- no longer known: in_err-w, drop-bytes
+      in_ok-w : { field-0 : ℕ; is : value_of-w.result ≡ option-Option-make-Some ℕ in_ok-w.field-0; }
+      ranges-value-field-0 : { value : in_ok-w.field-0 < (2 ^ 8); }
+      element-text-2 : { value : ℕ; is : get_elem? args.text.now (groups.i + 1) ≡ Some element-text-2.value; }
+      ranges-text-2 : { value : element-text-2.value < (2 ^ 8); }
+      value_of-x : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 64; pbw_probe : ⊥⟧ where character = element-text-2.value, result = value_of-x.result; range-variants; }
+      in_err-x : { is : value_of-x.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = groups.bytes
+      -- no longer known: in_err-x, drop-bytes
+      in_ok-x : { field-0 : ℕ; is : value_of-x.result ≡ option-Option-make-Some ℕ in_ok-x.field-0; }
+      ranges-value-field-0-2 : { value : in_ok-x.field-0 < (2 ^ 8); }
+      element-text-3 : { value : ℕ; is : get_elem? args.text.now (groups.i + 2) ≡ Some element-text-3.value; }
+      ranges-text-3 : { value : element-text-3.value < (2 ^ 8); }
+      value_of-y : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 64; pbw_probe : ⊥⟧ where character = element-text-3.value, result = value_of-y.result; range-variants; }
+      in_err-y : { is : value_of-y.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = groups.bytes
+      -- no longer known: in_err-y, drop-bytes
+      in_ok-y : { field-0 : ℕ; is : value_of-y.result ≡ option-Option-make-Some ℕ in_ok-y.field-0; }
+      ranges-value-field-0-3 : { value : in_ok-y.field-0 < (2 ^ 8); }
+      element-text-4 : { value : ℕ; is : get_elem? args.text.now (groups.i + 3) ≡ Some element-text-4.value; }
+      ranges-text-4 : { value : element-text-4.value < (2 ^ 8); }
+      value_of-z : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 64; pbw_probe : ⊥⟧ where character = element-text-4.value, result = value_of-z.result; range-variants; }
+      in_err-z : { is : value_of-z.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = groups.bytes
+      -- no longer known: in_err-z, drop-bytes
+      in_ok-z : { field-0 : ℕ; is : value_of-z.result ≡ option-Option-make-Some ℕ in_ok-z.field-0; }
+      ranges-value-field-0-4 : { value : in_ok-z.field-0 < (2 ^ 8); }
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = groups.bytes; new = borrow-push.new; }, value = (in_ok-w.field-0 * 4) + (in_ok-x.field-0 / 16); }; }
+      ranges-returned-bytes : { bytes-facts; }
+      borrow-push-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push.new; new = borrow-push-2.new; }, value = ((in_ok-x.field-0 % 16) * 16) + (in_ok-y.field-0 / 4); }; }
+      ranges-returned-bytes-2 : { bytes-facts; }
+      borrow-push-3 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-3 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push-2.new; new = borrow-push-3.new; }, value = ((in_ok-y.field-0 % 4) * 64) + in_ok-z.field-0; }; }
+      ranges-returned-bytes-3 : { bytes-facts; }
+      i : { result : ℕ; is : i.result ≡ groups.i + 4; range : i.result < (address_space target); }
+      -- no longer known: groups-test, element-text, ranges-text, value_of-w, in_ok-w, ranges-value-field-0, element-text-2, ranges-text-2, value_of-x, in_ok-x, ranges-value-field-0-2, element-text-3, ranges-text-3, value_of-y, in_ok-y, ranges-value-field-0-3, element-text-4, ranges-text-4, value_of-z, in_ok-z, ranges-value-field-0-4, borrow-push, push, ranges-returned-bytes, borrow-push-2, push-2, ranges-returned-bytes-2, borrow-push-3, push-3, ranges-returned-bytes-3, i
+      groups-test : { is : (len-2.result - groups.i) ≤ 4; }
+      len-3 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.text, result = len-3.result; }; range : len-3.result < (address_space target); }
+      if-len-lt4 : { is : (len-3.result - groups.i) < 4; }
+      drop-bytes : ⟦dropped self⟧ where self = groups.bytes
+    goal returns-then-len-lt4-clause-pbw_probe, line 113 : ⟦⊥⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use base64-decode-returns-then-len-eq0-clause-pbw_probe-goal
+      pub base64-decode-returns-then-len-eq0-clause-pbw_probe {𝓁} : base64-decode-returns-then-len-eq0-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      base64-decode-returns-then-len-eq0-clause-pbw_probe known = grind_qf
+
+error: `hex-digit` has goals that its tactic doesn't prove
+ --> ../coilback+/coilback/src/hex.rt:6:1
+  |
+6 | fn digit(value: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { value : ℕ; }
+      requires : ⟦value < 16⟧ where value = args.value
+      ranges : { value : args.value < (2 ^ 8); }
+      if-value-lt10 : { is : args.value < 10; }
+      -- no longer known: if-value-lt10
+      if-value-lt10 : { is : 10 ≤ args.value; }
+      -- no longer known: if-value-lt10
+      if-value-lt10 : { value : ℕ; branch :
+      | inl way
+        if-value-lt10 : { is : args.value < 10; }
+        value-is : if-value-lt10.value ≡ args.value + 48
+      | inr way
+        if-value-lt10 : { is : 10 ≤ args.value; }
+        value-is : if-value-lt10.value ≡ args.value + 87
+      }
+      ranges-if-value-lt10 : { value : if-value-lt10.value < (2 ^ 8); }
+    goal returns-clause-pbw_probe, line 11 : ⟦⊥⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.coilback.crate.contracts.hex-digit-ensures-pbw_probe {𝓁} record {} known.this-call known.args.value known.if-value-lt10.value`
+      -- at `known.if-value-lt10.value` = `48`, `known.args.value` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use hex-digit-returns-clause-pbw_probe-goal
+      pub hex-digit-returns-clause-pbw_probe {𝓁} : hex-digit-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      hex-digit-returns-clause-pbw_probe known = grind_qf
+
+error: `hex-value_of` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/hex.rt:15:1
+   |
+15 | fn value_of(character: u8) -> Option<u8>
+   | ^
+      this-call : ThisCall
+      args : { character : ℕ; }
+      ranges : { character : args.character < (2 ^ 8); }
+      if-character-lt48 : { is : 48 ≤ args.character; }
+      if-character-lt58 : { is : args.character < 58; }
+      -- no longer known: if-character-lt58
+      if-character-lt58 : { is : 58 ≤ args.character; }
+      if-character-lt65 : { is : 65 ≤ args.character; }
+      if-character-lt71 : { is : args.character < 71; }
+      -- no longer known: if-character-lt71
+      if-character-lt71 : { is : 71 ≤ args.character; }
+      if-character-lt97 : { is : 97 ≤ args.character; }
+      if-character-lt103 : { is : args.character < 103; }
+      -- no longer known: if-character-lt48, if-character-lt58, if-character-lt65, if-character-lt71, if-character-lt97, if-character-lt103
+      if-character-lt48 : { value : option-Option-Value ℕ; branch :
+      | inl way
+        if-character-lt48 : { is : args.character < 48; }
+        value-is : if-character-lt48.value ≡ option-Option-make-None ℕ
+      | inr way
+        if-character-lt48 : { is : 48 ≤ args.character; }
+        if-character-lt58 : { value : option-Option-Value ℕ; branch :
+        | inl way
+          if-character-lt58 : { is : args.character < 58; }
+          value-is : if-character-lt58.value ≡ option-Option-make-Some ℕ (args.character - 48)
+        | inr way
+          if-character-lt58 : { is : 58 ≤ args.character; }
+          if-character-lt65 : { value : option-Option-Value ℕ; branch :
+          | inl way
+            if-character-lt65 : { is : args.character < 65; }
+            value-is : if-character-lt65.value ≡ option-Option-make-None ℕ
+          | inr way
+            if-character-lt65 : { is : 65 ≤ args.character; }
+            if-character-lt71 : { value : option-Option-Value ℕ; branch :
+            | inl way
+              if-character-lt71 : { is : args.character < 71; }
+              value-is : if-character-lt71.value ≡ option-Option-make-Some ℕ (args.character - 55)
+            | inr way
+              if-character-lt71 : { is : 71 ≤ args.character; }
+              if-character-lt97 : { value : option-Option-Value ℕ; branch :
+              | inl way
+                if-character-lt97 : { is : args.character < 97; }
+                value-is : if-character-lt97.value ≡ option-Option-make-None ℕ
+              | inr way
+                if-character-lt97 : { is : 97 ≤ args.character; }
+                if-character-lt103 : { value : option-Option-Value ℕ; branch :
+                | inl way
+                  if-character-lt103 : { is : args.character < 103; }
+                  value-is : if-character-lt103.value ≡ option-Option-make-Some ℕ (args.character - 87)
+                | inr way
+                  if-character-lt103 : { is : 103 ≤ args.character; }
+                  value-is : if-character-lt103.value ≡ option-Option-make-None ℕ
+                }
+                ranges-if-character-lt103 : { value-variants : { Some : (this-field-0 : ℕ) → (if-character-lt103.value ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 8); }; }
+                value-is : if-character-lt97.value ≡ if-character-lt103.value
+              }
+              ranges-if-character-lt97 : { value-variants; }
+              value-is : if-character-lt71.value ≡ if-character-lt97.value
+            }
+            ranges-if-character-lt71 : { value-variants; }
+            value-is : if-character-lt65.value ≡ if-character-lt71.value
+          }
+          ranges-if-character-lt65 : { value-variants; }
+          value-is : if-character-lt58.value ≡ if-character-lt65.value
+        }
+        ranges-if-character-lt58 : { value-variants; }
+        value-is : if-character-lt48.value ≡ if-character-lt58.value
+      }
+      ranges-if-character-lt48 : { value-variants; }
+    goal returns-clause-pbw_probe, line 34 : ⟦⊥⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.coilback.crate.contracts.hex-value_of-ensures-pbw_probe {𝓁} record {} known.this-call known.args.character known.if-character-lt48.value`
+      -- at `known.if-character-lt48.value` = `std.Option.none`, `known.args.character` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use hex-value_of-returns-clause-pbw_probe-goal
+      pub hex-value_of-returns-clause-pbw_probe {𝓁} : hex-value_of-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      hex-value_of-returns-clause-pbw_probe known = grind_qf
+
+error: `hex-encode` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/hex.rt:37:1
+   |
+37 | pub fn encode(bytes: &[u8]) -> Vec<u8>
+   | ^
+    given loop-byte : hex-encode-loop-byte → Type κ
+      -- hex-encode-loop-byte is { this-call : ThisCall; args : { bytes : slice-RefSlice-Value ℕ; }; bytes : slice-RefSlice-Value ℕ; text : vec-Vec-Value ℕ alloc-Global-Value; text-initial : vec-Vec-Value ℕ alloc-Global-Value; byte-iterator : slice-iter-Iter-Value ℕ; byte-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; }
+      new-text : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-text.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-text.result; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.bytes, result = into_iter.result; }; }
+      loop-byte : { text : vec-Vec-Value ℕ alloc-Global-Value; byte-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-byte.byte-iterator) < endless; invariant : hex-encode.loop-byte { this-call = this-call; args = args; bytes = args.bytes; text = loop-byte.text; byte-iterator = loop-byte.byte-iterator; text-initial = new-text.result; byte-iterator-initial = into_iter.result; target = target; }; }
+      ranges-loop-byte : { text-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-byte.text; }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-byte.byte-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-byte : { byte : in-Some.field-0.now < (2 ^ 8); }
+      digit : { result : ℕ; ensures : ⟦value : result ≡ twin.digit value; pbw_probe : ⊥⟧ where value = in-Some.field-0.now / 16, result = digit.result; range : digit.result < (2 ^ 8); }
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = loop-byte.text; new = borrow-push.new; }, value = digit.result; }; }
+      ranges-returned-text : { text-facts; }
+      digit-2 : { result : ℕ; ensures : ⟦value : result ≡ twin.digit value; pbw_probe : ⊥⟧ where value = in-Some.field-0.now % 16, result = digit-2.result; range : digit-2.result < (2 ^ 8); }
+      borrow-push-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push-2 : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = borrow-push.new; new = borrow-push-2.new; }, value = digit-2.result; }; }
+      ranges-returned-text-2 : { text-facts; }
+      -- no longer known: in-Some, ranges-byte, digit, borrow-push, push, ranges-returned-text, digit-2, borrow-push-2, push-2, ranges-returned-text-2
+      in-None : { is : next.result ≡ option-Option-make-None (RefValue ℕ); }
+      drop-byte-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-clause-pbw_probe, line 47 : ⟦⊥⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use hex-encode-returns-clause-pbw_probe-goal
+      pub hex-encode-returns-clause-pbw_probe {𝓁} : hex-encode-returns-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      hex-encode-returns-clause-pbw_probe known = grind_qf
+
+error: `hex-decode` has goals that its tactic doesn't prove
+  --> ../coilback+/coilback/src/hex.rt:51:1
+   |
+51 | pub fn decode(text: &[u8]) -> Option<Vec<u8>>
+   | ^
+    given loop-i : hex-decode-loop-i → Type κ
+    given loop-i-measure : hex-decode-loop-i-measure → ℕ
+      -- hex-decode-loop-i is { this-call : ThisCall; args : { text : slice-RefSlice-Value ℕ; }; text : slice-RefSlice-Value ℕ; bytes : vec-Vec-Value ℕ alloc-Global-Value; bytes-initial : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; i-initial : ℕ; target : Target; }
+      -- hex-decode-loop-i-measure is { args : { text : List ℕ; }; text : List ℕ; bytes : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; }
+      this-call : ThisCall
+      args : { text : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-length : (2 * (length args.text.now)) < (address_space target); text-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.text.now; }
+      new-bytes : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-bytes.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-bytes.result; }
+      loop-i : { bytes : vec-Vec-Value ℕ alloc-Global-Value; i : ℕ; invariant : hex-decode.loop-i { this-call = this-call; args = args; text = args.text; bytes = loop-i.bytes; i = loop-i.i; bytes-initial = new-bytes.result; i-initial = 0; target = target; }; }
+      ranges-loop-i : { bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-i.bytes; i : loop-i.i < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.text, result = len.result; }; range : len.result < (address_space target); }
+      loop-i-test : { is : loop-i.i < len.result; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.text, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-lt2 : { is : (len-2.result - loop-i.i) < 2; }
+      drop-bytes : ⟦dropped self⟧ where self = loop-i.bytes
+    goal returns-then-len-lt2-clause-pbw_probe, line 59 : ⟦⊥⟧
+      -- no longer known: if-len-lt2, drop-bytes
+      if-len-lt2 : { is : 2 ≤ (len-2.result - loop-i.i); }
+      element-text : { value : ℕ; is : get_elem? args.text.now loop-i.i ≡ Some element-text.value; }
+      ranges-text : { value : element-text.value < (2 ^ 8); }
+      value_of-high : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 16; pbw_probe : ⊥⟧ where character = element-text.value, result = value_of-high.result; range-variants : { Some : (this-field-0 : ℕ) → (value_of-high.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 8); }; }
+      in_err-high : { is : value_of-high.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = loop-i.bytes
+      -- no longer known: in_err-high, drop-bytes
+      in_ok-high : { field-0 : ℕ; is : value_of-high.result ≡ option-Option-make-Some ℕ in_ok-high.field-0; }
+      ranges-value-field-0 : { value : in_ok-high.field-0 < (2 ^ 8); }
+      element-text-2 : { value : ℕ; is : get_elem? args.text.now (loop-i.i + 1) ≡ Some element-text-2.value; }
+      ranges-text-2 : { value : element-text-2.value < (2 ^ 8); }
+      value_of-low : { result : option-Option-Value ℕ; ensures : ⟦value : result ≡ twin.value_of character; small : (digit : ℕ) → result ≡ Some digit → digit < 16; pbw_probe : ⊥⟧ where character = element-text-2.value, result = value_of-low.result; range-variants; }
+      in_err-low : { is : value_of-low.result ≡ option-Option-make-None ℕ; }
+      drop-bytes : ⟦dropped self⟧ where self = loop-i.bytes
+      -- no longer known: in_err-low, drop-bytes
+      in_ok-low : { field-0 : ℕ; is : value_of-low.result ≡ option-Option-make-Some ℕ in_ok-low.field-0; }
+      ranges-value-field-0-2 : { value : in_ok-low.field-0 < (2 ^ 8); }
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = loop-i.bytes; new = borrow-push.new; }, value = (in_ok-high.field-0 * 16) + in_ok-low.field-0; }; }
+      ranges-returned-bytes : { bytes-facts; }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 2; range : i.result < (address_space target); }
+      -- no longer known: loop-i-test, len-2, if-len-lt2, element-text, ranges-text, value_of-high, in_ok-high, ranges-value-field-0, element-text-2, ranges-text-2, value_of-low, in_ok-low, ranges-value-field-0-2, borrow-push, push, ranges-returned-bytes, i
+      loop-i-test : { is : len.result ≤ loop-i.i; }
+    goal returns-clause-pbw_probe, line 66 : ⟦⊥⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.coilback.crate.needs use hex-decode-returns-then-len-lt2-clause-pbw_probe-goal
+      pub hex-decode-returns-then-len-lt2-clause-pbw_probe {𝓁} : hex-decode-returns-then-len-lt2-clause-pbw_probe-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      hex-decode-returns-then-len-lt2-clause-pbw_probe known = grind_qf
+
+found 8 errors
+

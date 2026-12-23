@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R08",
+ "source": "reference/README.md",
+ "line": 75,
+ "section": "Known faults",
+ "quote": "In stage 0 every `Send` or `Sync` bound holds, which can change the method that a call picks.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

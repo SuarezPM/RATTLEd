@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c23",
+   "covered": "partial",
+   "by": "`standardize_pronunciation`'s contract and `StandardSai.antt`'s `sai-same-at`/`sai-same-t`/`sai-same-f`; only a pointwise boundary theorem (and the `sai-text-witness` noted in the limits) is shown, not a whole-text lifting theorem.",
+   "why": "The shown theorem covers every next onset/vowel at a marked 'ㅅ' boundary in the es-hangul specification, but it does not by itself state agreement for an arbitrary whole text with arbitrarily many marked boundaries."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:13Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "src/trunc.rt dynamic_offset ensures { result ≤ 15 }",
+   "why": "The total function guarantees result ≤ 15, so offset + 4 ≤ 19 lies within a 20-byte digest."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/trunc.rt otp_digits requires { 0 < modulus } ensures { result < modulus }",
+   "why": "Under the stated precondition 0 < modulus, the contract ensures result < modulus, hence result < 10^6 or < 10^8 for those modulus values."
+  }
+ ]
+}

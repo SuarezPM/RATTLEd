@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c22",
+   "covered": "partial",
+   "by": "standardize_pronunciation's contract gives result ≡ standardize text.now hard, and StandardMorphemeText.antt's standardize-marked (with StandardSai.antt's standardize-sai) proves standardize = said_marked_text with es_marks_text under syl_space, exception ≡ None, and mclean_text",
+   "why": "The marked-rule equality is proved only under extra conditions and excludes cases such as exception words, final 'ㅎ', and the third branch (e.g. 금요일, 집일) that matches no morpheme mark, so it covers only part of the claimed text."
+  }
+ ]
+}

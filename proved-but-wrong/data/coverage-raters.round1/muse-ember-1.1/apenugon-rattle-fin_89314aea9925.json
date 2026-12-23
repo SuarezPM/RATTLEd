@@ -1,0 +1,93 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:43Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "money/specs/Rounding.antt round_div_error_bound",
+   "why": "For every rounding mode with d > 0 it proves round_div*d - d < a < round_div*d + d, giving strict error under one unit."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "money/specs/Rounding.antt half_even_tie_is_even",
+   "why": "On an exact tie with 2*r = d and r > 0 it proves the HalfEven result is even."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "money/specs/Sums.antt sum_z-perm",
+   "why": "It proves sum_z xs equals sum_z ys whenever Perm xs ys holds."
+  },
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "fin_allocate specs definition of IsAllocation was left out, and apportion and allocate_first use it without expanding it",
+   "why": "The shown contracts name IsAllocation but do not state the claimed length and sum expansion, and the allocate specification file was omitted."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "ledger/specs/Lib.antt balanced_append",
+   "why": "It proves that appending a balanced transaction list to a balanced ledger yields a balanced ledger."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "lots/src/lib.rt LotBook::reduce ensures clause",
+   "why": "On Ok it proves new units plus units_sold equals old units and new total_cost plus cost_basis_released equals old total_cost."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "money/src/lib.rt Currency::new and Currency::from_code ensures clauses",
+   "why": "Successful currency construction explicitly ensures base >= 2 and exponent <= 18."
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "allocate/src/lib.rt apportion ensures IsHamiltonOptimal and AllInQuota, whose fin_allocate spec definitions were left out",
+   "why": "The shown contract names Hamilton optimality without expanding largest-remainder or overflow-resistance, and the allocate specification file was omitted."
+  },
+  {
+   "claim": "c9",
+   "covered": "partial",
+   "by": "BalancedTx::validate and BalancedTx::interpolate and TrialBalance::apply ensure AllCurZero, while TrialBalance::assert_balance only has the empty-entries clause",
+   "why": "Several ledger operations prove exact per-currency zero sums, but assert_balance is only constrained when entries are empty and Posting has no general contract."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "lots/src/lib.rt Lot::new ensures clause",
+   "why": "Every Ok Lot returned by Lot::new is proved to satisfy units > 0."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "settlement/src/lib.rt Transfer::new ensures clause",
+   "why": "Every Ok Transfer returned by Transfer::new is proved to satisfy amount > 0."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "settlement/src/lib.rt Transfer::new ensures clause",
+   "why": "Every Ok Transfer returned by Transfer::new is proved to satisfy from != to."
+  },
+  {
+   "claim": "c15",
+   "covered": "partial",
+   "by": "the many listed #[total] contracts, contrasted with crate marks none and 66 functions with no contract and no mark",
+   "why": "Many pure financial operations are shown #[total], but not every function is marked total."
+  },
+  {
+   "claim": "c16",
+   "covered": "partial",
+   "by": "the proved Rattle contracts and AnTT theorems with gaps none, contrasted with 66 functions having no contract and no machine-code clause",
+   "why": "A substantial part is proved in Rattle and AnTT, but 100 percent verification and verification down to x86-64 machine code are not shown."
+  }
+ ]
+}

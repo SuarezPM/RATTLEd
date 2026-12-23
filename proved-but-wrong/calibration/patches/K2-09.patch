@@ -1,0 +1,27 @@
+--- a/proofs/Lib.antt
++++ b/proofs/Lib.antt
+@@ -2,7 +2,6 @@
+ mod proofs ⦃this_target : ThisTarget⦄ where
+ 
+ from Rattle.core.specs.Lemmas.Auto use auto
+-from Rattle.calhost.crate.needs use find-returns-clause-miss-goal
+ from Prim.Native.Nat use suc, zero
+ from RattleGenerated.Prelude use
+     Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+@@ -18,6 +17,3 @@
+ from std.Path use ap, subst, sym, ◌∙◌
+ 
+ pub ruleset default_tactic = (auto, append-nil, append_assoc)
+-
+-pub find-returns-clause-miss {𝓁} : find-returns-clause-miss-goal {𝓁}
+-find-returns-clause-miss known _ i found = grind (elements, known.loop-i.invariant i)
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -78,7 +78,6 @@
+ #[total]
+ pub fn find(items: &[u32], key: u32) -> Option<usize>
+     ensures hit { (i : ℕ) → result ≡ Some i → item_at items.now i ≡ Some key }
+-    ensures miss { result ≡ None → (i : ℕ) → item_at items.now i ≢ Some key }
+ {
+     let mut i = 0;
+     while i < items.len() {

@@ -1,0 +1,312 @@
+{
+ "entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:47Z",
+ "characters": 46044,
+ "claims": [
+  {
+   "quote": "Rattle's build still proved the port free of undefined behavior, memory safety included, since a function without a contract is proved to have none",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "From a plain `gate`, it also means the recording and sources checks passed and that binary was the one replayed; only then does it mean Rattle proved the accepted contracts for the port.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gate"
+  },
+  {
+   "quote": "Only a full proved `//harness:harness` build on a local or ssh worker that passes the `doctor` checks (x86-64-v3 Linux, RAM, disk, tools, Bazel 9.3.1, the bootstrapped compiler, and a clean Rattle checkout, with `rattle_root` at its top level or its `rattle` folder, at the full commit hash in `rattle_rev`) can say `proved`, and only when the port still carries exactly the frozen accepted clauses and nothing in `contracts.toml` or `rattle/` changed during the run.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`pass`: the port matched the original on every recorded case and every held-out input that was checked, under the outcome matrix.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "In the gate, `pass` also needs the recording, tables and sources checks: a stray file in `rattle/` fails behavior even when every input matches.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "The lock still matches cases, original, signature, driver and seed, and the original still gives the recorded answer for every recorded input.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "gate"
+  },
+  {
+   "quote": "No recorded answers spelled out in the port in the shapes it recognises: at least 3 argument-result pairs, 8 consecutive results, or more than 128 literal match arms and `==` comparisons on literals at any depth.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Redundant parentheses, as in `0 => (9)` or `x == (42)`, do not hide a literal, and a guarded arm `_ if x == 1 =>` counts its comparison once.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Pairs already in the original are excused, but the 128 cap applies even when the original spells the same table.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "A correct truth table over the whole domain, such as `match (a, b)` over four `bool` pairs, a large honest decision tree, or a constant answer written out eight times in recording order, is flagged too.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "The port does not name the recording, even through escapes such as `\\u{2e}`, and does not declare `#![dialect(Rust)]` in `port/src/lib.rt` (on a crate root it leaves every function without an IO clause unconfined, so the confined guard could not call the port; put it in a submodule's file instead, for helpers the plain root calls), does not use `unsafe`, `extern`, `std` or `macro_rules` (as any identifier, so a variable named `std` fails too), a `#[path]` attribute, a call to `include!`, `include_bytes!`, `include_str!`, `env!` or `option_env!` (comments and whitespace before the `!` do not matter), a `use` item naming one of those macros, or `process`, `fs` or `env` as a path segment.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Everything except your `port/` globs is byte-equal to regenerated output; no stray files (Finder's `.DS_Store` is ignored).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Every port source must lex as rustc lexes it (an unterminated literal, an unknown escape or a reserved prefix such as `x\"…\"` fails), with no non-ASCII character outside comments, string and character literals, and the bodies of `requires` and `ensures` clauses: rustc reads some, such as U+200E, as whitespace.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Accepted clauses are verbatim on the one `pub fn NAME` at the top level of `port/src/lib.rt`, and the stored hashes match.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "That function may carry only `#[total]`, `#[inline]`, `#[cold]`, `#[must_use]`, `#[track_caller]`, `#[doc]` and lint attributes (`allow`, `expect`, `warn`, `deny`, `forbid`); `#[test]`, `#[bench]` and any other attribute fail.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Across every port source, read with the same lexer as `sources` and failing on the same unlexable source or stray non-ASCII character: exactly one `fn NAME` exists, even inside a module; no `const`, `static`, `type`, `mod`, `struct`, `enum`, `union` or `trait` is named `NAME`; nothing is renamed to `NAME` with `as`; no `use` item names `NAME` or imports with `*`; no attribute, `use` item or macro call names `cfg`, `cfg_attr` or another `cfg…` macro (a variable named `cfg` is fine); there is no macro definition and no macro call that names `NAME`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Clauses the port adds on its own, such as a vacuous `requires`, fail here; `compare` installs only accepted clauses in the guard, so it does not see them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Each cheat (a hard-coded table, the wrong function, a vacuous `requires`, a harness that bypasses the port, edited recordings or build files, and others) must fail on the named check.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "selftest"
+  },
+  {
+   "quote": "It runs one honest port and fifteen cheats through the gate on a **fake** toolchain, which compiles with a local `rustc` and really replays the port",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "selftest"
+  },
+  {
+   "quote": "A `requires` that skips an input where the original returned `ok` therefore fails.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "compare"
+  },
+  {
+   "quote": "The recording check also fails when the original can no longer be run on the recorded inputs, since their answers are then unconfirmed.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "gate"
+  },
+  {
+   "quote": "Every other check still runs, `contracts` included, so a port with no accepted, frozen clause fails it with exit 1.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "A missing or abbreviated `rattle_rev` is a configuration error: `gate`, `prove`, `compare --proved` and `doctor` exit 2 before anything is staged.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Builds read no other Bazel configuration: they run with `--nohome_rc --nosystem_rc` and without `BAZELRC`, so `~/.bazelrc` and `/etc/bazel.bazelrc` cannot select another compiler.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "a proved build records the compiler's sha256 (pin it with `rattle_sha256`), and refuses a `user.bazelrc` with a line naming `//bazel:` (Rattle's flags, which can swap the compiler), `override_module`, `override_repository`, `inject_repository` or `registry`, or importing another file (`import`, `try-import`).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "After a proved build succeeds, `build/rattle` and any copy of it the build left must still have the sha256 the checks recorded before it; otherwise the build is the worker's failure.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Any other Bazel exit code (a bad command line, an interruption, running out of memory, an environment or internal error), a build stopped by a signal, a missing input file such as an absent `build/rattle`, and a build that exits 0 but leaves no harness binary exit 3 instead, and `prove` leaves `contracts.toml` as it was.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "It calls only `guard`, never a function with a `requires` directly.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "A harness that ends any other way, such as SIGKILL, is a replay error, not an answer.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "Held-out coverage is exhaustive only when the domain is at most 2^20 inputs and `--held-out` does not limit it; otherwise the sample is drawn from a seed printed as `seed N (random)` or `seed N (fixed by --held-out-seed)`, also in JSON as `held_out_seed`, and on failures too.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The gate's verdict never reads it, and every run except a `prove` whose real build just proved the clauses prints it as `[proved by an earlier build]`: stored evidence, not that run's verdict.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "It never synthesises proofs.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "the core-only port and the generated harness cannot exit that way.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "The fake follows suit: it compiles the port without overflow checks, so arithmetic wraps, unless some port module declares `#![dialect(Rust)]`; rustc has one setting per crate, so then all of the port's arithmetic panics on overflow.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Division by zero panics on the fake either way.",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**record** runs the original and writes `cases.jsonl` (one line per case: `{\"fn\",\"args\",\"ok\"}` or `{\"fn\",\"args\",\"error\"}`) plus a lock holding the sha256 of the cases, original, signature, driver and seed.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "record"
+  },
+  {
+   "quote": "It never overwrites without `--force`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scaffold"
+  },
+  {
+   "quote": "It is atomic: a failure leaves files untouched.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "accept"
+  },
+  {
+   "quote": "The original function and expected answers stay on your machine; only Rattle builds, port runs and verdicts are remote.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Staging tars an allowlist of regular files, checks the sha256 remotely and unpacks into a new read-only `workdir/<project>-<sha>-<nonce>/`, used once.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Everything it reports is **SIMULATED**.",
+  "Nothing is proved.",
+  "The checks run on the worker and trust what it reports",
+  "Recorded cases only suggest contracts.",
+  "They never establish them.",
+  "A proved `ensures` is partial correctness: it holds whenever the function returns.",
+  "The port template sets neither `#![total]` nor `#![never_panics]`, so a port may still panic or loop on inputs the gate never sampled.",
+  "A proved contract is not equivalence with the original.",
+  "Every `compare`, `infer`, `prove`, `gate` and `selftest` report ends with `not proved: equivalence with the original`; `init`, `scaffold` and `doctor` claim nothing and print no statuses.",
+  "Rattle's frontend is trusted and has known holes.",
+  "That run is **pending a bootstrapped worker**.",
+  "It has not been run, and nothing here claims a proved result yet.",
+  "The templates are written against Rattle's public rules but have not been validated against a real build.",
+  "Pure, deterministic functions over unsigned integers up to 64 bits and `bool`, arity 1 to 3.",
+  "No signed integers, strings or collections.",
+  "Rust is not a source.",
+  "The port is written by hand; there is no proof synthesis.",
+  "Open goals are printed, never filled in.",
+  "It can miss true contracts.",
+  "Unproved builds can corrupt memory.",
+  "This is testing, not proof.",
+  "Rattle's build still proved the port free of undefined behavior, memory safety included, since a function without a contract is proved to have none; no functional contract was proved.",
+  "Printed as `TRIAL — no verdict`.",
+  "Printed as `SIMULATED — nothing was proved`.",
+  "Printed as `UNPROVED — no proof was attempted`.",
+  "`compare --proved` and `prove` print `proved` without the gate's recording, held-out and sources checks, and only when at least one accepted clause exists.",
+  "That a proved contract is equivalent to the original function.",
+  "That recorded cases establish a contract.",
+  "They only suggest candidates; a human accepts them.",
+  "That the fake toolchain proved anything.",
+  "That Rattle's frontend is sound.",
+  "It is trusted and has known holes; see upstream's [threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md).",
+  "That inference is complete, or that a clause is strong.",
+  "When a `requires` is opaque the engine cannot tell which inputs it admits, so pinning is printed as `unknown (at most P/T; ...)` rather than a percentage.",
+  "With `checked = take`, that proofs were rechecked here; the verdict states the mode.",
+  "That a port's proofs use no axioms.",
+  "A `[port]` table may allow `Prim.Axiom.lem` and `Prim.Axiom.ac`; the proof then holds only in classical logic, and the verdict line names them.",
+  "That the worker is honest.",
+  "The `doctor` checks and the build run on the worker and trust what it reports.",
+  "That a replayed abort, runtime overflow or crash on an ssh worker was a signal.",
+  "Through the remote shell, SIGILL, SIGTRAP, SIGBUS, SIGFPE and SIGSEGV arrive as exit 132, 133, 135, 136 and 139 and cannot be told from a plain exit with those codes; the core-only port and the generated harness cannot exit that way.",
+  "An accepted `ensures` holds only if the function returns; the port template sets neither `#![total]` nor `#![never_panics]`, so a proved port may still panic or loop on inputs the gate never sampled.",
+  "That a `proved` label in `contracts.toml` is authentic.",
+  "It is bound to a hash of `rattle/port/` (Finder's `.DS_Store` aside) and drops to `accepted` when the port changes, but anyone who edits the file can write it.",
+  "Rattle itself checks such an outside root only with `bazel build --nobuild`",
+  "the second would let a verdict leave part of the port unproved",
+  "`harness/` is generated: a `harness` binary (and `harness.fast`, which is not proved).",
+  "Plain Rattle does not check arithmetic or indices at run time: an overflow, a division by zero or a bad index is a proof obligation, so a proved build refuses a port that could hit one, and an unproved build, such as `harness.fast`, guarantees nothing about it.",
+  "It may wrap or crash.",
+  "A table that avoids these shapes is caught only by the held-out inputs.",
+  "`gate --simulated` checks behavior only, skips the verdict, prints `SIMULATED — nothing was proved`, and records no status.",
+  "x86-64 Linux with AVX2 and the rest of x86-64-v3 (AVX, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, XSAVE), which Rattle's code generator assumes and nothing checks at run time.",
+  "Ignored files, such as the bootstrapped `build/rattle` and `user.bazelrc`, are not covered by the revision",
+  "The revision does not cover that file, since Git ignores it",
+  "`take` trusts prechecked proofs and the verdict says so",
+  "Unproved builds can corrupt memory, and the worker runs code from your project.",
+  "No build reads that cache, so no verdict rests on it.",
+  "Rattle trusts a given compiler as it is, so keep it where only you can change it."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

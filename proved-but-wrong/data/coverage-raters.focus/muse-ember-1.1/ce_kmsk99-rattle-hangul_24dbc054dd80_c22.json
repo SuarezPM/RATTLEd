@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c22",
+   "covered": "yes",
+   "by": "hangul/src/pronunciation.rt standardize_pronunciation ensures result ≡ standardize text.now hard, with StandardMorphemeText standardize-marked",
+   "why": "The contract ties the code to the es-hangul standardize spec, and standardize-marked proves it equals said_marked_text with es_marks_text for syllable-space text, with the exception, mclean, and third-branch cases taken back by the documented limits."
+  }
+ ]
+}

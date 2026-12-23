@@ -1,0 +1,479 @@
+[
+ {
+  "case_id": "K1-01",
+  "class": "K1",
+  "fn": "max",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "max",
+   "goal": "max",
+   "line": 23,
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `needs.best-needs`: max-requires"
+   ],
+   "runs_total": 1
+  }
+ },
+ {
+  "case_id": "K1-02",
+  "class": "K1",
+  "fn": "half",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "file": "src/main.rt",
+   "fn": "half",
+   "goal": "half",
+   "line": 6,
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `needs.main-needs`: half-requires"
+   ],
+   "runs_total": 1
+  }
+ },
+ {
+  "case_id": "K1-03",
+  "class": "K1",
+  "fn": "contains",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "Tree::contains",
+   "goal": "impl-Tree-contains",
+   "line": 45,
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `is_below-needs`: contains-requires"
+   ],
+   "runs_total": 1
+  }
+ },
+ {
+  "case_id": "K1-04",
+  "class": "K1",
+  "fn": "bump",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "bump",
+   "goal": "bump",
+   "line": 93,
+   "status": "baseline-refused",
+   "errors": [
+    "this kind of clause can't read a parameter's `new`; its value at the call is `old`"
+   ],
+   "runs_total": 1
+  }
+ },
+ {
+  "case_id": "K1-05",
+  "class": "K1",
+  "fn": "half",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "half",
+   "goal": "half",
+   "line": 44,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.n` = 0. It read 3 hypotheses about numbers, 3 of them"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "K1-06",
+  "class": "K1",
+  "fn": "distance",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "distance",
+   "goal": "distance",
+   "line": 37,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.a` = 0, `known.args.b` = 0, `known.if-a-b.value` = 0,"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "K1-07",
+  "class": "K1",
+  "fn": "count",
+  "expected": "certified",
+  "got": "certified",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "Tally::count",
+   "goal": "impl-Tally-count",
+   "line": 50,
+   "status": "certified",
+   "strategy": "default",
+   "runs": [],
+   "runs_total": 2,
+   "confirm": {
+    "build_rc": 0,
+    "axioms": null,
+    "declared_weak": false,
+    "certified": true
+   }
+  }
+ },
+ {
+  "case_id": "K1-08",
+  "class": "K1",
+  "fn": "gap",
+  "expected": "certified",
+  "got": "certified",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "Pair::gap",
+   "goal": "impl-Pair-T-gap",
+   "line": 50,
+   "status": "certified",
+   "strategy": "default",
+   "runs": [],
+   "runs_total": 2,
+   "confirm": {
+    "build_rc": 0,
+    "axioms": null,
+    "declared_weak": false,
+    "certified": true
+   }
+  }
+ },
+ {
+  "case_id": "K1-09",
+  "class": "K1",
+  "fn": "root",
+  "expected": "certified",
+  "got": "certified",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "root",
+   "goal": "root",
+   "line": 10,
+   "status": "certified",
+   "strategy": "omega",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": true,
+     "errors": []
+    }
+   ],
+   "answer": [
+    "record",
+    42,
+    [
+     "returns-then-discriminant-lt0-clause-pbw_probe",
+     "returns-clause-pbw_probe"
+    ],
+    "proofs/Root.antt"
+   ],
+   "runs_total": 3,
+   "confirm": {
+    "build_rc": 0,
+    "axioms": null,
+    "declared_weak": false,
+    "certified": true
+   }
+  }
+ },
+ {
+  "case_id": "CTRL-allowing_frugal",
+  "class": "control",
+  "fn": "half",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/main.rt",
+   "fn": "half",
+   "goal": "half",
+   "line": 6,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.number` = 0. It read 3 hypotheses about numbers, 3 of"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "CTRL-cat",
+  "class": "control",
+  "fn": "write_all",
+  "expected": "open",
+  "got": "skipped",
+  "detail": {
+   "status": "skipped",
+   "reason": "not eligible or not found"
+  }
+ },
+ {
+  "case_id": "CTRL-orders_sorted",
+  "class": "control",
+  "fn": "gap",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "Pair::gap",
+   "goal": "impl-Pair-T-gap",
+   "line": 50,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "this needs the target, so start the file with these lines, keeping its own levels. NAME is the last name of its module, such as `specs` for specs/Lib.antt or `i"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "this needs the target, so start the file with these lines, keeping its own levels. NAME is the last name of its module, such as `specs` for specs/Lib.antt or `i"
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "this needs the target, so start the file with these lines, keeping its own levels. NAME is the last name of its module, such as `specs` for specs/Lib.antt or `i"
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "CTRL-quadratic_roots",
+  "class": "control",
+  "fn": "root",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "root",
+   "goal": "root",
+   "line": 10,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `this_target.target.pointer_align` = 0, `2 ^ this_target.target.a",
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `this_target.target.pointer_align` = 0, `2 ^ this_target.target.a"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then ",
+      "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then "
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind_qf only (…)`: it th",
+      "list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold"
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "CTRL-separate_a",
+  "class": "control",
+  "fn": "max",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "max",
+   "goal": "max",
+   "line": 23,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.x` = 0, `known.args.y` = 0, `known.if-x-y.value` = 0."
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "CTRL-set_tree",
+  "class": "control",
+  "fn": "contains",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "Tree::contains",
+   "goal": "impl-Tree-contains",
+   "line": 45,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.key` = 0, `known.fields_of-self.key` = 1. It read 5 h",
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.key` = 1, `known.fields_of-self.key` = 0. It read 6 h"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.",
+      "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold",
+      "list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold"
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ },
+ {
+  "case_id": "CTRL-calhost",
+  "class": "control",
+  "fn": "larger",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "file": "src/lib.rt",
+   "fn": "larger",
+   "goal": "larger",
+   "line": 7,
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.x` = 0, `known.args.y` = 0, `known.if-x-y.value` = 0."
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ],
+   "runs_total": 5
+  }
+ }
+]

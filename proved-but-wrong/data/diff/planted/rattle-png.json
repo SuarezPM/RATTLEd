@@ -1,0 +1,106 @@
+{
+ "pair": "rattle-png",
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 16,
+ "seen": 16,
+ "faults": [
+  {
+   "file": "png/src/predict.rt",
+   "old": "da <= db && da <= dc",
+   "new": "da <= db && da < dc",
+   "result": "seen in 10"
+  },
+  {
+   "file": "png/src/predict.rt",
+   "old": "db <= dc",
+   "new": "db < dc",
+   "result": "seen in 11"
+  },
+  {
+   "file": "png/src/predict.rt",
+   "old": "((a as u16 + b as u16) / 2) as u8",
+   "new": "a / 2 + b / 2",
+   "result": "seen in 768"
+  },
+  {
+   "file": "png/src/rows.rt",
+   "old": "raw[i] = coded[i].wrapping_add(p);",
+   "new": "raw[i] = coded[i] ^ p;",
+   "result": "seen in 1396"
+  },
+  {
+   "file": "png/src/rows.rt",
+   "old": "if i < stride { 0 }",
+   "new": "if i < stride { row[i] }",
+   "result": "seen in 2307"
+  },
+  {
+   "file": "png/src/crc.rt",
+   "old": "0xedb88320",
+   "new": "0xedb88321",
+   "result": "seen in 6098"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "if n != size {",
+   "new": "if n > size {",
+   "result": "seen in 303"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "!tail.is_empty() || data",
+   "new": "data",
+   "result": "seen in 377"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "if filter > 4 ||",
+   "new": "if",
+   "result": "seen in 132"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "header[12] != 0",
+   "new": "header[12] > 1",
+   "result": "seen in 15"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "if tag != b\"IDAT\" ||",
+   "new": "if",
+   "result": "seen in 86"
+  },
+  {
+   "file": "pngcodec/src/read.rt",
+   "old": "png::crc32(png::crc32(0, tag), data) !=",
+   "new": "false && 0 !=",
+   "result": "seen in 64"
+  },
+  {
+   "file": "pngcodec/src/write.rt",
+   "old": "level > 10",
+   "new": "level > 9",
+   "result": "seen in 238"
+  },
+  {
+   "file": "pngcodec/src/write.rt",
+   "old": "prev.copy_from_slice(line);",
+   "new": "",
+   "result": "seen in 867"
+  },
+  {
+   "file": "pngcodec/src/lib.rt",
+   "old": "width == 0 ||",
+   "new": "",
+   "result": "seen in 23"
+  },
+  {
+   "file": "pngcodec/src/lib.rt",
+   "old": "channels != 3 && channels != 4",
+   "new": "channels != 3 && channels != 4 && channels != 2",
+   "result": "seen in 15"
+  }
+ ]
+}

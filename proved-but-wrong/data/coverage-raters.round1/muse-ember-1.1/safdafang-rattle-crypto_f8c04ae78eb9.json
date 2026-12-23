@@ -1,0 +1,123 @@
+{
+ "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:57Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "x25519 fe_add/fe_sub/fe_neg/fe_mul/fe_sq/fe_mul_small/fe_carry_54 math and bounds ensures with specs P25519 and FeBounds",
+   "why": "Each listed function contracts both a FeBounds result and the corresponding congruence modulo P25519 where P25519 is 2^255-19 and FeBounds is the radix-2^51 limb bound."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Poly1305::mul_acc bounds and math ensures with specs P1305 and LimbBounds plus poly1305 crate #![total]",
+   "why": "mul_acc ensures LimbBounds on the new limbs and the product congruence modulo P1305 where P1305 is 2^130-5 and totality gives the overflow-free never-panic part."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "mlkem barrett_reduce/add_mod_q/sub_mod_q/mul_mod_q/compress_1/compress_4/compress_10/decompress_1/decompress_4/decompress_10 ensures; no branchless or division-free clause",
+   "why": "The contracts prove the stated modular and rounding formulas but no contract or mark says the implementations are branchless or division-free."
+  },
+  {
+   "claim": "c3",
+   "covered": "no",
+   "by": "no encaps_internal contract shown",
+   "why": "No contract for encaps_internal states FIPS 203 Section 7.2 key validation and absence is not filled by the mlkem crate total mark."
+  },
+  {
+   "claim": "c4",
+   "covered": "no",
+   "by": "no decaps_internal contract shown; ct_select_32 pick_true/pick_false ensures only",
+   "why": "The shown ct_select_32 contract proves selection but nothing shown says decaps_internal uses it for constant-time implicit rejection."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "ct_eq eq_true/eq_false, ct_is_zero zero_true/zero_false, ct_select_32 pick_true/pick_false, and zeroize zeroed ensures",
+   "why": "Those clauses give both directions for equality and zero tests, both selection branches, and AllZero for the zeroized buffer."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "x25519::diffie_hellman ok_nonzero and fail_zero ensures",
+   "why": "The contract proves the stated nonzero-on-success implication but does not prove rejection of all low-order points or constant-time behaviour."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "no verify_strict contract shown; point_is_small_order has requires only and point_decode ensures only FeBounds",
+   "why": "No shown contract says verify_strict rejects non-canonical encodings, S >= L, or small-order points."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no ed25519 scalar-reduction contract for fixed-iteration branchless execution; ed25519 crate #![total] only",
+   "why": "The ed25519 total mark proves return without panic but no contract says scalar reduction or carry propagation is fixed-iteration and branchless."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "aead::open_in_place fail_zeroed ensures",
+   "why": "That clause is exactly that a false result implies AllZero for buffer.new."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "seal_in_place ensures, open_in_place ok_stream ensures, and specs aead_round_trip using xor_involution",
+   "why": "Sealing and successful opening supply the two IsXorStream hypotheses that aead_round_trip turns into BytesEq recovery via xor_involution."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "hkdf::expand requires length okm.old <= 8160",
+   "why": "The requires bound is 8160 which equals 255 times 32 and is discharged as a compile-time precondition for callers."
+  },
+  {
+   "claim": "c12",
+   "covered": "no",
+   "by": "hkdf::expand_checked ensures only length okm.new equals length okm.old",
+   "why": "No ensure connects a false result or an excessive runtime length to zeroization of okm."
+  },
+  {
+   "claim": "c13",
+   "covered": "partial",
+   "by": "all crates #![total]; index requires in read/load helpers; no project-wide cast clause",
+   "why": "Totality and the shown index preconditions support panic-free indexing for proved functions but do not prove every integer cast in bounds."
+  },
+  {
+   "claim": "c14",
+   "covered": "no",
+   "by": "no invariants file in specifications list and no loop invariant or explicit measure clauses in contracts",
+   "why": "Nothing shown lists an invariants file or says every loop has an explicit measure and invariant there."
+  },
+  {
+   "claim": "c15",
+   "covered": "partial",
+   "by": "gaps none; no unsafe-count clause",
+   "why": "An empty gaps list covers axioms, proof holes and proved-false targets but does not state that there are zero unsafe blocks."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "blake3 and chacha20 crate #![total] marks; blake3 simd hash_8_chunks/rotr_8x and chacha20 simd xor_8_blocks/rotl_8x signatures over u32x8",
+   "why": "Both crate marks are total and the shown SIMD signatures use u32x8 for the eight-chunk and eight-block functions."
+  },
+  {
+   "claim": "c18",
+   "covered": "yes",
+   "by": "marks on whole crates list showing #![total] for every listed crate and gaps none",
+   "why": "The marks list gives a total mark for every crate and the gaps list says none."
+  },
+  {
+   "claim": "c19",
+   "covered": "no",
+   "by": "no machine-code contract or mark shown",
+   "why": "No contract, crate mark, or specification shown states checking down to x86-64 machine-code verdicts."
+  }
+ ]
+}

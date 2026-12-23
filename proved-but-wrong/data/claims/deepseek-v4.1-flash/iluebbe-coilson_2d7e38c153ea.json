@@ -1,0 +1,147 @@
+{
+ "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:55:38Z",
+ "characters": 5559,
+ "claims": [
+  {
+   "quote": "The result is what [`specs/Read.antt`](coilson/specs/Read.antt) gives, and `None` for every other text.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Each string in it is UTF-8",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "The result is what [`specs/Write.antt`](coilson/specs/Write.antt) gives",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "`read` there gives the same tree back, if its numbers are valid and it nests no deeper than 128",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "A number for exactly the texts that are one, and its text",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number::new, Number::as_str"
+  },
+  {
+   "quote": "The same tree, and whether [two trees are the same](coilson/specs/Equal.antt)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Json"
+  },
+  {
+   "quote": "It is as strict as the RFC",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "coilson"
+  },
+  {
+   "quote": "**Numbers keep their text**, so none is rounded.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number"
+  },
+  {
+   "quote": "`==` compares the texts, so `1.0` isn't `1`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number"
+  },
+  {
+   "quote": "Objects keep their order and repeated names.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Json"
+  },
+  {
+   "quote": "`==` compares the order too.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Json"
+  },
+  {
+   "quote": "Invalid bytes and half a surrogate pair, like `\"\\ud834\"`, are refused.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Arrays and objects nest up to 128 deep",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Every function of the library ends and doesn't panic, which Rattle proves too.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "coilson"
+  },
+  {
+   "quote": "Every function of the library ends and doesn't panic, which Rattle proves too.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "coilson"
+  },
+  {
+   "quote": "so that a hostile text can't use up the stack.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "`get` takes the last of them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get"
+  },
+  {
+   "quote": "`as_i64`, `as_u64` and `as_f64` convert them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Number"
+  },
+  {
+   "quote": "It gives a tree.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "coilson"
+  },
+  {
+   "quote": "It can't fill your own structs, as serde does.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "coilson"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "coilson"
+  }
+ ],
+ "limits": [
+  "Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "`get`, `from_f64` and the conversions of `Number` have no contract yet.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time.",
+  "The functions don't run in constant time, so don't compare secrets with them."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

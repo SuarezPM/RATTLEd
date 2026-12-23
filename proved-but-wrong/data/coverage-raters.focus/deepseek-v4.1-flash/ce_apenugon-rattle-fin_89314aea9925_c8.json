@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "allocate/src/lib.rt apportion contract: result Ok shares implies IsAllocation, AllInQuota and IsHamiltonOptimal; #[total]",
+   "why": "The contract proves Hamilton largest-remainder allocation, quota and no-panic totality, but no contract or theorem states that intermediate arithmetic is overflow-resistant."
+  }
+ ]
+}

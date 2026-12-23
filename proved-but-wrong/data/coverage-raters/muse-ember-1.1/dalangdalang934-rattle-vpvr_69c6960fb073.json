@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:15Z",
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "clamp_bin requires 0 < count and ensures result < count",
+   "why": "The contract states exactly that implication, so the clamped index is below count whenever the precondition holds."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "target_volume requires share_bps ≤ 10000 and ensures result ≤ total",
+   "why": "The contract states exactly the claimed precondition-to-bound implication for the computed target volume."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "target_volume is #[total] and ensures result ≤ total when share_bps ≤ 10000; no contract or mark is shown for the expansion loop",
+   "why": "These facts cover computing a reachable threshold, but they do not prove the separate loop makes progress and terminates."
+  }
+ ]
+}

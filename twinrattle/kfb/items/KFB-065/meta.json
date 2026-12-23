@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-065",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 362,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "The dialect lends `&mut` to an unmarked field of a pinned value, so safe code can move a field that unsafe code pinned by hand. It also pins a variable or a field for a method that takes `Pin<&mut Self>`, and safe code can still change its parts afterward.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0596]: cannot borrow data in dereference of `Pin<&mut S>` as mutable\n --> workspaces/lab/scratch/tr-kfb/KFB-065/case.twin.rs:4:62\n  |\n4 | impl S { fn f(self: Pin<&mut Self>) -> u8 { let r: &mut u8 = &mut self.a; *r = 4; *r } }\n  |                     "
+  }
+ }
+}

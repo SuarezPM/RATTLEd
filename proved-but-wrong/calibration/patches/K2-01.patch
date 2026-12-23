@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -49,7 +49,7 @@
+ 
+     #[total]
+     pub fn count(&self) -> u8
+-        ensures { result ≡ self.now }
++        ensures { result ≤ self.now }
+     {
+         self.count
+     }

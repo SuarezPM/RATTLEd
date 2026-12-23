@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coilcsv@95ef900df909",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:36Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "read requires IsSeparator and ensures result = some records iff csv.IsCsv separator text records",
+   "why": "The exact iff is proved only under the omitted valid-separator condition."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "read ensures the IsCsv-to-some direction of its iff under requires IsSeparator",
+   "why": "All CSV texts are taken only when the separator is valid, which the claim does not state."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "read ensures result = some records implies IsCsv, and the crate total mark gives a returned Option, under requires IsSeparator",
+   "why": "Refusal with None for non-CSV follows only for valid separators, which the claim omits."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "read ensures result = some records iff IsCsv for every records value, with the crate total mark",
+   "why": "One returned value excludes two meanings only for valid separators, and ambiguity is possible without that omitted restriction."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "write requires IsSeparator and ensures text result = csv.written separator records, where written uses field_text and record_text",
+   "why": "Equality is conditional on a valid separator and record_text quotes a lone empty field even though has_special is false, so quoting is not literally only where has_special makes it necessary."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "write ensures reads HaveFields implies IsCsv for the result, read ensures the IsCsv iff, and both require IsSeparator",
+   "why": "The roundtrip uses the stated HaveFields condition but also needs the omitted valid-separator condition for both calls."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "write ensures result = written, and field_text quotes a field when has_special holds apart from the record_text lone-empty case",
+   "why": "Quotes are covered only for special fields under a valid separator, not as an unconditional statement."
+  },
+  {
+   "claim": "c7",
+   "covered": "partial",
+   "by": "read ensures result iff IsCsv under IsSeparator, and Machine.run rejects a quote in plain state, another byte after a closed quote, and a non-LF after CR with none",
+   "why": "These rejections are proved only for valid separators, and a CR inside a quoted field is data rather than a bare CR line ending."
+  },
+  {
+   "claim": "c9",
+   "covered": "partial",
+   "by": "read ensures result iff IsCsv, and Csv and Machine treat ordinary non-special bytes as field data",
+   "why": "BOM bytes are retained for ordinary valid separators, but the claim omits separator restrictions and no BOM-specific clause covers a separator equal to a BOM byte."
+  }
+ ]
+}

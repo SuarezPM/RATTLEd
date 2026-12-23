@@ -1,0 +1,33 @@
+//! Runs many cases in one process for pbw.diff.json_pair, in the format of coilson's cli: a zero byte, a length of
+//! four bytes (lowest first) and a text. The answer is 1, a length and what the entry writes for it, or 0 if refused.
+#![dialect(Rust)]
+
+use std::io::{self, Read, Write};
+
+fn run(data: &[u8]) -> Option<Vec<u8>> {
+    let Ok(text) = std::str::from_utf8(data) else { return None };
+    let Ok(value) = json::parse::parse(text) else { return None };
+    Some(json::emit::to_json(&value).as_bytes().to_vec())
+}
+
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
+    let mut output: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at < input.len() {
+        let size = [input[at + 1], input[at + 2], input[at + 3], input[at + 4]];
+        let start = at + 5;
+        let end = start + u32::from_le_bytes(size) as usize;
+        match run(&input[start..end]) {
+            Some(answer) => {
+                output.push(1);
+                output.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+                output.extend_from_slice(&answer);
+            }
+            None => output.push(0),
+        }
+        at = end;
+    }
+    io::stdout().write_all(&output).unwrap();
+}

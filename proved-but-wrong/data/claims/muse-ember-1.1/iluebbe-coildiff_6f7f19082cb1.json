@@ -1,0 +1,104 @@
+{
+ "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:38Z",
+ "characters": 4871,
+ "claims": [
+  {
+   "quote": "`diff(old, new)` gives a list of steps, each `Keep`, `Remove` or `Insert`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "The steps go through both lists from the start to the end.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "`Keep` is only for elements that are equal by their own `==`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "the steps turn the old list into the new one",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "No other steps that fit have fewer changes",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "It also ends",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "doesn't panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "needs nothing from its caller",
+   "kind": "io",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "no number in it overflows, however long the lists are",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "diff"
+  },
+  {
+   "quote": "If memory runs out, the program ends.",
+   "kind": "totality",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The time grows with the length of both lists times the number of changes",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "diff"
+  },
+  {
+   "quote": "the memory with the square of that number",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "diff"
+  },
+  {
+   "quote": "two files with 10,000 different lines take some gigabytes",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "diff"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and this specification has had no independent review.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time.",
+  "The functions don't run in constant time, so don't use them on secrets."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

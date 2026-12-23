@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "the tokenize contract `result ≡ spec.lex src.now`, with the lemmas `lex-total` (`total (lex text) ≡ length text`) and `tokens-step`/`loop-step` showing the tokens are consecutive source spans",
+   "why": "The contract ties tokenize to the lexer spec, and the proved lemmas show lex returns tokens whose consecutive lengths cover exactly the source, so joining their texts reproduces the source."
+  }
+ ]
+}

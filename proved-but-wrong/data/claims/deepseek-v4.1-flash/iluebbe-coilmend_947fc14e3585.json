@@ -1,0 +1,79 @@
+{
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:54:54Z",
+ "characters": 5919,
+ "claims": [
+  {
+   "quote": "As many bytes as asked for",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::parity"
+  },
+  {
+   "quote": "which make the message a codeword when they follow it",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::parity"
+  },
+  {
+   "quote": "The only codeword that differs from a word in at most `count / 2` places.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mend::mend"
+  },
+  {
+   "quote": "`None` if there is none, or the word has more than 255 bytes",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mend::mend"
+  },
+  {
+   "quote": "Whether a word is a codeword",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::is_codeword"
+  },
+  {
+   "quote": "The only codeword with the bytes that aren't missing, or `None` if there is none, or more than `count` are missing",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gaps::fill"
+  },
+  {
+   "quote": "The two halves of `parity`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::generator, code::remainder"
+  },
+  {
+   "quote": "Products in the field of 256 elements",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "field::times, field::double, field::inverse"
+  },
+  {
+   "quote": "Then changing up to `count` of them always shows ([`damage-shows`](coilmend/proofs/DistanceLaws.antt)).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "In a longer word some damage to two bytes doesn't show.",
+  "The contracts say nothing about time."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

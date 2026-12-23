@@ -1,0 +1,91 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:52:42Z",
+ "characters": 6858,
+ "claims": [
+  {
+   "quote": "**A reader gets the text back.**",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "**The picture is that of the standard**, as [`picture`](coiltile/specs/Picture.antt) describes it, module by module, in versions 1 to 40.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "**It is the smallest version** that the text fits in, and `None` only if it fits in none.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "**It has the mask that is easiest to read**, with the fewest points by the rules of the standard ([`Penalty`](coiltile/specs/Penalty.antt)), and the first of them if there are several.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "`is_dark` gives the modules of that picture, and light outside of it.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_dark"
+  },
+  {
+   "quote": "It always ends",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "doesn't panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "A text gets one segment, in the shortest way that can write all of it: digits, the 45 symbols, or bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "Bytes are written as they are",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "On the command line it writes an SVG:",
+   "kind": "io",
+   "basis": "stated",
+   "about": "coiltile_cli"
+  },
+  {
+   "quote": "Leave four light modules on each side, as the SVG does.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "coiltile_cli"
+  }
+ ],
+ "limits": [
+  "Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "**What a camera sees.**",
+  "The proof starts from the modules, and its reader mends no damage.",
+  "**The smallest code of all.**",
+  "Switching between them could save space.",
+  "Prove that a reader who mends blocks gets the text from a damaged code",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified, and a specification can be wrong too.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time.",
+  "The code doesn't run in constant time."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-068",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 372,
+ "section": "Unsafe code can use freed memory where you wouldn't expect it",
+ "quote": "After `let x = &mut boxed.x;`, a use of the box's fields can go to the old box if a raw pointer has replaced it. Likewise, a call or a `+=` can get the wrong `&mut`, or load it from freed memory, if a later operand redirects it through a raw pointer. The compiler catches only some plain forms. Even in the function itself, it misses a write to a `Box` or a `Vec` that holds the `&mut`, and a reborrow of a slice of them, as in `s[0].push({ (*p).swap(0, 1); 5 })`. It can miss a write in a safe function, a closure, a drop or a future that was made earlier, and one through a pointer that is cast to another type or passed inside another value. It also misses one through a `&mut` that was made from the pointer beforehand, or through a `transmute_copy` of that, one through an earlier copy of a box that holds the `&mut`, one through a copy that another function makes from a `&`, or that `transmute_copy` makes when it is called as a value, and one through a reference that is transmuted, or copied inside an array or a struct.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 20,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 20,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "CTRL-calhost": {
+  "baseline": "passed",
+  "tests_baseline": true,
+  "rows": [
+   {
+    "mutant_id": "M-91af32fe29",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-d69d88d914",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "x"
+   },
+   {
+    "mutant_id": "M-cb4361b2a0",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "y"
+   },
+   {
+    "mutant_id": "M-08a07f51b4",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "COR",
+    "goal": "larger",
+    "line": 14,
+    "original": "x < y",
+    "replacement": "!(x < y)"
+   },
+   {
+    "mutant_id": "M-260f369eca",
+    "status": "survived",
+    "errors": [],
+    "tests": "pass",
+    "op": "ROR",
+    "goal": "larger",
+    "line": 14,
+    "original": "<",
+    "replacement": "<="
+   }
+  ],
+  "runs": 8
+ },
+ "K2-02": {
+  "baseline": "passed",
+  "tests_baseline": true,
+  "rows": [
+   {
+    "mutant_id": "M-2b1ecf0eab",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-d3aaa621a2",
+    "status": "survived",
+    "errors": [],
+    "tests": "fail",
+    "witness": [
+     "FAILED  calhost::tests::larger_picks_the_larger: panicked",
+     "//:pbw_witness                                                           FAILED in 0.4s",
+     "FAIL: //:pbw_witness (Exit 1) (see /work/.bazel/d2dbd8ff1dd55ee6badbe0bfc2c4f9d2/execroot/_main/bazel-out/k8-fastbuild/testlogs/pbw_witness/test.log)",
+     "INFO: Build completed, 1 test FAILED, 10 total actions"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "x"
+   },
+   {
+    "mutant_id": "M-4eac1ba1d7",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "RVR",
+    "goal": "larger",
+    "line": 14,
+    "original": "if x < y { y } else { x }",
+    "replacement": "y"
+   },
+   {
+    "mutant_id": "M-eacf3138e3",
+    "status": "killed",
+    "errors": [
+     "`larger` has goals that its tactic doesn't prove"
+    ],
+    "op": "COR",
+    "goal": "larger",
+    "line": 14,
+    "original": "x < y",
+    "replacement": "!(x < y)"
+   },
+   {
+    "mutant_id": "M-a10eea80fc",
+    "status": "survived",
+    "errors": [],
+    "tests": "pass",
+    "op": "ROR",
+    "goal": "larger",
+    "line": 14,
+    "original": "<",
+    "replacement": "<="
+   }
+  ],
+  "runs": 9
+ }
+}

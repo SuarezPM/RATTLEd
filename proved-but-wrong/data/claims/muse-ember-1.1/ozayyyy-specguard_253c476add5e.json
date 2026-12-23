@@ -1,0 +1,223 @@
+{
+ "entry": "ce:ozayyyy-specguard@253c476add5e",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:35Z",
+ "characters": 15936,
+ "claims": [
+  {
+   "quote": "**SpecGuard** is a static analysis linter and spec checker for [Anthropic's Rattle](https://github.com/anthropics/rattle) programming language and the AnTT proof assistant.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "SpecGuard catches those contract bugs, plus build settings that silently drop verification (`proved = False`, unproved modules, assumed axioms, FFI trust boundaries), before they reach a verdict.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "SpecGuard encodes that catalogue as 16 high-precision lint rules (RCL001 to RCL016)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "each fixture-tested with bad/good pairs",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "Validated against upstream at commit `3237c149`: scanning `rattle/examples` produces 5 findings, all genuine (one `proved = False` test target, four `#[unconfined]` functions), zero false positives.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "Scanning `rattle/library` surfaces its real trust surface: 22 `proved = False` test targets, 3 unproved-module lists, the allocator's `extern` block, and 1,176 `#[unconfined]` functions in std internals.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "Real output on the bundled synthetic demo (`examples/misleading.rt`):",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "| RCL001 | error | Pattern binder matches anything (`Some LIMIT`, `Some 1u8`, `Some 'a'`) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL001"
+  },
+  {
+   "quote": "| RCL002 | warning | Vacuous `ensures` (`true` / `⊤` / `result ≡ result`) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL002"
+  },
+  {
+   "quote": "| RCL003 | info | `ensures` only about `.old` state |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL003"
+  },
+  {
+   "quote": "| RCL004 | warning | Unsatisfiable `requires` (`⊥`, `x < x`), empty contract |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL004"
+  },
+  {
+   "quote": "| RCL005 | error | `proved = False` in BUILD.bazel |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL005"
+  },
+  {
+   "quote": "| RCL006 | warning | `unproved = [...]` modules |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL006"
+  },
+  {
+   "quote": "| RCL007 | warning | `axioms = [...]` assumed by proofs |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL007"
+  },
+  {
+   "quote": "| RCL008 | warning | `#[unconfined]` functions |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL008"
+  },
+  {
+   "quote": "| RCL009 | warning | `extern` FFI blocks (contracts become axioms) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL009"
+  },
+  {
+   "quote": "| RCL010 | warning | `.new` in `requires`/invariant (can empty the contract) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL010"
+  },
+  {
+   "quote": "| RCL011 | warning | Clause equality blind to Cell/Mutex/atomic contents |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL011"
+  },
+  {
+   "quote": "| RCL012 | warning | Partial `spec` replacing total/never_panics marks |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL012"
+  },
+  {
+   "quote": "| RCL013 | warning | `specs/Allows.antt` entry naming `main` (does not limit it) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL013"
+  },
+  {
+   "quote": "| RCL014 | warning | Control/bidi characters that can forge verdict output |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL014"
+  },
+  {
+   "quote": "| RCL015 | warning | Tab before `--` in AnTT (not a comment, text is code) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL015"
+  },
+  {
+   "quote": "| RCL016 | warning | Closure `spec` clause inside a macro invocation (may be dropped) |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL016"
+  },
+  {
+   "quote": "it fires when a Cell/Mutex/atomic type appears in a function signature whose clause uses `≡`",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL011"
+  },
+  {
+   "quote": "RCL016 flags closure `spec`/`always`/`canceled` clauses inside macro *invocations*.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "RCL016"
+  },
+  {
+   "quote": "text-level analysis of `.rt`, `.antt`, and `BUILD.bazel` files",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "it is deliberately conservative: precision over recall",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "with text/JSON/SARIF output for CI and code-scanning",
+   "kind": "io",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "`rattle-contract-linter --format sarif --fail-on warning .` emits SARIF 2.1.0",
+   "kind": "io",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "Exit code is 1 when an error-severity finding is present (configurable with `--fail-on error|warning|never`), so it drops straight into CI.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "pure Python 3 standard library",
+   "kind": "other",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "Pinned to anthropics/rattle commit `3237c149` (2026-12-17, the initial research-preview release).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "SpecGuard"
+  },
+  {
+   "quote": "33 tests, bad/good fixture per rule",
+   "kind": "other",
+   "basis": "tested",
+   "about": "SpecGuard"
+  }
+ ],
+ "limits": [
+  "Text-level analysis only: no name/type resolution, no macro expansion.",
+  "RCL016 covers macro *invocations*; `macro_rules!` definitions that discard closure arguments need manual review (see the advisory in docs/RULES.md).",
+  "RCL011 is heuristic: it fires when a Cell/Mutex/atomic type appears in a function signature whose clause uses `≡`; some hits are benign.",
+  "It is a text-level linter, not the compiler and not a proof checker.",
+  "It cannot resolve names, types, or macros the way the frontend does, so it is deliberately conservative: precision over recall, and heuristic rules (RCL003, RCL011) are labelled info/warning.",
+  "A clean SpecGuard run means \"no known misleading-contract pattern found\", never \"verified\".",
+  "No linter replaces that.",
+  "Primary source: upstream `rattle/docs/THREAT_MODEL_DETAILS.md` (\"Contracts that mislead\") at anthropics/rattle commit `3237c149`, plus RCL016, identified by static analysis of the macro guard (closure spec clauses; not yet confirmed against a built toolchain).",
+  "Upstream's macro guard counts spec/always/canceled as contract clauses only in a fn header; a closure `|x| spec { ... } { ... }` has no fn token, so a macro that discards its argument can drop the caller's closure contract with no trace in the expansion (identified by static analysis; not yet confirmed against a built toolchain).",
+  "It does not analyse `macro_rules!` definitions: a macro that accepts a closure argument and discards it (or splices it where the contract clause is not in a fn header) can drop the caller's contract the same way.",
+  "Upstream states Rattle is not maintained and not accepting contributions, so rule semantics may drift if a fork revives it."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

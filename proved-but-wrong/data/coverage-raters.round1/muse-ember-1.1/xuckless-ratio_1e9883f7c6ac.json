@@ -1,0 +1,63 @@
+{
+ "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:46Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "proved_false gap //:ratio_test and 3 foreign_imports, alongside the shown //:ratio runtime/task contracts",
+   "why": "Some runtime and task contracts are proved for //:ratio, but every-module coverage and driver_test.c checking rest on unproved targets and trusted C axioms."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "lifecycle::next wake_is_kept, done_is_final, start_needs_queue and table to specs.task_next; Lifecycle::start changes the queue turn to the poller turn",
+   "why": "A wake outside Done lands in Scheduled or Notified, Done cannot leave Done except by ending, and Start only succeeds from Scheduled before that queue turn becomes the poller turn."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "steal::victim in_range, not_self and wraps under thief<workers, 0<k, k<workers; slab::key index_of and generation_of under 0<generation≤2147483647",
+   "why": "Totality gives no overflow panic and the named clauses give the arithmetic bounds, but only under the omitted numeric requires."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "Lifecycle::start/pend/finish and Inner::reap/discard panics_only_if ⊥ with matching Half requires, plus Lifecycle::wake panics_only_if ⊥ returning a queue turn",
+   "why": "After the documented Waker panics in poll and complete are taken back, these transitions are proved panic-free and their turn counts identify the queue, poller, user or kernel holder."
+  },
+  {
+   "claim": "c7",
+   "covered": "partial",
+   "by": "runtime::submit Err clause returning entry unchanged; the limits state that submit, schedule, cancel and try_current still have goals",
+   "why": "Submit's Err path preserves a refused op, but no shown contract connects refusal to off-worker or busy-worker conditions or proves the whole path panic-free."
+  },
+  {
+   "claim": "c20",
+   "covered": "yes",
+   "by": "Stream::read and Stream::write ensures length result.1≡length buffer and Ok count≤length result.1",
+   "why": "Both return a buffer of the input length and bound an Ok count by the returned buffer length."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "ConnectedDatagram::send, Datagram::send_to and ConnectedDatagram::recv length/count ensures; Datagram::recv_from Ok sender elimination with Unix path length≤108",
+   "why": "Each function preserves its buffer length and bounds an Ok count by it, and recv_from bounds a returned Unix sender path at 108 bytes regardless of the driver-written bytes."
+  },
+  {
+   "claim": "c22",
+   "covered": "yes",
+   "by": "Stream::write_all ensures length result.1≡length buffer",
+   "why": "That equality is unconditional, so the buffer comes back whole on Ok and on Err."
+  },
+  {
+   "claim": "c24",
+   "covered": "partial",
+   "by": "time::timeout ensures result.future≡future and time::cancels ensures F-Drop.dropped future, with no Timeout poll ensures shown",
+   "why": "The stored future's identity and its dropping are covered, but no contract shows that Some can only carry that future's own output."
+  }
+ ]
+}

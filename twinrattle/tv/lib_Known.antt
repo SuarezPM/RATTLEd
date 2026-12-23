@@ -1,0 +1,496 @@
+-- TR-T037: a story that doesn't test a value's type again when it is copied to a variable of the same type.
+--
+-- The reference copies each value several times, and Rattle's semantics tests its type at each write. Here the locals come with
+-- the type that each value was tested for (`Tags`), and a copy between two variables of one type has no test. `known_told` says
+-- that this gives the same tree. What isn't opened (loops and the like) forgets all tags, which is always right.
+
+from Prim.Native.Nat use suc, zero, ℕ
+from Build.Story use
+    Events, Locals, Story, aborted, asks, branch, done, either_told, finished, function_story, function_told, go_on, if_so, made, no_callee, opaque,
+    or_wrong, picks, plainly, returned, returned_told, stored, story, story_in, story_in_context, story_of, told, then, then_told, value_story, written, wrong
+from RattleDenotation.Context use Context, as_bits, as_bool, concrete, has_type, have_types
+from RattleDenotation.Denotation use Flow, after_block, check_result, context_of, denotation, exiting, goes_on, normally, returning
+from RattleDenotation.Expressions use callee_too_deep, read, read_callee, update
+from RattleDenotation.Operations use Call, Op, call, for_frame, for_tables, reserve
+from RattleDenotation.Tables use builds_tables, late_method
+from RattleLanguage.Layout use layout_of
+from RattleLanguage.Options use bind, find, is_some, only_if, traverse
+from RattleLanguage.Syntax use Arms, Body, Function, Rvalue, Statement, Ty, local_types
+from RattleLanguage.Types use Concrete, Declarations, compare_concrete, same_type, scalar
+from RattleLanguage.Value use Callee, Value, unit
+from RattleTrees.Node use choose, fault, op
+from RattleTrees.Proofs.Tree use bind_assoc
+from RattleTrees.Tree use Tree, node, ◌>>=◌
+from native.Bool use eqb
+from native.List use get_elem?
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List, [], ◌∷◌
+from std.Logic use inl, inr
+from std.Option use Option, none, some
+from std.Path use ap, fun_ext, refl, subst, sym, ◌∙◌, ◌≡◌
+use RattleLanguage.Syntax as M
+
+abbrev Tags : Type 0
+Tags = ℕ → Option Concrete
+
+abbrev no_tags : Tags
+no_tags _ = none
+
+pub data Known : Type 0 where
+  goes : Locals → Tags → Known
+  leaves : (depth : ℕ) → Locals → Tags → Known
+  gives : Value → Known
+
+abbrev plain : Known → Flow
+plain (goes locals _) = normally locals
+plain (leaves depth locals _) = exiting depth locals
+plain (gives value) = returning value
+
+abbrev forget : Flow → Known
+forget (normally locals) = goes locals no_tags
+forget (exiting depth locals) = leaves depth locals no_tags
+forget (returning value) = gives value
+
+abbrev after : Known → Known
+after (leaves zero locals tags) = goes locals tags
+after (leaves (suc depth) locals tags) = leaves depth locals tags
+after flow = flow
+
+abbrev on : (Locals → Tags → Story Known) → Known → Story Known
+on rest (goes locals tags) = rest locals tags
+on _ (leaves depth locals tags) = done (leaves depth locals tags)
+on _ (gives value) = done (gives value)
+
+abbrev marked : Context → Tags → ℕ → Option Ty → Tags
+marked context tags target ty x = cond (eqb x target) (bind ty (concrete context)) (tags x)
+
+-- A write with its test, which leaves its mark.
+abbrev noted : Context → List Ty → Locals → Tags → ℕ → Value → Story Known
+noted context types locals tags target value =
+    then (written context types locals target value) λ changed. done (goes changed (marked context tags target (get_elem? types target)))
+
+abbrev copied : Rvalue → Option ℕ
+copied (M.operand (M.copy x)) = some x
+copied _ = none
+
+abbrev agrees : Context → (tag : Option Concrete) → Option Ty → Bool
+agrees context (some have) (some ty) = elim (concrete context ty) [ some want ↦ same_type have want | none ↦ false ]
+agrees _ _ _ = false
+
+abbrev moved : Context → List Ty → ℕ → Rvalue → Locals → Tags → (from : Option ℕ) → Story Known
+moved context types target rvalue locals tags none =
+    then (value_story context locals rvalue) (noted context types locals tags target)
+moved context types target rvalue locals tags (some x) =
+    cond (agrees context (tags x) (get_elem? types target))
+      (then (or_wrong unit (locals x)) λ value. done (goes (update locals target value) (marked context tags target (get_elem? types target))))
+      (then (value_story context locals rvalue) (noted context types locals tags target))
+
+abbrev mutual
+  known_of : Context → List Ty → Statement → Locals → Tags → Story Known
+  known_of context types (M.assign target rvalue) locals tags = moved context types target rvalue locals tags (copied rvalue)
+  known_of context types (M.call target name arguments) locals tags =
+      then (branch (callee_too_deep context locals name) (aborted M.type_overflow) (or_wrong no_callee (read_callee context locals name))) λ callee.
+      then (or_wrong [] (traverse (read context locals) arguments)) λ values.
+      then (or_wrong (scalar M.unit) (bind (get_elem? types target) (concrete context))) λ result.
+      asks (inr (call callee values result)) (noted context types locals tags target)
+  known_of context types (M.cond condition on_true on_false) locals tags =
+      then (or_wrong false (bind (read context locals condition) as_bool)) λ holds.
+      branch holds (known context types on_true locals tags) (known context types on_false locals tags)
+  known_of context types (M.switch source arms) locals tags =
+      then (or_wrong 0 (bind (read context locals source) as_bits)) λ bits. known_in context types arms bits locals tags
+  known_of context types (M.block body) locals tags = then (known context types body locals tags) λ flow. done (after flow)
+  known_of context types (M.exit depth) locals tags = done (leaves depth locals tags)
+  known_of context types (M.label _) locals tags = done (goes locals tags)
+  known_of context types (M.store place source) locals tags = then (stored context locals place source) λ _. done (goes locals tags)
+  known_of context types other locals tags = then (story_of context types other locals) λ flow. done (forget flow)
+
+  known : Context → List Ty → Body → Locals → Tags → Story Known
+  known context types M.skip locals tags = done (goes locals tags)
+  known context types (M.seq first rest) locals tags =
+      then (made (is_some (late_method first)) for_tables (known_of context types first locals tags)) (on (known context types rest))
+
+  known_in : Context → List Ty → Arms → (bits : ℕ) → Locals → Tags → Story Known
+  known_in context types (M.arm keys body rest) bits locals tags =
+      branch (is_some (find (eqb bits) keys)) (known context types body locals tags) (known_in context types rest bits locals tags)
+  known_in context types (M.otherwise body) bits locals tags = known context types body locals tags
+
+-- ---- The tags are true
+
+abbrev is_a : Context → Concrete → Value → Bool
+is_a context ty value = is_some (bind (layout_of context.declarations ty) λ layout. layout.encode 0 value)
+
+abbrev Sound : Context → Locals → Tags → Type 0
+Sound context locals tags = (x : ℕ) (value : Value) (ty : Concrete) → locals x ≡ some value → tags x ≡ some ty → is_a context ty value ≡ true
+
+abbrev Fine : Context → Known → Type 0
+Fine context (goes locals tags) = Sound context locals tags
+Fine context (leaves _ locals tags) = Sound context locals tags
+Fine _ (gives _) = Unit
+
+-- Two ways on that agree wherever the tags are true.
+abbrev Related : Context → {B : Type 0} → (Known → Story B) → (Flow → Story B) → Type 0
+Related context one two = (flow : Known) → Fine context flow → told (one flow) ≡ told (two (plain flow))
+
+no_tags-sound : (context : Context) (locals : Locals) → Sound context locals no_tags
+no_tags-sound context locals x value ty _ is = absurd cc
+
+forget-fine : (context : Context) (flow : Flow) → Fine context (forget flow)
+forget-fine context (normally locals) = no_tags-sound context locals
+forget-fine context (exiting _ locals) = no_tags-sound context locals
+forget-fine _ (returning _) = tt
+
+plain-forget : (flow : Flow) → plain (forget flow) ≡ flow
+plain-forget (normally _) = refl
+plain-forget (exiting _ _) = refl
+plain-forget (returning _) = refl
+
+after-fine : (context : Context) (flow : Known) → Fine context flow → Fine context (after flow)
+after-fine _ (goes _ _) fine = fine
+after-fine _ (leaves zero _ _) fine = fine
+after-fine _ (leaves (suc _) _ _) fine = fine
+after-fine _ (gives _) fine = fine
+
+same_type-path : (a b : Concrete) → same_type a b ≡ true → a ≡ b
+same_type-path a b = go (compare_concrete a b)
+  where
+    go : (it : Dec (a ≡ b)) → elim it [ yes _ ↦ true | no _ ↦ false ] ≡ true → a ≡ b
+    go (yes path) _ = path
+    go (no _) wrong_way = absurd cc
+
+has-is_a : (context : Context) (value : Value) (ty : Ty) (want : Concrete) → concrete context ty ≡ some want → has_type context value ty ≡ is_a context want value
+has-is_a context value ty want is = ap (λ it. is_some (bind (bind it (layout_of context.declarations)) λ layout. layout.encode 0 value)) is
+
+-- ---- `then` in a row
+
+then-assoc : {A B C : Type 0} (s : Story A) (f : A → Story B) (g : B → Story C) → told (then (then s f) g) ≡ told (then s λ a. then (f a) g)
+then-assoc (done a) f g = refl
+then-assoc wrong f g = refl
+then-assoc (asks o more) f g = ap (λ k. node (op o k)) (fun_ext λ answer. then-assoc (more answer) f g)
+then-assoc (branch true one _) f g = then-assoc one f g
+then-assoc (branch false _ two) f g = then-assoc two f g
+then-assoc (picks arity more) f g = ap (λ k. node (choose arity k)) (fun_ext λ choice. then-assoc (more choice) f g)
+then-assoc (opaque t) f g = bind_assoc t (λ a. told (f a)) (λ b. told (g b)) ∙ ap (λ k. t >>= k) (fun_ext λ a. sym (then_told (f a) g))
+
+then-same : {A B : Type 0} (s : Story A) (f g : A → Story B) → ((a : A) → told (f a) ≡ told (g a)) → told (then s f) ≡ told (then s g)
+then-same s f g each = then_told s f ∙ ap (λ k. told s >>= k) (fun_ext each) ∙ sym (then_told s g)
+
+made-then : {A B : Type 0} (needed : Bool) (s : Story A) (t : Story B) {C : Type 0} (f : A → Story C) (g : B → Story C)
+    → told (then s f) ≡ told (then t g) → told (then (made needed for_tables s) f) ≡ told (then (made needed for_tables t) g)
+made-then true s t f g same = ap (λ u. node (op (inl (reserve for_tables)) λ _. u)) same
+made-then false s t f g same = same
+
+when : (test : Bool) {A : Type 0} (one two other : A) → (test ≡ true → one ≡ two) → cond test one other ≡ cond test two other
+when true _ _ _ same = same refl
+when false _ _ _ _ = refl
+
+-- ---- One write
+
+updated-sound : (context : Context) (locals : Locals) (tags : Tags) (target : ℕ) (value : Value) (ty : Option Ty)
+    → Sound context locals tags
+    → ((want : Concrete) → bind ty (concrete context) ≡ some want → is_a context want value ≡ true)
+    → Sound context (update locals target value) (marked context tags target ty)
+updated-sound context locals tags target value ty sound new x = go (eqb x target)
+  where
+    go : (here : Bool) (found : Value) (want : Concrete)
+        → cond here (some value) (locals x) ≡ some found
+        → cond here (bind ty (concrete context)) (tags x) ≡ some want
+        → is_a context want found ≡ true
+    go true found want is tag = subst (λ v. is_a context want v ≡ true) (some-injective is) (new want tag)
+      where
+        some-injective : some value ≡ some found → value ≡ found
+        some-injective same = cc
+    go false found want is tag = sound x found want is tag
+
+note_step : (context : Context) {B : Type 0} (locals : Locals) (tags : Tags) (target : ℕ) (value : Value) (ty : Option Ty)
+    (one : Known → Story B) (two : Flow → Story B)
+    → Related context one two → Sound context locals tags
+    → told (then (then (elim ty [ some it ↦ if_so (has_type context value it) (update locals target value) | none ↦ wrong ])
+          λ changed. done (goes changed (marked context tags target ty))) one)
+      ≡ told (then (then (elim ty [ some it ↦ if_so (has_type context value it) (update locals target value) | none ↦ wrong ])
+          λ changed. done (normally changed)) two)
+note_step context locals tags target value none one two related sound = refl
+note_step context locals tags target value (some it) one two related sound =
+    when (has_type context value it) _ _ (node fault) λ tested.
+      related (goes (update locals target value) (marked context tags target (some it)))
+        (updated-sound context locals tags target value (some it) sound λ want is. sym (has-is_a context value it want is) ∙ tested)
+
+-- ---- A copy
+
+copied-is : (rvalue : Rvalue) (x : ℕ) → copied rvalue ≡ some x → rvalue ≡ M.operand (M.copy x)
+copied-is (M.operand (M.copy y)) x is = cc
+copied-is (M.operand (M.constant _ _)) x is = absurd cc
+copied-is (M.unary _ _ _) x is = absurd cc
+copied-is (M.binary _ _ _ _) x is = absurd cc
+copied-is (M.mul_add _ _ _ _ _) x is = absurd cc
+copied-is (M.cast _ _ _) x is = absurd cc
+copied-is (M.truncating_cast _ _ _) x is = absurd cc
+copied-is (M.saturating_cast _ _ _) x is = absurd cc
+copied-is (M.bit_cast _ _ _) x is = absurd cc
+copied-is (M.rounding_cast _ _ _ _) x is = absurd cc
+copied-is (M.choose_bits _ _) x is = absurd cc
+copied-is (M.construct _ _ _) x is = absurd cc
+copied-is (M.extract _ _ _) x is = absurd cc
+copied-is (M.variant_of _) x is = absurd cc
+copied-is (M.load _) x is = absurd cc
+copied-is (M.address_of _) x is = absurd cc
+copied-is (M.variant_at _) x is = absurd cc
+copied-is (M.size_of _) x is = absurd cc
+copied-is (M.align_of _) x is = absurd cc
+copied-is (M.size_from _) x is = absurd cc
+copied-is (M.align_from _) x is = absurd cc
+copied-is (M.const_value _) x is = absurd cc
+copied-is (M.is_same _ _) x is = absurd cc
+copied-is (M.function_pointer _) x is = absurd cc
+copied-is (M.c_function_pointer _) x is = absurd cc
+copied-is (M.table_pointer _) x is = absurd cc
+copied-is (M.static_pointer _) x is = absurd cc
+copied-is (M.thread_local_pointer _) x is = absurd cc
+copied-is (M.intrinsic _ _) x is = absurd cc
+
+agrees-is : (context : Context) (tag : Option Concrete) (ty : Option Ty) → agrees context tag ty ≡ true
+    → (have : Concrete) × (it : Ty) × (tag ≡ some have) × (ty ≡ some it) × (concrete context it ≡ some have)
+agrees-is context none _ = λ is. absurd cc
+agrees-is context (some have) none = λ is. absurd cc
+agrees-is context (some have) (some it) = go (concrete context it) refl
+  where
+    go : (found : Option Concrete) → concrete context it ≡ found → elim found [ some want ↦ same_type have want | none ↦ false ] ≡ true
+        → (have2 : Concrete) × (it2 : Ty) × (some have ≡ some have2) × (some it ≡ some it2) × (concrete context it2 ≡ some have2)
+    go none _ is = absurd cc
+    go (some want) found is = (have, it, refl, refl, found ∙ ap some (sym (same_type-path have want is)))
+
+either_way : {P : Type 0} (test : Bool) → (test ≡ true → P) → (test ≡ false → P) → P
+either_way true first _ = first refl
+either_way false _ second = second refl
+
+copy_step : (context : Context) {B : Type 0} (locals : Locals) (tags : Tags) (x target : ℕ) (ty : Option Ty) (one : Known → Story B) (two : Flow → Story B)
+    → Related context one two → Sound context locals tags → agrees context (tags x) ty ≡ true
+    → (it : Option Value) → locals x ≡ it
+    → told (then (then (or_wrong unit it) λ value. done (goes (update locals target value) (marked context tags target ty))) one)
+    ≡ told (then (then (or_wrong unit it) λ value.
+        then (elim ty [ some own ↦ if_so (has_type context value own) (update locals target value) | none ↦ wrong ]) λ changed. done (normally changed)) two)
+copy_step context locals tags x target none one two related sound agree it is = absurd (no_type (tags x) agree)
+  where
+    no_type : (tag : Option Concrete) → agrees context tag none ≡ true → ⊥
+    no_type none wrong_way = absurd cc
+    no_type (some _) wrong_way = absurd cc
+copy_step context locals tags x target (some own) one two related sound agree none is = refl
+copy_step context {B} locals tags x target (some own) one two related sound agree (some value) is =
+    let found = agrees-is context (tags x) (some own) agree in
+    let same_ty : found.1 ≡ own = cc in
+    let is_want : concrete context own ≡ some found.0 = subst (λ t. concrete context t ≡ some found.0) same_ty found.4 in
+    let tested : has_type context value own ≡ true = has-is_a context value own found.0 is_want ∙ sound x value found.0 is found.2 in
+    let next : Known = goes (update locals target value) (marked context tags target (some own)) in
+    let step : told (one next) ≡ told (two (normally (update locals target value))) =
+      related next (updated-sound context locals tags target value (some own) sound λ want has. sym (has-is_a context value own want has) ∙ tested) in
+    step ∙ sym (passed (has_type context value own) (told (two (normally (update locals target value)))) (node fault) tested)
+  where
+    passed : (test : Bool) (a b : Tree Events B) → test ≡ true → cond test a b ≡ a
+    passed true _ _ _ = refl
+    passed false _ _ bad = absurd cc
+
+-- ---- Both stories, statement by statement, whatever comes after
+
+row : {A B C D : Type 0} (s : Story A) (f : A → Story B) (g : A → Story C) (one : B → Story D) (two : C → Story D)
+    → ((a : A) → told (then (f a) one) ≡ told (then (g a) two)) → told (then (then s f) one) ≡ told (then (then s g) two)
+row s f g one two each = then-assoc s f one ∙ then-same s (λ a. then (f a) one) (λ a. then (g a) two) each ∙ sym (then-assoc s g two)
+
+split : {B : Type 0} (test : Bool) (a b c d : Story B) → told a ≡ told c → told b ≡ told d → told (branch test a b) ≡ told (branch test c d)
+split true _ _ _ _ first _ = first
+split false _ _ _ _ _ second = second
+
+plain-after : (flow : Known) → plain (after flow) ≡ after_block (plain flow)
+plain-after (goes _ _) = refl
+plain-after (leaves zero _ _) = refl
+plain-after (leaves (suc _) _ _) = refl
+plain-after (gives _) = refl
+
+-- What isn't opened: the plain story, and then no tags.
+as_is : (context : Context) {B : Type 0} (s : Story Flow) (one : Known → Story B) (two : Flow → Story B)
+    → Related context one two → told (then (then s λ flow. done (forget flow)) one) ≡ told (then s two)
+as_is context s one two related =
+    then-assoc s (λ flow. done (forget flow)) one
+    ∙ then-same s (λ flow. one (forget flow)) two (λ flow. related (forget flow) (forget-fine context flow) ∙ ap (λ f. told (two f)) (plain-forget flow))
+
+assign_step : (context : Context) (types : List Ty) {B : Type 0} (target : ℕ) (rvalue : Rvalue) (locals : Locals) (tags : Tags)
+    (one : Known → Story B) (two : Flow → Story B) → Related context one two → Sound context locals tags
+    → (from : Option ℕ) → copied rvalue ≡ from
+    → told (then (moved context types target rvalue locals tags from) one)
+    ≡ told (then (then (value_story context locals rvalue) (finished context types locals target)) two)
+assign_step context types {B} target rvalue locals tags one two related sound none _ =
+    row (value_story context locals rvalue) (noted context types locals tags target) (finished context types locals target) one two λ value.
+      note_step context locals tags target value (get_elem? types target) one two related sound
+assign_step context types {B} target rvalue locals tags one two related sound (some x) is = go (agrees context (tags x) (get_elem? types target)) refl
+  where
+    tested : Story Known
+    tested = then (value_story context locals rvalue) (noted context types locals tags target)
+
+    quick : Story Known
+    quick = then (or_wrong unit (locals x)) λ value. done (goes (update locals target value) (marked context tags target (get_elem? types target)))
+
+    goal : Story Flow → Type 0
+    goal s = told (then quick one) ≡ told (then s two)
+
+    go : (test : Bool) → agrees context (tags x) (get_elem? types target) ≡ test
+        → told (then (cond test quick tested) one) ≡ told (then (then (value_story context locals rvalue) (finished context types locals target)) two)
+    go false _ = row (value_story context locals rvalue) (noted context types locals tags target) (finished context types locals target) one two λ value.
+      note_step context locals tags target value (get_elem? types target) one two related sound
+    go true agree = subst (λ r. told (then quick one) ≡ told (then (then (value_story context locals r) (finished context types locals target)) two))
+      (sym (copied-is rvalue x is))
+      (copy_step context locals tags x target (get_elem? types target) one two related sound agree (locals x) refl)
+
+onward : (context : Context) {B : Type 0} (more : Locals → Tags → Story Known) (rest : Locals → Story Flow) (one : Known → Story B) (two : Flow → Story B)
+    → Related context one two
+    → ((locals : Locals) (tags : Tags) → Sound context locals tags → told (then (more locals tags) one) ≡ told (then (rest locals) two))
+    → Related context (λ flow. then (on more flow) one) (λ flow. then (go_on rest flow) two)
+onward context more rest one two related each (goes locals tags) fine = each locals tags fine
+onward context more rest one two related each (leaves depth locals tags) fine = related (leaves depth locals tags) fine
+onward context more rest one two related each (gives value) fine = related (gives value) fine
+
+mutual
+  statement_known : (context : Context) (types : List Ty) (first : Statement) (locals : Locals) (tags : Tags) {B : Type 0}
+      (one : Known → Story B) (two : Flow → Story B) → Related context one two → Sound context locals tags
+      → told (then (known_of context types first locals tags) one) ≡ told (then (story_of context types first locals) two)
+  statement_known context types (M.assign target rvalue) locals tags one two related sound =
+      assign_step context types target rvalue locals tags one two related sound (copied rvalue) refl
+  statement_known context types (M.call target name arguments) locals tags {B} one two related sound =
+      let one_c : Callee → List Value → Concrete → Story Known = λ callee values result.
+        asks (inr (call callee values result)) (noted context types locals tags target) in
+      let two_c : Callee → List Value → Concrete → Story Flow = λ callee values result.
+        asks (inr (call callee values result)) (finished context types locals target) in
+      let to : Story Concrete = or_wrong (scalar M.unit) (bind (get_elem? types target) (concrete context)) in
+      let with_them : Story (List Value) = or_wrong [] (traverse (read context locals) arguments) in
+      row (branch (callee_too_deep context locals name) (aborted M.type_overflow) (or_wrong no_callee (read_callee context locals name)))
+        (λ callee. then with_them λ values. then to (one_c callee values)) (λ callee. then with_them λ values. then to (two_c callee values)) one two λ callee.
+      row with_them (λ values. then to (one_c callee values)) (λ values. then to (two_c callee values)) one two λ values.
+      row to (one_c callee values) (two_c callee values) one two λ result.
+      ap (λ k. node (op (inr (call callee values result)) k)) (fun_ext λ value.
+        note_step context locals tags target value (get_elem? types target) one two related sound)
+  statement_known context types (M.cond condition on_true on_false) locals tags one two related sound =
+      row (or_wrong false (bind (read context locals condition) as_bool))
+        (λ holds. branch holds (known context types on_true locals tags) (known context types on_false locals tags))
+        (λ holds. branch holds (story context types on_true locals) (story context types on_false locals)) one two λ holds.
+      split holds (then (known context types on_true locals tags) one) (then (known context types on_false locals tags) one)
+        (then (story context types on_true locals) two) (then (story context types on_false locals) two)
+        (body_known context types on_true locals tags one two related sound) (body_known context types on_false locals tags one two related sound)
+  statement_known context types (M.switch source arms) locals tags one two related sound =
+      row (or_wrong 0 (bind (read context locals source) as_bits)) (λ bits. known_in context types arms bits locals tags)
+        (λ bits. story_in context types arms bits locals) one two λ bits.
+      arms_known context types arms bits locals tags one two related sound
+  statement_known context types (M.block body) locals tags one two related sound =
+      then-assoc (known context types body locals tags) (λ flow. done (after flow)) one
+      ∙ body_known context types body locals tags (λ flow. one (after flow)) (λ flow. two (after_block flow))
+          (λ flow fine. related (after flow) (after-fine context flow fine) ∙ ap (λ f. told (two f)) (plain-after flow)) sound
+      ∙ sym (then-assoc (story context types body locals) (λ flow. done (after_block flow)) two)
+  statement_known context types (M.exit depth) locals tags one two related sound = related (leaves depth locals tags) sound
+  statement_known context types (M.label _) locals tags one two related sound = related (goes locals tags) sound
+  statement_known context types (M.store place source) locals tags one two related sound =
+      row (stored context locals place source) (λ _. done (goes locals tags)) (λ _. done (normally locals)) one two λ _. related (goes locals tags) sound
+  statement_known context types (M.vector target operation) locals tags one two related sound = as_is context (story_of context types (M.vector target operation) locals) one two related
+  statement_known context types (M.bulk target operation sources) locals tags one two related sound = as_is context (story_of context types (M.bulk target operation sources) locals) one two related
+  statement_known context types (M.read_constant target source trait index) locals tags one two related sound = as_is context (story_of context types (M.read_constant target source trait index) locals) one two related
+  statement_known context types (M.with_storage target ty body) locals tags one two related sound = as_is context (story_of context types (M.with_storage target ty body) locals) one two related
+  statement_known context types (M.with_witness table trait terms variables body) locals tags one two related sound = as_is context (story_of context types (M.with_witness table trait terms variables body) locals) one two related
+  statement_known context types (M.loop body) locals tags one two related sound = as_is context (story_of context types (M.loop body) locals) one two related
+  statement_known context types (M.return source) locals tags one two related sound = as_is context (story_of context types (M.return source) locals) one two related
+  statement_known context types (M.abort kind) locals tags one two related sound = as_is context (story_of context types (M.abort kind) locals) one two related
+  statement_known context types M.unreachable locals tags one two related sound = as_is context (story_of context types M.unreachable locals) one two related
+
+  body_known : (context : Context) (types : List Ty) (body : Body) (locals : Locals) (tags : Tags) {B : Type 0}
+      (one : Known → Story B) (two : Flow → Story B) → Related context one two → Sound context locals tags
+      → told (then (known context types body locals tags) one) ≡ told (then (story context types body locals) two)
+  body_known context types M.skip locals tags one two related sound = related (goes locals tags) sound
+  body_known context types (M.seq first rest) locals tags {B} one two related sound =
+      then-assoc (made (is_some (late_method first)) for_tables (known_of context types first locals tags)) (on (known context types rest)) one
+      ∙ made-then (is_some (late_method first)) (known_of context types first locals tags) (story_of context types first locals)
+          (λ flow. then (on (known context types rest) flow) one) (λ flow. then (go_on (story context types rest) flow) two)
+          (statement_known context types first locals tags (λ flow. then (on (known context types rest) flow) one)
+            (λ flow. then (go_on (story context types rest) flow) two) (onward context (known context types rest) (story context types rest) one two related
+              λ next marks fine. body_known context types rest next marks one two related fine) sound)
+      ∙ sym (then-assoc (made (is_some (late_method first)) for_tables (story_of context types first locals)) (go_on (story context types rest)) two)
+
+  arms_known : (context : Context) (types : List Ty) (arms : Arms) (bits : ℕ) (locals : Locals) (tags : Tags) {B : Type 0}
+      (one : Known → Story B) (two : Flow → Story B) → Related context one two → Sound context locals tags
+      → told (then (known_in context types arms bits locals tags) one) ≡ told (then (story_in context types arms bits locals) two)
+  arms_known context types (M.arm keys body rest) bits locals tags one two related sound =
+      split (is_some (find (eqb bits) keys)) (then (known context types body locals tags) one) (then (known_in context types rest bits locals tags) one)
+        (then (story context types body locals) two) (then (story_in context types rest bits locals) two)
+        (body_known context types body locals tags one two related sound) (arms_known context types rest bits locals tags one two related sound)
+  arms_known context types (M.otherwise body) bits locals tags one two related sound = body_known context types body locals tags one two related sound
+
+-- ---- A whole function
+
+abbrev given_tags : Context → List Ty → Tags
+given_tags context parameters x = bind (get_elem? parameters x) (concrete context)
+
+given-sound : (context : Context) (arguments : List Value) (parameters : List Ty) → have_types context arguments parameters ≡ true
+    → Sound context (get_elem? arguments) (given_tags context parameters)
+given-sound context [] _ all = λ x value ty is tag. absurd cc
+given-sound context (_ ∷ _) [] all = λ x value ty is tag. absurd cc
+given-sound context (first ∷ rest) (own ∷ more) all = go (given-sound context rest more) (has_type context first own) refl all
+  where
+    go : (have_types context rest more ≡ true → Sound context (get_elem? rest) (given_tags context more))
+        → (test : Bool) → has_type context first own ≡ test → test && have_types context rest more ≡ true
+        → Sound context (get_elem? (first ∷ rest)) (given_tags context (own ∷ more))
+    go _ false _ bad = λ x value ty is tag. absurd cc
+    go later true tested others = at_x
+      where
+        at_x : (x : ℕ) (value : Value) (ty : Concrete) → get_elem? (first ∷ rest) x ≡ some value → given_tags context (own ∷ more) x ≡ some ty
+            → is_a context ty value ≡ true
+        at_x zero value ty is tag = subst (λ v. is_a context ty v ≡ true) (value_is is) (sym (has-is_a context first own ty tag) ∙ tested)
+          where
+            value_is : some first ≡ some value → first ≡ value
+            value_is same = cc
+        at_x (suc x) value ty is tag = later others x value ty is tag
+
+abbrev ending : Context → Ty → Known → Story Value
+ending context ty flow = returned context ty (plain flow)
+
+abbrev pub known_in_context : Context → Function → (arguments : List Value) → Concrete → Story Value
+known_in_context context f arguments result =
+    branch (goes_on context f arguments result)
+      (then (plainly (check_result context f result)) λ _.
+        then (if_so (have_types context arguments f.parameters) (get_elem? arguments)) λ locals.
+        then (known context (local_types f) f.body locals (given_tags context f.parameters)) (ending context f.result))
+      (aborted M.type_overflow)
+
+abbrev pub known_story : Declarations → Function → (arguments : List Value) → Concrete → Story Value
+known_story declarations f arguments result =
+    made true for_frame (made (builds_tables f) for_tables (
+      then (plainly (context_of declarations f [])) λ context. known_in_context context f arguments result))
+
+known_context-told : (context : Context) (f : Function) (arguments : List Value) (result : Concrete)
+    → told (known_in_context context f arguments result) ≡ told (story_in_context context f arguments result)
+known_context-told context f arguments result =
+    let one : Locals → Story Value = λ locals. then (known context (local_types f) f.body locals (given_tags context f.parameters)) (ending context f.result) in
+    let two : Locals → Story Value = λ locals. then (story context (local_types f) f.body locals) (returned context f.result) in
+    let first : Story Locals = if_so (have_types context arguments f.parameters) (get_elem? arguments) in
+    split (goes_on context f arguments result)
+      (then (plainly (check_result context f result)) λ _. then first one) (aborted M.type_overflow)
+      (then (plainly (check_result context f result)) λ _. then first two) (aborted M.type_overflow)
+      (then-same (plainly (check_result context f result)) (λ _. then first one) (λ _. then first two) λ _.
+        when (have_types context arguments f.parameters) (told (one (get_elem? arguments))) (told (two (get_elem? arguments))) (node fault) λ typed.
+          body_known context (local_types f) f.body (get_elem? arguments) (given_tags context f.parameters) (ending context f.result) (returned context f.result)
+            (λ flow _. refl) (given-sound context arguments f.parameters typed))
+      refl
+
+told-made : (needed : Bool) {A : Type 0} (s t : Story A) → told s ≡ told t → told (made needed for_tables s) ≡ told (made needed for_tables t)
+told-made true s t same = ap (λ u. node (op (inl (reserve for_tables)) λ _. u)) same
+told-made false s t same = same
+
+pub known_told : (declarations : Declarations) (f : Function) (arguments : List Value) (result : Concrete)
+    → told (known_story declarations f arguments result) ≡ denotation declarations f [] arguments result
+known_told declarations f arguments result =
+    ap (λ u. node (op (inl (reserve for_frame)) λ _. u))
+      (told-made (builds_tables f)
+        (then (plainly (context_of declarations f [])) λ context. known_in_context context f arguments result)
+        (then (plainly (context_of declarations f [])) λ context. story_in_context context f arguments result)
+        (then-same (plainly (context_of declarations f [])) (λ context. known_in_context context f arguments result)
+          (λ context. story_in_context context f arguments result) λ context. known_context-told context f arguments result))
+    ∙ function_told declarations f arguments result
+
+-- What a pair of functions has to meet: one tree told by both. If the stories are equal by computation, `refl` is the proof.
+pub same_known : (declarations : Declarations) (f g : Function) (arguments : List Value) (result : Concrete)
+    → told (known_story declarations f arguments result) ≡ told (known_story declarations g arguments result)
+    → denotation declarations f [] arguments result ≡ denotation declarations g [] arguments result
+same_known declarations f g arguments result same =
+    sym (known_told declarations f arguments result) ∙ same ∙ known_told declarations g arguments result

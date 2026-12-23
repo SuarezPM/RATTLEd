@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:42:04Z",
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/bins.rt: #[total] fn clamp_bin requires 0 < count and ensures result < count",
+   "why": "The contract proves exactly that for 0 < count, clamp_bin returns a result less than count."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "src/bins.rt: #[total] fn target_volume requires share_bps ≤ 10000 and ensures result ≤ total",
+   "why": "The contract proves exactly that share_bps ≤ 10000 implies the returned target volume is at most total."
+  },
+  {
+   "claim": "c6",
+   "covered": "no",
+   "by": "no contract, total mark, theorem, or loop invariant links the outward Value Area expansion loop to termination",
+   "why": "Even though target_volume is total, nothing shown states that the outward Value Area expansion loop is target_volume or that this loop terminates."
+  }
+ ]
+}

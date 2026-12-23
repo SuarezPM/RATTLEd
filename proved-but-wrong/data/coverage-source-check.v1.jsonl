@@ -1,0 +1,10 @@
+{"claim": "ce:bruce3401-llm-rattle@d30cef973cb4#c8", "verdict": "supported", "where": "a fact about the source: dot/src/lib.rt:39 has the instruction", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:oddurs-sidewinder@d3fef8bb1f19#c9", "verdict": "supported", "where": "avx2/specs/KernelProof.antt, Kernel6xProof.antt: the machine code's proof (RattleAssembly.Body.Implements) covers it", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:olivetty-lector@408f58f8cb45#c1", "verdict": "supported", "where": "the Rust dialect: an overflow aborts, in every proved build", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:olivetty-lector@408f58f8cb45#c21", "verdict": "supported", "where": "the contract is that of a dependency, Rattle's examples/zlib/inflate, which the material left out", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4#c26", "verdict": "supported", "where": "as lector c1; it claims that no index or overflow is undefined, and the dialect gives that", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:shiqimei-formspec@9e235fd43c46#c7", "verdict": "supported", "where": "`make prove` generates the theorem; its text isn't in the repository as AnTT", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:shiqimei-formspec@9e235fd43c46#c10", "verdict": "supported", "where": "src/formspec.spec:208 states it, and `make bootstrap` has AnTT check it", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:safdafang-rattle-crypto@f8c04ae78eb9#c3", "verdict": "not covered", "where": "mlkem/src/lib.rt:417 encaps_internal has no contract; the check of the key is code, not a proved promise", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:safdafang-rattle-crypto@f8c04ae78eb9#c7", "verdict": "not covered", "where": "ed25519/src/lib.rt:407 verify_strict has no contract", "by": "agent-1 (an LLM), from the source"}
+{"claim": "ce:safdafang-rattle-crypto@f8c04ae78eb9#c12", "verdict": "not covered", "where": "hkdf/src/lib.rt:63 expand_checked promises only that the length stays", "by": "agent-1 (an LLM), from the source"}

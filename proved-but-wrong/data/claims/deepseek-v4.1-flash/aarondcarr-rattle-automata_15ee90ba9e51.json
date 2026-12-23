@@ -1,0 +1,63 @@
+{
+ "entry": "ce:aarondcarr-rattle-automata@15ee90ba9e51",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:13Z",
+ "characters": 4654,
+ "claims": [
+  {
+   "quote": "Its contract says that the result is exactly [`specs.row`](specs/Lib.antt), the definition of a generation, for all 256 rules and a row of any length:",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "step"
+  },
+  {
+   "quote": "Rattle has no run-time checks for indices, overflows or shifts, so each of those in `step` is proved as well.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "step"
+  },
+  {
+   "quote": "`#[total]` adds that it never panics",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "step"
+  },
+  {
+   "quote": "always terminates.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "step"
+  },
+  {
+   "quote": "[`src/main.rt`](src/main.rt) runs Wolfram's elementary cellular automata.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "src/main.rt"
+  },
+  {
+   "quote": "It draws Rule 90 (the Sierpiński triangle), Rule 30 and Rule 110.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "src/main.rt"
+  },
+  {
+   "quote": "[`output.txt`](output.txt) has what it prints:",
+   "kind": "io",
+   "basis": "stated",
+   "about": "src/main.rt"
+  }
+ ],
+ "limits": [
+  "`main` and `draw` print, so they are `#[unconfined]` and promise nothing.",
+  "The rows come from the proved `step`, but the choice of `#` and spaces doesn't.",
+  "Rattle is a research preview with [known holes](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md).",
+  "Its front end and AnTT, its proof checker, are trusted.",
+  "**It is a binary from a stranger.**",
+  "Anthropic's README says Rattle isn't security audited.",
+  "No theorem covers the compiler itself."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

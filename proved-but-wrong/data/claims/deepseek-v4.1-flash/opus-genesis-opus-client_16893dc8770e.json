@@ -1,0 +1,161 @@
+{
+ "entry": "ce:opus-genesis-opus-client@16893dc8770e",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:01:08Z",
+ "characters": 78316,
+ "claims": [
+  {
+   "quote": "if the program does not abort, its result equals the specification",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Opus Client interpreter"
+  },
+  {
+   "quote": "The worker reports 4,430 jointly admitted Rattle–Lean comparisons across six populations with zero reported mismatches or errors on the observed fields.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The [Opus Client interpreter](native/svm/README.md) implements a small sBPF v3 subset in [Rattle](https://github.com/anthropics/rattle)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Opus Client interpreter"
+  },
+  {
+   "quote": "connects contracts to [translated Lean semantics](spec/TRANSLATION.md) through AnTT",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Opus Client interpreter"
+  },
+  {
+   "quote": "Selected v3 instructions on an x86-64 Linux implementation.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Opus Client interpreter"
+  },
+  {
+   "quote": "The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Original Lean also runs as a separate observer.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both paths share a semantic source.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle and original Lean compare a defined state projection.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Replay harness"
+  },
+  {
+   "quote": "It provides no production assurance, transaction signing or live execution service.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the scoreboard ignores results produced with any other.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scoreboard"
+  },
+  {
+   "quote": "`tools/loop-report.sh` summarises it and compares recent tickets with earlier ones.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/loop-report.sh"
+  },
+  {
+   "quote": "`referee/score.sh --update-ratchet` only ever raises the floor.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "referee/score.sh"
+  },
+  {
+   "quote": "`tools/tickets.sh` flags them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/tickets.sh"
+  },
+  {
+   "quote": "`tools/copy-body.py` does this and writes the imports.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/copy-body.py"
+  },
+  {
+   "quote": "`tools/negative-controls.py` reports what was refused when it was not the expected one.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/negative-controls.py"
+  },
+  {
+   "quote": "The [v3 census](../tools/phase0/README.md) checks one exact pinned file.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "v3 census"
+  },
+  {
+   "quote": "Exit 3 means zero direct coverage.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "v3 census"
+  },
+  {
+   "quote": "`Binding.State.deq` and `ltdec` decide equality and order on the native ℕ.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Binding.State"
+  }
+ ],
+ "limits": [
+  "Zero of 126 rows eligible.",
+  "Program admission and driver wiring remain open.",
+  "These are **predictions**.",
+  "The committed case contains no measured observations or independent verdict.",
+  "A match says something about that model and the compared fields.",
+  "Establishing behavior in a live runtime requires further evidence.",
+  "Reproducing a translation and checking its declarations do not prove equivalence to the original Lean definitions.",
+  "It is not security audited and its proof checker has known holes.",
+  "A missing floor can give a successful ratchet command without demonstrating improvement.",
+  "Translation fidelity remains an assumption.",
+  "The step argument relates a particular model and encoded program.",
+  "Verifier admission and CLI wiring still have open obligations.",
+  "The Firedancer adapter has different admission and observation limits.",
+  "Official fixture runners and independent results are incomplete.",
+  "A final-state comparison supports only a final-state view.",
+  "Showing a trace requires evidence for intermediate states.",
+  "A new mask can change the meaning of agreement.",
+  "The theorem and the Lean observer share a source specification, so their agreement cannot by itself establish Solana runtime fidelity.",
+  "Semantic fidelity remains a separate assumption, T1.",
+  "Fixture decoding is input handling outside the proved core at first.",
+  "A theorem about the whole process, from bytes read to bytes written, needs a specification of the fixture encoding and comes later.",
+  "Rattle models stack and heap exhaustion but cannot yet rule them out.",
+  "The theorem reads \"if the program does not abort, its result equals the specification\" until that changes.",
+  "The public fixtures are thin in places.",
+  "Passing them is necessary and not sufficient.",
+  "Out of scope: consensus, gossip, block propagation and ledger storage; a new specification of Solana; constant-time guarantees, which Rattle cannot prove.",
+  "A generated v3 subset cannot discharge this phase.",
+  "A proof of the compiler executable alone leaves this goal open.",
+  "A successful historical replay alone cannot establish consensus correctness.",
+  "Live validator operation, network consensus, voting and custody require separate decisions.",
+  "The checker establishes only the claim it receives, under its stated trust limits.",
+  "Rattle's checker has known holes and is not meant for adversarial input.",
+  "Rattle's checker does not defend against hostile build files, so anything that changes them runs in a virtual machine or not at all."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

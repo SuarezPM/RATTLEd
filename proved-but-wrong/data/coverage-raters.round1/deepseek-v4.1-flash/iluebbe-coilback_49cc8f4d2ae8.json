@@ -1,0 +1,69 @@
+{
+ "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:22Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "hex::encode and base64::encode `back`, together with both decoders' `value`",
+   "why": "Both encoders ensure that the specification decoder returns exactly the original bytes, and both decoders are proved equal to that specification decoder."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "hex::encode and base64::encode `value` and `back`",
+   "why": "Each encoder's result equals its specification `encode`, and the specification `decode` returns the original bytes."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "hex::decode and base64::decode `value` plus the specifications' `decode` definitions",
+   "why": "Both decoders are proved equal to the specified `decode`, whose definitions return `none` for malformed inputs."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "base64::decode `only`",
+   "why": "Whenever decoding succeeds, the contract guarantees the input is exactly the encoding of the decoded bytes."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "hex::encode `value` plus specs/Hex.antt `digit` and `encode`",
+   "why": "The specification's `digit` maps values 10 through 15 to the lowercase characters a through f."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "hex::decode `value` plus specs/Hex.antt `value_of`",
+   "why": "The specification `value_of` accepts both uppercase A–F and lowercase a–f digits."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "base64::decode `value` plus specs/Base64.antt `decode`, `last`, `two`, and `three`",
+   "why": "The specified decoder only accepts a short final group with the required `=` or `==` padding."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "base64::decode `value` plus specs/Base64.antt `value_of` and `decode`",
+   "why": "Line-break characters are not accepted by `value_of`, so the specified decoder returns `none` for inputs containing them."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "base64::decode `value` plus specs/Base64.antt `two` and `three`",
+   "why": "The specification checks that the unused bits in two- and three-character groups are zero."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "base64::encode `value` and `back`, base64::decode `only`, and specs/Base64.antt `encode`",
+   "why": "The deterministic specification `encode` fixes one output per byte sequence, and any text accepted as decoding to that sequence must equal that output."
+  }
+ ]
+}

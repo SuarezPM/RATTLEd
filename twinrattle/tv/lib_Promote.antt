@@ -1,0 +1,190 @@
+-- TR-T036: the reference keeps each local in memory of its own (`with_storage`), and the compiler in a variable. `promote` makes
+-- a variable of each such slot that nothing but loads and stores of the whole slot, or loads of one field or of the variant, names.
+--
+-- It is a function on syntax. That a promoted function does what the first did, for every caller, is a claim about the machine
+-- and not about the trees, since a tree shows each access to memory. `SPIKE.md` says what is proved and what isn't.
+
+from Prim.Native.Nat use ℕ, ◌+◌
+from RattleLanguage.Syntax use address_of, element_of, further, static_pointer, unaligned, Arms, Body, Function, GenericArg, Operand, Place, Rvalue, Statement, Ty, arm, assign, block, call, cond, constant, copy, deref, extract, field_of, from_table, known, load, loop, operand, otherwise, return, seq, skip, store, switch, table_part, with_storage, function, method, indirect, indirect_c, unary, binary, construct, mul_add, cast, truncating_cast, saturating_cast, bit_cast, rounding_cast, choose_bits, variant_at, variant_of, size_of, align_of, size_from, align_from, is_same, label, FunctionRef, exit, unreachable
+from native.Bool use eqb
+from std.Bool use Bool, false, true, ◌&&◌, not
+from native.List use length
+from std.List use List, [], ◌++◌, ◌∷◌
+use RattleLanguage.Syntax as M
+use std.Bool as B
+
+abbrev is_not : ℕ → Operand → Bool
+is_not p (copy it) = not (eqb it p)
+is_not _ (constant _ _) = true
+
+abbrev are_not : ℕ → List Operand → Bool
+are_not _ [] = true
+are_not p (first ∷ rest) = is_not p first && are_not p rest
+
+abbrev is_not_in_generic : ℕ → GenericArg → Bool
+is_not_in_generic _ (known _) = true
+is_not_in_generic p (from_table it) = is_not p it
+is_not_in_generic p (table_part it _) = is_not p it
+
+abbrev are_not_in_generics : ℕ → List GenericArg → Bool
+are_not_in_generics _ [] = true
+are_not_in_generics p (first ∷ rest) = is_not_in_generic p first && are_not_in_generics p rest
+
+abbrev is_not_in_name : ℕ → FunctionRef → Bool
+is_not_in_name p (function _ arguments) = are_not_in_generics p arguments
+is_not_in_name p (method witness _ _ arguments) = is_not_in_generic p witness && are_not_in_generics p arguments
+is_not_in_name p (indirect it) = is_not p it
+is_not_in_name p (indirect_c it) = is_not p it
+
+-- A place that is reached through another variable than the slot's.
+abbrev is_elsewhere : ℕ → Place → Bool
+is_elsewhere p (deref it _) = is_not p it
+is_elsewhere p (field_of place _ _) = is_elsewhere p place
+is_elsewhere p (unaligned place) = is_elsewhere p place
+is_elsewhere p (further place it) = is_elsewhere p place && is_not p it
+is_elsewhere p (element_of place it) = is_elsewhere p place && is_not p it
+
+-- The rvalues that may stand beside a slot. Any other makes the slot stay, which is always right.
+abbrev fits_rvalue : ℕ → Rvalue → Bool
+fits_rvalue p (operand it) = is_not p it
+fits_rvalue p (unary _ _ it) = is_not p it
+fits_rvalue p (binary _ _ left right) = is_not p left && is_not p right
+fits_rvalue p (construct _ _ fields) = are_not p fields
+fits_rvalue p (extract it _ _) = is_not p it
+fits_rvalue p (mul_add _ _ a b c) = is_not p a && (is_not p b && is_not p c)
+fits_rvalue p (cast _ _ it) = is_not p it
+fits_rvalue p (truncating_cast _ _ it) = is_not p it
+fits_rvalue p (saturating_cast _ _ it) = is_not p it
+fits_rvalue p (bit_cast _ _ it) = is_not p it
+fits_rvalue p (rounding_cast _ _ _ it) = is_not p it
+fits_rvalue p (choose_bits _ it) = is_not p it
+fits_rvalue p (variant_of it) = is_not p it
+fits_rvalue _ (size_of _) = true
+fits_rvalue _ (align_of _) = true
+fits_rvalue p (size_from it) = is_not_in_generic p it
+fits_rvalue p (align_from it) = is_not_in_generic p it
+fits_rvalue p (is_same a b) = is_not_in_generic p a && is_not_in_generic p b
+fits_rvalue _ (load (deref _ _)) = true
+fits_rvalue _ (variant_at (deref _ _)) = true
+fits_rvalue _ (load (field_of (deref _ _) _ _)) = true
+fits_rvalue p (load place) = is_elsewhere p place
+fits_rvalue p (address_of place) = is_elsewhere p place
+fits_rvalue p (variant_at place) = is_elsewhere p place
+fits_rvalue _ (static_pointer _) = true
+fits_rvalue _ _ = false
+
+abbrev mutual
+  fits_statement : ℕ → Statement → Bool
+  fits_statement p (assign it value) = not (eqb it p) && fits_rvalue p value
+  fits_statement p (store (deref _ _) source) = is_not p source
+  fits_statement p (store place source) = is_elsewhere p place && is_not p source
+  fits_statement p (call it name arguments) = not (eqb it p) && (is_not_in_name p name && are_not p arguments)
+  fits_statement p (with_storage it _ body) = not (eqb it p) && fits p body
+  fits_statement p (Statement.cond condition then_body else_body) = is_not p condition && (fits p then_body && fits p else_body)
+  fits_statement p (switch it arms) = is_not p it && fit p arms
+  fits_statement p (block body) = fits p body
+  fits_statement p (loop body) = fits p body
+  fits_statement _ (exit _) = true
+  fits_statement p (return it) = is_not p it
+  fits_statement _ unreachable = true
+  fits_statement _ (label _) = true
+  fits_statement _ _ = false
+
+  fits : ℕ → Body → Bool
+  fits _ skip = true
+  fits p (seq first rest) = fits_statement p first && fits p rest
+
+  fit : ℕ → Arms → Bool
+  fit p (arm _ body rest) = fits p body && fit p rest
+  fit p (otherwise body) = fits p body
+
+abbrev loaded : ℕ → Rvalue → Rvalue
+loaded p (load (deref (copy it) ty)) = B.cond (eqb it p) (operand (copy p)) (load (deref (copy it) ty))
+loaded p (load (field_of (deref (copy it) ty) variant index)) =
+    B.cond (eqb it p) (extract (copy p) variant index) (load (field_of (deref (copy it) ty) variant index))
+loaded p (variant_at (deref (copy it) ty)) = B.cond (eqb it p) (variant_of (copy p)) (variant_at (deref (copy it) ty))
+loaded _ value = value
+
+abbrev mutual
+  direct_statement : ℕ → Statement → Statement
+  direct_statement p (assign it value) = assign it (loaded p value)
+  direct_statement p (store (deref (copy it) ty) source) = B.cond (eqb it p) (assign p (operand source)) (store (deref (copy it) ty) source)
+  direct_statement p (with_storage it ty body) = with_storage it ty (direct p body)
+  direct_statement p (Statement.cond condition then_body else_body) = Statement.cond condition (direct p then_body) (direct p else_body)
+  direct_statement p (switch it arms) = switch it (direct_arms p arms)
+  direct_statement p (block body) = block (direct p body)
+  direct_statement p (loop body) = loop (direct p body)
+  direct_statement _ it = it
+
+  direct : ℕ → Body → Body
+  direct _ skip = skip
+  direct p (seq first rest) = seq (direct_statement p first) (direct p rest)
+
+  direct_arms : ℕ → Arms → Arms
+  direct_arms p (arm keys body rest) = arm keys (direct p body) (direct_arms p rest)
+  direct_arms p (otherwise body) = otherwise (direct p body)
+
+-- One body after another. Leaving the first skips the second, as it skipped what followed the slot's statement.
+abbrev after : Body → Body → Body
+after skip rest = rest
+after (seq first more) rest = seq first (after more rest)
+
+abbrev slot : ℕ → Ty → Body → Body → Body
+slot p ty body rest = B.cond (fits p body) (after (direct p body) rest) (seq (with_storage p ty body) rest)
+
+abbrev mutual
+  pub promoted : Body → Body
+  promoted skip = skip
+  promoted (seq (with_storage p ty body) rest) = slot p ty (promoted body) (promoted rest)
+  promoted (seq (Statement.cond condition then_body else_body) rest) = seq (Statement.cond condition (promoted then_body) (promoted else_body)) (promoted rest)
+  promoted (seq (switch it arms) rest) = seq (switch it (promoted_arms arms)) (promoted rest)
+  promoted (seq (block body) rest) = seq (block (promoted body)) (promoted rest)
+  promoted (seq (loop body) rest) = seq (loop (promoted body)) (promoted rest)
+  promoted (seq first rest) = seq first (promoted rest)
+
+  promoted_arms : Arms → Arms
+  promoted_arms (arm keys body rest) = arm keys (promoted body) (promoted_arms rest)
+  promoted_arms (otherwise body) = otherwise (promoted body)
+
+-- The slots that a body still has, with what they hold.
+abbrev Slots : Type 0
+Slots = List (ℕ × Ty)
+
+abbrev mutual
+  slots : Body → Slots
+  slots skip = []
+  slots (seq (with_storage p ty body) rest) = (p, ty) ∷ (slots body ++ slots rest)
+  slots (seq (Statement.cond _ then_body else_body) rest) = slots then_body ++ (slots else_body ++ slots rest)
+  slots (seq (switch _ arms) rest) = slots_of arms ++ slots rest
+  slots (seq (block body) rest) = slots body ++ slots rest
+  slots (seq (loop body) rest) = slots body ++ slots rest
+  slots (seq _ rest) = slots rest
+
+  slots_of : Arms → Slots
+  slots_of (arm _ body rest) = slots body ++ slots_of rest
+  slots_of (otherwise body) = slots body
+
+abbrev has : ℕ → Slots → Bool
+has _ [] = false
+has p ((it, _) ∷ rest) = B.cond (eqb it p) true (has p rest)
+
+-- The variable of a slot that is gone holds the value, and no pointer.
+abbrev retyped : (first : ℕ) (gone kept : Slots) → List Ty → List Ty
+retyped _ _ _ [] = []
+retyped at gone kept (ty ∷ rest) = B.cond (has at kept) ty (held at ty gone) ∷ retyped (at + 1) gone kept rest
+  where
+    held : ℕ → Ty → Slots → Ty
+    held _ own [] = own
+    held p own ((it, ty) ∷ others) = B.cond (eqb it p) ty (held p own others)
+
+abbrev pub promote : Function → Function
+promote f = record f {
+  variables = retyped (length f.parameters) (slots f.body) (slots (promoted f.body)) f.variables;
+  body = promoted f.body;
+}
+
+-- A function with a table of terms first reserves room for witness tables, even if nothing names an entry. The reference
+-- leaves such entries, so without them it has one way less to run out of room. If something names one, this breaks the function,
+-- and the equality that is asked of it fails.
+abbrev pub without_terms : Function → Function
+without_terms f = record f { generics = record { parameter_count = f.generics.parameter_count; terms = [] } }

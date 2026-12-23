@@ -1,0 +1,446 @@
+{
+ "programs": 53,
+ "entries": 39,
+ "says": {
+  "nothing": 51,
+  "contract": 2
+ },
+ "own says": {
+  "nothing": 35,
+  "contract": 2
+ },
+ "own": 37,
+ "own entries": 37,
+ "unconfined": 9,
+ "rows": [
+  {
+   "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+   "target": "//runner:runner",
+   "side": false,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+   "target": "//client:rattlesol",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:shiqimei-formspec@9e235fd43c46",
+   "target": "//:formspec_core",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:shiqimei-formspec@9e235fd43c46",
+   "target": "//demos:decisions",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+   "target": "//examples/hello:hello",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+   "target": "//examples/maze:maze",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+   "target": "//examples/sand:sand",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+   "target": "//lanternwold:lanternwold",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:olivetty-lector@408f58f8cb45",
+   "target": "//:lector",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+   "target": "//:llm",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+   "target": "//cli:akashi_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+   "target": "//examples/hello:hello",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+   "target": "//examples/rason:rason_server",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+   "target": "//cli:coilback_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilcsv@95ef900df909",
+   "target": "//cli:coilcsv_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+   "target": "//cli:coildate_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+   "target": "//cli:coildiff_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilmend@947fc14e3585",
+   "target": "//cli:coilmend_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+   "target": "//cli:coilregex_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+   "target": "//cli:coilroute_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+   "target": "//cli:coilson_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+   "target": "//cli:coiltile_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+   "target": "//cli:pqrt",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-qedb@62b58f91cb39",
+   "target": "//:qedb",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-rason@0f8854b0a808",
+   "target": "//bench:rason_bench",
+   "side": true,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-rason@0f8854b0a808",
+   "target": "//cli:rason_cli",
+   "side": false,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//:ratgnix",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//tools/h1check:h1check",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//tools/h2check:h2check",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//tools/h3check:h3check",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//tools/quiccheck:quiccheck",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+   "target": "//tools/tlscheck:tlscheck",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-amm@9dcbcf8775ec",
+   "target": "//cli:amm",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+   "target": "//cli:base32",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-candles@2841c3be1957",
+   "target": "//cli:candles",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923",
+   "target": "//:contract_scan",
+   "side": false,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+   "target": "//benches:crypto_bench",
+   "side": true,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+   "target": "//tools/diff_oracle:diff_oracle",
+   "side": true,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+   "target": "//cli:cycles",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3",
+   "target": "//cli:finance",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-funding@707df1f40b25",
+   "target": "//cli:funding",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+   "target": "//cli:hangul_cli",
+   "side": false,
+   "says": "contract",
+   "unconfined": false,
+   "clauses": [
+    "always {Own Stdio io.log}",
+    "ensures {(result ≡ 0 → Done (number_mode this-call.inputs.arguments) (all_calls io.log))\n        × (result ≡ 1 → Failed (number_mode this-call.inputs.arguments) (all_calls io.log))}"
+   ]
+  },
+  {
+   "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+   "target": "//examples/usage:usage",
+   "side": true,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61",
+   "target": "//cli:orderbook",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6",
+   "target": "//cli:perps",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:image-rt-rattle-png@1d87de948047",
+   "target": "//cli:rpng",
+   "side": false,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+   "target": "//:systems",
+   "side": false,
+   "says": "contract",
+   "unconfined": false,
+   "clauses": [
+    "ensures {result ≡ 0}"
+   ]
+  },
+  {
+   "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+   "target": "//cli:vpvr",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+   "target": "//:rattlekv",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+   "target": "//:ws_echo",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  },
+  {
+   "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+   "target": "//:rjaq",
+   "side": false,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+   "target": "//bench:chacha20_bench",
+   "side": true,
+   "says": "nothing",
+   "unconfined": true,
+   "clauses": []
+  },
+  {
+   "entry": "ce:kakigit-termforge-rattle@656b5038e72f",
+   "target": "//:termforge_rattle",
+   "side": false,
+   "says": "nothing",
+   "unconfined": false,
+   "clauses": []
+  }
+ ]
+}

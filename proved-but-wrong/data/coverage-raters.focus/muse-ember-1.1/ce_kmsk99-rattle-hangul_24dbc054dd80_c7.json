@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "hangul_to_qwerty ensures result ≡ keys (spec_disassemble text.now); qwerty_to_hangul ensures result ≡ spec_qwerty_to_hangul text.now; Roundtrip qwerty-roundtrip: all_syllables s ≡ true → spec qwerty_to_hangul (keys (disassemble s)) ≡ Some s, with spec qwerty_to_hangul [] = Some [] for the empty case",
+   "why": "The two unconditional contracts reduce the code composition to the proved spec roundtrip for syllable-only s, including empty by its spec definition, and no gaps or limits remove that case."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N05",
+ "source": "reference/README.md",
+ "line": 107,
+ "section": "No verdict: Names",
+ "quote": "A macro in a body that names one of that body's variables",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case3::main: a macro in a body names a variable of that body",
+   "skipped": [
+    "skipped 31721 cases::case3::main: a macro in a body names a variable of that body"
+   ]
+  }
+ },
+ "expected_refusal": "names a variable"
+}

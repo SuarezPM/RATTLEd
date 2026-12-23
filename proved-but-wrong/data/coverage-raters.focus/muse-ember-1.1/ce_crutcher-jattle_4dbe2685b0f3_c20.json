@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "omitted contracts, theorems and spec files (421 contracts, 577 theorems, 5 spec files left out)",
+   "why": "No heap map lookup/update contract is shown, but omitted material could state the heap model, so coverage cannot be determined from what is shown."
+  }
+ ]
+}

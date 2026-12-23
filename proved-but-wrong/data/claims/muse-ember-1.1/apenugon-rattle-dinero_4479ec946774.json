@@ -1,0 +1,187 @@
+{
+ "entry": "ce:apenugon-rattle-dinero@4479ec946774",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:22Z",
+ "characters": 16119,
+ "claims": [
+  {
+   "quote": "**Conservation:** `sum_z shares ≡ amount` for all allocations",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "**Scale Preservation:** `transform_scale` preserves exact value across scales",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "transform_scale"
+  },
+  {
+   "quote": "**Comparison Antisymmetry:** If `a ≤ b` and `b ≤ a` then `a ≡ b`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "**Hamilton allocation** — Provably optimal largest-remainder apportionment with penny conservation",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "allocate"
+  },
+  {
+   "quote": "**Overflow Safety:** All arithmetic is total (never panics, never overflows silently)",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "All operations formally verified.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "This port eliminates all six critical bugs from the original TypeScript implementation",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "preserving the complete Dinero.js v2 API.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Zero precision loss** — All operations use exact 128-bit integers (`i128`)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Rattle Fix:** `src/lib.rt:159-164` — Uses `i128` exact integer arithmetic via `fin_money::Money::compare`, which normalizes to the maximum scale and compares exact `i128` amounts.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "compare"
+  },
+  {
+   "quote": "Fix: i128 checked addition, exact to 2^127 - 1",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "add"
+  },
+  {
+   "quote": "**Rattle Fix:** `src/lib.rt:114-119` — Delegates to `fin_money::Money::add`, which uses `i128.checked_add` with exact overflow checking.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "add"
+  },
+  {
+   "quote": "`add(other)`, `subtract(other)` — Same currency, cross-scale, overflow-checked",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Rattle Fix:** `src/lib.rt:124-129` — Delegates to `fin_money::Money::mul_int`, which uses `i128.checked_mul` for exact integer multiplication.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "multiply"
+  },
+  {
+   "quote": "Overflow is checked explicitly and reported as `FinError::Overflow`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "multiply"
+  },
+  {
+   "quote": "`multiply_scaled(factor, factor_scale, mode)` — Exact scaled multiplication",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "multiply_scaled"
+  },
+  {
+   "quote": "`convert(target, rate_num, rate_scale, mode)` — Exact scaled exchange rates",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "convert"
+  },
+  {
+   "quote": "`allocate_scaled(ratios)` — Handles 6-decimal precision cleanly",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate_scaled"
+  },
+  {
+   "quote": "1. Normalizes `ScaledWeight` ratios to common integer weights using `pow_i128`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate_scaled"
+  },
+  {
+   "quote": "All arithmetic is exact i128 with overflow checking.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate_scaled"
+  },
+  {
+   "quote": "`allocate_first_compat(weights)` — Sequential first-N remainder (Dinero.js compat)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate_first_compat"
+  },
+  {
+   "quote": "5. Sort by **descending remainder**, then by rotated index for deterministic tie-breaking",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate"
+  },
+  {
+   "quote": "`apportion` uses Euclidean division and modulus, which handle negative amounts correctly via `checked_div_euclid` and `checked_rem_euclid`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "apportion"
+  },
+  {
+   "quote": "ensuring the remainder `0 ≤ r < total_w` and conservation holds for both positive and negative amounts",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "apportion"
+  },
+  {
+   "quote": "The loop terminates correctly and trims to scale 2.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "trim_scale"
+  },
+  {
+   "quote": "**Verified Loops:** Termination proofs and exact divisibility checks",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`to_units()` — Split into `(major, minor)` units",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "to_units"
+  },
+  {
+   "quote": "**10 rounding modes** — Down, Up, TowardsZero, AwayFromZero, HalfUp, HalfDown, HalfEven, HalfOdd, HalfTowardsZero, HalfAwayFromZero",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**All currency types** — USD, EUR, GBP, JPY, KWD, BTC, MGA + custom ISO-4217 currencies",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [],
+ "dropped": [],
+ "dropped_limits": 0
+}

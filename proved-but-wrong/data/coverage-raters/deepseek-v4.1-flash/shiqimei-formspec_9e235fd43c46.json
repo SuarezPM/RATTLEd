@@ -1,0 +1,45 @@
+{
+ "entry": "ce:shiqimei-formspec@9e235fd43c46",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "preservation/src/Compiler.antt: compiler_preservation (Parses and Checked imply Preserves), together with sound/Meaning and Bootstrap.semantics on executable definitions",
+   "why": "For a parsed checked build, the proofs state that the output preserves the source's executable meaning."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "no contract or theorem mentions within(weight, limit), and no make-prove result is shown",
+   "why": "Nothing shown states that within is imported or proved equal to the source for all weights and limits."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "the four #[total] contracts for free_delivery, can_cancel, approve and may_deploy in demos/src, each ensuring result ≡ policy.<function>, together with the four matching bindings in demos/specs/Bindings.antt",
+   "why": "The four total decision functions are each proved against their policy binding."
+  },
+  {
+   "claim": "c10",
+   "covered": "no",
+   "by": "no contract, theorem or even function named no_forward_witness appears in the supplied proofs",
+   "why": "Nothing shown proves no_forward_witness for any pair, let alone every pair."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "bootstrap/Equivalence.antt: preservation : Check.Equivalent Original.source Generated.source, supported by Bootstrap.semantics for executable definitions",
+   "why": "The stated check proves equivalence of the original and regenerated definitions, and the semantics theorem ties that to executable meaning."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "demos/src/delivery.rt: #[total] fn free_delivery(..., subtotal_cents: u32) ensures result ≡ policy.free_delivery ... subtotal_cents, with no requires clause",
+   "why": "The total contract quantifies over all u32 subtotal values and promises no panic or precondition within that range."
+  }
+ ]
+}

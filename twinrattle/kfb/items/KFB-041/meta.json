@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-041",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 331,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A cast between raw pointers doesn't give `_` the other side's target, so later code can decide it, and a copy, a read or a write can have another size.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "signal": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0282]: type annotations needed for `*const _`\n --> workspaces/lab/scratch/tr-kfb/KFB-041/case.twin.rs:6:9\n  |\n6 |     let q = p as *const _;\n  |         ^\n7 |     let v = unsafe { q.read() };\n  |                        ---- cannot call a method on a r"
+  }
+ }
+}

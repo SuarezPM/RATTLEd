@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-039",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 329,
+ "section": "It silently runs other code than you would expect",
+ "quote": "If an argument changes a `&mut` through a raw pointer, a method that is called on it can get the new target. So can `+=` of a reference.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 61,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 61,
+   "stdout_excerpt": ""
+  }
+ }
+}

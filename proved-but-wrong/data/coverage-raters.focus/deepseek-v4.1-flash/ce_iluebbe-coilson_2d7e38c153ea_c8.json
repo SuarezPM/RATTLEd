@@ -1,0 +1,14 @@
+{
+ "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "coilson/specs/Equal.antt: `same (Number a) (Number b) = texts_same a.text b.text`; coilson/src/tree.rt: `ghost eq = { twin.same }` for the equality impl; and EqualLaws.antt: `texts-agree`",
+   "why": "The proved equality law compares Number values by their stored text, so texts such as `1.0` and `1` are unequal."
+  }
+ ]
+}

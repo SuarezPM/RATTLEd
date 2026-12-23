@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R13",
+ "source": "reference/README.md",
+ "line": 80,
+ "section": "Known faults",
+ "quote": "In a constant, a closure with no captures that is borrowed as a `dyn Fn` becomes a function pointer. The reference keeps the closure.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case27::F: a closure holds itself",
+   "skipped": [
+    "skipped 31831 cases::case27::F: a closure holds itself"
+   ]
+  }
+ }
+}

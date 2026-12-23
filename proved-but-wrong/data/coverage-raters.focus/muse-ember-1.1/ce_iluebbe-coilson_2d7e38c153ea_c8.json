@@ -1,0 +1,14 @@
+{
+ "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "coilson/src/tree.rt ghost eq = twin.same, with same (Number a) (Number b) = texts_same a.text b.text",
+   "why": "Equality is proved to be same, which compares number texts byte-by-byte, so \"1.0\" and \"1\" are not equal."
+  }
+ ]
+}

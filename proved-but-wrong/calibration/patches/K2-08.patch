@@ -1,0 +1,10 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -64,7 +64,6 @@
+ 
+ #[total]
+ pub fn below(items: &[u32], limit: u32) -> Vec<u32>
+-    ensures { result ≡ specs.below limit items.now }
+ {
+     let mut kept = Vec::new();
+     for &x in items {

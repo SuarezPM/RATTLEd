@@ -1,0 +1,24 @@
+{
+ "kfb_id": "KFB-R18",
+ "source": "reference/README.md",
+ "line": 85,
+ "section": "Known faults",
+ "quote": "A negative `$l:literal` isn't one operand, `$i:ident` misses some keywords, and `<-` and `...` are two tokens.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

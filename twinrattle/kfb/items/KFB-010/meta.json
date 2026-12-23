@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-010",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 300,
+ "section": "It silently runs other code than you would expect",
+ "quote": "If a dependency implements another crate's trait for another crate's type, as in `impl From<Marker> for i32`, you get that impl only if you can reach one of the dependency's own types in it. So inference can settle on another impl.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0283]: type annotations needed\n --> workspaces/lab/scratch/tr-kfb/KFB-010/case.twin.rs:2:39\n  |\n2 | fn rattle_main() -> u8 { (5i32 == \"5\".parse().unwrap()) as u8 }\n  |                                --     ^^^^^ cannot infer type of the type parameter"
+  }
+ }
+}

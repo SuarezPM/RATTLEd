@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-016",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 306,
+ "section": "It silently runs other code than you would expect",
+ "quote": "`nth` and `nth_back` on a `dyn` skip the hidden type's own.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 200,
+   "stdout_excerpt": ""
+  }
+ }
+}

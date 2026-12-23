@@ -1,0 +1,118 @@
+{
+ "pair": "coildate",
+ "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 18,
+ "seen": 18,
+ "faults": [
+  {
+   "file": "coildate/src/date.rt",
+   "old": "year <= 9999",
+   "new": "year <= 10000",
+   "result": "seen in 101"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "&& day <= month_length(year, month)",
+   "new": "&& day <= 31",
+   "result": "seen in 293"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "months(self.year, self.month - 1)",
+   "new": "months(0, self.month - 1)",
+   "result": "seen in 1729"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "number >= 3_652_425",
+   "new": "number >= 3_652_424",
+   "result": "seen in 480"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "(number + 1) * 400",
+   "new": "number * 400",
+   "result": "seen in 1"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "if years(year) > number {",
+   "new": "if years(year) >= number {",
+   "result": "seen in 129"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "month < 12 && left >= month_length",
+   "new": "month < 12 && left > month_length",
+   "result": "seen in 45"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "self.number() + 5",
+   "new": "self.number() + 6",
+   "result": "seen in 3257"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "|| text[7] != b'-'",
+   "new": "|| text[7] == b' '",
+   "result": "seen in 5"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "century as u16 * 100",
+   "new": "century as u16 * 10",
+   "result": "seen in 283"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "year % 100 != 0 && year % 4 == 0",
+   "new": "year % 4 == 0",
+   "result": "seen in 92"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "year % 400 == 0 || year",
+   "new": "year % 4000 == 0 || year",
+   "result": "seen in 28"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "4 | 6 | 9 | 11 => 30",
+   "new": "4 | 6 | 8 | 11 => 30",
+   "result": "seen in 176"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "(year + 3) / 4",
+   "new": "year / 4",
+   "result": "seen in 1975"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "(year + 99) / 100",
+   "new": "(year + 100) / 100",
+   "result": "seen in 1341"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "month_length(year, month + 1)",
+   "new": "month_length(year, month)",
+   "result": "seen in 1369"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "    n / 10 + 48",
+   "new": "    n / 10 + 47",
+   "result": "seen in 3257"
+  },
+  {
+   "file": "coildate/src/date.rt",
+   "old": "low <= 57",
+   "new": "low <= 58",
+   "result": "seen in 4"
+  }
+ ]
+}

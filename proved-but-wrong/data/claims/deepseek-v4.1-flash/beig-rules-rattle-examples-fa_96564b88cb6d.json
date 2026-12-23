@@ -1,0 +1,76 @@
+{
+ "entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:05:43Z",
+ "characters": 4529,
+ "claims": [
+  {
+   "quote": "Result equals a mathematical model",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "01-saturating-add"
+  },
+  {
+   "quote": "overflow saturates",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "01-saturating-add"
+  },
+  {
+   "quote": "Balance never negative",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "05-ledger-core"
+  },
+  {
+   "quote": "money conserved",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "05-ledger-core"
+  },
+  {
+   "quote": "cannot overflow",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "06-safe-parser"
+  },
+  {
+   "quote": "all seven examples were compiled and proved",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "These examples keep the code tiny",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "a test `main` that exits 7",
+   "kind": "other",
+   "basis": "tested",
+   "about": "main"
+  },
+  {
+   "quote": "each prints nothing",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "the test in main passed",
+   "kind": "other",
+   "basis": "tested",
+   "about": "main"
+  }
+ ],
+ "limits": [
+  "compiler binary itself unverified",
+  "library proofs taken on trust from that build"
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

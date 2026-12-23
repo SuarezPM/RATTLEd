@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:36:45Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "no",
+   "by": "the documents' limits: no proof was checked, so lanternwold has no guarantees; only block_index has a proved contract",
+   "why": "The only shown proof is for block_index, and the limits explicitly say lanternwold is unproved and main is unconfined."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "block_index ensures inside { result < 24576 }",
+   "why": "The result is a usize, hence nonnegative, and is promised to be less than 24,576."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "block_index ensures exact { x < 16 → y < 96 → z < 16 → result ≡ (z * 16 + x) * 96 + y }",
+   "why": "The exact contract states the plain formula under the stated in-range coordinates."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "the #[total] mark on block_index",
+   "why": "A total function always returns and never panics for its u32 arguments."
+  }
+ ]
+}

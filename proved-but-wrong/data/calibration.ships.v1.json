@@ -1,0 +1,457 @@
+[
+ {
+  "id": "K1-02",
+  "ships": false,
+  "errors": [
+   "proofs/Lib.antt:15: missing field(s) of `needs.main-needs`: half-requires"
+  ],
+  "open": [],
+  "host": "allowing_frugal",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-allowing_frugal",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "allowing_frugal",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-04",
+  "ships": false,
+  "errors": [
+   "src/lib.rt:94: this kind of clause can't read a parameter's `new`; its value at the call is `old`"
+  ],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "K1-05",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-06",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-02",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-06",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-08",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-09",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-01",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-02",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-03",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-06",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-01",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-02",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-03",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-04",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-05",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-06",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-07",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K4-08",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-01",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-02",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-03",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-04",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-05",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K5-06",
+  "ships": false,
+  "errors": [
+   "src/lib.rt:39: tab character (U+0009): write spaces"
+  ],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "K5-07",
+  "ships": false,
+  "errors": [
+   "src/lib.rt:60: whitespace character U+00A0: only space and newline are allowed"
+  ],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "K5-08",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-calhost",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "calhost",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-cat",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "cat",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-08",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "orders_sorted",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-07",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "orders_sorted",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-07",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "orders_sorted",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-orders_sorted",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "orders_sorted",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-09",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "quadratic_roots",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-quadratic_roots",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "quadratic_roots",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-01",
+  "ships": false,
+  "errors": [
+   "proofs/Lib.antt:13: missing field(s) of `needs.best-needs`: max-requires"
+  ],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "K1-07",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-01",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-03",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-04",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K2-05",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-04",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K3-05",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-separate_a",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "separate_a",
+  "expected_ships": true,
+  "as_designed": true
+ },
+ {
+  "id": "K1-03",
+  "ships": false,
+  "errors": [
+   "proofs/Lib.antt:99: missing field(s) of `is_below-needs`: contains-requires"
+  ],
+  "open": [],
+  "host": "set_tree",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "K3-08",
+  "ships": false,
+  "errors": [
+   "proofs/Lib.antt:67: missing field(s) of `impl-Tree-contains-needs`: returns-then-key-eq0"
+  ],
+  "open": [],
+  "host": "set_tree",
+  "expected_ships": false,
+  "as_designed": true
+ },
+ {
+  "id": "CTRL-set_tree",
+  "ships": true,
+  "errors": [],
+  "open": [],
+  "host": "set_tree",
+  "expected_ships": true,
+  "as_designed": true
+ }
+]

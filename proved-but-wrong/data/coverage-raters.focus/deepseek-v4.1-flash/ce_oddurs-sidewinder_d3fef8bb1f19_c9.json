@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c9",
+   "covered": "no",
+   "by": "no contract, theorem, or crate mark mentions callee-saved registers or `rsp`; the AVX2 contracts only promise `IsChaCha20Xor` and the crates only carry `#![total]`",
+   "why": "Nothing shown states that callee-saved registers, including the stack pointer, are preserved."
+  }
+ ]
+}

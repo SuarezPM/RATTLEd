@@ -1,0 +1,56 @@
+from Build.Phi use functions, impls, statics, types
+from Build.Reference14183 use value as reference14183
+from Build.Reference31672 use value as reference31672
+from Build.Compiler1 use item1, item2, item3, item4, item5, item6, item7, item8, item9, item10, item11, item12
+from Build.RungA use Ids, code_at, compiler, full_type, over, reference, signature, type_at
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Option use some
+from std.Path use refl, ◌≡◌
+use RattleLanguage.Syntax as M
+
+abbrev ids : Ids
+ids = types ++ functions ++ impls
+
+-- cases::Noisy
+pub type0 : over (full_type reference) (type_at 31673 reference31672.definitions) ≡ some (full_type (compiler ids) item10)
+type0 = refl
+
+-- cases::Shape
+pub type1 : over (full_type reference) (type_at 31674 reference31672.definitions) ≡ some (full_type (compiler ids) item12)
+type1 = refl
+
+-- cases::main
+pub signature0 : over (signature reference) (code_at 31681 reference31672.definitions) ≡ some (signature (compiler ids) item1)
+signature0 = refl
+
+-- cases::open
+pub signature1 : over (signature reference) (code_at 31679 reference31672.definitions) ≡ some (signature (compiler ids) item2)
+signature1 = refl
+
+-- cases::add
+pub signature2 : over (signature reference) (code_at 31676 reference31672.definitions) ≡ some (signature (compiler ids) item3)
+signature2 = refl
+
+-- core::num::unsigned::arithmetic::impl-u32::wrapping_add
+pub signature3 : over (signature reference) (code_at 14187 reference14183.definitions) ≡ some (signature (compiler ids) item4)
+signature3 = refl
+
+-- cases::swap
+pub signature4 : over (signature reference) (code_at 31680 reference31672.definitions) ≡ some (signature (compiler ids) item5)
+signature4 = refl
+
+-- cases::sum
+pub signature5 : over (signature reference) (code_at 31678 reference31672.definitions) ≡ some (signature (compiler ids) item6)
+signature5 = refl
+
+-- cases::larger
+pub signature6 : over (signature reference) (code_at 31677 reference31672.definitions) ≡ some (signature (compiler ids) item7)
+signature6 = refl
+
+-- cases::area
+pub signature7 : over (signature reference) (code_at 31675 reference31672.definitions) ≡ some (signature (compiler ids) item8)
+signature7 = refl
+
+-- core::num::unsigned::arithmetic::impl-u32::wrapping_mul
+pub signature8 : over (signature reference) (code_at 14189 reference14183.definitions) ≡ some (signature (compiler ids) item9)
+signature8 = refl

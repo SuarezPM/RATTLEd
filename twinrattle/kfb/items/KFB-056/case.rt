@@ -1,0 +1,5 @@
+#![dialect(Rust)]
+use std::ops::{Deref, DerefMove};
+trait A { fn n(&self) -> u8; }
+impl DerefMove for &dyn A { fn deref_move(self) -> Self::Target { loop {} } }
+fn main() -> u8 { 0 }

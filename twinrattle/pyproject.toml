@@ -1,0 +1,31 @@
+[project]
+name = "twinrattle"
+version = "0.1.0"
+description = "TwinRattle: differential testing and translation validation of the Rattle front end"
+readme = "README.md"
+authors = [
+    { name = "SuarezPM", email = "SuarezPM@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = [
+    "jsonschema>=4.26.0",
+    "pbw",
+    "rattle-lab",
+]
+
+[project.scripts]
+twinrattle = "twinrattle.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+rattle-lab = { path = "../rattle-lab", editable = true }
+pbw = { path = "../proved-but-wrong", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:34Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "Date::new ensures same/found, the Date valid invariant, and #![total]",
+   "why": "Valid dates return Some with the same fields, while every Some satisfies IsDate, so invalid dates return None and the exact range 0000-01-01 through 9999-12-31 is covered."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "the Date ghost valid invariant",
+   "why": "Every Date value that any code can make must satisfy calendar.IsDate."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Date::number ensures result ≡ calendar.number self.year self.month self.day",
+   "why": "The specification counts prior years, prior months, and day-1, which is exactly the number of days after 0000-01-01."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Date::from_number ensures same/found, the Date valid invariant, and CalendarLaws in-year/years-few/number-unique",
+   "why": "It returns Some with that number through the last day, while no valid Date can have number 3652425 or greater."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Date::weekday ensures result ≡ calendar.weekday (calendar.number ...)",
+   "why": "The specification defines weekday with 1 for Monday through 7 for Sunday."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "Date::write ensures result ≡ calendar.write self.year self.month self.day",
+   "why": "The specification's write produces the ten-character YYYY-MM-DD ISO 8601 text."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "Date::read ensures found and same",
+   "why": "For the text written from any valid date, read returns Some with that date's exact year, month, and day."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "Date::read ensures same",
+   "why": "Any Some result requires the input text to equal calendar.write of the returned date's fields, so read accepts only write outputs."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "CalendarLaws number-first, number-next, and number-unique, tied to the code by Date::number",
+   "why": "Those theorems prove the three specification laws and Date::number is contracted to return calendar.number."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-N09",
+ "source": "reference/README.md",
+ "line": 111,
+ "section": "No verdict: Names",
+ "quote": "An `extern \"Rattle\"` item or its definition in a body, and a `#[global_allocator]` in a `mod { .. }`",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "refused": "error: nothing named `GlobalAlloc` is in scope"
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "names: undecided \"a global allocator is between braces\""
+  }
+ },
+ "expected_refusal": "global allocator"
+}

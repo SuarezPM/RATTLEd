@@ -1,0 +1,78 @@
+{
+ "entry": "ce:pete-builds-rattle-workshop@7fe0833797b8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:23Z",
+ "characters": 15427,
+ "claims": [
+  {
+   "quote": "**Blackout** blacks out passwords in text.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Blackout"
+  },
+  {
+   "quote": "**Base64** turns bytes into text and back",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Base64"
+  },
+  {
+   "quote": "`compare_base64.py` counts both kinds separately and fails on any other difference.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compare_base64.py"
+  },
+  {
+   "quote": "`check_proof_bites.sh` therefore also builds each broken copy without proofs (`rattle build --unproved`) and runs it beside the proved program",
+   "kind": "other",
+   "basis": "stated",
+   "about": "check_proof_bites.sh"
+  },
+  {
+   "quote": "`check_proof_bites.sh`: 8 versions (7 broken and the control), each built with and without proofs",
+   "kind": "other",
+   "basis": "stated",
+   "about": "check_proof_bites.sh"
+  },
+  {
+   "quote": "each run through the Rattle program once or twice.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compare_base64.py"
+  },
+  {
+   "quote": "`compare_base64.py`: about 2 seconds for 6,256 inputs (256 fixed, the rest random)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "compare_base64.py"
+  },
+  {
+   "quote": "about 40 seconds in all.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "check_proof_bites.sh"
+  },
+  {
+   "quote": "`compile.py` took about 12 minutes",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "compile.py"
+  },
+  {
+   "quote": "`run.py` about 3.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "run.py"
+  }
+ ],
+ "limits": [
+  "Nothing here protects real secrets or real systems.",
+  "These are learning demos, not security tools.",
+  "a result from that first build can't be trusted to describe either version.",
+  "That is still Rattle refusing, but it does not by itself show the broken code is wrong."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

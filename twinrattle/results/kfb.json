@@ -1,0 +1,33 @@
+{
+ "items": 120,
+ "groups": {
+  "threat model": {
+   "items": 69,
+   "reproduced": 43,
+   "not-reproduced": 24,
+   "not-expressible": 2,
+   "todo": 0
+  },
+  "reference, known faults": {
+   "items": 26,
+   "reproduced": 17,
+   "not-reproduced": 9,
+   "not-expressible": 0,
+   "todo": 0
+  },
+  "reference, no verdict": {
+   "items": 25,
+   "reproduced": 17,
+   "not-reproduced": 8,
+   "not-expressible": 0,
+   "todo": 0
+  }
+ },
+ "detected_by": {
+  "C≠X": 35,
+  "C-refuses": 3,
+  "X-refuses": 9,
+  "R≠C": 34
+ },
+ "complete": true
+}

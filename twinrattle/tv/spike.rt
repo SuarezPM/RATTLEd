@@ -1,0 +1,36 @@
+struct Noisy { tag: u32 }
+
+enum Shape { Dot, Line(u32), Box2 { w: u32, h: u32 } }
+
+fn area(s: &Shape) -> u32 {
+    match s {
+        Shape::Dot => 0,
+        Shape::Line(n) => *n,
+        Shape::Box2 { w, h } => w.wrapping_mul(*h),
+    }
+}
+
+fn add(a: u32, b: u32) -> u32 { a.wrapping_add(b) }
+
+fn larger(a: u32, b: u32) -> u32 { if a < b { b } else { a } }
+
+fn sum(n: u32) -> u32 {
+    let mut i = 0;
+    let mut total = 0u32;
+    while i < n {
+        total = add(total, i);
+        i = i.wrapping_add(1);
+    }
+    total
+}
+
+fn open(n: Noisy) -> u32 { let Noisy { tag } = n; tag }
+
+fn swap(p: (u32, u32)) -> (u32, u32) { (p.1, p.0) }
+
+fn main() -> u8 {
+    let s = area(&Shape::Box2 { w: 3, h: 4 });
+    let t = add(area(&Shape::Line(5)), area(&Shape::Dot));
+    let (x, y) = swap((larger(s, t), sum(5)));
+    (add(x, y) + open(Noisy { tag: 1 })) as u8
+}

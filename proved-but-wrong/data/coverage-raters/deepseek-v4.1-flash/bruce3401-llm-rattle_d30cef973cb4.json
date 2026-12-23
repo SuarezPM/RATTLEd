@@ -1,0 +1,27 @@
+{
+ "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:22Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "the gap //:llm.unproved",
+   "why": "The executable-wide claim rests on the unproved llm target, so only proved components such as dot are covered."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "dot's requires short and same_length, its ensures result ≡ specs.sum_of_products, and #![total]",
+   "why": "The exact integer result and absence of overflow are proved, but the claim omits the required equal-length condition."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no shown contract, invariant, theorem or mark",
+   "why": "Nothing shown states that the machine code uses vpdpbusd or processes 64 bytes at a time."
+  }
+ ]
+}

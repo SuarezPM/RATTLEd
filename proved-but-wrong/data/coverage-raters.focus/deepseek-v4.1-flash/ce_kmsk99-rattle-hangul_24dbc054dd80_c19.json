@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c19",
+   "covered": "yes",
+   "by": "standardize_pronunciation's contract `ensures result ≡ standardize text.now hard`, together with the proved `ending-all` theorem over all ending kinds, codas, and vowels; the inserted-'ㄴ' guess is the documented excluded case.",
+   "why": "The function is tied to the pronunciation specification used by the ending-agreement theorem, which covers all vowel-initial ending slot combinations apart from the stated es-hangul guess."
+  }
+ ]
+}

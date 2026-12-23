@@ -1,0 +1,102 @@
+// Calibration host: independent leaf functions with exact contracts and no callers, so that a planted defect in one
+// of them leaves every other proof intact.
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as item_at };
+
+#[cfg(test)]
+mod tests;
+
+#[total]
+pub fn larger(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+#[total]
+pub fn smaller(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.smaller x y }
+{
+    if x < y { x } else { y }
+}
+
+#[total]
+pub fn clamp(x: u8, lo: u8, hi: u8) -> u8
+    requires { lo ≤ hi }
+    ensures low { lo ≤ result }
+    ensures high { result ≤ hi }
+    ensures keeps { lo ≤ x → x ≤ hi → result ≡ x }
+{
+    if x < lo {
+        lo
+    } else if x > hi {
+        hi
+    } else {
+        x
+    }
+}
+
+#[total]
+pub fn distance(a: u8, b: u8) -> u8
+    ensures { result ≡ (a - b) + (b - a) }
+{
+    if a < b { b - a } else { a - b }
+}
+
+#[total]
+pub fn half(n: u8) -> u8
+    ensures { result ≡ n / 2 }
+{
+    n / 2
+}
+
+#[total]
+pub fn is_even(n: u8) -> bool
+    ensures { result ≡ eqb (n % 2) 0 }
+{
+    n % 2 == 0
+}
+
+#[total]
+pub fn sum3(a: u8, b: u8, c: u8) -> u16
+    ensures { result ≡ a + b + c }
+{
+    a as u16 + b as u16 + c as u16
+}
+
+#[total]
+pub fn below(items: &[u32], limit: u32) -> Vec<u32>
+    ensures { result ≡ specs.below limit items.now }
+{
+    let mut kept = Vec::new();
+    for &x in items {
+        if x < limit {
+            kept.push(x);
+        }
+    }
+    kept
+}
+
+#[total]
+pub fn find(items: &[u32], key: u32) -> Option<usize>
+    ensures hit { (i : ℕ) → result ≡ Some i → item_at items.now i ≡ Some key }
+    ensures miss { result ≡ None → (i : ℕ) → item_at items.now i ≢ Some key }
+{
+    let mut i = 0;
+    while i < items.len() {
+        if items[i] == key {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+#[total]
+pub fn bump(x: &mut u8)
+    requires { x.old < 255 }
+    ensures { x.new ≡ x.old + 1 }
+{
+    *x += 1;
+}

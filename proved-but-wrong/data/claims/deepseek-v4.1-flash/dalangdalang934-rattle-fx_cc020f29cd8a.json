@@ -1,0 +1,63 @@
+{
+ "entry": "ce:dalangdalang934-rattle-fx@cc020f29cd8a",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:06:14Z",
+ "characters": 2381,
+ "claims": [
+  {
+   "quote": "`abs_spread(mid, quoted)`: total symmetric distance satisfying `(mid ≤ quoted + result) × (quoted ≤ mid + result)`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "abs_spread"
+  },
+  {
+   "quote": "without unsigned underflow",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "abs_spread"
+  },
+  {
+   "quote": "`0 < leverage` implies ceiling margin `result ≤ notional`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "margin_required"
+  },
+  {
+   "quote": "USD-pivot cross-rate & converted target amount",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "cross"
+  },
+  {
+   "quote": "Hidden FX spread in ticks, bps, and total quote cost",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "markup"
+  },
+  {
+   "quote": "Quote-currency pip value & ceiling initial margin",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "margin"
+  },
+  {
+   "quote": "All prices and amounts use 8-decimal integer ticks (`SCALE = 100_000_000`)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "with widened `u128` intermediates.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Experimental formal-methods reference only."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

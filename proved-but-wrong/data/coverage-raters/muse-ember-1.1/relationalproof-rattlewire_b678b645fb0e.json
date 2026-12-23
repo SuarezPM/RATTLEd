@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:16Z",
+ "answers": [
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/limits.rt frame_size clauses bound, reject, minimal, and fits",
+   "why": "frame_size ensures result ≤ 4104 and returns 0 for payload > 4096, for extended payload < 126, and for non-extended payload > 125."
+  }
+ ]
+}

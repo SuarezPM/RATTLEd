@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-067",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 371,
+ "section": "Unsafe code can use freed memory where you wouldn't expect it",
+ "quote": "A raw pointer to a constant can dangle, unless it is made in [one of the ways that keep the constant](../tests/language/README.md#constants).",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 7,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 7,
+   "stdout_excerpt": ""
+  }
+ }
+}

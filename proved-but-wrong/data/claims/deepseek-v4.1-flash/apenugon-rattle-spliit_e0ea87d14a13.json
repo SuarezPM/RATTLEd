@@ -1,0 +1,253 @@
+{
+ "entry": "ce:apenugon-rattle-spliit@e0ea87d14a13",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:10:08Z",
+ "characters": 20447,
+ "claims": [
+  {
+   "quote": "This implementation fixes all 8 genuine bugs found in the upstream TypeScript engine while maintaining 100% feature parity with the core financial operations.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Every allocation sums exactly (no floating-point leaks)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "Deterministic settlement",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "Proven minimum-transfer-count algorithm",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "**Type-safe split modes:** Even, shares, percentage, and amount all validated",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "**Strict ordering:** Proven comparator for reimbursement sorting",
+   "kind": "other",
+   "basis": "proved",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "**Evenly:** Equal distribution (all weights = 1)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "**By Shares:** Weighted by participant share counts",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "**By Percentage:** Weights represent percentages (must sum to 100%)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "**By Amount:** Weights represent actual amounts (must sum to expense total)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "with expense ID used to seed the rotation offset for uneven splits",
+   "kind": "other",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "Computes group balances from expenses, maintaining the **exact zero-sum invariant**: `sum(balances.total) == 0`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_balances"
+  },
+  {
+   "quote": "Credits each payer (unless a reimbursement)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_balances"
+  },
+  {
+   "quote": "Debits each participant for their share",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_balances"
+  },
+  {
+   "quote": "Rejects empty `paidFor` lists",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_balances"
+  },
+  {
+   "quote": "Converts amounts between currencies with **exact decimal arithmetic** (no binary-float bugs).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "convert_to_group_currency"
+  },
+  {
+   "quote": "Exact integer representation of amounts (`i128`)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "convert_to_group_currency"
+  },
+  {
+   "quote": "Verified scale factors (`rate_num / 10^rate_scale`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "convert_to_group_currency"
+  },
+  {
+   "quote": "All 10 rounding modes available (HalfUp, HalfDown, HalfEven, etc.)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "convert_to_group_currency"
+  },
+  {
+   "quote": "Every public function in `rattle_spliit` is `#[total]`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_spliit"
+  },
+  {
+   "quote": "**Termination:** Proven to halt on all inputs",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "rattle_spliit"
+  },
+  {
+   "quote": "**No panics:** Proven never to panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "rattle_spliit"
+  },
+  {
+   "quote": "**No overflow:** Proven never to overflow (returns `Err` on overflow)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "rattle_spliit"
+  },
+  {
+   "quote": "**Zero residual settlement:** Proven by settlement algorithm",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "**Allocation:** O(n log n) for n participants (Hamilton apportionment)",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "**Settlement:** O(k log k) for k non-zero participants (sort + two-pointer)",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "**Memory:** O(1) per participant (no allocations in hot path)",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "All operations are verified to fit in `i128` arithmetic (up to 10^38 units).",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`get_balances` in [src/lib.rt](src/lib.rt) explicitly rejects expenses with `paid_for.len() == 0` by returning `Err(FinError::InvalidRatios)` from `get_expense_shares`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_balances"
+  },
+  {
+   "quote": "The type system ensures no expense can reach `get_balances` without at least one participant.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_balances"
+  },
+  {
+   "quote": "`get_suggested_reimbursements` in [src/lib.rt](src/lib.rt) delegates to `fin_settlement::solve_settlement`, which **rejects unbalanced ledgers explicitly** with `Err(FinError::UnbalancedLedger)` before any matching occurs.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "The type system guarantees the input is balanced.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "get_suggested_reimbursements"
+  },
+  {
+   "quote": "`distribute_amount` in [src/lib.rt](src/lib.rt) delegates to `fin_allocate::distribute_even`, which takes a `usize` count (integer-only).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "distribute_amount"
+  },
+  {
+   "quote": "The caller must cast to `usize`, making the fractional case a compile-time error rather than a runtime crash.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "distribute_amount"
+  },
+  {
+   "quote": "`get_expense_shares` in [src/lib.rt](src/lib.rt) **validates for duplicates** before calling `fin_allocate::apportion`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "Duplicate participant IDs are rejected with `Err(FinError::DuplicateParticipant)` at validation time, before any money is allocated.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "`get_expense_shares` in [src/lib.rt](src/lib.rt) **validates that all shares are positive** (`pf.shares <= 0 → Err(InvalidSplitRatio)`).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "`get_expense_shares` in [src/lib.rt](src/lib.rt) delegates to `fin_allocate::apportion`, which uses **Hamilton apportionment** (largest remainder) on integer weights.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "The validation ensures weights sum to the expense amount exactly, and apportionment conserves every penny with deterministic tie-breaking.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "get_expense_shares"
+  },
+  {
+   "quote": "The 1.005 case is represented as `10050 / 10^4` and rounded with the chosen `RoundingMode`, preserving exact decimal semantics.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "convert_to_group_currency"
+  }
+ ],
+ "limits": [],
+ "dropped": [],
+ "dropped_limits": 0
+}

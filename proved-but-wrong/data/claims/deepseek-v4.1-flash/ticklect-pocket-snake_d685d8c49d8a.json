@@ -1,0 +1,95 @@
+{
+ "entry": "ce:ticklect-pocket-snake@d685d8c49d8a",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:45Z",
+ "characters": 3677,
+ "claims": [
+  {
+   "quote": "You start 13 squares long on a 20 × 15 board.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Eat **287 apples** to fill it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The first 18 speed you up.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "You can enter the square your tail leaves on the same move.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The browser and Linux terminal share the [same rules](src/game.rt)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "game.rt"
+  },
+  {
+   "quote": "A small [Rattle module](src/pace.rt) sets the pace, from 175 ms per move down to 85 ms.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pace.rt"
+  },
+  {
+   "quote": "The [tests](tests/) check collisions, the last two apples and food placement across all 65,536 seeds.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "They compare 20,000 game states across the three engines",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "and exercise keyboard and touch controls in Chromium.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "browser code"
+  },
+  {
+   "quote": "Your best score and sound preference stay on your device when browser storage is available.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [browser code](web/) draws the scenery, handles input and plays the sound effects.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "browser code"
+  },
+  {
+   "quote": "The game includes its own art, sound and engine.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "fits in a single 84 KB HTML file",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The native Rattle target and AnTT proof check remain untested.",
+  "The portable build above uses Rust and skips proof checking.",
+  "The `pocket_snake_dev` target skips it."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

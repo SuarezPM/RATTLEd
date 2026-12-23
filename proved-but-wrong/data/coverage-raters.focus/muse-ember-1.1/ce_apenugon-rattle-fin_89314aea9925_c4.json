@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "ledger BalancedTx ghost invariant balanced: AllCurZero for postings per currency",
+   "why": "Any BalancedTx value, including the result of balanced_append, must satisfy AllCurZero per currency, which is exactly the fundamental accounting equation preservation claimed."
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rattle-lab.local/schemas/run-record.schema.json",
+  "title": "RunRecord",
+  "description": "One immutable process execution with full provenance (Constitution Art. III, IV, V).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "project", "task_id", "kind", "started_at", "ended_at", "wall_s", "argv", "cwd", "lane", "sandbox", "toolchain", "inputs", "exit_code", "outputs", "verdict"],
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"},
+    "project": {"enum": ["OR", "PB", "TR", "RL"]},
+    "task_id": {"type": "string", "pattern": "^(OR|PB|TR|RL)-T[0-9]{3}$"},
+    "kind": {"type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)*$", "description": "e.g. toolchain.bootstrap, corpus.build, pb.specmut.dev, tr.diff.batch, rl.oracle.native"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": "string", "format": "date-time"},
+    "wall_s": {"type": "number", "minimum": 0},
+    "max_rss_kib": {"type": "integer", "minimum": 0},
+    "argv": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "cwd": {"type": "string"},
+    "env": {"type": "object", "propertyNames": {"enum": ["PATH", "ANTT_CACHE_DIR", "JOBS", "JOB_MEMORY", "WORK", "SEED", "LC_ALL", "MAX_TYPE_DEPTH", "SKIPPED", "UNCOMPILED", "RUN_UNDER", "KERNEL", "NATIVE"]}, "additionalProperties": {"type": "string"}},
+    "lane": {"enum": ["heavy", "medium", "light"]},
+    "lane_wait_s": {"type": "number", "minimum": 0},
+    "sandbox": {
+      "type": "object", "additionalProperties": false, "required": ["profile"],
+      "properties": {
+        "profile": {"enum": ["none", "bwrap+mem15", "bwrap+mem32", "bwrap+mem36", "bwrap+net-fetch", "docker"]},
+        "mem_gib": {"type": "number"},
+        "net": {"type": "boolean"}
+      }
+    },
+    "toolchain": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rattle_commit", "rattle_sha256"],
+      "properties": {
+        "rattle_commit": {"type": "string", "pattern": "^[0-9a-f]{9,40}$"},
+        "rattle_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "antt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "antt_core_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bazel_version": {"type": "string"},
+        "x86_run_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "trust"],
+        "properties": {
+          "kind": {"enum": ["repo", "file", "corpus-entry", "generated", "package", "wad", "mir"]},
+          "uri": {"type": "string"},
+          "commit": {"type": "string"},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "trust": {"enum": ["trusted", "untrusted"]}
+        }
+      }
+    },
+    "seed": {"type": "integer", "minimum": 0},
+    "exit_code": {"oneOf": [{"type": "integer"}, {"type": "string", "pattern": "^(timeout|oom|signal:[0-9]+)$"}]},
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+        "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "bytes": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "verdict": {"enum": ["proved", "refused", "built-unproved", "error", "n/a"]},
+    "metrics": {"type": "object", "additionalProperties": {"type": ["number", "string", "boolean"]}},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"inputs": {"contains": {"properties": {"trust": {"const": "untrusted"}}}}}},
+     "then": {"properties": {"sandbox": {"properties": {"profile": {"not": {"const": "none"}}}}}}}
+  ]
+}

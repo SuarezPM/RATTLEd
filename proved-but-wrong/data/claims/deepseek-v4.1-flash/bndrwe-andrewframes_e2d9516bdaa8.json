@@ -1,0 +1,233 @@
+{
+ "entry": "ce:bndrwe-andrewframes@e2d9516bdaa8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:01Z",
+ "characters": 8909,
+ "claims": [
+  {
+   "quote": "a scanline rasterizer with exact area coverage, a TrueType parser, gradients, blur, masks, motion blur, grain, particles, speed lines and a sound synthesizer",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "Every command is a single call that returns JSON or a PNG to look at, and errors name the line.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "0.06% of output bytes moved by one level, none by more.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "with output byte-identical to the stage0 build",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "af also cuts footage.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "`clip` lines put video files on the timeline with trims, speed changes, crossfades and their own sound",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "clip"
+  },
+  {
+   "quote": "every af element is drawn on top: titles, lower thirds, counters.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "af renders the graphics with a transparent background",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "`af/src/num.rt` builds the rest from those: integer and float conversion through the 2^52 bit trick, floor, square root by Newton's method, sin, cos, exp, ln and pow as series, and a decimal parser and printer.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "num.rt"
+  },
+  {
+   "quote": "no `unsafe`, no foreign code, every float clamped before it becomes an index",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It writes raw frames to a pipe and lets ffmpeg encode.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "`af ffmpeg` writes the one ffmpeg command that composites and mixes it all.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "af ffmpeg"
+  },
+  {
+   "quote": "3,813 lines of Rattle",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "| render to MP4, 240 frames | 12.5 s | **7.1 s** (1.77x faster) |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "from an 830x smaller install",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "Frames alone went from 40.2 s to 3.0 s, 13x",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "| one preview frame (`snapshot` / `still`) | 2.0 s | **0.14 s** |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "still"
+  },
+  {
+   "quote": "| check a scene (`lint` / `check`) | 0.46 s | **0.03 s** |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "check"
+  },
+  {
+   "quote": "| contact sheet of 24 frames | | 0.50 s |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "sheet"
+  },
+  {
+   "quote": "| peak memory of a full render | **629 MB** | 900 MB |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "| peak memory of a preview frame | 276 MB | **128 MB** |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "af's is higher because it renders 4 frames at once in float buffers while x264 encodes.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "Layers visit only the pixels they drew",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "paint.rt"
+  },
+  {
+   "quote": "a radial gradient fills in its own loop, taking one square root every 16 pixels and interpolating between",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "paint.rt"
+  },
+  {
+   "quote": "frames convert to bytes with one bit split a pixel and block-copy plain background rows",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "buffers are built and cleared with bulk copies",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "writing to ffmpeg overlaps rendering",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "`sheet` renders its frames on every core",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "sheet"
+  },
+  {
+   "quote": "That took the stage0 build's frames from 77.6 s to 40.2 s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "the binary shrank from 3.0 MB to 493 KB",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "Encoding is now most of the render time.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "af"
+  },
+  {
+   "quote": "af was 2.8 MB and 3,235 lines",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "af"
+  },
+  {
+   "quote": "Every source file is plain Rattle (`.rt`, no Rust dialect).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No rustc, no Cargo, no C in af.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The build reports 0 uncompiled functions.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "with no dependencies",
+   "kind": "other",
+   "basis": "stated",
+   "about": "af"
+  }
+ ],
+ "limits": [
+  "What is and isn't proved: both builds are `--unproved`.",
+  "For the stage0 build, Rattle's backend theorem covers the MIR to x86 step; the O3 build comes from the bootstrapped compiler, which no theorem covers; but no contracts are proved for af itself, and the front end is trusted.",
+  "Indexing and arithmetic are written so a proved build is possible (no `unsafe`, no foreign code, every float clamped before it becomes an index), but no proof obligations have been discharged."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

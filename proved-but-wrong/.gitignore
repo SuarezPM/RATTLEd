@@ -1,0 +1,7 @@
+data/index.*.jsonl
+.venv/
+__pycache__/
+calibration/build/
+paper/main.*
+!paper/main.tex
+!paper/main.pdf

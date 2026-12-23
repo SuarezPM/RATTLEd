@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+use std::marker::PhantomData;
+trait Widen { type Wide; }
+impl<T> Widen for T { type Wide = u8; }
+impl Widen for u8 as Big { type Wide = u16; }
+struct S<T: Widen, O = <T as Widen>::Wide>(PhantomData<(T, O)>);
+impl<T: Widen, O> S<T, O> { fn size() -> u8 { std::mem::size_of::<O>() as u8 } }
+fn f<T: Widen>() -> u8 { <S<T>>::size() }
+fn main() -> u8 { f::<Big>() }

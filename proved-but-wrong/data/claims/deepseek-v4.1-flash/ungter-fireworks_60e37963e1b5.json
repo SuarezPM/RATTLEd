@@ -1,0 +1,259 @@
+{
+ "entry": "ce:ungter-fireworks@60e37963e1b5",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:39Z",
+ "characters": 58667,
+ "claims": [
+  {
+   "quote": "no i32 overflow for `d ≤ 1024` with codes clamped to ±127/±16383 (max partial sum 2,130,576,384 < 2^31)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "proxy_dot"
+  },
+  {
+   "quote": "both `count + 1` overflow goals",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "certified_pick"
+  },
+  {
+   "quote": "`result ≡ dot_sum` in ℤ",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "proxy_dot"
+  },
+  {
+   "quote": "`ensures Argmax z result`: lowest-ID argmax over the prefix (`loop-index-preserved`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dense_argmax"
+  },
+  {
+   "quote": "`ensures Argmax z result` for the certified rule (seed rescore, tie-preserving `upper ≥ score` filter, lowest-ID tie-break, v/8 dense fallback)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "certified_pick"
+  },
+  {
+   "quote": "never changes the winning token",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Given the obligation in §4: `screen(x) = dense(x)` for every supported `x`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "screen"
+  },
+  {
+   "quote": "The TS port and the C++ FMA oracle (`dense_dot`) are therefore not bit-identical",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "src/certhead/"
+  },
+  {
+   "quote": "Out-of-domain input raises `DomainError`",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "src/certhead/"
+  },
+  {
+   "quote": "the demo falls back to the dense scorer and flags the step",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "web/"
+  },
+  {
+   "quote": "The C++ prototype matched the reference at all 896 tested positions on a desktop CPU.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "`torch_mv_disagreements` counts positions where `torch.mv(head, h).argmax()` differed from the packed reference — 0 on all three models.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "On the pythia-14m fixtures it reproduces this report's harness statistics exactly: 0/384 screened-vs-dense disagreements, 5 seed errors rescued, mean 1.27 rows rescored (max 4), 0 fallbacks, worst bound use 38.3% on the audited subset (43.5% over the full 19.3M row checks in the C++ run).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "src/certhead/"
+  },
+  {
+   "quote": "384/384 reference tokens reproduced",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "src/model/"
+  },
+  {
+   "quote": "With an INT4 body even the untouched original head answers differently at 362 of 896 positions",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "| INT8 body | 30 | 22/48 |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Without extraction the demo falls back to a synthetic 4096×128 head",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "web/"
+  },
+  {
+   "quote": "the certificate covers it exactly the same",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "web/"
+  },
+  {
+   "quote": "packing exactness is checked at load",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "The reference is that file's own packed FP32 FMA reduction, not `torch.matmul`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "An INT8 copy of the output layer screens every vocabulary row",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "only rows whose certified upper bound can still beat the reference winner are rescored at full precision",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "screen"
+  },
+  {
+   "quote": "`loop-index-preserved` + `returns`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "proxy_dot"
+  },
+  {
+   "quote": "The binary `app/` is a `#[total]` driver that calls `certified_pick` on a concrete tie fixture and returns 0",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "app/"
+  },
+  {
+   "quote": "runs fully client-side",
+   "kind": "io",
+   "basis": "stated",
+   "about": "web/"
+  },
+  {
+   "quote": "a full scan of the 49,152 × 576 BF16 head reads 56.6 MB of weights",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An INT8 scan reads 28.3 MB before metadata and rescoring.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "faster greedy decoding",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "| Pythia-14M | 0.298 | 0.235 | 1.27× | 1.09 | 2.16 | 1.81 | +18.8% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "| SmolLM2-135M | 3.24 | 1.72 | 1.89× | 4.62 | 27.76 | 25.16 | +10.5% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "| Qwen2.5-0.5B | 14.40 | 7.93 | 1.82× | 18.72 | 82.89 | 75.87 | +9.3% |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "SmolLM2 needed only 2.54 rows rescored on average with INT8.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  },
+  {
+   "quote": "the prototype needs **about 30 MB of extra RAM**",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A 4-bit *head proxy* forced dense fallback at all 384 positions.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "certhead.cpp"
+  }
+ ],
+ "limits": [
+  "The measurements here are not a guarantee; the machine-checked part is the row-bound arithmetic and FMA reference model in `proof/math/` (AnTT) plus the selection layer in `proof/certhead/` (Rattle) — see `docs/rattle-proof-status.md` for what is proved and the model links that remain open.",
+  "The C++ harness in `experiments/certhead.cpp` is the oracle, not trusted proof code.",
+  "The certificate covers the head step only: it assumes the body produced the hidden vector.",
+  "With an INT4 body even the untouched original head answers differently at 362 of 896 positions — the guarantee is about the head step, not the model.",
+  "The TS port and the C++ FMA oracle (`dense_dot`) are therefore not bit-identical; the machine-checked row bound (`docs/rattle-proof-status.md`) models the FMA reduction.",
+  "The TS double-rounded reduction needs its own proof",
+  "That bounds the error against the exact dot; it does not make the TS scorer bit-identical to the FMA one.",
+  "The TS lane step `Math.fround(acc + w*x)` is double-rounded and is not bit-identical to the C++ FMA oracle: a binary64 sum on a binary32 midpoint can differ from `fmaf` by one binary32 ulp and flip a tie.",
+  "The machine-checked row bound is for the FMA reference (`dense_dot`), not for the TS double-rounded scorer.",
+  "No proof yet that the **running** kernel computes valid bounds.",
+  "`row_certified` is conditional on the model links listed in `docs/rattle-proof-status.md` (rounded fp64 literals vs the exact-rational model, the runtime γ rounding, and the comparison-preserving float bridge to the i64 pick).",
+  "The refinement link from the running quantization/norm/radius code to that model is the remaining step.",
+  "Not lossless INT8 compression of the whole model: the body and its cache are untouched, and body changes can change the head's input.",
+  "896 positions, one machine, three small models, batch 1, CPU only.",
+  "No GPU, batch, or training claims.",
+  "The transformer body, GPU execution, sampling, training and parity with arbitrary inference engines.",
+  "The proved model (`VecOk`) requires every decoded weight `|w_i| ≤ 2^20` and (`w_i = 0` or `|w_i| ≥ 2^-149`); that is a condition on the originals, reconstructions and residuals of the model, not a runtime rejection rule (the runtime input floor is `quantizeInto`'s `|·| ≥ 2^-40`, for both `W` and `x`).",
+  "FP16 and INT8 reconstructions satisfy it; a BF16 weight with INT4 codes (limit 7) at peak `2^20` reconstructs `1048576.046875 > 2^20` and is outside the proved domain.",
+  "The AnTT statements are proved; the following links between the model and the running code are not machine-checked yet (raised in review of commit `5930668`, all still open):",
+  "`row_certified` assumes `0 ≤ gammaR ≤ 1` and that relation — it does not discharge them.",
+  "`Norm.normVal` multiplies by the exact rational slack `1 + 1/10^10` while the JS double `1.0000000001` is slightly above it (transfer needs `fl64(1+1/10^10) ≥ 1+1/10^10`, checked numerically, not proved in AnTT).",
+  "The bracket in `Comp.antt` multiplies by the exact `1/10^12` while the JS double is below it; `c12_close` only proves the absolute bound `fl64(1e-12) ≥ 1/10^12 − 2^-91` (≈ 4e-16 relative) and is not used by `row_bound` / `row_certified` — a transfer through the rounded chain is not proved.",
+  "A comparison-preserving float→int bridge, monotonicity of `upper = center + radius` and FP32-score representability in FP64 are still to be stated and proved.",
+  "Also: `fromPacked` trusts the stored norms/codes, and `tools/extract.py` computes the artifact norms with `einsum` (not the modelled sequential fp64 fold), so the shipped artifact norms are not the modelled computation.",
+  "the running quantization / norm / centre / radius / upper-bound code paths are not yet connected to the modelled quantities.",
+  "`row_certified` is conditional on the open model links listed above (the rounded-literal transfer, the TS double-rounded scorer, the W domain and the float bridge to the pick) — it is **not** a proof about the running code yet.",
+  "The proof for the running kernel, performance with a packed INT4 body and energy savings on edge hardware remain unverified.",
+  "That replay did not measure packed INT4 performance.",
+  "These small samples do not establish a model-size trend or predict edge throughput or energy use.",
+  "The transformer, sampling, training and parity with arbitrary engines are outside the claim.",
+  "ARM phones and GPUs would need separate implementations and verification.",
+  "Rattle's limits apply to CertHead's claim.",
+  "The refinement README's other limits (an immediately-overflowing executable satisfies the theorem; nothing bounds run time; the x86/Linux model is tested, not proved) are worth stating in any final claim.",
+  "proposed, not yet demonstrated (the remaining proof step)"
+ ],
+ "dropped": [
+  {
+   "quote": "`returns`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "certified_pick"
+  }
+ ],
+ "dropped_limits": 2
+}

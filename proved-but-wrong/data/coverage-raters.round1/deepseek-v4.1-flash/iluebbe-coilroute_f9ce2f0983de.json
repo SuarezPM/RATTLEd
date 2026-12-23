@@ -1,0 +1,39 @@
+{
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:25Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest; its some branch includes IsRoute",
+   "why": "IsRoute gives the places after start, an edge from each to the next, and their total cost."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest with IsLowest, or HasNoRoute when none",
+   "why": "The some branch proves the returned cost is no greater than any route cost, and the none branch proves no route exists."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest and its none branch HasNoRoute",
+   "why": "Whenever route returns None, the contract proves there is no route to the goal."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "costs ensures the cheapest clause via paths.IsCost for any Some entry",
+   "why": "Any returned Some cost is proved cheapest for that place, but the contract does not prove that every reachable place gets Some."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "costs ensures length and the cheapest clause, but no None implies HasNoRoute clause",
+   "why": "The contracts prove no route implies None by contraposition from Some implies IsCost, but do not prove that None only occurs when there is no route."
+  }
+ ]
+}

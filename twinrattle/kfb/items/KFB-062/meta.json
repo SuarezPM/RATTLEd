@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-062",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 359,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A lifetime that is only in a named impl, as in `S<N<'a>>`, can decide an impl's associated type or a function's result, though nothing checks it. That can make any borrow `'static`.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: a borrowed value doesn't live long enough"
+  },
+  "X": {
+   "status": 99,
+   "stdout_excerpt": ""
+  }
+ }
+}

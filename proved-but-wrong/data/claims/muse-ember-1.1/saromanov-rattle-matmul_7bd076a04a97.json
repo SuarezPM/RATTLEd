@@ -1,0 +1,207 @@
+{
+ "entry": "ce:saromanov-rattle-matmul@7bd076a04a97",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:13Z",
+ "characters": 5625,
+ "claims": [
+  {
+   "quote": "that exact returns the mathematical sum c + a*b in [0,c+65025]",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "exact"
+  },
+  {
+   "quote": "AnTT checks totality of exact and bounded",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "exact"
+  },
+  {
+   "quote": "AnTT checks totality of exact and bounded",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "bounded"
+  },
+  {
+   "quote": "AnTT checks totality of exact and bounded, the preconditions of exact at its\ncall site",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "exact"
+  },
+  {
+   "quote": "The input masks preserve 0..255.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The masks restrict the operands even for arbitrary i32 inputs.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "For valid inputs C starts at zero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "After k updates C is at most k*65025,\nso all 256 updates fit within 16646400, below the 24-bit mask 16777215.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "checks every output against independent\nPython integer dot products for random and all-255 inputs",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Every timed checksum is verified.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The timed function checks the slice lengths once",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "zeros each output row before accumulating it",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "At the start of step k every entry is in [0,k*65025].",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "Inside the j loop\nall entries are bounded by (k+1)*65025, and entries at or beyond column j\nstill satisfy the tighter bound k*65025.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "The initialization invariant\ncovers the zeroed prefix.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "Thus the largest final value is 256*65025 = 16646400.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "The compiler verified #[total]",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "Replacing 65025\nby 65024 fails preservation of the j invariant (negative.sh).",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "The independent Python oracle checks all 65536 outputs on two input pairs.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "The direct/ crate uses ordinary i32 arithmetic in plain Rattle and writes to C\nin i,k,j order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "Only the proved variant uses the plain\nRattle multiply-add in app/src/mac.rt.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No bit masks, wrapping\noperations, or per-element range tests are needed in the source.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "They remain in the vector loop.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Scalar remainder code also exists.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The masked checked control vectorizes even with --unproved (control.sh).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "This experiment demonstrates compatibility of proved ordinary arithmetic with\nSIMD.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The direct product symbol contains 32\nvpmulld/vpaddd pairs on YMM registers and a scalar fallback for nearby\naddresses.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "Independent, disjoint matrices take the vector path.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "The matched checked dialect uses imul and two jo branches.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "direct_checked"
+  },
+  {
+   "quote": "The 1272 bytes of the direct function match direct_unproved exactly (hashes.txt).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "the optimizer emitted SIMD even without running the proof checker",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "direct_unproved"
+  }
+ ],
+ "limits": [
+  "The name refers to the explicit\narithmetic contract, not the proof mode of the other executables.",
+  "It does not show that the optimizer uses proofs to remove checks.",
+  "Outside this\nexperiment's domain they can change the answer.",
+  "The default tactic did not discharge a stronger mask-identity postcondition.",
+  "The induction over the whole matrix, mask identity, and equality to a\nmathematical matrix product are not proved in AnTT.",
+  "direct_unproved instead\nuses the identical plain source without verification.",
+  "This is\na safety and termination proof, not a proof of the complete matrix formula."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

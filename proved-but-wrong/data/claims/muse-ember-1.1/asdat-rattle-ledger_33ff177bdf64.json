@@ -1,0 +1,249 @@
+{
+ "entry": "ce:asdat-rattle-ledger@33ff177bdf64",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:08Z",
+ "characters": 5227,
+ "claims": [
+  {
+   "quote": "A payment of 70 followed by refunds of 30 and 41 must reject the last refund, even if the merchant has money from other sales.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "This two-account kernel checks the remaining refundable amount on each transition.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The [Rattle function](ledger/src/lib.rt) takes a complete state and a command.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "It returns a new state and a 0/1 acceptance flag.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The six output fields are buyer, merchant, active payment ID, gross amount, cumulative refund and watermark.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The last four start at zero.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Debit buyer and credit merchant by 70.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Require no active payment.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Reverse 30 against payment 1.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The remaining refundable amount is 40.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Finalize payment 1 and clear refund rights.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Balances stay unchanged.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Payments and refunds require positive amounts.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Full refunds still require explicit close.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Close is irreversible within this model.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The kernel supports one buyer, one merchant and one open payment.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Ledger validity requires refunded ≤ gross, gross − refunded ≤ merchant, payment ≤ watermark and payment zero iff gross zero.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Initialization satisfies these relations.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "On every step buyer + merchant is constant.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Each refund increases the counter by exactly the amount returned and cannot exceed gross.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "The payment ID cannot be reopened after close.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "By induction the preserved quantities hold over any finite serialized sequence starting from the stated initial conditions.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Monotonic watermarks and exact commit IDs exclude every replay of an accepted ID.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "check every executed machine arithmetic operation against 0 through 2^64−1.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Traverse the acyclic control flow, recording reachable overflow assertions, missing returns and all output paths.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Check agreement with the source model for every input.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Ledger"
+  },
+  {
+   "quote": "Start with buyer and merchant balances in integer minor units of one currency.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Ledger"
+  },
+  {
+   "quote": "This research prototype has no persistence.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The example host accepts one whitespace-separated command per line, prints ID, status and state, and forgets state on exit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Parse errors stop the host.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "IDs are unsigned 64-bit numbers shared across all commands in a session.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Only accepted commands advance the watermark.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An ID at or below it is rejected, including a delayed command with a skipped number.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A rejected fresh ID can be reused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An accepted maximum ID ends the session.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A new ID for the same intent is a new transaction.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Only UNSAT passes.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Four mutated copies must each produce a counterexample to a designated property.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Only a successful native proof job confirms acceptance of the Rattle contracts.",
+  "A trusted host must serialize operations, authorize commands and atomically persist all fields, including the watermark.",
+  "It must prevent restoring stale state.",
+  "The trusted base includes the specification, two small custom interpreters, Python and Z3.",
+  "They cover these kernels only.",
+  "This check does not establish native AnTT acceptance, compiler correctness or machine-code execution.",
+  "The CLI, storage, crash recovery, concurrency, authorization, network and game integration are outside the proof."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

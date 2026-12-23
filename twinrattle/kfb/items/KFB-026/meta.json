@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-026",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 316,
+ "section": "It silently runs other code than you would expect",
+ "quote": "Comparing two lists can give a literal in one the other's type, and not its default, as when both are `Cow`s or the right one's element type isn't known yet.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 4,
+   "stdout_excerpt": ""
+  }
+ }
+}

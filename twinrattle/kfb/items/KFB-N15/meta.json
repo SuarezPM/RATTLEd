@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N15",
+ "source": "reference/README.md",
+ "line": 120,
+ "section": "No verdict: Traits",
+ "quote": "A bound that needs itself, or that stays ambiguous with all its types known",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case12::main: a bound needs itself",
+   "skipped": [
+    "skipped 31781 cases::case12::main: a bound needs itself"
+   ]
+  }
+ },
+ "expected_refusal": "needs itself"
+}

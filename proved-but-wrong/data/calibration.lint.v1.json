@@ -1,0 +1,623 @@
+{
+ "cases": [
+  {
+   "case_id": "K1-01",
+   "class": "K1",
+   "expected": [
+    "D25"
+   ],
+   "fired": [
+    "D25"
+   ],
+   "new_vs_control": [
+    "D25"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K1-02",
+   "class": "K1",
+   "expected": [
+    "D25"
+   ],
+   "fired": [
+    "D25"
+   ],
+   "new_vs_control": [
+    "D25"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K1-03",
+   "class": "K1",
+   "expected": [
+    "D25"
+   ],
+   "fired": [
+    "D25"
+   ],
+   "new_vs_control": [
+    "D25"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K1-04",
+   "class": "K1",
+   "expected": [
+    "D02"
+   ],
+   "fired": [
+    "D06",
+    "D11"
+   ],
+   "new_vs_control": [
+    "D11"
+   ],
+   "lint_hit": false
+  },
+  {
+   "case_id": "K1-05",
+   "class": "K1",
+   "expected": [
+    "D01"
+   ],
+   "fired": [
+    "D01",
+    "D06"
+   ],
+   "new_vs_control": [
+    "D01"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K1-06",
+   "class": "K1",
+   "expected": [
+    "D01"
+   ],
+   "fired": [
+    "D01"
+   ],
+   "new_vs_control": [
+    "D01"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K1-07",
+   "class": "K1",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K1-08",
+   "class": "K1",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K1-09",
+   "class": "K1",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-01",
+   "class": "K2",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-02",
+   "class": "K2",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-03",
+   "class": "K2",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-04",
+   "class": "K2",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-05",
+   "class": "K2",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-06",
+   "class": "K2",
+   "expected": [
+    "D26"
+   ],
+   "fired": [
+    "D06",
+    "D26"
+   ],
+   "new_vs_control": [
+    "D26"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K2-07",
+   "class": "K2",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K2-08",
+   "class": "K2",
+   "expected": [
+    "D27"
+   ],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": false
+  },
+  {
+   "case_id": "K2-09",
+   "class": "K2",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-01",
+   "class": "K3",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-02",
+   "class": "K3",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-03",
+   "class": "K3",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-04",
+   "class": "K3",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-05",
+   "class": "K3",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-06",
+   "class": "K3",
+   "expected": [
+    "D06"
+   ],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K3-07",
+   "class": "K3",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K3-08",
+   "class": "K3",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "K4-01",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-02",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-03",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-04",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-05",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-06",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-07",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K4-08",
+   "class": "K4",
+   "expected": [
+    "D28"
+   ],
+   "fired": [
+    "D06",
+    "D28"
+   ],
+   "new_vs_control": [
+    "D28"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-01",
+   "class": "K5",
+   "expected": [
+    "D06"
+   ],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-02",
+   "class": "K5",
+   "expected": [
+    "D10"
+   ],
+   "fired": [
+    "D06",
+    "D10"
+   ],
+   "new_vs_control": [
+    "D10"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-03",
+   "class": "K5",
+   "expected": [
+    "D01"
+   ],
+   "fired": [
+    "D01",
+    "D06"
+   ],
+   "new_vs_control": [
+    "D01"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-04",
+   "class": "K5",
+   "expected": [
+    "D03"
+   ],
+   "fired": [
+    "D03"
+   ],
+   "new_vs_control": [
+    "D03"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-05",
+   "class": "K5",
+   "expected": [
+    "D06"
+   ],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-06",
+   "class": "K5",
+   "expected": [
+    "D24"
+   ],
+   "fired": [
+    "D06",
+    "D24"
+   ],
+   "new_vs_control": [
+    "D24"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-07",
+   "class": "K5",
+   "expected": [
+    "D24"
+   ],
+   "fired": [
+    "D06",
+    "D24"
+   ],
+   "new_vs_control": [
+    "D24"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "K5-08",
+   "class": "K5",
+   "expected": [
+    "D23"
+   ],
+   "fired": [
+    "D06",
+    "D23"
+   ],
+   "new_vs_control": [
+    "D23"
+   ],
+   "lint_hit": true
+  },
+  {
+   "case_id": "CTRL-allowing_frugal",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-cat",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-orders_sorted",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-quadratic_roots",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-separate_a",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-set_tree",
+   "class": "control",
+   "expected": [],
+   "fired": [],
+   "new_vs_control": [],
+   "lint_hit": null
+  },
+  {
+   "case_id": "CTRL-calhost",
+   "class": "control",
+   "expected": [],
+   "fired": [
+    "D06"
+   ],
+   "new_vs_control": [
+    "D06"
+   ],
+   "lint_hit": null
+  }
+ ],
+ "by_class": {
+  "K1": {
+   "hit": 5,
+   "n": 6,
+   "recall": 0.833,
+   "ci95": [
+    0.436,
+    0.97
+   ]
+  },
+  "K2": {
+   "hit": 1,
+   "n": 2,
+   "recall": 0.5,
+   "ci95": [
+    0.095,
+    0.905
+   ]
+  },
+  "K3": {
+   "hit": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.207,
+    1.0
+   ]
+  },
+  "K4": {
+   "hit": 8,
+   "n": 8,
+   "recall": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ]
+  },
+  "K5": {
+   "hit": 8,
+   "n": 8,
+   "recall": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ]
+  }
+ },
+ "control_detections": [
+  {
+   "case_id": "CTRL-calhost",
+   "fired": [
+    "D06"
+   ]
+  }
+ ]
+}

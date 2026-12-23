@@ -1,0 +1,93 @@
+{
+ "entry": "ce:relationalproof-rason@0f8854b0a808",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:41:43Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "no",
+   "by": "no Bazel or normal-build clause in the contracts, marks, gaps, limits, or specifications",
+   "why": "Nothing shown says that a normal Bazel build rather than the stipulated successful build runs the Rattle checks."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str #[total]",
+   "why": "The total mark states that the function always returns and never panics."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str ensures Ok and Err clauses",
+   "why": "Ok requires spelling equal to the input and a valid number while Err requires the number automaton value to be false."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/number.rt unsigned #[total]",
+   "why": "unsigned is the u64-returning scanner and its total mark states that it always returns and never panics."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/number.rt unsigned ensures sound",
+   "why": "On Some the clause gives a positive length within the input, a valid-number prefix, and the pair value equal to decimal of that prefix."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "strings.rt must_escape, decode, and encode clauses and pair ensures with specs Strings needs_escape and unescape",
+   "why": "must_escape equals the shared needs_escape predicate, decode equals unescape for the short codes, encode gives the inverse on emitted codes, and pair gives the surrogate formula and scalar bounds."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "src/parser.rt string_stop ensures first with flags defined as map needs_escape block",
+   "why": "For the u8x32 block the clause defines the flags by applying the shared needs_escape predicate to each lane."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/parser.rt string_stop ensures first",
+   "why": "The clause returns Some leading_unset flags exactly when any flag is present and None otherwise, which is the first flagged index or none."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "src/parser.rt whitespace ensures",
+   "why": "The result is equivalent to the byte being 32 or 9 or 10 or 13, exactly four values."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "src/parser/byte_array.rt unpack #[total]",
+   "why": "unpack takes the two u8x32 blocks and carries the total mark."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "src/parser/byte_array.rt closure@75 ensures",
+   "why": "For a successful result and a lane index below 32 the clause bounds the lane below 10 and fixes the two input bytes to 48 plus the lane and 44."
+  },
+  {
+   "claim": "c15",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str ensures plus specs Lib step, accepts, and valid_number",
+   "why": "The automaton rejects a digit after a leading zero and nonaccepting or invalid states for missing fraction or exponent digits and for NaN or infinity spellings, and from_str returns Err exactly when valid_number is false."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "Number::from_str ensures Ok spelling and Number::as_str ensures exact",
+   "why": "The stored spelling is identical to the validated input text and as_str returns that spelling unchanged, including long integer spellings and trailing zeros."
+  },
+  {
+   "claim": "c23",
+   "covered": "partial",
+   "by": "specs Strings needs_escape and strings.rt encode clauses plus writer.rt escape requiring needs_escape with no writer output ensures",
+   "why": "The set and codes for quotes, backslashes, and control bytes are covered, but no shown clause proves the writer writes those escapes to output and the writer connection is stated to remain open."
+  }
+ ]
+}

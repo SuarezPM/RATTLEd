@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-002",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 292,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A derived `partial_cmp` calls `cmp`, and a derived `clone` copies, even where `Ord` or `Copy` is derived in another attribute.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 10,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 111,
+   "stdout_excerpt": ""
+  }
+ }
+}

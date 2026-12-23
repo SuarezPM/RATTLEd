@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c21",
+   "covered": "unclear",
+   "by": "no shown contract, theorem, invariant or spec about heap collection, roots or reachability; 421 contracts, 581 theorems and 5 specification files are left out",
+   "why": "Nothing shown states that a collection preserves the model on everything reachable from the roots, and the omitted contracts, theorems or specifications could contain such a statement."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "the unread contracts in amm/verification/v2/Ordinary.rt and Payout.rt",
+   "why": "No readable contract states the rounding rule, and the claim could rest on those unread AMM contracts."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:40:54Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "money div_round ensures q equals R.round_div for all 10 modes and pos 0 < den, plus Rounding round_div_error_bound theorem",
+   "why": "div_round ties the code result to the specified round_div, and the theorem gives the strict error bound for every mode when the divisor is positive."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "money div_round ensures HalfEven maps to R.HalfEven, plus Rounding half_even_tie_is_even theorem",
+   "why": "On the stated tie premises the theorem proves the specified result is even, and div_round identifies the code result with that specified result."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "money specs Sums sum_z-perm theorem",
+   "why": "The theorem states that Perm xs ys implies sum_z xs equals sum_z ys, which is exactly permutation invariance."
+  },
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "apportion and allocate_first ensure IsAllocation, whose definition is in the omitted allocate specification file",
+   "why": "The shown contracts only name IsAllocation, so its expansion to length equality and sum_z equality cannot be verified from the left-out definition."
+  },
+  {
+   "claim": "c4",
+   "covered": "unclear",
+   "by": "BalancedTx validate and interpolate ensure AllCurZero, with no append clause shown and the ledger specification file omitted",
+   "why": "No shown clause states append preservation, and the balanced_append material could be in the omitted ledger specification."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "lots LotBook::reduce ensures clause for Ok disposal",
+   "why": "The clause gives new units plus units_sold equals old units and new total_cost plus cost_basis_released equals old total_cost, which is unit and cost-basis conservation on a sale."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "money ghost valid_base and valid_exp invariants and Currency::new ensures 2 <= base and exponent <= 18",
+   "why": "The ghost invariants hold for every Currency value, and the constructor contract ensures both bounds."
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "allocate apportion ensures IsHamiltonOptimal and AllInQuota, whose definitions are in the omitted allocate specification file",
+   "why": "The shown contract names the Hamilton predicates but their largest-remainder definitions and the overflow-resistance details are in the omitted specification."
+  },
+  {
+   "claim": "c9",
+   "covered": "partial",
+   "by": "BalancedTx ghost and validate/interpolate and TrialBalance apply/total_for_currency ensure AllCurZero, while TrialBalance::assert_balance ensures only the empty-entries case",
+   "why": "Some ledger components are shown to enforce zero balances, but assert_balance is proved only for empty entries and Posting has no such shown contract, so the whole listed claim is not covered."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "lots ghost positive_units invariant and Lot::new ensures pos 0 < units",
+   "why": "The ghost invariant states units is positive for every Lot value."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "settlement ghost positive invariant and Transfer::new ensures pos 0 < amount",
+   "why": "The ghost invariant states amount is positive for every Transfer value."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "settlement ghost distinct invariant and Transfer::new ensures from is not to",
+   "why": "The ghost invariant states from is not equal to to for every Transfer value."
+  },
+  {
+   "claim": "c15",
+   "covered": "partial",
+   "by": "81 shown functions are #[total], 66 functions have no contract and no mark, and crate marks are none",
+   "why": "Totality is shown for the contracted operations but not for every pure financial operation in the project."
+  },
+  {
+   "claim": "c16",
+   "covered": "partial",
+   "by": "gaps none and proved contracts for the contracted functions, with 66 functions having no contract and no x86-64 clause shown",
+   "why": "Rattle and AnTT verification is shown for part of the code, but 100 percent coverage and verification down to x86-64 machine code are not shown."
+  }
+ ]
+}

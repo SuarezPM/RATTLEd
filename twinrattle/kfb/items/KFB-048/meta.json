@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-048",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 338,
+ "section": "It silently runs other code than you would expect",
+ "quote": "An imported named impl can be passed over for the default one: inside a default impl, even a derived one, for a type with the same outermost constructor, as `W<u8>` has with `W<u16>`; for `as_ref` from a `String` to `&str`; and for `==` between two different types of text or of sequences, as in `String == &str`. Call it by its name. Conversely, an imported impl that compares a `&str`, a `&[T]` or a `&Path` with its own type also runs for their other forms, as in `string == \"a\"`.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 10,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ }
+}

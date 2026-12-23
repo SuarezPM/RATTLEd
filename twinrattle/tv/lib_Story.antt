@@ -1,0 +1,703 @@
+-- TR-T037: a function's denotation as a finite tree that computes, with calls, memory, aborts and undefined behaviour.
+--
+-- Rattle's trees are coinductive, and their laws hold by paths, so two of them can't be compared by computation. A `Story` is
+-- inductive: it opens every statement but loops, vectors, bulk operations and a few more, which it keeps as they are (`opaque`).
+-- `function_told` says, with no condition, that the story of a function gives its denotation. So equal stories are enough.
+
+from Prim.Native.Nat use ℕ
+from RattleDenotation.Context use Action, Context, as_bits, as_bool, as_pointer, concrete, gives, has_type, have_types
+from RattleDenotation.Denotation use
+    Flow, aborting, after_block, and_then, choose_nans, check_result, context_of, denotation, exiting, finish_with, goes_on, normally, or_fault,
+    reserving, returned_value, returning, run_action, run_arms, run_body, run_function, run_rvalue, run_statement, write
+from RattleDenotation.Expressions use
+    begin_storage, callee_too_deep, cast_by, end_storage, evaluate, gives_in, holds_of, read, read_as, read_callee, store_action, update, with_bits, with_field, with_place
+from RattleDenotation.Operations use Call, Op, Room, abort, call, for_frame, for_tables, on_world, reserve
+from RattleDenotation.Tables use builds_tables, late_method
+from RattleIeee.Float use Format, binary32
+from RattleIntegers.Integer use pos
+from RattleLanguage.Floats use some_nan
+from RattleLanguage.Layout use layout_of
+from RattleLanguage.Options use bind, find, is_some, only_if, traverse
+from RattleLanguage.Syntax use AbortKind, Arms, Body, Function, Mode, Rvalue, Statement, Ty, local_types
+from RattleLanguage.Operators use
+    binary_mode, binary_value, cast_value, mul_add_value, reinterpreted_value, rounded_value, saturated_value, truncated_value, unary_mode, unary_value
+from RattleLanguage.Types use Concrete, Declarations, scalar
+from RattleLanguage.Value use
+    Callee, Pointer, Value, aggregate, any_bytes, bool, float, from_values, has_nan, int, maybe_nan, no_provenance, ptr, to_values, unit
+from RattleTrees.Node use Arity, Choice, Node, Signature, choose, fault, op, ret, ω, ◌⊕◌
+from RattleTrees.Proofs.Tree use bind_assoc, fault-bind, node-bind, pure-bind, trigger-bind
+from RattleTrees.Tree use Tree, node, pure, trigger, ◌>>=◌
+from native.Bool use eqb, eqb-eq-true_iff
+from native.List use get_elem?
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], ◌∷◌
+from std.Logic use inl, inr
+from std.Option use Option, none, some
+from std.Path use ap, fun_ext, refl, sym, ◌∙◌, ◌≡◌
+use RattleLanguage.Syntax as M
+
+abbrev pub Locals : Type 0
+Locals = ℕ → Option Value
+
+abbrev pub Events : Signature
+Events = Op ⊕ Call
+
+pub data Story (A : Type 0) : Type 0 where
+  done : A → Story A
+  wrong : Story A  -- undefined behaviour
+  asks : (o : Events.Operation) → (Events.Answer o → Story A) → Story A
+  -- A test, kept as a node. So what follows computes even if the test is about a variable and can't.
+  branch : Bool → (on_true on_false : Story A) → Story A
+  picks : (arity : Arity) → (Choice arity → Story A) → Story A  -- any of these may run
+  opaque : Tree Events A → Story A
+
+abbrev pub told : {A : Type 0} → Story A → Tree Events A
+told (done a) = pure a
+told wrong = node fault
+told (asks o next) = node (op o λ answer. told (next answer))
+told (branch test one two) = cond test (told one) (told two)
+told (picks arity next) = node (choose arity λ choice. told (next choice))
+told (opaque t) = t
+
+abbrev pub then : {A B : Type 0} → Story A → (A → Story B) → Story B
+then (done a) next = next a
+then wrong _ = wrong
+then (asks o more) next = asks o λ answer. then (more answer) next
+then (branch test one two) next = branch test (then one next) (then two next)
+then (picks arity more) next = picks arity λ choice. then (more choice) next
+then (opaque t) next = opaque (t >>= λ a. told (next a))
+
+-- What an option holds, and `other` if it is empty. It is used only where a test has said that it isn't.
+abbrev pub held : {A : Type 0} → (other : A) → Option A → A
+held _ (some a) = a
+held other none = other
+
+abbrev pub or_wrong : {A : Type 0} → (other : A) → Option A → Story A
+or_wrong other it = branch (is_some it) (done (held other it)) wrong
+
+abbrev pub if_so : {A : Type 0} → Bool → A → Story A
+if_so test a = branch test (done a) wrong
+
+-- After an operation, an answer is no part of a test, so this one computes.
+abbrev pub plainly : {A : Type 0} → Option A → Story A
+plainly (some a) = done a
+plainly none = wrong
+
+abbrev acted : Option Action → Story Value
+acted (some (ret value)) = done value
+acted (some fault) = wrong
+acted (some (choose arity next)) = picks arity λ choice. or_wrong unit (next choice)
+acted (some (op o next)) = asks o λ answer. or_wrong unit (next answer)
+acted none = wrong
+
+abbrev pub made : Bool → Room → {A : Type 0} → Story A → Story A
+made true room next = asks (inl (reserve room)) λ _. next
+made false _ next = next
+
+abbrev pub no_callee : Callee
+no_callee = record { id = 0; generic_args = [] }
+
+abbrev pub aborted : {A : Type 0} → AbortKind → Story A
+aborted kind = asks (inl (abort kind)) absurd
+
+abbrev nans_of : Option Value → Story ℕ
+nans_of value = branch (holds_of value has_nan) (picks ω done) (done 0)
+
+abbrev pub go_on : (Locals → Story Flow) → Flow → Story Flow
+go_on rest (normally locals) = rest locals
+go_on _ (exiting depth locals) = done (exiting depth locals)
+go_on _ (returning value) = done (returning value)
+
+-- `write`, with its test as a branch.
+abbrev pub written : Context → List Ty → Locals → ℕ → Value → Story Locals
+written context types locals target value = elim (get_elem? types target) [
+  | some ty ↦ if_so (has_type context value ty) (update locals target value)
+  | none ↦ wrong
+]
+
+abbrev pub finished : Context → List Ty → Locals → ℕ → Value → Story Flow
+finished context types locals target value = then (written context types locals target value) λ changed. done (normally changed)
+
+-- `read_as`, a value of this type, and then an operator on one or two of them.
+abbrev value_as : Context → Locals → Ty → M.Operand → Story Value
+value_as context locals ty source =
+    then (or_wrong unit (read context locals source)) λ value. if_so (has_type context value ty) value
+
+abbrev cast_story : Context → Locals → (Ty → Value → Option Value) → (from to : Ty) → M.Operand → Story Value
+cast_story context locals convert from to source = then (value_as context locals from source) λ value.
+    or_wrong unit (bind (concrete context to) (elim [ scalar ty ↦ convert ty value | _ ↦ none ]))
+
+-- Operators and casts step by step. An intrinsic may be a loop on some targets. The others are taken whole.
+-- `with_bits`, whose value may be unknown: a NaN with no bits gets any NaN's.
+abbrev is_open_nan : Value → Bool
+is_open_nan (maybe_nan _ none) = true
+is_open_nan _ = false
+
+abbrev format_of : Value → Format
+format_of (maybe_nan format _) = format
+format_of _ = binary32
+
+abbrev as_float : Value → Option Value
+as_float (maybe_nan format (some bits)) = some (float format bits)
+as_float _ = none
+
+abbrev with_bits_story : Value → Story Value
+with_bits_story value =
+    branch (is_open_nan value) (picks ω λ choice. done (float (format_of value) (some_nan (format_of value) choice))) (or_wrong unit (as_float value))
+
+abbrev in_mode : Mode → Value → Story Value
+in_mode M.any_nan value = with_bits_story value
+in_mode _ value = done value
+
+abbrev field_at : (variant index : ℕ) → Value → Option Value
+field_at variant index (aggregate _ own fields) = cond (eqb own variant) (get_elem? (from_values fields) index) none
+field_at _ _ _ = none
+
+abbrev variant_in : Value → Option Value
+variant_in (aggregate _ variant _) = some (int M.u32 (pos variant))
+variant_in _ = none
+
+-- The variable that holds a place's pointer. With the pointer in the form `ptr …`, the rest of an access computes.
+abbrev base : M.Place → Option ℕ
+base (M.deref (M.copy x) _) = some x
+base (M.field_of place _ _) = base place
+base (M.unaligned place) = base place
+base _ = none
+
+abbrev nowhere : Pointer
+nowhere = record { address = 0; provenance = no_provenance }
+
+abbrev pointer_in : Locals → ℕ → Option Pointer
+pointer_in locals x = bind (locals x) as_pointer
+
+abbrev pointed : {A : Type 0} → Locals → Option ℕ → (Locals → Story A) → Story A
+pointed locals none next = next locals
+pointed locals (some x) next = branch (is_some (pointer_in locals x)) (next (update locals x (ptr (held nowhere (pointer_in locals x))))) wrong
+
+abbrev pub value_story : Context → Locals → Rvalue → Story Value
+value_story context locals (M.operand source) = or_wrong unit (read context locals source)
+value_story context locals (M.unary operator ty source) =
+    then (value_as context locals ty source) λ a. then (or_wrong unit (unary_value operator a)) λ value. in_mode (unary_mode operator) value
+value_story context locals (M.binary operator ty left right) =
+    then (value_as context locals ty left) λ a.
+    then (or_wrong unit (read context locals right)) λ b.
+    then (or_wrong unit (binary_value operator a b)) λ value. in_mode (binary_mode operator) value
+value_story context locals (M.cast from to source) = cast_story context locals cast_value from to source
+value_story context locals (M.truncating_cast from to source) = cast_story context locals truncated_value from to source
+value_story context locals (M.saturating_cast from to source) = cast_story context locals saturated_value from to source
+value_story context locals (M.bit_cast from to source) = cast_story context locals reinterpreted_value from to source
+value_story context locals (M.rounding_cast mode from to source) = then (cast_story context locals (rounded_value mode) from to source) (in_mode mode)
+value_story context locals (M.choose_bits format source) = then (value_as context locals (M.maybe_nan format) source) with_bits_story
+value_story context locals (M.mul_add mode ty left right addend) =
+    then (value_as context locals ty left) λ a.
+    then (or_wrong unit (read context locals right)) λ b.
+    then (or_wrong unit (read context locals addend)) λ c.
+    then (or_wrong unit (mul_add_value mode a b c)) (in_mode mode)
+value_story context locals (M.construct ty variant sources) =
+    then (or_wrong (scalar M.unit) (concrete context ty)) λ own.
+    then (or_wrong [] (traverse (read context locals) sources)) λ fields. done (aggregate own variant (to_values fields))
+value_story context locals (M.extract source variant index) = then (or_wrong unit (read context locals source)) λ value. or_wrong unit (field_at variant index value)
+value_story context locals (M.variant_of source) = then (or_wrong unit (read context locals source)) λ value. or_wrong unit (variant_in value)
+value_story context locals (M.load place) = pointed locals (base place) λ at. acted (evaluate context at (M.load place))
+value_story context locals (M.address_of place) = pointed locals (base place) λ at. acted (evaluate context at (M.address_of place))
+value_story context locals (M.variant_at place) = pointed locals (base place) λ at. acted (evaluate context at (M.variant_at place))
+value_story context locals (M.intrinsic name operands) =
+    opaque (run_rvalue context.declarations.target (M.intrinsic name operands) (evaluate context locals (M.intrinsic name operands)))
+value_story context locals other = acted (evaluate context locals other)
+
+-- What a store does. Whether its value fits the type is a part of the action, and so may stay stuck.
+abbrev pub stored : Context → Locals → M.Place → M.Operand → Story Value
+stored context locals place source =
+    then (nans_of (read context locals source)) λ nans. pointed locals (base place) λ at. acted (store_action context at place source nans)
+
+abbrev mutual
+  pub story_of : Context → List Ty → Statement → Locals → Story Flow
+  story_of context types (M.assign target rvalue) locals =
+      then (value_story context locals rvalue) (finished context types locals target)
+  story_of context types (M.store place source) locals = then (stored context locals place source) λ _. done (normally locals)
+  story_of context types (M.call target name arguments) locals =
+      then (branch (callee_too_deep context locals name) (aborted M.type_overflow) (or_wrong no_callee (read_callee context locals name))) λ callee.
+      then (or_wrong [] (traverse (read context locals) arguments)) λ values.
+      then (or_wrong (scalar M.unit) (bind (get_elem? types target) (concrete context))) λ result.
+      asks (inr (call callee values result)) (finished context types locals target)
+  story_of context types (M.with_storage target ty body) locals =
+      then (acted (begin_storage context ty)) λ pointer.
+      then (written context types locals target pointer) λ inner.
+      then (story context types body inner) λ flow.
+      then (acted (end_storage context ty pointer)) λ _. done flow
+  story_of context types (M.cond condition on_true on_false) locals =
+      then (or_wrong false (bind (read context locals condition) as_bool)) λ holds.
+      branch holds (story context types on_true locals) (story context types on_false locals)
+  story_of context types (M.switch source arms) locals =
+      then (or_wrong 0 (bind (read context locals source) as_bits)) λ bits. story_in context types arms bits locals
+  story_of context types (M.block body) locals = then (story context types body locals) λ flow. done (after_block flow)
+  story_of context types (M.exit depth) locals = done (exiting depth locals)
+  story_of context types (M.return source) locals = then (or_wrong unit (read context locals source)) λ value. done (returning value)
+  story_of context types (M.label _) locals = done (normally locals)
+  story_of context types (M.abort kind) locals = aborted kind
+  story_of context types M.unreachable locals = wrong
+  story_of context types other locals = opaque (run_statement context types other locals)
+
+  pub story : Context → List Ty → Body → Locals → Story Flow
+  story context types M.skip locals = done (normally locals)
+  story context types (M.seq first rest) locals =
+      then (made (is_some (late_method first)) for_tables (story_of context types first locals)) (go_on (story context types rest))
+
+  pub story_in : Context → List Ty → Arms → (bits : ℕ) → Locals → Story Flow
+  story_in context types (M.arm keys body rest) bits locals =
+      branch (is_some (find (eqb bits) keys)) (story context types body locals) (story_in context types rest bits locals)
+  story_in context types (M.otherwise body) bits locals = story context types body locals
+
+-- ---- A story gives the tree
+
+
+pub then_told : {A B : Type 0} (s : Story A) (next : A → Story B) → told (then s next) ≡ (told s >>= λ a. told (next a))
+then_told (done a) next = sym (pure-bind a _)
+then_told wrong next = sym (fault-bind _)
+then_told (asks o more) next =
+    ap (λ k. node (op o k)) (fun_ext λ answer. then_told (more answer) next) ∙ sym (node-bind (op o λ answer. told (more answer)) _)
+then_told (branch true one two) next = then_told one next
+then_told (branch false one two) next = then_told two next
+then_told (picks arity more) next =
+    ap (λ k. node (choose arity k)) (fun_ext λ choice. then_told (more choice) next) ∙ sym (node-bind (choose arity λ choice. told (more choice)) _)
+then_told (opaque t) next = refl
+
+-- The same with the parts already known.
+chain : {A B : Type 0} (s : Story A) (next : A → Story B) (t : Tree Events A) (more : A → Tree Events B)
+    → told s ≡ t → ((a : A) → told (next a) ≡ more a) → told (then s next) ≡ (t >>= more)
+chain s next t more one two = then_told s next ∙ (λ i. one i >>= fun_ext {f = λ a. told (next a)} {g = more} two i)
+
+or_told : {A : Type 0} {other : A} (it : Option A) → told (or_wrong other it) ≡ or_fault it
+or_told (some a) = refl
+or_told none = refl
+
+pub plainly_told : {A : Type 0} (it : Option A) → told (plainly it) ≡ or_fault it
+plainly_told (some a) = refl
+plainly_told none = refl
+
+pub so_told : {A : Type 0} (test : Bool) (a : A) → told (if_so test a) ≡ or_fault (only_if test a)
+so_told true a = refl
+so_told false a = refl
+
+acted_told : (action : Option Action) → told (acted action) ≡ run_action action
+acted_told (some (ret value)) = refl
+acted_told (some fault) = refl
+acted_told (some (choose arity next)) = ap (λ k. node (choose arity k)) (fun_ext λ choice. or_told (next choice))
+acted_told (some (op o next)) = ap (λ k. node (op o k)) (fun_ext λ answer. or_told (next answer))
+acted_told none = refl
+
+pub made_told : (needed : Bool) (room : Room) {A : Type 0} (s : Story A) → told (made needed room s) ≡ reserving needed room (told s)
+made_told true room s = refl
+made_told false room s = refl
+
+pub aborted_told : {A : Type 0} (kind : AbortKind) → told (aborted {A = A} kind) ≡ aborting kind
+aborted_told kind = ap (λ k. node (op (inl (abort kind)) k)) (fun_ext λ no. absurd no)
+
+nans_told : (value : Option Value) → told (nans_of value) ≡ choose_nans value
+nans_told value = go (holds_of value has_nan)
+  where
+    go : (test : Bool) → told (branch test (picks ω done) (done 0)) ≡ cond test (node (choose ω pure)) (pure 0)
+    go true = refl
+    go false = refl
+
+pub either_told : {A : Type 0} (test : Bool) (one two : Story A) (t u : Tree Events A)
+    → told one ≡ t → told two ≡ u → told (branch test one two) ≡ cond test t u
+either_told true _ _ _ _ first _ = first
+either_told false _ _ _ _ _ second = second
+
+go_on_told : (rest : Locals → Story Flow) (more : Locals → Tree Events Flow) → ((locals : Locals) → told (rest locals) ≡ more locals)
+    → (flow : Flow) → told (go_on rest flow) ≡ and_then more flow
+go_on_told _ _ each (normally locals) = each locals
+go_on_told _ _ _ (exiting _ _) = refl
+go_on_told _ _ _ (returning _) = refl
+
+written_told : (context : Context) (types : List Ty) (locals : Locals) (target : ℕ) (value : Value)
+    → told (written context types locals target value) ≡ or_fault (write context types locals target value)
+written_told context types locals target value = go (get_elem? types target)
+  where
+    go : (it : Option Ty)
+        → told (elim it [ some ty ↦ if_so (has_type context value ty) (update locals target value) | none ↦ wrong ])
+        ≡ or_fault (bind it λ ty. only_if (has_type context value ty) (update locals target value))
+    go none = refl
+    go (some ty) = so_told (has_type context value ty) (update locals target value)
+
+finished_told : (context : Context) (types : List Ty) (locals : Locals) (target : ℕ) (value : Value)
+    → told (finished context types locals target value) ≡ finish_with context types locals target value
+finished_told context types locals target value =
+    then_told (written context types locals target value) (λ changed. done (normally changed))
+    ∙ ap (λ t. t >>= λ changed. pure (normally changed)) (written_told context types locals target value)
+    ∙ go (write context types locals target value)
+  where
+    go : (it : Option Locals) → (or_fault it >>= λ changed. pure (normally changed)) ≡ or_fault (bind it λ changed. some (normally changed))
+    go (some changed) = pure-bind changed _
+    go none = fault-bind _
+
+-- An action that starts from an option.
+bound : {A : Type 0} (s : Story A) (it : Option A) (next : A → Story Value) (more : A → Option Action)
+    → told s ≡ or_fault it → ((a : A) → told (next a) ≡ run_action (more a)) → told (then s next) ≡ run_action (bind it more)
+bound s (some a) next more one two = then_told s next ∙ ap (λ t. t >>= λ a. told (next a)) one ∙ pure-bind a _ ∙ two a
+bound s none next more one two = then_told s next ∙ ap (λ t. t >>= λ a. told (next a)) one ∙ fault-bind _
+
+given_told : (it : Option Value) → told (or_wrong unit it) ≡ run_action (bind it gives)
+given_told (some a) = refl
+given_told none = refl
+
+as_told : (context : Context) (locals : Locals) (ty : Ty) (source : M.Operand)
+    → told (value_as context locals ty source) ≡ or_fault (read_as context locals ty source)
+as_told context locals ty source = go (read context locals source)
+  where
+    go : (it : Option Value) → told (then (or_wrong unit it) λ value. if_so (has_type context value ty) value)
+        ≡ or_fault (bind it λ value. only_if (has_type context value ty) value)
+    go (some value) = so_told (has_type context value ty) value
+    go none = refl
+
+cast_told : (context : Context) (locals : Locals) (convert : Ty → Value → Option Value) (from to : Ty) (source : M.Operand)
+    → told (cast_story context locals convert from to source) ≡ run_action (bind (cast_by context locals convert from to source) gives)
+cast_told context locals convert from to source =
+    let last : Value → Option Value = λ value. bind (concrete context to) (elim [ scalar ty ↦ convert ty value | _ ↦ none ]) in
+    bound (value_as context locals from source) (read_as context locals from source) (λ value. or_wrong unit (last value)) (λ value. bind (last value) gives)
+      (as_told context locals from source) (λ value. given_told (last value))
+    ∙ ap run_action (assoc (read_as context locals from source) last)
+  where
+    assoc : (it : Option Value) (f : Value → Option Value) → bind it (λ value. bind (f value) gives) ≡ bind (bind it f) gives
+    assoc (some a) f = refl
+    assoc none f = refl
+
+with_bits_told : (value : Value) → told (with_bits_story value) ≡ run_action (with_bits value)
+with_bits_told (maybe_nan _ (some _)) = refl
+with_bits_told (maybe_nan _ none) = refl
+with_bits_told unit = refl
+with_bits_told (bool _) = refl
+with_bits_told (int _ _) = refl
+with_bits_told (float _ _) = refl
+with_bits_told (ptr _) = refl
+with_bits_told (any_bytes _ _) = refl
+with_bits_told (aggregate _ _ _) = refl
+
+in_mode_told : (mode : Mode) (value : Value) → told (in_mode mode value) ≡ run_action (gives_in mode value)
+in_mode_told M.any_nan value = with_bits_told value
+in_mode_told M.strict value = refl
+in_mode_told M.wrapping value = refl
+in_mode_told M.saturating value = refl
+
+field_told : (variant index : ℕ) (value : Value)
+    → told (or_wrong unit (field_at variant index value))
+    ≡ run_action (elim value [ aggregate _ own fields ↦ cond (eqb own variant) (bind (get_elem? (from_values fields) index) gives) none | _ ↦ none ])
+field_told variant index (aggregate _ own fields) = go (eqb own variant) (get_elem? (from_values fields) index)
+  where
+    go : (test : Bool) (it : Option Value) → told (or_wrong unit (cond test it none)) ≡ run_action (cond test (bind it gives) none)
+    go true (some _) = refl
+    go true none = refl
+    go false _ = refl
+field_told _ _ unit = refl
+field_told _ _ (bool _) = refl
+field_told _ _ (int _ _) = refl
+field_told _ _ (float _ _) = refl
+field_told _ _ (maybe_nan _ _) = refl
+field_told _ _ (ptr _) = refl
+field_told _ _ (any_bytes _ _) = refl
+
+variant_told : (value : Value)
+    → told (or_wrong unit (variant_in value)) ≡ run_action (elim value [ aggregate _ variant _ ↦ gives (int M.u32 (pos variant)) | _ ↦ none ])
+variant_told (aggregate _ _ _) = refl
+variant_told unit = refl
+variant_told (bool _) = refl
+variant_told (int _ _) = refl
+variant_told (float _ _) = refl
+variant_told (maybe_nan _ _) = refl
+variant_told (ptr _) = refl
+variant_told (any_bytes _ _) = refl
+
+-- An access through a variable that holds no pointer is undefined.
+no_place : (context : Context) (locals : Locals) (place : M.Place) (x : ℕ) (next : Pointer → Concrete → Option Action)
+    → base place ≡ some x → pointer_in locals x ≡ none → with_place context locals place next ≡ none
+no_place context locals (M.deref (M.copy y) ty) x next is lost = ap (λ it. bind it λ pointer. bind (concrete context ty) (next pointer)) (at_y ∙ lost)
+  where
+    at_y : pointer_in locals y ≡ pointer_in locals x
+    at_y = ap (λ it. pointer_in locals (held 0 it)) is
+no_place context locals (M.deref (M.constant _ _) _) x next is lost = absurd cc
+no_place context locals (M.field_of place variant index) x next is lost = no_place context locals place x (with_field context locals variant index next) is lost
+no_place context locals (M.unaligned place) x next is lost = no_place context locals place x next is lost
+no_place context locals (M.further _ _) x next is lost = absurd cc
+no_place context locals (M.element_of _ _) x next is lost = absurd cc
+
+-- A variable that holds a pointer may be written with it again.
+again : (locals : Locals) (x : ℕ) (pointer : Pointer) → pointer_in locals x ≡ some pointer → update locals x (ptr pointer) ≡ locals
+again locals x pointer is = fun_ext at
+  where
+    is_ptr : (it : Option Value) → bind it as_pointer ≡ some pointer → some (ptr pointer) ≡ it
+    is_ptr (some (ptr own)) same = ap (λ o. some (ptr (held nowhere o))) (sym same)
+    is_ptr none bad = absurd cc
+    is_ptr (some unit) bad = absurd cc
+    is_ptr (some (bool _)) bad = absurd cc
+    is_ptr (some (int _ _)) bad = absurd cc
+    is_ptr (some (float _ _)) bad = absurd cc
+    is_ptr (some (maybe_nan _ _)) bad = absurd cc
+    is_ptr (some (any_bytes _ _)) bad = absurd cc
+    is_ptr (some (aggregate _ _ _)) bad = absurd cc
+
+    at : (y : ℕ) → update locals x (ptr pointer) y ≡ locals y
+    at y = go (eqb y x) refl
+      where
+        go : (here : Bool) → eqb y x ≡ here → cond here (some (ptr pointer)) (locals y) ≡ locals y
+        go true same = is_ptr (locals x) is ∙ ap locals (sym ((eqb-eq-true_iff y x).0 same))
+        go false _ = refl
+
+pointed_told : (locals : Locals) (place : M.Place) (next : Locals → Story Value) (tree : Tree Events Value)
+    → told (next locals) ≡ tree
+    → ((x : ℕ) → base place ≡ some x → pointer_in locals x ≡ none → tree ≡ node fault)
+    → told (pointed locals (base place) next) ≡ tree
+pointed_told locals place next tree same lost = go (base place) refl
+  where
+    go : (from : Option ℕ) → base place ≡ from → told (pointed locals from next) ≡ tree
+    go none _ = same
+    go (some x) is = with_it (pointer_in locals x) refl
+      where
+        with_it : (it : Option Pointer) → pointer_in locals x ≡ it
+            → told (branch (is_some it) (next (update locals x (ptr (held nowhere it)))) wrong) ≡ tree
+        with_it none none_there = sym (lost x is none_there)
+        with_it (some pointer) there = ap (λ l. told (next l)) (again locals x pointer there) ∙ same
+
+stored_told : (context : Context) (locals : Locals) (place : M.Place) (source : M.Operand)
+    → told (stored context locals place source) ≡ (choose_nans (read context locals source) >>= λ nans. run_action (store_action context locals place source nans))
+stored_told context locals place source =
+    chain (nans_of (read context locals source)) (λ nans. pointed locals (base place) λ at. acted (store_action context at place source nans)) _
+      (λ nans. run_action (store_action context locals place source nans)) (nans_told (read context locals source)) λ nans.
+      pointed_told locals place (λ at. acted (store_action context at place source nans)) (run_action (store_action context locals place source nans))
+        (acted_told (store_action context locals place source nans)) λ x is lost. ap run_action (no_place context locals place x _ is lost)
+
+value_told : (context : Context) (locals : Locals) (rvalue : Rvalue)
+    → told (value_story context locals rvalue) ≡ run_rvalue context.declarations.target rvalue (evaluate context locals rvalue)
+value_told context locals (M.operand source) = given_told (read context locals source)
+value_told context locals (M.unary operator ty source) =
+    bound (value_as context locals ty source) (read_as context locals ty source)
+        (λ a. then (or_wrong unit (unary_value operator a)) λ value. in_mode (unary_mode operator) value)
+        (λ a. bind (unary_value operator a) (gives_in (unary_mode operator))) (as_told context locals ty source)
+      (λ a. bound (or_wrong unit (unary_value operator a)) (unary_value operator a) (λ value. in_mode (unary_mode operator) value)
+        (gives_in (unary_mode operator)) (or_told (unary_value operator a)) λ value. in_mode_told (unary_mode operator) value)
+    ∙ ap run_action (assoc (read_as context locals ty source))
+  where
+    assoc : (it : Option Value) → bind it (λ a. bind (unary_value operator a) (gives_in (unary_mode operator)))
+        ≡ bind (bind it (unary_value operator)) (gives_in (unary_mode operator))
+    assoc (some a) = refl
+    assoc none = refl
+value_told context locals (M.binary operator ty left right) =
+    let third : Value → Value → Story Value = λ a b. then (or_wrong unit (binary_value operator a b)) λ value. in_mode (binary_mode operator) value in
+    let last : Value → Value → Option Action = λ a b. bind (binary_value operator a b) (gives_in (binary_mode operator)) in
+    bound (value_as context locals ty left) (read_as context locals ty left) (λ a. then (or_wrong unit (read context locals right)) (third a))
+      (λ a. bind (read context locals right) (last a)) (as_told context locals ty left) λ a.
+    bound (or_wrong unit (read context locals right)) (read context locals right) (third a) (last a) (or_told (read context locals right)) λ b.
+    bound (or_wrong unit (binary_value operator a b)) (binary_value operator a b) (λ value. in_mode (binary_mode operator) value)
+      (gives_in (binary_mode operator)) (or_told (binary_value operator a b)) λ value. in_mode_told (binary_mode operator) value
+value_told context locals (M.cast from to source) = cast_told context locals cast_value from to source
+value_told context locals (M.truncating_cast from to source) = cast_told context locals truncated_value from to source
+value_told context locals (M.saturating_cast from to source) = cast_told context locals saturated_value from to source
+value_told context locals (M.bit_cast from to source) = cast_told context locals reinterpreted_value from to source
+value_told context locals (M.rounding_cast mode from to source) =
+    then_told (cast_story context locals (rounded_value mode) from to source) (in_mode mode)
+    ∙ ap (λ t. t >>= λ value. told (in_mode mode value)) (cast_told context locals (rounded_value mode) from to source)
+    ∙ go (cast_by context locals (rounded_value mode) from to source)
+  where
+    go : (it : Option Value) → (run_action (bind it gives) >>= λ value. told (in_mode mode value)) ≡ run_action (bind it (gives_in mode))
+    go (some value) = pure-bind value _ ∙ in_mode_told mode value
+    go none = fault-bind _
+value_told context locals (M.choose_bits format source) =
+    bound (value_as context locals (M.maybe_nan format) source) (read_as context locals (M.maybe_nan format) source) with_bits_story with_bits
+      (as_told context locals (M.maybe_nan format) source) with_bits_told
+value_told context locals (M.mul_add mode ty left right addend) =
+    let fourth : Value → Value → Value → Story Value = λ a b c. then (or_wrong unit (mul_add_value mode a b c)) (in_mode mode) in
+    let third : Value → Value → Story Value = λ a b. then (or_wrong unit (read context locals addend)) (fourth a b) in
+    let last : Value → Value → Value → Option Action = λ a b c. bind (mul_add_value mode a b c) (gives_in mode) in
+    bound (value_as context locals ty left) (read_as context locals ty left) (λ a. then (or_wrong unit (read context locals right)) (third a))
+      (λ a. bind (read context locals right) λ b. bind (read context locals addend) (last a b)) (as_told context locals ty left) λ a.
+    bound (or_wrong unit (read context locals right)) (read context locals right) (third a) (λ b. bind (read context locals addend) (last a b)) (or_told _) λ b.
+    bound (or_wrong unit (read context locals addend)) (read context locals addend) (fourth a b) (last a b) (or_told _) λ c.
+    bound (or_wrong unit (mul_add_value mode a b c)) (mul_add_value mode a b c) (in_mode mode) (gives_in mode) (or_told _) (in_mode_told mode)
+value_told context locals (M.construct ty variant sources) =
+    let last : Concrete → List Value → Story Value = λ own fields. done (aggregate own variant (to_values fields)) in
+    let most : Concrete → List Value → Option Action = λ own fields. gives (aggregate own variant (to_values fields)) in
+    bound (or_wrong (scalar M.unit) (concrete context ty)) (concrete context ty) (λ own. then (or_wrong [] (traverse (read context locals) sources)) (last own))
+      (λ own. bind (traverse (read context locals) sources) (most own)) (or_told _) λ own.
+    bound (or_wrong [] (traverse (read context locals) sources)) (traverse (read context locals) sources) (last own) (most own) (or_told _) λ fields. refl
+value_told context locals (M.extract source variant index) =
+    bound (or_wrong unit (read context locals source)) (read context locals source) (λ value. or_wrong unit (field_at variant index value)) _ (or_told _) (field_told variant index)
+value_told context locals (M.variant_of source) =
+    bound (or_wrong unit (read context locals source)) (read context locals source) (λ value. or_wrong unit (variant_in value)) _ (or_told _) variant_told
+value_told context locals (M.load place) =
+    pointed_told locals place (λ at. acted (evaluate context at (M.load place))) (run_action (evaluate context locals (M.load place)))
+      (acted_told (evaluate context locals (M.load place))) λ x is lost. ap run_action (no_place context locals place x _ is lost)
+value_told context locals (M.address_of place) =
+    pointed_told locals place (λ at. acted (evaluate context at (M.address_of place))) (run_action (evaluate context locals (M.address_of place)))
+      (acted_told (evaluate context locals (M.address_of place))) λ x is lost. ap run_action (no_place context locals place x _ is lost)
+value_told context locals (M.variant_at place) =
+    pointed_told locals place (λ at. acted (evaluate context at (M.variant_at place))) (run_action (evaluate context locals (M.variant_at place)))
+      (acted_told (evaluate context locals (M.variant_at place))) λ x is lost. ap run_action (no_place context locals place x _ is lost)
+value_told context locals (M.size_of ty) = acted_told (evaluate context locals (M.size_of ty))
+value_told context locals (M.align_of ty) = acted_told (evaluate context locals (M.align_of ty))
+value_told context locals (M.size_from a) = acted_told (evaluate context locals (M.size_from a))
+value_told context locals (M.align_from a) = acted_told (evaluate context locals (M.align_from a))
+value_told context locals (M.const_value index) = acted_told (evaluate context locals (M.const_value index))
+value_told context locals (M.is_same a b) = acted_told (evaluate context locals (M.is_same a b))
+value_told context locals (M.function_pointer name) = acted_told (evaluate context locals (M.function_pointer name))
+value_told context locals (M.c_function_pointer id) = acted_told (evaluate context locals (M.c_function_pointer id))
+value_told context locals (M.table_pointer index) = acted_told (evaluate context locals (M.table_pointer index))
+value_told context locals (M.static_pointer id) = acted_told (evaluate context locals (M.static_pointer id))
+value_told context locals (M.thread_local_pointer id) = acted_told (evaluate context locals (M.thread_local_pointer id))
+value_told context locals (M.intrinsic _ _) = refl
+
+called : (invocation : Call.Operation) (next : Value → Story Flow) (more : Value → Tree Events Flow)
+    → ((value : Value) → told (next value) ≡ more value)
+    → told (asks (inr invocation) next) ≡ (trigger (inr invocation) >>= more)
+called invocation next more each =
+    ap (λ k. node (op (inr invocation) k)) (fun_ext each) ∙ sym (trigger-bind (inr invocation) more)
+
+mutual
+  pub statement_told : (context : Context) (types : List Ty) (first : Statement) (locals : Locals)
+      → told (story_of context types first locals) ≡ run_statement context types first locals
+  statement_told context types (M.assign target rvalue) locals =
+      chain (value_story context locals rvalue) (finished context types locals target) _ (finish_with context types locals target)
+        (value_told context locals rvalue) λ value. finished_told context types locals target value
+  statement_told context types (M.store place source) locals =
+      then_told (stored context locals place source) (λ _. done (normally locals))
+      ∙ ap (λ t. t >>= λ _. pure (normally locals)) (stored_told context locals place source)
+      ∙ bind_assoc (choose_nans (read context locals source)) (λ nans. run_action (store_action context locals place source nans)) (λ _. pure (normally locals))
+  statement_told context types (M.call target name arguments) locals =
+      let third : Callee → List Value → Concrete → Story Flow = λ callee values result.
+        asks (inr (call callee values result)) (finished context types locals target) in
+      let second : Callee → List Value → Story Flow = λ callee values.
+        then (or_wrong (scalar M.unit) (bind (get_elem? types target) (concrete context))) (third callee values) in
+      let first : Callee → Story Flow = λ callee. then (or_wrong [] (traverse (read context locals) arguments)) (second callee) in
+      chain (branch (callee_too_deep context locals name) (aborted M.type_overflow) (or_wrong no_callee (read_callee context locals name))) first _ _
+        (either_told (callee_too_deep context locals name) (aborted M.type_overflow) (or_wrong no_callee (read_callee context locals name)) _ _
+          (aborted_told M.type_overflow) (or_told _)) λ callee.
+      chain (or_wrong [] (traverse (read context locals) arguments)) (second callee) _ _ (or_told _) λ values.
+      chain (or_wrong (scalar M.unit) (bind (get_elem? types target) (concrete context))) (third callee values) _ _ (or_told _) λ result.
+      called (call callee values result) (finished context types locals target) (finish_with context types locals target) λ value. finished_told context types locals target value
+  statement_told context types (M.with_storage target ty body) locals =
+      let third : Value → Flow → Story Flow = λ pointer flow. then (acted (end_storage context ty pointer)) λ _. done flow in
+      let second : Value → Locals → Story Flow = λ pointer inner. then (story context types body inner) (third pointer) in
+      let first : Value → Story Flow = λ pointer. then (written context types locals target pointer) (second pointer) in
+      chain (acted (begin_storage context ty)) first _ _ (acted_told (begin_storage context ty)) λ pointer.
+      chain (written context types locals target pointer) (second pointer) _ _ (written_told context types locals target pointer) λ inner.
+      chain (story context types body inner) (third pointer) _ _ (body_told context types body inner) λ flow.
+      chain (acted (end_storage context ty pointer)) (λ _. done flow) _ (λ _. pure flow) (acted_told (end_storage context ty pointer)) λ _. refl
+  statement_told context types (M.cond condition on_true on_false) locals =
+      chain (or_wrong false (bind (read context locals condition) as_bool))
+        (λ holds. branch holds (story context types on_true locals) (story context types on_false locals)) _ _ (or_told _) λ holds.
+      either_told holds (story context types on_true locals) (story context types on_false locals) _ _
+        (body_told context types on_true locals) (body_told context types on_false locals)
+  statement_told context types (M.switch source arms) locals =
+      chain (or_wrong 0 (bind (read context locals source) as_bits)) (λ bits. story_in context types arms bits locals) _ _ (or_told _) λ bits.
+      arms_told context types arms bits locals
+  statement_told context types (M.block body) locals =
+      chain (story context types body locals) (λ flow. done (after_block flow)) _ (λ flow. pure (after_block flow)) (body_told context types body locals) λ flow. refl
+  statement_told context types (M.exit depth) locals = refl
+  statement_told context types (M.return source) locals = go (read context locals source)
+    where
+      go : (it : Option Value) → told (then (or_wrong unit it) λ value. done (returning value)) ≡ or_fault (bind it λ value. some (returning value))
+      go (some value) = refl
+      go none = refl
+  statement_told context types (M.label _) locals = refl
+  statement_told context types (M.abort kind) locals = aborted_told kind
+  statement_told context types M.unreachable locals = refl
+  statement_told _ _ (M.vector _ _) _ = refl
+  statement_told _ _ (M.bulk _ _ _) _ = refl
+  statement_told _ _ (M.read_constant _ _ _ _) _ = refl
+  statement_told _ _ (M.with_witness _ _ _ _ _) _ = refl
+  statement_told _ _ (M.loop _) _ = refl
+
+  pub body_told : (context : Context) (types : List Ty) (body : Body) (locals : Locals)
+      → told (story context types body locals) ≡ run_body context types body locals
+  body_told context types M.skip locals = refl
+  body_told context types (M.seq first rest) locals =
+      chain (made (is_some (late_method first)) for_tables (story_of context types first locals)) (go_on (story context types rest)) _ _
+        (made_told (is_some (late_method first)) for_tables (story_of context types first locals)
+          ∙ ap (reserving (is_some (late_method first)) for_tables) (statement_told context types first locals))
+        (go_on_told (story context types rest) (run_body context types rest) (body_told context types rest))
+
+  pub arms_told : (context : Context) (types : List Ty) (arms : Arms) (bits : ℕ) (locals : Locals)
+      → told (story_in context types arms bits locals) ≡ run_arms context types arms bits locals
+  arms_told context types (M.arm keys body rest) bits locals =
+      either_told (is_some (find (eqb bits) keys)) (story context types body locals) (story_in context types rest bits locals) _ _ (body_told context types body locals) (arms_told context types rest bits locals)
+  arms_told context types (M.otherwise body) bits locals = body_told context types body locals
+
+-- ---- A whole function, called with no generic arguments
+
+abbrev pub returned : Context → Ty → Flow → Story Value
+returned context ty (returning value) = if_so (has_type context value ty) value
+returned _ _ (normally _) = wrong
+returned _ _ (exiting _ _) = wrong
+
+abbrev pub story_in_context : Context → Function → (arguments : List Value) → Concrete → Story Value
+story_in_context context f arguments result =
+    branch (goes_on context f arguments result)
+      (then (plainly (check_result context f result)) λ _.
+        then (if_so (have_types context arguments f.parameters) (get_elem? arguments)) λ locals.
+        then (story context (local_types f) f.body locals) (returned context f.result))
+      (aborted M.type_overflow)
+
+abbrev pub function_story : Declarations → Function → (arguments : List Value) → Concrete → Story Value
+function_story declarations f arguments result =
+    made true for_frame (made (builds_tables f) for_tables (
+      then (plainly (context_of declarations f [])) λ context. story_in_context context f arguments result))
+
+pub returned_told : (context : Context) (ty : Ty) (flow : Flow) → told (returned context ty flow) ≡ or_fault (returned_value context ty flow)
+returned_told context ty (returning value) = so_told (has_type context value ty) value
+returned_told _ _ (normally _) = refl
+returned_told _ _ (exiting _ _) = refl
+
+pub function_told : (declarations : Declarations) (f : Function) (arguments : List Value) (result : Concrete)
+    → told (function_story declarations f arguments result) ≡ denotation declarations f [] arguments result
+function_told declarations f arguments result =
+    ap (λ t. reserving true for_frame t) (
+      made_told (builds_tables f) for_tables (then (plainly (context_of declarations f [])) λ context. story_in_context context f arguments result)
+      ∙ ap (reserving (builds_tables f) for_tables) (
+          chain (plainly (context_of declarations f [])) (λ context. story_in_context context f arguments result) _ _ (plainly_told _) inside))
+  where
+    inside : (context : Context) → told (story_in_context context f arguments result)
+        ≡ cond (goes_on context f arguments result) (or_fault (check_result context f result) >>= λ _. run_function context f arguments) (aborting M.type_overflow)
+    inside context =
+        let last : Flow → Story Value = returned context f.result in
+        let next : Locals → Story Value = λ locals. then (story context (local_types f) f.body locals) last in
+        let first : Story Locals = if_so (have_types context arguments f.parameters) (get_elem? arguments) in
+        let start : Story Value = then first next in
+        either_told (goes_on context f arguments result) (then (plainly (check_result context f result)) λ _. start) (aborted M.type_overflow) _ _
+          (chain (plainly (check_result context f result)) (λ _. start) _ _ (plainly_told _) λ _.
+            chain first next _ _ (so_told _ _) λ locals.
+            chain (story context (local_types f) f.body locals) last _ _ (body_told context (local_types f) f.body locals) λ flow. returned_told context f.result flow)
+          (aborted_told M.type_overflow)
+
+-- What a pair of functions has to meet: one tree told by both stories. There is no condition, so undefined behaviour is compared too.
+pub same_stories : (declarations : Declarations) (f g : Function) (arguments : List Value) (result : Concrete)
+    → told (function_story declarations f arguments result) ≡ told (function_story declarations g arguments result)
+    → denotation declarations f [] arguments result ≡ denotation declarations g [] arguments result
+same_stories declarations f g arguments result same =
+    sym (function_told declarations f arguments result) ∙ same ∙ function_told declarations g arguments result
+
+-- For a proof after a question: the same question, and then the same tree whatever the answer.
+pub asks_same : {A : Type 0} (o : Events.Operation) (one two : Events.Answer o → Tree Events A)
+    → ((answer : Events.Answer o) → one answer ≡ two answer) → node (op o one) ≡ node (op o two)
+asks_same o one two each = ap (λ k. node (op o k)) (fun_ext each)
+
+-- A split on a test, for what follows a call: whether its answer is a value of the type that the caller expects.
+pub checked : {A : Type 0} (test : Bool) {one two : Tree Events A} → (test ≡ true → one ≡ two) → (test ≡ false → one ≡ two) → one ≡ two
+checked true yes_ _ = yes_ refl
+checked false _ no_ = no_ refl
+
+-- One test on both sides: each way is proved apart, and knows how the test came out.
+pub split_same : {A : Type 0} (test : Bool) (one two one' two' : Tree Events A)
+    → (test ≡ true → one ≡ one') → (test ≡ false → two ≡ two') → cond test one two ≡ cond test one' two'
+split_same true _ _ _ _ first _ = first refl
+split_same false _ _ _ _ _ second = second refl
+
+abbrev pub is_of : Declarations → Concrete → Value → Bool
+is_of declarations ty value = is_some (bind (layout_of declarations ty) λ layout. layout.encode 0 value)
+
+-- Whether a story gets to a value or to a call. Each statement needs arguments for which it does, or it could compare nothing.
+abbrev pub arrives : {A : Type 0} → Story A → Bool
+arrives (done _) = true
+arrives (asks (inr _) _) = true
+arrives (asks (inl (on_world _)) _) = true
+arrives (asks (inl (reserve _)) next) = arrives (next tt)
+arrives (branch test one two) = cond test (arrives one) (arrives two)
+arrives _ = false

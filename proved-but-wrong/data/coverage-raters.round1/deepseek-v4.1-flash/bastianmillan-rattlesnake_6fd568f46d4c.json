@@ -1,0 +1,81 @@
+{
+ "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:42Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "`run` ensures `result ≡ sbpf.run v3 prog.now text funcs.now sys.now budget entry regs mem`",
+   "why": "The contract equates the whole `Outcome` with the specification, so the listed outcome and state components are covered by that equality."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "`run_table` ensures equality with `sbpf.run ... table.now.funcs ...`, and `search` ensures `lookup` under ascending order",
+   "why": "`run_table` proves the same theorem for the table's functions, while the binary-search path is proved equivalent to lookup when the table is ordered."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "`verify` ensures `result ≡ sbpf.verify v3 prog.now`",
+   "why": "The verifier is proved functionally equal to the specification's verifier for both values of `v3`."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "`run` ensures equality with `sbpf.run`, with `load`/`store`, `alu32_op`/`alu64_op`, `bswap`, `charge`, `call_to`, `ret`, and `callx` contracts",
+   "why": "The proof covers the VM features relative to the specification, but the documents say Agave's access checks are checked by tests, not proved."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "`run` for `v3 = true`, with `decode_jmp32`, `rel`, `call3`, `syscall`, and the version-3 tests",
+   "why": "The contracts and version-3 specification tests cover 32-bit jumps, relative calls, static syscalls, and `callx` using `dst`."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "`verify` ensures `result ≡ sbpf.verify v3 prog.now` for boolean `v3`",
+   "why": "The single contract covers both verifier versions, and the tests exercise both."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "`sys_panic`, `sys_log`, `sys_log64`, `sys_units`, `sys_pubkey`, `sys_memcpy`, `sys_memmove`, `sys_memset`, `sys_memcmp`, `sys_sha256`, and `syscall` ensure equality with their spec handlers",
+   "why": "The syscalls are proved against the specification, but Agave's costs and checks are stated to be checked by tests, not proof."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "`#![total]` on the `vm` crate and the rule that every function of a proved target is free of undefined behaviour",
+   "why": "`run` is in the proved `vm` target, so the mark and general guarantee cover freedom from undefined behaviour."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "The runner's `main` is in the proved Rattle code, and the rules guarantee UB-freedom for every function of a proved target",
+   "why": "The runner is covered by the memory-safety guarantee; the stated limit only disclaims Agave-equivalence of the ELF loader."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "`#![total]` on the `vm` crate applies to `run`",
+   "why": "A `total` mark means the function always returns and never panics."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "`#![total]` on the `vm` crate applies to `run`",
+   "why": "A `total` mark means the function always returns and never panics."
+  },
+  {
+   "claim": "c14",
+   "covered": "partial",
+   "by": "`quick`, `run_with`, `run_table`, and `search` contracts preserve the specification theorem for optimized paths; the limits say no proof covers speed and the JIT is not matched by an interpreter",
+   "why": "Some optimized paths are proved equivalent to the specification, but 'every speedup' and the speed claim are not proved, and the JIT is outside the theorem."
+  }
+ ]
+}

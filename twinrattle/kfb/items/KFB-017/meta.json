@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-017",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 307,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A function that is given a named impl can [still run the default](../tests/programs/orders/README.md#using), by way of a blanket impl, another parameter, a bound that has the type only as its trait's argument, or an impl's bound beside its method's.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 12,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 22,
+   "stdout_excerpt": ""
+  }
+ }
+}

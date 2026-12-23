@@ -1,0 +1,35 @@
+{
+ "entry": "ce:beig-rules-awesome-rattle@2317d5188224",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:54:06Z",
+ "characters": 101410,
+ "claims": [
+  {
+   "quote": "so overflow saturates by proof, not by hope",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "saturating-add"
+  },
+  {
+   "quote": "the `x + y` in the body still generates its own no-overflow goal, discharged by the branch condition.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "saturating-add"
+  },
+  {
+   "quote": "all seven compiled and proved 2026-12-19",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "compiler binary unverified, library proofs on trust",
+  "Our [binary-search example](../examples/02-binary-search/README.md) shows the shape and honestly marks its invariant sketch `TODO-verify`.",
+  "پس هیچ‌کدام از مثال‌های این ریپو\nتوسط ما کامپایل یا اثبات نشده‌اند"
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

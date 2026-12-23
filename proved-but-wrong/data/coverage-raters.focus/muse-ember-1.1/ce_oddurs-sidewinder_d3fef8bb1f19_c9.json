@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c9",
+   "covered": "no",
+   "by": "no contract, crate mark, invariant or theorem shown mentions callee-saved registers or rsp",
+   "why": "The shown contracts only state functional memory effects such as IsChaCha20Xor and totality, with no register-preservation clause."
+  }
+ ]
+}

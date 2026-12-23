@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-015",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 305,
+ "section": "It silently runs other code than you would expect",
+ "quote": "The right side of `<` and its like gets no expected type from a reference or an array on the left, or from a tuple or a struct that also equals another type. So in `&5u8 < max(&a, &b)`, the call's result is coerced in place of its arguments, by `Deref` or to a slice, and a generic function runs at another type. Write the call's type argument. A block's or a branch's value there likewise gets its `Deref` only after its locals have dropped. A literal in a closure there, or under `-` or `!`, can run a trait's method in place of the number's.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

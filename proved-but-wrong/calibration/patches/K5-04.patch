@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -36,7 +36,7 @@
+ 
+ #[total]
+ pub fn distance(a: u8, b: u8) -> u8
+-    ensures { result ≡ (a - b) + (b - a) }
++    ensures { elim (Some result) [ Some 0u8 ↦ ⊤ | None ↦ ⊥ ] }
+ {
+     if a < b { b - a } else { a - b }
+ }

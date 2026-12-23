@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rattle-lab.local/schemas/corpus-entry.schema.json",
+  "title": "CorpusEntry",
+  "description": "One community Rattle/AnTT project pinned at one commit (OR-FR-008/009).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "repo", "commit", "pinned_at", "corpus_version", "build_status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ce:[A-Za-z0-9._-]+@[0-9a-f]{12}$"},
+    "name": {"type": "string"},
+    "repo": {"type": "string", "format": "uri"},
+    "commit": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$", "description": "SHA-1 or SHA-256 object-format commit id"},
+    "pinned_at": {"type": "string", "format": "date-time"},
+    "pinned_from": {"enum": ["index-commit", "default-branch-head"]},
+    "corpus_version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "ecosystem": {"type": "string"},
+    "index_audit": {"type": "object", "description": "Copied verbatim from rattle-index; untrusted, informational."},
+    "derived_audit": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "rt_files": {"type": "integer"}, "rs_files": {"type": "integer"}, "antt_files": {"type": "integer"},
+        "contract_clauses": {"type": "integer"}, "requires": {"type": "integer"}, "ensures": {"type": "integer"},
+        "invariant_entries": {"type": "integer"}, "total_marks": {"type": "integer"}, "never_panics_marks": {"type": "integer"},
+        "proved_false_targets": {"type": "array", "items": {"type": "string"}},
+        "unproved_modules": {"type": "array", "items": {"type": "string"}},
+        "axioms": {"type": "array", "items": {"type": "string"}},
+        "foreign_imports": {"type": "integer"},
+        "holes": {"type": "integer"},
+        "derived_by_run": {"type": "string"}
+      }
+    },
+    "build": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "system": {"enum": ["bazel", "antt-project", "rustc-only", "other", "none"]},
+        "module": {"type": "string"},
+        "targets": {"type": "array", "items": {"type": "string"}},
+        "wrapper_path": {"type": "string"}
+      }
+    },
+    "build_status": {"enum": ["unknown", "proved", "built-unproved", "refused", "toolchain-mismatch", "fetch-required", "timeout", "oom", "not-bazel", "upstream-gone"]},
+    "build_run_ids": {"type": "array", "items": {"type": "string"}},
+    "in_pb": {"type": "boolean"},
+    "in_tr": {"type": "boolean"},
+    "exclusion_reason": {"type": "string"}
+  }
+}

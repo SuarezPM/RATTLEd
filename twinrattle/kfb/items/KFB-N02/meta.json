@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N02",
+ "source": "reference/README.md",
+ "line": 104,
+ "section": "No verdict: Names",
+ "quote": "A macro that declares a variable outside a block",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case1::main: a macro declares a variable outside a block",
+   "skipped": [
+    "skipped 31718 cases::case1::main: a macro declares a variable outside a block"
+   ]
+  }
+ },
+ "expected_refusal": "outside a block"
+}

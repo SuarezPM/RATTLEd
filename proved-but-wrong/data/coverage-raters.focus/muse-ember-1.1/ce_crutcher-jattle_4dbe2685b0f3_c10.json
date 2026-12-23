@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "421 contracts left out, with no contract for lower shown",
+   "why": "No shown contract, type invariant or theorem states that lower's IR is well-formed, but an omitted lower contract could do so."
+  }
+ ]
+}

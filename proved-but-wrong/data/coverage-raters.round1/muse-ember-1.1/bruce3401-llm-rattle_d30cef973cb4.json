@@ -1,0 +1,27 @@
+{
+ "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:32Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "//:llm.unproved proved_false gap; only dot/src/lib.rt #![total] functions are proved, with 60 other functions having no contract or mark",
+   "why": "Only the dot kernel is proved total and UB-free, while the llm executable target is unproved and the rest is tested not proved, so whole-executable UB-freedom for any model, prompt or schedule is only partly covered"
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "dot/src/lib.rt fn dot requires same_length and short, ensures result = specs.sum_of_products (specs.weight weights.now) (specs.value values.now) (length weights.now), under #![total]",
+   "why": "For matched rows of up to 65536 the total dot function always returns a result equal to the integer sum of products, which excludes overflow"
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no shown contract or mark; dot contracts state only result equality and totality",
+   "why": "No shown contract or mark mentions any instruction or width, so the specific vpdpbusd use on 64 bytes is not stated"
+  }
+ ]
+}

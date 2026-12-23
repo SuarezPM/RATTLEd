@@ -1,0 +1,264 @@
+{
+ "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:06Z",
+ "characters": 115803,
+ "claims": [
+  {
+   "quote": "Every module is now proved, `runtime` and `task` included, over the C driver's contracts, which `driver_test.c` checks: memory safety, no undefined behaviour, and every stated clause.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The driver owns all memory the kernel touches, drivers are integer handles, and every call is safe at any arguments on any thread, so Rattle can take these functions as true axioms.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "A dropped future or a bad handle cannot make the kernel write into freed memory.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "`bazel build //:ratio` proves the task lifecycle (no lost wakeups, Done is final, one poller per queue entry)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "task"
+  },
+  {
+   "quote": "the op lifecycle (only the kernel's completion releases an op's memory; a dropped op waits for it)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "op"
+  },
+  {
+   "quote": "the steal arithmetic (in range, never self, no overflow), and slab keys.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "steal and slab"
+  },
+  {
+   "quote": "Task and op transitions are proved never to panic: whoever acts on a task or an op holds a ghost turn that shows its state.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "task and op"
+  },
+  {
+   "quote": "The runtime around them refuses an op off a worker or on a busy worker instead of panicking",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "runtime"
+  },
+  {
+   "quote": "its slab, its queue functions and the driver's `push`, `wait`, `reap`, `take` and `notify` and `wake_one` (on axioms that C can't panic) are proved never to panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "runtime and driver"
+  },
+  {
+   "quote": "`run` gets the root's output by construction",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "A cancel goes to the ring that submitted it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "op"
+  },
+  {
+   "quote": "An op is a future over its own bytes: input copied to the driver at submit, or room for output copied back after.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "op"
+  },
+  {
+   "quote": "An idle worker reaps its ring, steals the back half of another's queue (never its last task), then parks in its ring's wait.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "Only stealable work wakes a parked worker, and one searches at a time.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "Every 61 polls a worker reaps I/O and checks the injector first, for fairness.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "A woken task runs again at most 4 times in a row (`FRONT_RUNS`)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "ACCEPT is sent with `IORING_ACCEPT_DONTWAIT`; on `-EAGAIN` the task waits on READABLE (a non-exclusive `POLL_ADD`) and tries again.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "accept"
+  },
+  {
+   "quote": "exactly one completion per accepted push",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "driver"
+  },
+  {
+   "quote": "CLOSE cutting off the fd's ops on every backend",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "CLOSE"
+  },
+  {
+   "quote": "one `io_uring_enter` (submit + GETEVENTS) per `wait`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "wait"
+  },
+  {
+   "quote": "`read` and `write` give back a buffer of the length they took with an `Ok` count at most that",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read and write"
+  },
+  {
+   "quote": "`send`, `send_to`, `recv` and `recv_from`, whose sender is a valid address (a Unix path at most 108 bytes, whatever the driver wrote)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "send, send_to, recv and recv_from"
+  },
+  {
+   "quote": "`write_all` gives its buffer back whole, `Ok` or not",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write_all"
+  },
+  {
+   "quote": "and ends a zero write with an error (`net::unsent`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write_all"
+  },
+  {
+   "quote": "`timeout` gives `Some` only of an output its own future reached, dropping that future when it is dropped.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "timeout"
+  },
+  {
+   "quote": "an op's output has as many bytes as it was made with",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "op"
+  },
+  {
+   "quote": "a worker with timers sleeps in its ring until `SLACK` (50 µs) past the earliest timer's deadline (`ratio_driver_wait_min`'s `max_ns`), then fires every timer due by then.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "wheel"
+  },
+  {
+   "quote": "no ring op per timer",
+   "kind": "io",
+   "basis": "stated",
+   "about": "wheel"
+  },
+  {
+   "quote": "The Rattle runtime above it targets Linux only (`#![targets(\"x86_64-linux\")]`).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "runtime"
+  },
+  {
+   "quote": "the C driver runs on Linux (io_uring), macOS and FreeBSD (kqueue), and Windows (IOCP).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "When `run` returns, each worker's state is freed",
+   "kind": "other",
+   "basis": "stated",
+   "about": "run"
+  },
+  {
+   "quote": "the driver's buffers for ops still in flight leak rather than be freed under the kernel.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "driver"
+  },
+  {
+   "quote": "The ring's close cancels them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "close"
+  },
+  {
+   "quote": "all tests pass at 1, 2 and 8 workers",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "the echo server returned 500 concurrent clients' 200 KB each, byte for byte, across 28 workers",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "echo"
+  },
+  {
+   "quote": "The UDP echo server answered 200 clients × 200 datagrams of 0 to 8000 bytes, each echo checked byte for byte with its sender.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "udp_echo"
+  },
+  {
+   "quote": "One worker moves 38–56% of its bytes per second at 16 KB and 200 KB messages; 28 workers move 40–56% while using about 2.6× the CPU, and now beat one worker (64 connections at 16 KB: 4996 against 2156 MB/s).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "slower than a plain C epoll echo server.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Proved, except for panics.",
+  "the rest of it isn't proved yet (stage 4 of [the plan](docs/VERIFICATION.md)).",
+  "A `JoinHandle` promises nothing yet (ISSUES.md 14).",
+  "What is left waits on Rattle: a `Waker`'s wake, clone and drop carry no contract a caller can see, a thread local can't be read without panicking outside a `#![never_panics]` crate, and dropping the `Rc` of a worker's state may panic, since nothing can show another owner holds it (stage 5, ISSUES.md 12 and 13).",
+  "so Rattle can take these functions as true axioms",
+  "on axioms that C can't panic",
+  "Nothing that holds a `Waker` sees any of that: every wake, clone and drop of one may panic.",
+  "So `op::complete` (`wake`), `op::Inner::poll` (`clone`, and the drop of the waker it replaces), the `Op`'s drop and every drop that can reach a stored `Waker` or a `dyn Future` (`Task`, `Outcome`, the last `Arc` of an op) may panic.",
+  "`runtime::try_current` can't promise not to panic (`std/tests/threads/calm_locals` sets the crate mark)."
+ ],
+ "dropped": [
+  {
+   "quote": "The submitting worker's slab keeps it alive under a key with a generation, and that key is the kernel's `user_data`.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "slab"
+  },
+  {
+   "quote": "A busy worker's last task can be stolen.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "runtime"
+  }
+ ],
+ "dropped_limits": 0
+}

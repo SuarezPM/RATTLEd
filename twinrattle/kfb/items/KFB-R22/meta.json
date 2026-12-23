@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-R22",
+ "source": "reference/README.md",
+ "line": 89,
+ "section": "Known faults",
+ "quote": "Stage 0 goes on as if an item whose header it refuses weren't there. So a method with an `impl Trait` parameter gives way to one of that name behind `Deref`, and a refused impl of `Drop` never runs.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 2,
+   "stdout_excerpt": "",
+   "skipped": [
+    "skipped 31727 cases::case9::_::f: its header is refused"
+   ]
+  }
+ }
+}

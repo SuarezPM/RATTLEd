@@ -1,0 +1,28 @@
+{
+ "kfb_id": "KFB-N07",
+ "source": "reference/README.md",
+ "line": 109,
+ "section": "No verdict: Names",
+ "quote": "An associated type as the name in a struct literal or pattern",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "refused": "error: this type or trait has no member `Out`"
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case5::_::make: an associated type stands before braces",
+   "skipped": [
+    "skipped 31730 cases::case5::_::make: an associated type stands before braces"
+   ]
+  }
+ },
+ "expected_refusal": "before braces"
+}

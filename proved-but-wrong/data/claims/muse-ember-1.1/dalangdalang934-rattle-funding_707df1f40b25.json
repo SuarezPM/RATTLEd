@@ -1,0 +1,96 @@
+{
+ "entry": "ce:dalangdalang934-rattle-funding@707df1f40b25",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:58:11Z",
+ "characters": 3096,
+ "claims": [
+  {
+   "quote": "(positive part of bid − index, less positive part of index − ask) / index",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Weighted premium P = (4 + 2×8 + 3×12) / 6, rounded",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Clamp P + clamp(interest − P, −damper, damper) to [floor, cap]",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "(future / spot − 1) × 365 / days",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Weights run from 1 to N.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Premium, weighted premium and basis round to integer bps, ties away from zero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "年化资金费率按当前费率每天三次、全年 365 天简单外推",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "离线计算溢价指数、时间加权溢价、利差调整、8 小时资金费率和年化基差",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Inputs are user supplied",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Prices and quantities use integer ticks, `SCALE = 100_000_000`; rates use integer basis points, `BPS = 10_000`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [preview shim](compat/lib.rs) substitutes the kernel and reuses the domain code.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Samples represent equally spaced observations in one eight-hour window, oldest first.",
+  "Inputs are user supplied; no live contract settings are assumed.",
+  "年化资金费率按当前费率每天三次、全年 365 天简单外推；不是复利或收益预测。",
+  "These contracts concern the kernel, not the entire financial model.",
+  "No proof checking.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "仅验证了本地兼容版，尚未执行原生 Rattle 构建及 AnTT 证明检查。",
+  "Experimental formal-methods reference, not exchange settlement advice."
+ ],
+ "dropped": [
+  {
+   "quote": "基差按到期天数独立计算。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 3
+}

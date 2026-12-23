@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-063",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 360,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A borrowed constant whose type names an `async` block is laid out without the function's type parameters, if only a variable that is never assigned names them. Safe code can then read past it.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: closures, and pointers to functions with a `pin` parameter or over 16 parameters, in a length, a const argument, a discriminant or a generic function's `const` block aren't supported yet"
+  },
+  "X": {
+   "refused": "error[E0658]: `async` blocks are not allowed in constants\n --> workspaces/lab/scratch/tr-kfb-n/KFB-063/case.twin.rs:3:51\n  |\n3 |     let r = &const { (std::mem::ManuallyDrop::new(async { #[allow(unused)] let x: T; }), 7u8) };\n  |                             "
+  }
+ }
+}

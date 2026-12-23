@@ -1,0 +1,33 @@
+{
+ "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:04Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Regex::new ensures syntax.Takes pattern.now (results.expression result), where Syntax.Takes is defined using IsPattern and gives none exactly when no IsPattern parse exists",
+   "why": "The contract states both that patterns matching the grammar are accepted with equivalent expressions and that non-patterns yield None."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Regex::matches ensures result ≡ true ↔ meaning.Matches (machine.meaning self.now.node) text.now",
+   "why": "The contract directly equates the boolean result with the expression matching the entire text."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds (machine.meaning self.now.node) text.now result, where Finds for Some (start,end) gives IsMatch and IsFirst",
+   "why": "IsFirst says no match starts before start and no match starting there ends after end, so end is the last end from the first start."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds (machine.meaning self.now.node) text.now result, where Finds for none says every IsMatch is impossible",
+   "why": "The none case of Finds states that no start-end interval matches any part of the text."
+  }
+ ]
+}

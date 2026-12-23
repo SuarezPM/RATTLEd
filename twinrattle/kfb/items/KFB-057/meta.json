@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-057",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 354,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A safe function's `requires` isn't checked, and neither are a trait's laws. For example, `vec::at` checks no bound, even in a `.rs` file. Nor does `SliceIndex`'s `index`, which comes before your own trait's `index` if both traits are in scope.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 101,
+   "stdout_excerpt": ""
+  }
+ }
+}

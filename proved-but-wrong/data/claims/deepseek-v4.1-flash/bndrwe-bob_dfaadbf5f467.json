@@ -1,0 +1,269 @@
+{
+ "entry": "ce:bndrwe-bob@dfaadbf5f467",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:49:50Z",
+ "characters": 15159,
+ "claims": [
+  {
+   "quote": "`bazel build //:bob_proved` proves every operator, index, cast and float operation safe.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Where a bound depends on the input, `src/at.rt` and `src/conv.rt` check it at\n  run time and panic, as Rust would.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "src/at.rt and src/conv.rt"
+  },
+  {
+   "quote": "Only `cli.rt` does IO; every other\n  module is confined.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "cli.rt"
+  },
+  {
+   "quote": "boxes, cylinders, cones, spheres, tori, revolve, extrude, tubes, terrain,\n  involute spur gears and screw threads, with sweeps along 3D paths, lofts through cross-sections,\n  thickened sheets and spline and Bezier curves for organic parts, bend, twist, taper, curve and\n  lattice deforms, instanced copies and 3D text.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Union, cut and intersect with exact local booleans and a BSP fallback.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Bevel, shell, solidify, subdivision surface, mirror, array and radial copies.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "every part reports watertightness, non-manifold and boundary edges, shell count,\n  genus, volume, area and bounding box, and where a leak or a stray piece is",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "whether two parts almost touch without being joined.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "a Principled-style BSDF (metal, roughness, glass, clearcoat, sheen, emission) with\n  energy-conserving rough metals, measured metal edge tints, brushed metal and subsurface\n  scattering for porcelain, marble and wax.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Procedural shaders\n  (wood and floor planks, marble, brick, noise, voronoi, water ripples, wear and dirt, and more)\n  and photo textures mapped onto any mesh with no UVs (`tools/totex.py` converts photos).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`tools/totex.py` converts photos",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/totex.py"
+  },
+  {
+   "quote": "point, spot, area and sun lights, HDRI and physical skies.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A path tracer\n  with a BVH and denoiser on every core, depth of field, bloom, lens effects and AgX or ACES tone\n  mapping.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`render(transparent=true)` writes an RGBA PNG for compositing: no ground or sky\n  backdrop, while the sky still lights the model.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "render"
+  },
+  {
+   "quote": "anything can move; Bob writes PNG frames, a looping GIF or a Y4M video",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "GLB with PBR materials, lights and camera, plus STL and OBJ.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Sculta scripts that use only\noperations and options Bob has run unchanged",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`render(frames=48, fps=24)` reruns the script for every frame with `t`\n(seconds) and `frame` set",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "render"
+  },
+  {
+   "quote": "`--out` saves only the last part of a script",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Closed solids | 32 of 32",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Errors give the line, the\n  column and the fix",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`--preview` checks a scene without a full render.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Procedural shaders (wood, marble, windows and so on) are computed inside Bob, so other tools get\ntheir base colour, with the shader's settings stored in the material's `extras`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the add-on `tools/blender/bob_import.py` rebuilds those shaders as editable node materials and\nsets up Bob's camera, lights, sky and ground.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/blender/bob_import.py"
+  },
+  {
+   "quote": "It prints JSON with entity counts, the volume\n(mm³) and centre of mass (mm) of each placed solid, and the types and parameters\nof its faces.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "Passing a point adds the nearest trimmed face and its distance\nin millimetres.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "Assembly occurrences are reported separately.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "It accepts self-contained STEP files with closed\nsolid bodies, up to 32 MiB.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "External document entities, loose surfaces and\ninvalid topology are rejected.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "This does not require a Bob executable, change the STEP file, or add a\ndependency to the normal Bob build.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "tools/bob_cad.py"
+  },
+  {
+   "quote": "Bob builds\neach part, usually in milliseconds",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A 1280x720 still takes from a few seconds to a\n  couple of minutes depending on the scene and machine.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "on Bob's 31-part benchmark set, up to 407x faster than Blender (192x on average) and\n  up to 4.3x faster than Sculta (1.9x on average)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Bob is faster than Sculta on all 31 parts (1.28x to 4.3x) and faster than Blender on every part's\nwhole run (70x to 407x).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "a large scene (Shanghai, 62 meshes) an earlier Bob built it about 7x faster than Blender.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Outside this set, an outside test of 2,919 Sculta models on Bob 0.1.5 found Bob used less CPU time\nthan Sculta on 69% of the models that built",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "On a\n400-point outline Bob now bevels in about 0.02 s (Sculta about 0.04 s), runs `bevel(all)` in about\n0.05 s (Sculta 0.02 s) and bevels its top rim with a hole cut through it in about 0.06 s (Sculta\n0.02 s).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Whole run (start, build, save GLB) | 3.20 ms",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Peak memory | 1.90 MB",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Modeling step only | 1.12 ms",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The release binary renders on the CPU.",
+  "Two experimental GPU renderers can be\n  built separately and support a subset of scenes",
+  "Bob is a 64-bit Linux program.",
+  "On Apple Silicon, Rosetta emulation gives wrong bevels and hangs on cuts",
+  "The Windows installer has not yet been\n  tried on a real PC.",
+  "no `nurbs`, `unwrap`, `remesh`, `decimate`, `bisect`, `group` or `pivot`\n  yet.",
+  "On Sculta's own scripts, docs and tests, 652 of 719 give the same result in Bob (`bench/compat.py`).",
+  "Unknown options are errors, so a Sculta script using an option Bob lacks stops with a message.",
+  "Bob reads colours as linear values (as glTF does), while Sculta reads them as sRGB, so a Sculta\n  script's colours look paler in Bob",
+  "Bob's denoiser is simple; for final frames Blender's OIDN denoiser is likely\n  better.",
+  "The machine is shared, so single-part ratios carry some noise.",
+  "These are\nBob's own test parts, small and quick to build, so Blender's startup time dominates its numbers",
+  "but a few very slow ones made its total about 3x\nSculta's; the three they checked were slow bevels on outlines with holes, fixed in 0.1.6.",
+  "Use it on local files you trust; it does not\nsandbox the native STEP reader.",
+  "It is not a STEP exporter, mesh converter,\nor machining validation tool."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,123 @@
+{
+ "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:12Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "fe_add, fe_sub, fe_neg, fe_mul, fe_sq, fe_mul_small and fe_carry_54 contracts with FeBounds and math ensures",
+   "why": "Each contract promises both strict FeBounds and the exact residue relation modulo P25519."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Poly1305::mul_acc ensures bounds (LimbBounds) and math",
+   "why": "The contract guarantees LimbBounds on the new accumulator and equality of the represented product modulo P1305."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "field-function contracts ensure the modular and rounding formulas, but no clause states branchlessness or division-freedom",
+   "why": "The exact arithmetic and rounding specifications are covered, while the implementation properties are not."
+  },
+  {
+   "claim": "c3",
+   "covered": "no",
+   "by": "no encaps_internal contract shown; only the mlkem crate #![total] mark",
+   "why": "Nothing shown states FIPS 203 Section 7.2 encapsulation-key validation."
+  },
+  {
+   "claim": "c4",
+   "covered": "no",
+   "by": "no decaps_internal contract; ct::ct_select_32 is contracted only for its own selection behavior",
+   "why": "Nothing shown links decaps_internal to constant-time implicit rejection or ct_select_32."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "ct_eq, ct_is_zero, ct_select_32 and zeroize ensures clauses",
+   "why": "The contracts give the stated equivalences for equality and zero testing, exact branch selection, and zeroization."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "x25519::diffie_hellman ensures ok_nonzero and fail_zero",
+   "why": "The non-AllZero implication is proved, but nothing states constant-time rejection or rejection of every low-order point."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "no verify_strict contract shown; point_decode and point_is_small_order do not ensure canonicality, S-range or torsion rejection",
+   "why": "The claimed rejection behavior is not present in the contracts."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no scalar-reduction or carry-propagation contract states fixed-iteration or branchless behavior",
+   "why": "Nothing shown covers the fixed-iteration branchless arithmetic claim."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "aead::open_in_place ensures fail_zero",
+   "why": "The contract states that when result is false, buffer.new is AllZero."
+  },
+  {
+   "claim": "c10",
+   "covered": "partial",
+   "by": "aead_round_trip specification, seal_in_place IsXorStream, and open_in_place ok_stream",
+   "why": "Exact recovery is proved conditional on successful opening, but no contract guarantees that a valid tag makes open_in_place return true."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "hkdf::expand requires length okm.old ≤ 8160 (= 255 * 32)",
+   "why": "The verifier requires callers to establish this bound, so the contract enforces the 255*32 limit statically."
+  },
+  {
+   "claim": "c12",
+   "covered": "no",
+   "by": "hkdf::expand_checked ensures only length okm.new ≡ length okm.old",
+   "why": "No clause promises zeroization or a false return when the runtime length exceeds the limit."
+  },
+  {
+   "claim": "c13",
+   "covered": "partial",
+   "by": "crate #![total] marks and many slice-offset requires clauses, but no global integer-cast range proof",
+   "why": "Totality rules out out-of-bounds slice panics for executions, but it does not establish every integer cast is in range."
+  },
+  {
+   "claim": "c14",
+   "covered": "no",
+   "by": "no proofs/Invariants.antt, loop measures or invariants shown; #![total] only entails termination",
+   "why": "Nothing shown says every loop carries an explicit termination measure and invariant in that file."
+  },
+  {
+   "claim": "c15",
+   "covered": "partial",
+   "by": "Gaps: none covers axioms, foreign imports, holes and proved=False targets, but says nothing about unsafe blocks",
+   "why": "Three of the four zero claims are supported, while zero unsafe blocks is not established."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "blake3 and chacha20 #![total] crate marks plus SIMD contracts using u32x8 (e.g. hash_8_chunks and xor_8_blocks)",
+   "why": "Both crates are marked total and their SIMD entry points are contracted over u32x8 for eight chunks or blocks."
+  },
+  {
+   "claim": "c18",
+   "covered": "yes",
+   "by": "every listed crate carries #![total], the build succeeds, contracts are proved and gaps are none",
+   "why": "All crates build under the total mark with AnTT verification and no listed gaps."
+  },
+  {
+   "claim": "c19",
+   "covered": "no",
+   "by": "no x86-64 machine-code verdicts shown; the limits note backend dependence",
+   "why": "Nothing shown establishes verification down to machine code."
+  }
+ ]
+}

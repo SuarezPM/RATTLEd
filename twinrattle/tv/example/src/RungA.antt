@@ -1,0 +1,142 @@
+-- Rung A of the translation validation (TR-T035): declarations without their tables of terms, and with the ids of one side.
+--
+-- MIR writes a type's parts in a table and refers to them by number. The two front ends fill that table in different orders and
+-- leave unused entries, so their records differ even if they mean the same. `Full` is a type with all its parts in place.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌-◌
+from RattleReference.Encoding.BuiltIn use Definition, of_code, of_impl, of_static, of_thread_local, of_type
+from native.Bool use eqb, ltb
+from native.List use get_elem?
+from std.Bool use Bool, cond
+from std.List use List, [], map, ◌∷◌
+from std.Option use Option, none, some
+use RattleLanguage.Syntax as M
+
+mutual
+  pub data Full : Type 0 where
+    plain : M.Ty → Full  -- a type with no parts
+    parameter : ℕ → Full
+    full_number : ℕ → Full
+    full_named : ℕ → Fulls → Full
+    full_array full_simd : Full → Full → Full
+    full_uninit : Full → Full
+    full_impl : ℕ → Fulls → Full
+    full_part : Full → ℕ → Full
+    full_apply : Full → Fulls → Full
+    -- An index past the table, a table that refers to itself, or an id with no partner. It has its side, so that two gaps are
+    -- never equal.
+    no_term : (side : ℕ) → Full
+
+  pub data Fulls : Type 0 where
+    none_left : Fulls
+    and_then : Full → Fulls → Fulls
+
+abbrev pub all : (ℕ → Full) → List ℕ → Fulls
+all _ [] = none_left
+all at (first ∷ rest) = and_then (at first) (all at rest)
+
+-- What an id of the compiler is called by the reference.
+abbrev pub Ids : Type 0
+Ids = List (ℕ × ℕ)
+
+abbrev pub partner : Ids → ℕ → Option ℕ
+partner [] _ = none
+partner ((id, other) ∷ rest) it = cond (eqb it id) (some other) (partner rest it)
+
+pub record Names : Type 0 where
+  pub side : ℕ
+  pub partner_of : ℕ → Option ℕ
+
+abbrev pub renamed : Names → ℕ → (ℕ → Full) → Full
+renamed names id made = elim (names.partner_of id) [ none ↦ no_term names.side | some it ↦ made it ]
+
+abbrev pub ty_with : Names → (ℕ → Full) → M.Ty → Full
+ty_with _ _ M.unit = plain M.unit
+ty_with _ _ M.bool = plain M.bool
+ty_with _ _ M.usize = plain M.usize
+ty_with _ _ M.isize = plain M.isize
+ty_with _ _ M.raw_pointer = plain M.raw_pointer
+ty_with _ _ M.non_null = plain M.non_null
+ty_with _ _ (M.int it) = plain (M.int it)
+ty_with _ _ (M.float it) = plain (M.float it)
+ty_with _ _ (M.maybe_nan it) = plain (M.maybe_nan it)
+ty_with names at (M.array item length) = full_array (ty_with names at item) (full_number length)
+ty_with names at (M.simd item count) = full_simd (ty_with names at item) (full_number count)
+ty_with names _ (M.named id) = renamed names id (λ it. full_named it none_left)
+ty_with names at (M.maybe_uninit it) = full_uninit (ty_with names at it)
+ty_with _ at (M.generic index) = at index
+
+abbrev pub term_with : Names → (ℕ → Full) → M.Term → Full
+term_with names at (M.type_term it) = ty_with names at it
+term_with names at (M.named_term id arguments) = renamed names id (λ it. full_named it (all at arguments))
+term_with _ _ (M.const_term n) = full_number n
+term_with _ at (M.array_term item length) = full_array (at item) (at length)
+term_with _ at (M.simd_term item count) = full_simd (at item) (at count)
+term_with names at (M.impl_term id arguments) = renamed names id (λ it. full_impl it (all at arguments))
+term_with _ at (M.part_term witness index) = full_part (at witness) index
+term_with _ at (M.apply_term witness arguments) = full_apply (at witness) (all at arguments)
+
+-- The term with this index. A term's parts are earlier ones, so as many steps as there are terms are enough.
+abbrev pub at : (steps : ℕ) → Names → M.Generics → ℕ → Full
+at zero names _ _ = no_term names.side
+at (suc steps) names g index = cond (ltb index g.parameter_count) (parameter index) (
+    elim (get_elem? g.terms (index - g.parameter_count)) [
+      | none ↦ no_term names.side
+      | some it ↦ term_with names (at steps names g) it
+    ])
+
+abbrev pub ty : Names → M.Generics → M.Ty → Full
+ty names g = ty_with names (at 64 names g)
+
+abbrev pub reference : Names
+reference = record { side = 1; partner_of = λ id. some id }
+
+abbrev pub compiler : Ids → Names
+compiler ids = record { side = 0; partner_of = partner ids }
+
+pub record FullType : Type 0 where
+  pub parameters : ℕ
+  pub variants : List (List Full)
+  pub repr : M.Repr
+  pub hides_niche : Bool
+
+abbrev pub full_type : Names → M.TypeDefinition → FullType
+full_type names t = record {
+  parameters = t.generics.parameter_count;
+  variants = map (map (ty names t.generics)) t.variants;
+  repr = t.repr;
+  hides_niche = t.hides_niche;
+}
+
+pub record Signature : Type 0 where
+  pub count : ℕ
+  pub inputs : List Full
+  pub output : Full
+
+abbrev pub signature : Names → M.Function → Signature
+signature names f = record {
+  count = f.generics.parameter_count;
+  inputs = map (ty names f.generics) f.parameters;
+  output = ty names f.generics f.result;
+}
+
+-- What stage 0 printed, by id.
+abbrev pub type_at : ℕ → List Definition → Option M.TypeDefinition
+type_at id [] = none
+type_at id (of_type it t ∷ rest) = cond (eqb it id) (some t) (type_at id rest)
+type_at id (of_code _ _ ∷ rest) = type_at id rest
+type_at id (of_impl _ _ ∷ rest) = type_at id rest
+type_at id (of_static _ ∷ rest) = type_at id rest
+type_at id (of_thread_local _ _ ∷ rest) = type_at id rest
+
+abbrev pub code_at : ℕ → List Definition → Option M.Function
+code_at id [] = none
+code_at id (of_code it f ∷ rest) = cond (eqb it id) (some f) (code_at id rest)
+code_at id (of_type _ _ ∷ rest) = code_at id rest
+code_at id (of_impl _ _ ∷ rest) = code_at id rest
+code_at id (of_static _ ∷ rest) = code_at id rest
+code_at id (of_thread_local _ _ ∷ rest) = code_at id rest
+
+abbrev pub over : {A B : Type 0} → (A → B) → Option A → Option B
+over _ none = none
+over f (some it) = some (f it)

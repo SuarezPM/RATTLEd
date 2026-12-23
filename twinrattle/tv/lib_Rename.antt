@@ -1,0 +1,65 @@
+-- TR-T037: the reference numbers its types, and the compiler hashes them. `renamed` gives a function the other side's ids by a table.
+-- An id that the table lacks stays, and then the two functions name different types, so nothing can be proved with it.
+
+from Prim.Native.Nat use ℕ
+from RattleLanguage.Syntax use Arms, Body, Function, FunctionRef, Rvalue, Statement, Term, Ty
+from native.Bool use eqb
+from std.Bool use cond
+from std.List use List, [], map, ◌∷◌
+use RattleLanguage.Syntax as M
+
+abbrev pub Ids : Type 0
+Ids = List (ℕ × ℕ)
+
+abbrev new_id : Ids → ℕ → ℕ
+new_id [] id = id
+new_id ((from_id, to_id) ∷ rest) id = cond (eqb from_id id) to_id (new_id rest id)
+
+abbrev new_ty : Ids → Ty → Ty
+new_ty ids (M.named id) = M.named (new_id ids id)
+new_ty _ ty = ty
+
+abbrev new_term : Ids → Term → Term
+new_term ids (M.named_term id arguments) = M.named_term (new_id ids id) arguments
+new_term ids (M.type_term ty) = M.type_term (new_ty ids ty)
+new_term _ term = term
+
+-- The functions and statics that a body names. An impl's id stays, so a body that names one can't be proved this way.
+abbrev new_name : Ids → FunctionRef → FunctionRef
+new_name ids (M.function id arguments) = M.function (new_id ids id) arguments
+new_name _ name = name
+
+abbrev new_rvalue : Ids → Rvalue → Rvalue
+new_rvalue ids (M.function_pointer name) = M.function_pointer (new_name ids name)
+new_rvalue ids (M.static_pointer id) = M.static_pointer (new_id ids id)
+new_rvalue _ value = value
+
+abbrev mutual
+  new_statement : Ids → Statement → Statement
+  new_statement ids (M.assign it value) = M.assign it (new_rvalue ids value)
+  new_statement ids (M.call it name arguments) = M.call it (new_name ids name) arguments
+  new_statement ids (M.with_storage it ty body) = M.with_storage it ty (new_body ids body)
+  new_statement ids (M.cond condition on_true on_false) = M.cond condition (new_body ids on_true) (new_body ids on_false)
+  new_statement ids (M.switch source arms) = M.switch source (new_arms ids arms)
+  new_statement ids (M.block body) = M.block (new_body ids body)
+  new_statement ids (M.loop body) = M.loop (new_body ids body)
+  new_statement _ it = it
+
+  new_body : Ids → Body → Body
+  new_body _ M.skip = M.skip
+  new_body ids (M.seq first rest) = M.seq (new_statement ids first) (new_body ids rest)
+
+  new_arms : Ids → Arms → Arms
+  new_arms ids (M.arm keys body rest) = M.arm keys (new_body ids body) (new_arms ids rest)
+  new_arms ids (M.otherwise body) = M.otherwise (new_body ids body)
+
+abbrev pub calling : (functions : Ids) → Function → Function
+calling ids f = record f { body = new_body ids f.body }
+
+abbrev pub renamed : Ids → Function → Function
+renamed ids f = record f {
+  generics = record { parameter_count = f.generics.parameter_count; terms = map (new_term ids) f.generics.terms };
+  parameters = map (new_ty ids) f.parameters;
+  result = new_ty ids f.result;
+  variables = map (new_ty ids) f.variables;
+}

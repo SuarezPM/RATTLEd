@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c26",
+   "covered": "no",
+   "by": "nothing shown: no contract, mark, theorem or specification states Int64 overflow behavior",
+   "why": "The total/no-UB marks do not determine whether Int64 arithmetic wraps, and no shown clause says it does."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:21Z",
+ "characters": 5069,
+ "claims": [
+  {
+   "quote": "A date for exactly the days that there are, from 0000-01-01 to 9999-12-31.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Date::new"
+  },
+  {
+   "quote": "No other code can make a `Date` that isn't one",
+   "kind": "other",
+   "basis": "proved",
+   "about": "Date"
+  },
+  {
+   "quote": "How many days it is after 0000-01-01, as [`number`](coildate/specs/Calendar.antt) counts them year by year and month by month",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "number"
+  },
+  {
+   "quote": "The date with this number, and `None` only after the last day",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Date::from_number"
+  },
+  {
+   "quote": "1 for Monday to 7 for Sunday",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "weekday"
+  },
+  {
+   "quote": "The text of ISO 8601, like `2026-12-19`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "the date that it was written from",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Date::read"
+  },
+  {
+   "quote": "`read` takes nothing but what `write` gives",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Date::read"
+  },
+  {
+   "quote": "Days are counted right, by [three laws](coildate/proofs/CalendarLaws.antt) about the specification: the first day has the number 0, the day after has the next number (`number-next`), and no two dates have the same one (`number-unique`).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "number"
+  },
+  {
+   "quote": "It uses the same rules for days before 1582, as ISO 8601 does.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "1970-01-01 has the number 719528.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "number"
+  },
+  {
+   "quote": "`<` compares dates too",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Date"
+  },
+  {
+   "quote": "So old dates can differ from what was written at the time.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`number` and `from_number` take no loop over the years.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "number and Date::from_number"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "`<` compares dates too, but no contract says so yet.",
+  "Time zones are left out, since their rules change several times a year.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

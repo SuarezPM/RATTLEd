@@ -1,0 +1,263 @@
+{
+ "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:38Z",
+ "characters": 57273,
+ "claims": [
+  {
+   "quote": "A machine-checked proof shows that the tree returns the same first handler and captured bytes as a scan in registration order.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "router"
+  },
+  {
+   "quote": "Building and searching the index preserves the [linear specification](specs/Lib.antt) for arbitrary typed route tables, paths, and depth limits.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "router"
+  },
+  {
+   "quote": "Each compiled group contributes its first hit if the prefix matches at a path boundary.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The selected handler has the lowest registration ID among those hits.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "After the literal prefix, the matcher checks each literal and nonempty parameter segment against the byte-level specification.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "router"
+  },
+  {
+   "quote": "The head boundary, path and query split, header fields, ASCII case comparisons, and decimal lengths follow the [AnTT byte-level specification](specs/Http.antt).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "parser"
+  },
+  {
+   "quote": "After an incomplete scan, resuming from the returned delimiter state preserves the boundary for any suffix.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "parser"
+  },
+  {
+   "quote": "Tokenization, number syntax, string escapes, surrogate pairing, and container structure agree with the [AnTT grammar](specs/Json.antt) with a 64-container nesting limit.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "grammar"
+  },
+  {
+   "quote": "Hexadecimal digit values, four-digit UTF-16 code units, and conversion of single units or surrogate pairs to scalar values agree with the [AnTT specification](specs/Json.antt).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "grammar"
+  },
+  {
+   "quote": "The scalar result is bounded by U+10FFFF.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "grammar"
+  },
+  {
+   "quote": "A ready frame ends at the header offset plus the declared body length, within the available bytes.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "parser"
+  },
+  {
+   "quote": "The [partition proof](proofs/Lib.antt) shows that every matching prefix agrees with the request at each constrained bit.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "router"
+  },
+  {
+   "quote": "Rattle checks the total functions and their [loop invariants](proofs/Invariants.antt) under its toolchain and resource assumptions.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The loop invariant relates the active prefix of the fixed array to the list of delimiters in the grammar and bounds its depth by 64.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "grammar"
+  },
+  {
+   "quote": "Invalid patterns panic during registration.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "App"
+  },
+  {
+   "quote": "Names must be unique within a pattern and contain only ASCII letters, digits, or underscores.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "App"
+  },
+  {
+   "quote": "The router matches the path without the query string and preserves percent encoding.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "router"
+  },
+  {
+   "quote": "Each `:name` captures one nonempty segment.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "App"
+  },
+  {
+   "quote": "A trailing `/*` captures the remaining path, including an empty suffix.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "router"
+  },
+  {
+   "quote": "[Query lookup](src/query.rt) is case-sensitive.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "query"
+  },
+  {
+   "quote": "Keys and values use form-style decoding, so `+` becomes a space and `%2B` becomes a literal plus.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "query"
+  },
+  {
+   "quote": "If decoding produces invalid UTF-8, the entire component keeps its original spelling.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "query"
+  },
+  {
+   "quote": "Global middleware runs in registration order, including on 404 responses.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "middleware"
+  },
+  {
+   "quote": "Middleware runs from the root to the winning group, and only global middleware runs for unmatched requests.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "middleware"
+  },
+  {
+   "quote": "A preflight succeeds with 204 when the requested GET, POST, PUT, or DELETE route exists and the requested headers are limited to `Content-Type` and `X-Request-ID`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "cors"
+  },
+  {
+   "quote": "`akashi::valid_json(bytes)` checks UTF-8 and runs the [syntax recognizer](src/grammar.rt).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "valid_json"
+  },
+  {
+   "quote": "[`c.body_json()`](src/body.rt) parses the body on demand, regardless of the media type.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "body_json"
+  },
+  {
+   "quote": "It returns `Result<Json<'a>, &'static str>` tied to the request body and accepts up to 64 nested containers.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "body_json"
+  },
+  {
+   "quote": "The decoder builds values during the syntax scan and discards partial results on error.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "body_json"
+  },
+  {
+   "quote": "Object entries retain their original order, including duplicates.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Json"
+  },
+  {
+   "quote": "`document.get(\"title\")` returns the first match.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "get"
+  },
+  {
+   "quote": "It builds only the first matching top-level value, comparing decoded keys just like `document.get(\"title\")`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "json_field"
+  },
+  {
+   "quote": "Invalid JSON or UTF-8 anywhere in the body gives `Err`, even after a match.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "json_field"
+  },
+  {
+   "quote": "The validator rejects duplicate declared fields and allows extra fields.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "It escapes quotes, backslashes, and control characters.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Both return a result and reject invalid names, control characters other than horizontal tabs, non-ASCII values, and server-managed framing headers.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Requests must include exactly one nonempty `Host` header.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "POST and PUT require `Content-Length`, even for an empty body (411 if missing).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The server rejects duplicate lengths, `Transfer-Encoding`, and `Expect` with 400 and closes the connection.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html#paths-object) document includes group prefixes, required path parameters, methods, and JSON request schemas for `post_json`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "openapi"
+  }
+ ],
+ "limits": [
+  "Akashi's native JSON grammar proof does not cover the adapter.",
+  "Pattern registration, ID assignment, named capture access, query decoding, UTF-8 validation, token spans, building the complete JSON tree, field validation, OpenAPI generation, middleware, response encoding, socket I/O, and scheduling rely on tests for functional correctness.",
+  "Rattle checks the total functions and their [loop invariants](proofs/Invariants.antt) under its toolchain and resource assumptions.",
+  "Akashi does not provide TLS or full HTTP conformance.",
+  "The specifications describe a subset of HTTP/1.1.",
+  "**Use only with trusted local traffic.**",
+  "Custom decoding rules, duplicate keys, and middleware behavior are outside the generated schema.",
+  "Buffer growth, decoded query values, collections, and responses can still allocate.",
+  "Tests compare both the decoded tree and single-field lookups against a separate recursive parser that shares the escape decoder."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

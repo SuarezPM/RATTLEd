@@ -1,0 +1,11 @@
+{
+ "kfb_id": "KFB-038",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 328,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A dependency can forge a test's entry, by exporting the name `__test_ID`.",
+ "status": "not-expressible",
+ "detected_by": [],
+ "expected_detection": null,
+ "not_expressible": "It is about which function a test harness calls. A program from `rattle build`, which is all that the oracles C, X, I and R run, has no such entry."
+}

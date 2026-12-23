@@ -1,0 +1,83 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:55:43Z",
+ "characters": 6858,
+ "claims": [
+  {
+   "quote": "Bytes are written as they are",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "A text gets one segment, in the shortest way that can write all of it: digits, the 45 symbols, or bytes.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encode"
+  },
+  {
+   "quote": "It always ends",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "doesn't panic",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "The code doesn't run in constant time.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "What a camera sees.",
+  "The proof starts from the modules, and its reader mends no damage.",
+  "The smallest code of all.",
+  "Switching between them could save space.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified, and a specification can be wrong too.",
+  "The contracts say nothing about time."
+ ],
+ "dropped": [
+  {
+   "quote": "scan finds the level and the mask in the picture, takes the codewords from it, checks each block, and gives exactly the text.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "scan"
+  },
+  {
+   "quote": "The picture is that of the standard, as picture describes it, module by module, in versions 1 to 40.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "It is the smallest version that the text fits in, and None only if it fits in none.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "It has the mask that is easiest to read, with the fewest points by the rules of the standard (Penalty), and the first of them if there are several.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode"
+  },
+  {
+   "quote": "is_dark gives the modules of that picture, and light outside of it.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_dark"
+  }
+ ],
+ "dropped_limits": 0
+}

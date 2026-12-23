@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-059",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 356,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A signature can lose a lifetime in an associated type whose value goes through another impl.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: a value is dropped while it is borrowed"
+  },
+  "X": {
+   "refused": "error[E0597]: `s` does not live long enough\n --> workspaces/lab/scratch/tr-kfb-n/KFB-059/case.twin.rs:5:68\n  |\n5 | fn rattle_main() -> u8 { let r; { let s = String::from(\"abc\"); r = (&s).get(); } r.len() as u8 }\n  |                                       -   "
+  }
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:01:43Z",
+ "characters": 71665,
+ "claims": [
+  {
+   "quote": "`crates/{http,h2,h3,tls,quic}` prove `#![never_panics]`",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "crates http,h2,h3,tls,quic"
+  },
+  {
+   "quote": "224/282 root `src/` functions prove `#[never_panics]`/`#[total]`",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "src"
+  },
+  {
+   "quote": "The group lock protects the entire snapshot and increment.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "least_conn"
+  },
+  {
+   "quote": "Consuming a reservation prevents duplicate use of that value",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "least_conn"
+  },
+  {
+   "quote": "At most `64 × 32768` HTTP/1 clients can hold one reservation each under the slot invariant.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "least_conn"
+  },
+  {
+   "quote": "The HTTP/1.1 proxy streams bodies in both directions and supports keep-alive, weighted round robin, `least_conn`, failure marks, retries, timeouts, multiple workers and graceful stop.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "HTTP/1.1 proxy"
+  },
+  {
+   "quote": "HTTP/2 is served with streams mapped onto the same exchange code, flow control in both directions and limits on resets, empty frames and dribbled windows: over TLS by ALPN, and on plain listeners by prior knowledge.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "HTTP/2"
+  },
+  {
+   "quote": "TLS 1.3 is written in Rattle with one cipher suite (ChaCha20-Poly1305), one key exchange (X25519) and ECDSA P-256 certificates, which is what current browsers and curl need and less than the RFC requires.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "TLS 1.3"
+  },
+  {
+   "quote": "HTTP/3 is served on `listen ... quic`, over a QUIC transport that is also written in Rattle: each request stream runs the same exchange code, with `Retry` when handshakes pile up, flow control in both directions, loss recovery and graceful stop.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "HTTP/3"
+  },
+  {
+   "quote": "Workers now prepare resources before accepting.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "worker"
+  },
+  {
+   "quote": "Idle sockets are evictable.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "worker"
+  },
+  {
+   "quote": "Each active gap timer now tracks its own IO, including [proxy_send_timeout](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_send_timeout).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "worker"
+  },
+  {
+   "quote": "The retry budget includes a stale attempt.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "proxy"
+  },
+  {
+   "quote": "A solo peer permits one fresh reconnect only when replay and the configured budget allow it.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "proxy"
+  },
+  {
+   "quote": "A buffered response can still be replaced with an error before any final byte is sent.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "proxy"
+  },
+  {
+   "quote": "A route selected on decoded bytes is forwarded as an original target.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "routing"
+  },
+  {
+   "quote": "`gap` is total with an exact update rule.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "gap"
+  },
+  {
+   "quote": "`round_robin` and `least_loaded` are total.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "round_robin and least_loaded"
+  },
+  {
+   "quote": "The former's result bound follows from the [loop invariants](../proofs/Invariants.antt).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "round_robin"
+  },
+  {
+   "quote": "There is no access logging.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A QUIC connection stays on the worker that received its first packet, so a client whose address changes loses the connection.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "QUIC"
+  },
+  {
+   "quote": "TLS is written in Rattle ([`crates/tls`](../crates/tls)), with no foreign code under it, and so is QUIC's transport ([`crates/quic`](../crates/quic)).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "TLS and QUIC"
+  },
+  {
+   "quote": "the code that touches secrets is written without branches or table lookups that depend on them",
+   "kind": "other",
+   "basis": "stated",
+   "about": "TLS"
+  },
+  {
+   "quote": "source audit found no `Vec::new`, `String::`, `format!`, `Box::`, or `.reserve()` on the request path",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "request path"
+  },
+  {
+   "quote": "`tests/test_no_alloc.py` confirms identical `VmSize`, `VmData`, and `/proc/<pid>/maps` count plus flat `VmRSS` across HTTP/1.1, HTTP/2, and TLS 1.3 bursts",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "request path"
+  },
+  {
+   "quote": "The current worker scans all slots on a periodic timer, can scan the pool index on eviction and can move buffered bytes during compaction.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "worker"
+  },
+  {
+   "quote": "The event loop scans all slots every 250 ms and samples time once per batch.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "event loop"
+  },
+  {
+   "quote": "one stream is slow over a long path",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "HTTP/3"
+  },
+  {
+   "quote": "Each datagram is one system call in either direction: there is no `sendmmsg`, `recvmmsg` or segmentation offload, which is where a download costs twice what it costs nginx with `quic_gso` ([measured](log.md#2026-12-19--http3-measured-against-nginx)).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "HTTP/3"
+  }
+ ],
+ "limits": [
+  "The server-wide no-panic goal is open.",
+  "Of clients not written here only curl has been tried against it",
+  "Rattle makes no claim about timing or other side channels, so neither does ratgnix: the code that touches secrets is written without branches or table lookups that depend on them, and nothing checks that the compiler keeps it so.",
+  "In Rattle a panic aborts the whole process, and Rattle cannot start a child process, so there is no master to restart a worker.",
+  "The origin has to agree on decoding and enforce its own access policy.",
+  "A property is a goal until it has evidence.",
+  "A test can falsify a claim but cannot prove it.",
+  "A throughput measurement is specific to its workload and machine.",
+  "Rattle cannot yet prove the absence of heap or stack exhaustion.",
+  "Rattle's runtime allocator does not route through libc `malloc`/`calloc`/`realloc`, so an allocator-level counting hook remains open",
+  "Rattle proves termination, not liveness or elapsed time.",
+  "The checker and bootstrap remain trusted.",
+  "It does not establish termination, valid output, or the absence of allocation.",
+  "An invalid span can become an empty slice.",
+  "A syntactically valid head does not guarantee the rest of the message.",
+  "In a streaming proxy a malformed final chunk can arrive after bytes have reached an origin.",
+  "A round trip using the same parser can repeat the same mistake.",
+  "Its callers still have to identify progress correctly.",
+  "There is no proof of a 250 ms upper bound on scheduling delay.",
+  "Queueing, lock acquisition and IO can delay a sweep.",
+  "This leaves membership, proportionality and the reservation protocol to prove.",
+  "They depend on the caller classifying the request, sent bytes and retained head correctly.",
+  "Codec tests and generated-table checks do not verify stream transitions, flow control, decompression work, handshake state, or UDP behavior.",
+  "They cannot establish that a contract describes the intended policy.",
+  "The proof says nothing about alternate choices, backup service or `least_conn`.",
+  "Consuming a reservation prevents duplicate use of that value, but the language permits dropping it.",
+  "Recovery additionally assumes monotonic samples, no epoch wrap during a live exchange and a deliberate fail-open policy when all enabled peers are marked.",
+  "A failed assertion can abort all workers.",
+  "Core parser safety does not cover startup, the event loop or the complete path from untrusted input to a syscall.",
+  "A verified executable still depends on a third-party compiler binary, an unaudited checker and machine model, a trusted build host and the runtime environment.",
+  "HTTP parser agreement and stream lifecycle have partial test coverage.",
+  "The application may interpret those bytes differently.",
+  "The HTTP/2 codec is not evidence for a working listener.",
+  "At the reviewed commit there is no complete HTTP/2 server, TLS or HTTP/3.",
+  "A successful configuration check can still precede an unstartable or overloaded process.",
+  "Timer, fairness and shutdown bounds are unproved.",
+  "Operability and speed claims lack release evidence.",
+  "It cannot establish the planned performance comparison.",
+  "The [checked run](https://github.com/mikolalysenko/ratgnix/actions/runs/50419117210) covers the worker fixes before the latest HTTP/2 translation changes.",
+  "The reported buffer, failure-history and idle-index sizes exclude allocator overhead, thread stacks, kernel queues, code and slot metadata.",
+  "The descriptor count assumes no inherited extras.",
+  "Linux overcommit can allow reservations and kill the process when pages are touched.",
+  "No HTTP/1 client can rule out a later unsolicited response on the same idle connection.",
+  "A manifest shipped with its own binary offers no independent authenticity.",
+  "The [hosted job](../.github/workflows/check.yml) and [local sandbox](../tools/sandbox.sh) have different isolation boundaries.",
+  "A local `make test` alone builds unproved code.",
+  "Rattle makes no claim about timing, and its optimizer is free to introduce data-dependent branches.",
+  "Any future cryptographic code needs independent review for timing and other leakage.",
+  "Do not use ratgnix where a network attacker measuring timing is in scope.",
+  "There is no proved bound on how long a request takes.",
+  "A stalled disk, an unscheduled thread or a peer that stops reading has no finite wall-clock bound beyond the timers, which are tested.",
+  "The kernel can kill the process when its control group runs out of memory, and a client can exhaust descriptors or bandwidth.",
+  "The preview's front end, proof checker and machine model are unaudited.",
+  "These targets are unproved."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

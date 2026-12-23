@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:19Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "split's contents/left/right/halves clauses and join/insert/remove contents clauses",
+   "why": "These contracts bound native split sizes and preserve entry order on return."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "concatenate's sum, lower and upper clauses",
+   "why": "They shift the right child's bounds by the left total and combine the bounds."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "add_summary's safe and complete clauses",
+   "why": "The safe clause checks every value in the supplied extrema after adding start against the signed 64-bit range."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "delta_offset's bounds, full and fits clauses",
+   "why": "They determine each index's record boundary and whether its 24-byte record fits."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "recovery_end's latest, fallback and recoverable clauses",
+   "why": "They select the complete latest group or a validated prior=start predecessor when available."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "split/join/insert/remove, add_summary/concatenate, delta_offset/fanout/split_point/fits, recovery_end and write_allowed contracts",
+   "why": "Each listed category has a proved Rattle contract in the build."
+  },
+  {
+   "claim": "c37",
+   "covered": "yes",
+   "by": "delta_offset's bounds, full and fits clauses",
+   "why": "The 32-byte header plus 24-byte records allows indices 0 through 168, i.e. 169 commits, while index 169 exceeds 4096."
+  }
+ ]
+}

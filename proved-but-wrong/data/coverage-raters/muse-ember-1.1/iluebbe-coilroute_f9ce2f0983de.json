@@ -1,0 +1,39 @@
+{
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:48Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, some case IsRoute graph.now start result.places goal result.cost",
+   "why": "IsRoute recursively requires an edge from the start to each successive place ending at the goal, with cost equal to the sum of the edge costs."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, some case IsLowest graph start goal result.cost",
+   "why": "IsLowest states that the returned route's cost is less than or equal to the cost of every other route to the goal."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, none case HasNoRoute graph.now start goal",
+   "why": "The none case of IsCheapest is HasNoRoute, meaning no sequence of places and cost forms a route to the goal."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "costs ensures places and cheapest; the some case of paths.IsCost graph.now start goal cost",
+   "why": "For each graph place, whose entry exists by the length clause, a some entry triggers IsCost, which provides a route of that cost and proves it lowest."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "costs ensures places and cheapest with cost as an Option passed to paths.IsCost",
+   "why": "Each graph place has an entry by the length clause; cheapest at none gives HasNoRoute, while cheapest at some gives an actual route, so none occurs exactly where no route exists."
+  }
+ ]
+}

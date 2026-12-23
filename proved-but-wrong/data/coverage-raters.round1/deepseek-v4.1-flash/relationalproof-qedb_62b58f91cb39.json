@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:57Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "split contents/left/right/halves, join contents/empty, insert contents, and remove contents/removed/size",
+   "why": "These contracts bound split lengths and state that split, join, insert and remove preserve entry order on return."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "concatenate sum, lower and upper",
+   "why": "The contracts make the total the sum of the two totals and shift b's lower and upper bounds by a's total before combining them."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "add_summary safe and complete",
+   "why": "The contract ensures that whenever it returns a value, every start+p for p between low and high is in signed 64-bit range, and returns the shifted total when the incoming total lies in that range and the bounds fit."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "delta_offset bounds, full and fits",
+   "why": "For every index the contract gives the 32+24*index offset, requires the record end to fit, and fixes the Some/None result exactly at the 4 KiB boundary."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "recovery_end latest, fallback, recoverable and atomic",
+   "why": "The contract chooses end when complete is true, chooses a prior_ok predecessor equal to start when falling back, and permits only start or end."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "split/join/insert/remove/fanout/split_point/fits, add_summary/concatenate, delta_offset, recovery_end and write_allowed",
+   "why": "The shown contracts cover page operations, signed sum bounds, delta record layout, recovery decisions and the snapshot/latest/current version check."
+  },
+  {
+   "claim": "c37",
+   "covered": "partial",
+   "by": "delta_offset bounds/full/fits establish 169 24-byte record slots after a 32-byte header",
+   "why": "The capacity for 169 records in 4096 bytes is proved, but no contract states that those records are commits or that they come from one group."
+  }
+ ]
+}

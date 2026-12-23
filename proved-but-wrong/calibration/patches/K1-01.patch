@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -24,6 +24,8 @@
+ #[total]
+ pub fn max(x: u8, y: u8) -> u8
+     ensures { result ≡ specs.larger x y }
++    requires { x < 3 }
++    requires { x > 5 }
+ {
+     if x < y { y } else { x }
+ }

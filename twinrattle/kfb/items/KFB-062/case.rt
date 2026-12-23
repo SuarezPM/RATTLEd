@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+use std::marker::PhantomData;
+trait Keep { type To; fn keep(it: Self::To) -> &'static u8; }
+struct S<T: Keep>(PhantomData<T>);
+trait Life<'a> { type To; }
+impl<'a> Life<'a> for u8 as N { type To = &'a u8; }
+fn get<'a, T: Life<'a, To = &'a u8>>(it: &'a u8) -> T::To { it }
+fn dangle() -> &'static u8 { let local = 1; get::<N<'static>>(&local) }
+fn main() -> u8 { *dangle() }

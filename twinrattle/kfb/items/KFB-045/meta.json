@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-045",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 335,
+ "section": "It silently runs other code than you would expect",
+ "quote": "`core`'s silent `panic!`, `todo!` and assertions don't use a variable that only their format string names, so a closure around one doesn't capture it, and it is dropped later.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "after drop1 "
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "drop1 after "
+  }
+ }
+}

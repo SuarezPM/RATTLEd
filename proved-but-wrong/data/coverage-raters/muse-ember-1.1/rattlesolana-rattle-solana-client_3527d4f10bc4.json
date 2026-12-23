@@ -1,0 +1,87 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:15Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "The relevant Swap ensures clause could be in those unreadable AMM contracts, so its coverage cannot be judged from the contracts shown."
+  },
+  {
+   "claim": "c1",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A minimum-output ensures clause for Swap could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c2",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A reserve-product ensures clause for Swap could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A positivity ensures clause for Swap's output reserve could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c4",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "The Deposit share-formula ensures clause could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A rounding-up ensures clause for Deposit payments could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c6",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A maximum-bound ensures clause for Deposit could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c7",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "An amount-per-share ensures clause for Deposit could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A rounding-down ensures clause for Withdraw payouts could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c9",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A within-reserve ensures clause for Withdraw could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A reserve-positivity ensures clause for Withdraw could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt and amm/verification/v2/CpiFrame.rt, NetFees.rt, Ordinary.rt and Payout.rt couldn't be read",
+   "why": "A remaining-share-value ensures clause for Withdraw could be in the unreadable AMM contracts, so coverage cannot be judged from what is shown."
+  },
+  {
+   "claim": "c26",
+   "covered": "no",
+   "by": "no contract and no total or never_panics mark for lib/Solana/Wire.rt functions",
+   "why": "Freedom from undefined behaviour does not exclude overflow or bad-index aborts in the Rattle dialect, and no shown clause or mark guarantees they never occur."
+  }
+ ]
+}

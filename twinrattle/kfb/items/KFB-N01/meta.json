@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N01",
+ "source": "reference/README.md",
+ "line": 103,
+ "section": "No verdict: Names",
+ "quote": "An array length that needs more than constants and simple arithmetic",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case0::main: a length is computed",
+   "skipped": [
+    "skipped 31716 cases::case0::main: a length is computed"
+   ]
+  }
+ },
+ "expected_refusal": "length"
+}

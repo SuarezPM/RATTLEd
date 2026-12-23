@@ -1,0 +1,69 @@
+{
+ "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:37Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "base64 and hex encode ensures back composed with base64 and hex decode ensures value",
+   "why": "For both encodings the encoded output spec-decodes to the original input and the code decoder equals that spec decoder."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "hex encode ensures value and ensures back; base64 encode ensures value and ensures back",
+   "why": "Each code encode result equals the spec encode of its input and the spec decode of that result is the original input."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "base64 decode ensures value and ensures only; hex decode ensures value with Hex value_of accepting both cases",
+   "why": "Both decoders equal spec decode and base64 rejects every non-encode input, but hex spec decode accepts uppercase encodings that hex encode never writes."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "base64 decode ensures only and ensures value",
+   "why": "Any text a successful decode accepts must equal the spec encode of the bytes it returns, which is exactly what code encode writes for those bytes."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "hex encode ensures value with Hex digit and encode definitions",
+   "why": "Spec encode writes each nibble through digit, which maps values 10 through 15 to the lowercase codes from 97 upward."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "hex decode ensures result equals spec decode with Hex value_of definition",
+   "why": "Spec value_of maps uppercase A through F and lowercase a through f to the same values, and code decode equals spec decode."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "base64 decode ensures value and ensures only with Base64 encode and decode definitions",
+   "why": "A successful decode must be the spec encode of its bytes, whose final partial group carries the required padding, while wrong-length unpadded texts spec-decode to None."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "base64 decode ensures value and ensures only with Base64 encode and value_of definitions",
+   "why": "Accepted texts must equal spec encode outputs made only from alphabet symbols and padding, while line-break codes make value_of and hence spec decode return None."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "base64 decode ensures value with Base64 two and three definitions",
+   "why": "The spec refuses a two-symbol final group when the second value is not divisible by 16 and a three-symbol final group when the third value is not divisible by 4, and code decode equals spec decode."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "base64 encode ensures value and ensures back with base64 decode ensures only",
+   "why": "Encoding equals the spec function, decoding an encoding returns its original bytes, and any successful decode of a text forces that text to be the spec encode of the returned bytes."
+  }
+ ]
+}

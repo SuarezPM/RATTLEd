@@ -1,0 +1,69 @@
+{
+ "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:42:20Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "decode `outcome` through `specs.valid`; no contracts for `header_safe` or `payload_safe`",
+   "why": "The valid-length equality places both header bytes and every declared payload offset inside an accepted frame, but the two named safety helpers are not among the proved functions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "push `write` with `specs.slot`",
+   "why": "For a valid head and a nonfull count, `slot` reduces the offset modulo capacity and yields an index inside the buffer."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "pop `read` with `specs.advance`",
+   "why": "`advance` returns zero when the next index would equal capacity and otherwise increments, so a valid head stays in range."
+  },
+  {
+   "claim": "c7",
+   "covered": "partial",
+   "by": "decode `outcome` with `specs.decode` and `specs.valid`; no contracts for `accepted`, `complete` or `rejected`",
+   "why": "`decode` gives exact length acceptance, the kind byte on success and `(false, 0)` on failure, but the three named functions are not shown."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "push `write` and `full` with `specs.enqueue` and `specs.slot`",
+   "why": "A nonfull push changes only the next free slot and a full push changes nothing, so earlier live slots remain intact and readable."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "push `write`/`transition` with `specs.slot`",
+   "why": "Modular placement by `slot` is injective for distinct offsets below capacity."
+  },
+  {
+   "claim": "c10",
+   "covered": "partial",
+   "by": "`specs.slot` at offset zero and pop `read`; no contract for `oldest`",
+   "why": "The specifications place offset zero at the physical head and `pop` reads that head, but no proved function named `oldest` is shown."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "pop `read` with `specs.advance`",
+   "why": "`pop` returns the old head value and moves the head by one modulo capacity while decreasing the count by one."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "transfer `conservation`",
+   "why": "The unconditional `ensures` clause states that the two output balances sum to the two input balances on every return."
+  },
+  {
+   "claim": "c13",
+   "covered": "partial",
+   "by": "transfer `outcome` with `specs.transfer` and `specs.ceiling`; no `fits` contract",
+   "why": "The ceiling test ensures `b + amount` and `a - amount` are representable on success and failure returns unchanged balances, but no named `fits` proof is shown."
+  }
+ ]
+}

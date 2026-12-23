@@ -1,0 +1,52 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:43:46Z",
+ "characters": 2136,
+ "claims": [
+  {
+   "quote": "without losing a single `10^-8` tick of quantity, fees, or realized P&L",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "[`src/split.rt`](src/split.rt) uses `#![dialect(Rattle)]` and [`proofs/Lib.antt`](proofs/Lib.antt) to guarantee execution-quantity conservation whenever an opposing fill exceeds open size",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "src/split.rt"
+  },
+  {
+   "quote": "`closing_part(open_units, fill_units)`: proves `(result ≤ open_units) × (result ≤ fill_units)`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "closing_part"
+  },
+  {
+   "quote": "`opening_remainder(fill_units, closed_units)`: proves `closed_units + result ≡ fill_units`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "opening_remainder"
+  },
+  {
+   "quote": "Consumes ordered execution fills, aggregates partial scale-ins and scale-outs, and deterministically splits zero-crossing **flip orders** (`long -> short` or `short -> long`) into distinct position cycles",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Offline fixed-point **flat-to-flat perpetual position lifecycle reconstructor**",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Local `rustc --edition=2024` preview tests are verified (`./cycles test`); native `x86-64` AVX2 Rattle & AnTT proof execution targets upstream `3237c14`.",
+  "Experimental formal-methods reference only."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

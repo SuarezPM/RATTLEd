@@ -1,0 +1,63 @@
+{
+ "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "runtime.rt and task.rt contracts and UB-freedom for proved targets; gaps: //:ratio_test and examples are proved=False, 3 foreign imports are trusted, and stage 4 is not proved; no C-driver proof is shown",
+   "why": "Only part of the project is proved, and the C driver's own contracts are not established by these proofs."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "lifecycle::next ensures wake_is_kept and done_is_final; task.rt Lifecycle::wake/start/pend/finish enforce the mod-3 turn counts",
+   "why": "The lifecycle clauses cover no lost wakeups and final Done, while the ghost-turn contracts cover one poller per queue entry."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "steal.rt victim ensures in_range, not_self and wraps (with #[total]); slab.rt next_generation, key and Slab::vacancy provide the key bounds and invariants",
+   "why": "The steal arithmetic and slab-key properties are all stated in the contracts."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "task.rt turn contracts and panics_only_if cover task transitions; lifecycle op_next is total; but op::Inner::poll lacks panics_only_if and the limits say Waker clone/drop and op::complete wake may panic",
+   "why": "The ghost-turn discipline is shown, but op transitions are not proved panic-free."
+  },
+  {
+   "claim": "c7",
+   "covered": "partial",
+   "by": "submit only ensures that an Err returns the submitted entry, and many runtime functions are panics_only_if; try_current may still panic and submit/schedule/cancel retain goals, with no contract stating the off-worker or busy-worker refusal conditions",
+   "why": "Some refusal and no-panic behavior is shown, but the claimed conditions and panic-freedom rest on unproved goals."
+  },
+  {
+   "claim": "c20",
+   "covered": "yes",
+   "by": "Stream::read and Stream::write both ensure the buffer length is preserved and an Ok count is at most that length",
+   "why": "The contracts state exactly the claimed buffer and count property."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "Datagram::send_to, ConnectedDatagram::send/recv and Datagram::recv_from ensure buffer preservation and bounded Ok counts; recv_from also ensures a Unix sender path has length at most 108, matching SocketAddr::decode",
+   "why": "The four buffer contracts and the recv_from Unix-path bound cover the claim, including arbitrary driver-written bytes."
+  },
+  {
+   "claim": "c22",
+   "covered": "yes",
+   "by": "Stream::write_all ensures length result.1 ≡ length buffer unconditionally",
+   "why": "The buffer is returned whole regardless of whether the result is Ok or Err."
+  },
+  {
+   "claim": "c24",
+   "covered": "partial",
+   "by": "timeout ensures result.future ≡ future and cancels ensures F-Drop.dropped future; no contract on Timeout polling says a Some output must come from that future",
+   "why": "Future preservation and dropping are covered, but the output-provenance part is not shown."
+  }
+ ]
+}

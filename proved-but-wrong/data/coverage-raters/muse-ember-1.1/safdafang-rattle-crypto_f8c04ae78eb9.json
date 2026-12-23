@@ -1,0 +1,123 @@
+{
+ "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:16Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "x25519 fe_add/fe_sub/fe_neg/fe_mul/fe_sq/fe_mul_small/fe_carry_54 ensures bounds and math; specs P25519 and FeBounds",
+   "why": "Each listed function ensures FeBounds on its result and the stated modulo P25519 equation, with P25519 defined as 2^255-19."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "poly1305 Poly1305::mul_acc ensures bounds and math; specs P1305, LimbBounds and poly_val",
+   "why": "mul_acc ensures LimbBounds and that poly_val of the new limbs modulo P1305 equals the product of the input and old-key poly_vals modulo P1305, under its stated input requires."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "mlkem field barrett_reduce/add_mod_q/sub_mod_q/mul_mod_q/compress_1/4/10/decompress_1/4/10 ensures formulas; no branchless or division-free clause",
+   "why": "The contracts prove the modular and rounding formulas, some only under input-range requires, but nothing shown proves branchless or division-free execution."
+  },
+  {
+   "claim": "c3",
+   "covered": "no",
+   "by": "no contract for encaps_internal; only the encaps_internal-given theorem and the mlkem #![total] mark",
+   "why": "Nothing shown gives a code contract that encaps_internal validates encapsulation keys per FIPS 203 Section 7.2, and the theorem alone speaks only of the specification."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "ct ct_select_32 ensures pick_true and pick_false; no decaps_internal contract",
+   "why": "ct_select_32 is proved to select a on true and b on false, but no shown contract proves decaps_internal's implicit-rejection logic or constant-time execution."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "ct ct_eq eq_true/eq_false, ct_is_zero zero_true/zero_false, ct_select_32 pick_true/pick_false and zeroize zeroed",
+   "why": "The paired implications give the claimed equivalences, both select branches are exact, and zeroize ensures AllZero for the new buffer."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "x25519 diffie_hellman ensures ok_nonzero and fail_zero; no low-order-input or timing clause",
+   "why": "The contract proves result.0 true implies not AllZero result.1, but it does not prove rejection of all low-order peer points or constant-time behaviour."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "no verify_strict contract; point_is_small_order has requires only and point_decode ensures only FeBounds",
+   "why": "No shown contract ties verify_strict's result to non-canonical encodings, S >= L, or small-order points, and the named theorems alone speak of the specification."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "no scalar-reduction or carry contract with a branchless/fixed-iteration clause; ed25519 #![total] and scalar mul_u64_wide ensures only",
+   "why": "The shown marks and contracts prove at most termination and exact wide multiplication, not fixed-iteration branchless scalar reduction and carry propagation."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "aead open_in_place ensures fail_zeroed",
+   "why": "Its contract directly states result false implies AllZero buffer.new, with no requires."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "aead seal_in_place and open_in_place ok_stream ensures IsXorStream, composed with specs aead_round_trip and xor_involution",
+   "why": "Composing the two code contracts through xor_involution gives BytesEq plaintext recovery when open_in_place returns true."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "hkdf expand requires length okm.old at most 8160; specs MAX_OKM_LEN = 8160",
+   "why": "8160 equals 255 times 32, and the requires clause is the AnTT proof obligation checked for proved callers."
+  },
+  {
+   "claim": "c12",
+   "covered": "no",
+   "by": "hkdf expand_checked ensures only length okm.new equals length okm.old",
+   "why": "No clause states an overflow-length condition, a false result, or zeroization by AllZero of the output buffer."
+  },
+  {
+   "claim": "c13",
+   "covered": "partial",
+   "by": "many slice-offset requires such as read_le/load_le/byte_encode and the crate #![total] marks; no cast-bound clauses",
+   "why": "Offset requires and no-panic totality cover many indexed accesses under preconditions, but they do not prove every slice index and integer cast in the project is in bounds."
+  },
+  {
+   "claim": "c14",
+   "covered": "partial",
+   "by": "crate #![total] marks and numerous Invariants theorems and Lib preserved goals; no per-loop enumeration",
+   "why": "Totality and the listed invariant theorems cover termination and invariants for many loops, but nothing shows every loop has an explicit measure and invariant specifically in proofs/Invariants.antt."
+  },
+  {
+   "claim": "c15",
+   "covered": "partial",
+   "by": "Gaps: none for axioms, holes and proved=False targets; no unsafe-block count shown",
+   "why": "The empty gap list covers the axiom, hole and unproved-target items, but the shown evidence does not establish zero unsafe blocks."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "blake3 and chacha20 #![total] marks; simd hash_8_chunks/load_8_chunk_word and xor_8_blocks/rotl_8x contracts over u32x8",
+   "why": "Both crates carry #![total] and their simd functions use u32x8 for the 8192-byte 8-chunk and 512-byte 8-block operations."
+  },
+  {
+   "claim": "c18",
+   "covered": "yes",
+   "by": "#![total] marks for all listed crates including aead, benches, blake3, chacha20, ct, ed25519, hkdf, hmac, mlkem, poly1305, sha256, sha3, sha512, src, tools/diff_oracle and x25519; Gaps: none",
+   "why": "Every listed crate carries #![total] and the empty gap list with proved contracts shows AnTT proofs for the targets."
+  },
+  {
+   "claim": "c19",
+   "covered": "partial",
+   "by": "proved Rattle contracts with Gaps: none; document limit that machine-code behaviour depends on the compiler backend",
+   "why": "AnTT checking of the Rattle contracts is shown, but no contract or mark gives x86-64 machine-code verdicts."
+  }
+ ]
+}

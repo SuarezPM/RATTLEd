@@ -1,0 +1,21 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:26Z",
+ "answers": [
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt: #![total], applied to encode",
+   "why": "The crate-wide total mark states that encode always returns and therefore always ends."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt: #![total], applied to encode",
+   "why": "The crate-wide total mark states that encode never panics."
+  }
+ ]
+}

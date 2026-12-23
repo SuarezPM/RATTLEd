@@ -1,0 +1,2 @@
+{"defect_id": "PB-D-1", "class": "K2", "entry": "ce:constantine3-rjaq@9aa324bcc1a9", "item": "builtins-calendar-days", "finding_id": "PB-F-0004", "severity": "S3", "status": "filed", "votes": "3/3", "quote": "Month lengths, day bounds and microsecond decomposition"}
+{"defect_id": "PB-D-2", "class": "K2", "entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61", "item": "pricing-take_quantity", "finding_id": "PB-F-0003", "severity": "S3", "status": "filed", "votes": "3/3", "quote": "declares `requires` / `ensures` contracts for per-level fill quantity and price distance"}

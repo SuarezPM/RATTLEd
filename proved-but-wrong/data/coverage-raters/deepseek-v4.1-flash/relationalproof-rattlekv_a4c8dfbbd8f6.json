@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:42:13Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "bounds.rt decimal valid and complete clauses",
+   "why": "The clauses make decimal return Some exactly for bytes 48–57 when the new value is at most 1048576."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "bounds.rt bulk_end valid and complete clauses",
+   "why": "The clauses make bulk_end return Some exactly when start + size + 2 ≤ available."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "bounds.rt mset_pairs valid and complete clauses",
+   "why": "The clauses make it return Some k exactly when k ≥ 1 and argc = 2k + 1."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "kv.rt get ensures clause",
+   "why": "The referent of the returned value is specified to equal lookup rows.now for the key."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "kv.rt exists ensures clause",
+   "why": "The result is specified to equal is_some of the lookup result."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "kv.rt put stored and others clauses",
+   "why": "The key is specified to map to Some data.now while other entries remain unchanged."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "kv.rt remove previous, deleted, and others clauses",
+   "why": "The result is specified as the old lookup value, the key becomes absent, and other entries remain unchanged."
+  }
+ ]
+}

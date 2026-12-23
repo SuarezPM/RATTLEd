@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-012",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 302,
+ "section": "It silently runs other code than you would expect",
+ "quote": "The type that is expected of a call such as `map` is also expected of its closure's body. So where a `Deref` coercion follows a generic call there, that call's argument can be coerced in place of its result.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 7,
+   "stdout_excerpt": "1 "
+  },
+  "X": {
+   "refused": "error[E0308]: mismatched types\n  --> workspaces/lab/scratch/tr-kfb/KFB-012/case.twin.rs:27:26\n   |\n27 |     let v: Option<&u8> = Some(&w).map(|x| pick(x));\n   |            -----------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&u8>`, found `Option<&Box<u8>"
+  }
+ }
+}

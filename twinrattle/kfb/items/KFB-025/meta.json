@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-025",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 315,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A tuple of 13 or more fields has `Default`, so lookup can take an impl that needs it in place of a later method.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0599]: the method `pick` exists for tuple `(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8)`, but its trait bounds were not satisfied\n  --> workspaces/lab/scratch/tr-kfb/KFB-025/case.twin.rs:27:7\n   |\n27 |     t.pick()\n   |       ^^^^ method canno"
+  }
+ }
+}

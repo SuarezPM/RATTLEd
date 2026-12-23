@@ -1,0 +1,261 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=2.1cm,columnsep=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype,array,graphicx}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black,pdftitle={What Did You Prove?},pdfauthor={Pablo M. Suárez}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}[1]{\textsc{e#1}}
+\newcommand{\tier}[1]{\textsc{#1}}
+\input{../figures/numbers}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{What Did You Prove?}\\Specifications in the First Days of a Language with Proofs}
+\author{Pablo M. Suárez\\[2pt]\normalsize Independent researcher}
+\date{\normalsize December 23, 2026 $\cdot$ v1 $\cdot$ preprint, not peer reviewed $\cdot$ \href{https://doi.org/10.5281/zenodo.25584308}{doi:10.5281/zenodo.25584308}}
+\begin{document}
+\twocolumn[\begin{@twocolumnfalse}\maketitle
+\begin{abstract}\noindent
+In Rattle, a program that builds has a machine-checked proof that it does what its contracts say. That moves the question to the contracts. We took all \pbRattleEntries{} public projects with Rattle code that an index listed in the language's first days, and asked what their proofs say (\tier{tested}, unless noted).
+
+\hspace*{1em}\textbf{The contracts are better than we feared.} Of the \pbProvedEntries{} projects that we could build with proofs, none of the \pbProbeOpen{} functions that we probed has a contract that says nothing. Of \pbMutants{} small changes to \pbMutationEntries{} projects' code, the prover refused \pbMutantsKilled. But
+\pbMutantsWitnessed{} changed programs have their proofs and fail the project's own tests, and in \pbKTwoEntries{} projects the contracts are weaker than the documents. Against \pbDiffPairs{} references such as RFCs, one of \pbDiffEntries{} projects disagrees.
+
+\hspace*{1em}\textbf{The gap is at the top.} Of \pbMainPrograms{} programs that these projects ship, \pbMainNothing{} have a \texttt{main} without a contract: the theorem about the executable says nothing about what it prints.
+
+\hspace*{1em}\textbf{Reading beats matching.} Of the tools that look for weak specifications, pattern matching is close to useless in the wild (\pbLintWildHit{} of \pbLintWild{} hits mislead a reader), while each of two language models finds \pbMuseRecall{} of the defects that we planted. But the same two models agreed that \pbCoverageNo{} claims of
+the documents have no contract behind them, and were right about \pbCoverageStand.
+
+\medskip\noindent\textbf{Keywords:} specification gap, formal verification, mutation testing, vacuity, Rattle, language models, empirical study.
+\end{abstract}\bigskip\end{@twocolumnfalse}]
+
+\section{Introduction}
+A public library for JSON queries has a calendar in it. A table in its README lists ``month lengths'' among the things that its contracts cover. The contract fixes the length of January and of April, and an upper bound for February. So we changed one line, and gave September 31 days. The project still built, with all its proofs.
+
+Nobody lied. The function was right, the contract was true, and the proof was a proof. Only the sentence in the README said more than the contract did, and a reader who trusts the word ``proved'' has no way to see it. % \tier{proved}, as the project says
+
+\paragraph{The gap.} A proof is worth what it states. Rattle~\cite{rattle2026} is a systems language that builds a program only with proofs of its contracts, down to the machine code. It was published in December 2026. Within days there were more than a hundred public projects, many written by agents, and some of them copies of Rattle's
+own repository. That is a rare chance: a whole ecosystem of programs with proofs, small enough to look at all of it. Three things are seldom measured for such code. (1) Whether contracts in ordinary projects say anything, and how much they leave open. (2) Whether they say what the documents say.
+(3) Which tools would tell a reader.
+
+\paragraph{Our contribution.} We make four contributions:
+\begin{enumerate}
+\item \textbf{A census.} Every project of an index, pinned, built in a sandbox, and examined by four techniques (\S\ref{sec:projects}).
+\item \textbf{Certificates of emptiness.} We let the prover itself say that a contract says nothing (\S\ref{sec:vacuity}).
+\item \textbf{The distance between contracts and what people mean,} by changed programs, by references with other authors, and by the claims in documents, up to what \texttt{main} promises (\S\ref{sec:weak}--\ref{sec:claims}).
+\item \textbf{A test of the testers.} Planted defects of five kinds, and what four tools and two language models find of them (\S\ref{sec:tools}).
+\end{enumerate}
+
+\paragraph{Four studies of one chain.}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\caption{The chain from what someone means to what the processor does, and what examines each link. This paper is in bold.}\label{tab:chain}
+\begin{tabular}{@{}L{0.31\columnwidth}L{0.33\columnwidth}L{0.27\columnwidth}@{}}\toprule
+From \dots{} to & What can go wrong & Examined by\\\midrule
+intention to rules & a rule is false, or the rules say too little & \emph{What Should We Ask?}~\cite{whatweask}\\
+\textbf{documents to contract} & \textbf{the contract says less than the documents} & \textbf{this paper}\\
+contract to program & the program breaks it & Rattle's prover\\
+source text to MIR & another program is read & \emph{TwinRattle}~\cite{twinrattle}\\
+MIR to machine code & the code does something else & Rattle's theorem\\\midrule
+an author to all of these & an agent errs, and the proof accepts it & \emph{Proved, and Wrong}~\cite{rattldoom}\\\bottomrule
+\end{tabular}
+\end{table}
+This is one of four studies of Rattle that share their tools and rules, and each asks about another link (Table~\ref{tab:chain}). \emph{TwinRattle} asks whether the compiler reads a program as it is written~\cite{twinrattle}. \emph{Proved, and Wrong} gives the language to AI agents and measures, on a port of Doom, what a proof buys and what
+a better statement costs~\cite{rattldoom}. \emph{What Should We Ask?} goes on with that port: it proves twelve plain rules of the game and counts the wrong games that still pass~\cite{whatweask}. There the author of each contract is known and the right answer is C's. Here we take contracts as we find them, written by others for their own reasons, and the right answer has to be read from their documents.
+
+The paper is organised as follows. Section~\ref{sec:background} reviews what is known, and Section~\ref{sec:language} what a contract in Rattle covers. Section~\ref{sec:gap} defines the five kinds of defect and the experiments, and Section~\ref{sec:impl} describes the tools. Section~\ref{sec:eval} gives the results and
+Section~\ref{sec:discussion} what follows from them. We discuss limitations in Section~\ref{sec:limits} and conclude in Section~\ref{sec:conclusion}.
+
+\section{Background}\label{sec:background}
+\subsection{What Proofs Leave Open}
+Systems with proofs fail where the proof stops. Fonseca et al.\ found 16 bugs in three distributed systems with proofs, mostly at the edge between checked code and assumptions~\cite{fonseca}. The authors of CompCert~\cite{compcert} and seL4~\cite{sel4} are careful about what their theorems say, for one system with one theorem. We ask it of
+many small ones, whose authors had days. Diffo audits public Lean projects for models that don't match the programs that they model~\cite{diffo}. There the proof is about a model; here it is about the program that runs, and what may not match is the statement.
+
+\subsection{Statements That Say Nothing}
+Model checkers have long looked for formulas that hold for the wrong reason~\cite{vacuity}. The same happens to contracts, and to those of language models in particular~\cite{vacuous}. An agent gains nothing from a specification that it wrote for itself, and much from a right one~\cite{sweproof}; asked to specify code with a fault,
+models tend to describe the fault~\cite{granberry}. Reports from practice warn of the same: a proof can hold and be about something else~\cite{promptly,philipp}. % [tier: cited]
+
+\subsection{Changing Programs to Test What Guards Them}
+Mutation testing changes a program and asks whether its tests notice~\cite{hints,mutation}. Here the prover takes the place of the tests. Comparing implementations of one standard is differential testing, best known from compilers~\cite{csmith}. In Rattle itself, outside readers found inputs that its parser treats in unexpected ways, since the grammar that
+it is checked against treats them alike~\cite{delegate}.
+
+\section{Language Context: What a Contract Covers}\label{sec:language}
+A function in Rattle can have \texttt{requires} and \texttt{ensures} clauses, written in the language of a proof assistant, and marks such as \texttt{\#[total]}: it doesn't panic, and it ends. All code is shown free of undefined behaviour, with or without them (\tier{proved} by each build). Beyond that, a build shows what the author
+chose to state, and says nothing when the author stated nothing.
+
+A caller sees a function's contract and never its body. So a weak contract inside a program is noticed when some caller needs more. A weak contract at the edge, of a library's public function or of \texttt{main}, is noticed by nobody: there is no caller to complain.
+
+\section{The Statement Gap}\label{sec:gap}
+\subsection{Formal Definition}
+\emph{Proved, and Wrong} calls the programs that a statement accepts and that aren't right the statement's \emph{acceptance gap}, and measures it against C~\cite{rattldoom}. In the wild there is no C. Let $K$ be a function's contract and $Q$ what the project's documents promise of it. The \emph{statement gap} is the set of programs that the proof accepts and the documents
+exclude:
+\begin{equation}
+\mathrm{gap}(K,Q)=\{P : P\models K \ \wedge\ P\not\models Q\}.
+\end{equation}
+\begin{proposition}[Witness]\label{prop:witness}
+If a changed program $P'$ has its proof of $K$ and breaks $Q$, then $\mathrm{gap}(K,Q)$ isn't empty, whatever the published program does.
+\end{proposition}
+\begin{proposition}[Certificate]\label{prop:bottom}
+If the prover accepts $K$ with $\bot$ added to what the function ensures, then it would accept $K$ with any other clause.
+\end{proposition}
+Both follow from the definitions. The first gives an experiment that needs a change, a proof and a judgement about $Q$; the second one that needs no judgement at all. Neither has a converse: a gap that we don't find may still be there.
+
+\subsection{Five Kinds of Defect}
+\begin{description}
+\item[K1] The contract \textbf{says nothing}: it can't be met, or the function never returns.
+\item[K2] It is \textbf{too weak}: it admits behaviour that the documents exclude.
+\item[K3] It is \textbf{wrong}, and the code matches it.
+\item[K4] The documents \textbf{claim} what no contract backs.
+\item[K5] The contract is true but \textbf{reads otherwise} than it means.
+\end{description}
+
+\subsection{Experiments}
+\begin{itemize}
+\item \E{1}: is there a certificate that a contract says nothing?
+\item \E{2}: which changes to the code does the proof accept, and do any of these break what the documents promise?
+\item \E{3}: does the program agree with a reference by other authors?
+\item \E{4}: do contracts back the sentences in the documents, and what does \texttt{main} promise?
+\item \E{5}: which tools find planted defects, and how often are they right in the wild?
+\end{itemize}
+The hypotheses were written down before the data. We expected K4 to be the most common kind; a certificate in at least 5\,\% of the projects; a change of the kind that \E{2} looks for in at least 40\,\%; and that four in five hits of our first detectors would be right.
+
+\section{Implementation}\label{sec:impl}
+\subsection{The Tools That the Four Studies Share}
+All four studies run on one small set of tools. Every measurement is a run with a record: its command, the hashes of its inputs, its seed, its time and its output. Code from strangers runs in a sandbox without network and with a limit on memory. A finding passes through fixed states, from candidate to reduced to compared with what is known, and
+none is filed without the author's word. Numbers in the text come from files that a script makes from the data, and each claim names its runs. We describe this once, here.
+
+\subsection{Asking the Prover for a Contradiction}
+We add \texttt{ensures \{ $\bot$ \}} to a function and ask for the proof. Rattle names the goal that is left open, and we answer it with each of three automatic tactics. If one closes the goal, we take the function alone, since a function can borrow the contradiction from another that we changed, and build it again from nothing. What remains is a
+certificate (\tier{proved}), not a guess.
+
+\subsection{Changing Code Under a Fixed Contract}
+We change one operator, constant, condition or statement at a time, at most 300 times per project, only in functions with a contract or a mark, and leave the contracts and proofs alone. A change that keeps its proof goes to the project's own tests. Those that fail are grouped into cases by function. Three raters, an agent and two models, read each case
+with the project's documents and decide whether the documents exclude what the change does. A case is a defect if two of the three say so.
+
+\subsection{References and Claims}
+For each project that implements something with a standard we wrote a driver and compared 100{,}000 generated inputs with an independent implementation. To know what such a run would see, we planted faults in the projects' code.
+
+For the documents, two models read each project's texts and listed the sentences that claim something of the code. Then both judged each claim against the project's contracts, without seeing the other's answer.
+
+\subsection{Planted Defects}
+We planted \E{5}'s defects, of all five kinds, into programs from Rattle's tests and one of our own, with unchanged programs as controls. Only those that still build with proofs count: a contradiction in a function that somebody calls, for instance, is refused at once, because the caller can't meet it.
+
+\section{Evaluation}\label{sec:eval}
+\subsection{The Projects}\label{sec:projects}
+\begin{table}[t]\centering\small\input{../figures/population}
+\caption{What became of the projects in our build.}\label{tab:population}\end{table}
+We pinned \pbEntries{} projects that a public index listed, \pbRattleEntries{} with Rattle code (Table~\ref{tab:population}). \pbProvedEntries{} build with their proofs. What follows is about those, unless we say otherwise; a project that our build refuses may well build for its author.
+
+\subsection{E1: Do Contracts Say Nothing?}\label{sec:vacuity}
+\begin{table}[t]\centering\small\input{../figures/vacuity}
+\caption{Asking the prover for a contradiction.}\label{tab:vacuity}\end{table}
+On our planted cases the probe finds all 9 of this kind, and none in the controls. In \pbProbeEntries{} projects it asked for \pbProbeOpen{} functions, and found \pbProbeCertified{} (Table~\ref{tab:vacuity}). For \pbProbeError{} more our tool couldn't put the question, since it got their names or the form of the answer wrong. We had expected some in at least 5\,\% of the projects; none in \pbProbeEntries{} speaks against that, and doesn't exclude it
+(Table~\ref{tab:prevalence}). A function without a certificate isn't cleared: the prover may have failed to find a contradiction that exists.
+
+\subsection{E2: Are Contracts Too Weak?}\label{sec:weak}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/mutation}}
+\caption{What became of the changed programs.}\label{tab:mutation}\end{table}
+\begin{figure}[t]\centering\input{../figures/mutation-score}
+\caption{Projects by the share of changes that their proofs refuse, cumulative; \pbScoreEntries{} projects with 20 changes or more.}\label{fig:score}\end{figure}
+The prover refused \pbMutantsKilled{} of \pbMutants{} changes in \pbMutationEntries{} projects (Table~\ref{tab:mutation}). The median project refuses \pbScoreMedian\,\%, and the lowest \pbScoreMin\,\% (Figure~\ref{fig:score}).
+
+\paragraph{Between two extremes.} The two Doom studies made the same kind of changes where they could choose the statement. In a game whose proofs are only about safety (\tier{proved}), the prover accepted 95\,\% of the changes that made it play differently; in small functions whose contract says what they compute, it accepted none~\cite{rattldoom}. Twelve rules for the whole game hardly moved it from the first end: with them it refused 4.0\,\% of 176 such changes, and 2.8\,\%
+without~\cite{whatweask}. (Those shares are of changes that alter the program, and ours is of all changes, so the scale is rough.) The projects here
+lie between, and most of them near the good end: people who publish a library in a language with proofs mostly do write down what it computes.
+
+\paragraph{From survivors to defects.} A change that survives is no defect yet: it can be equivalent, or concern what the project never promised. \pbMutantsWitnessed{} of the survivors fail the project's own tests, in \pbTriageCases{} cases (Fleiss' $\kappa$ of the three raters \pbTriageFleiss). They called \pbKTwoEntries{} a defect. We had expected at least 40\,\%
+of the projects to have such a case, and that is refuted.
+
+One is the calendar of our introduction, in \texttt{rjaq}. The other is in \texttt{rattle-orderbook}: the contract of the function that decides how much of an order is filled admits filling nothing. In both, the published body has a proof of the exact contract too, with no other change. We reported these, and two more that the raters found weak but not in
+conflict with any document. The author of \texttt{rjaq} has since closed the report as done, and the contract now fixes the length of every month.
+
+\subsection{E3: Are Contracts Wrong?}
+\begin{table*}[t]\centering\small\input{../figures/differential}
+\caption{Projects against a reference. ``Left open'': inputs on which the standard allows both answers.}\label{tab:differential}\end{table*}
+For \pbDiffEntries{} projects there is a second opinion: an RFC, a library in wide use, or a simple program of ours (Table~\ref{tab:differential}). In \pbDiffCases{} inputs one project disagrees. Of the \pbDiffPlanted{} faults that we planted, the comparison saw \pbDiffSeen.
+
+The project is \texttt{rattle-base32}. It accepts texts whose length no encoder produces, and drops the letters that are left over. Its proofs hold (\tier{proved} in our build): RFC 4648 leaves no doubt that such a text encodes nothing, but the function that decodes has no contract.
+
+\subsection{E4: Do Documents Claim Too Much?}\label{sec:claims}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/overclaim}}
+\caption{Claims in documents, and whether a contract backs them, by two models.}\label{tab:overclaim}\end{table}
+Of \pbCoverageClaims{} claims, both models found \pbCoverageYes{} backed by a contract and \pbCoverageNo{} not backed ($\kappa$ \pbCoverageKappa, Table~\ref{tab:overclaim}). We then read the sources of those \pbCoverageNo. \textbf{Only \pbCoverageStand{} stand}, all in one project. The others are backed by something that the raters didn't see or didn't count: a
+proof in another file, a dependency, or the language itself, in which an overflow stops the program. So agreement between raters isn't evidence enough. We had expected this kind of defect to be the most common, and found no sign of it.
+
+\paragraph{The top of the program.}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/mainclaims}}
+\caption{Programs whose rule doesn't switch proofs off.}\label{tab:main}\end{table}
+The theorem that a build gives is about the executable, and says what \texttt{main} promises. Of the \pbMainPrograms{} programs that the projects ship, \pbMainContract{} have a contract on \texttt{main} (Table~\ref{tab:main}). For the others the theorem still excludes undefined behaviour, which is much. But a function's contract, however strong,
+doesn't reach the user: nothing says that \texttt{main} calls it, with the right input, or prints its result. We are no better: the \texttt{main} of our own Doom port promises nothing either~\cite{rattldoom}.
+
+\paragraph{It can be done.} A contract about output is work: it needs one about every step of reading and writing. The command line tool of \texttt{rattle-hangul} promises that, if it exits with 0, it has read its input to the end and written exactly what the specification gives for it, and it says what an exit with 1 means. We compared that contract with
+its README, and they agree.
+
+\subsection{E5: What Finds Such Defects?}\label{sec:tools}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/calibration}}
+\caption{Tools on planted defects that build with proofs.}\label{tab:calibration}\end{table}
+\begin{table*}[t]\centering\small\input{../figures/agents}
+\caption{Language models on the planted defects that build with proofs.}\label{tab:agents}\end{table*}
+\paragraph{Pattern matching.} Rattle's authors list forms of contracts that mislead. We wrote detectors for them. On the projects they fire \pbLintHits{} times. Two models rated a sample of \pbLintRated: of the \pbLintWild{} hits in ordinary projects, both say of \pbLintWildHit{} that a reader would be misled. (Of the \pbLintStaged{} in projects that
+show such mistakes on purpose, \pbLintStagedHit.) We had expected four in five for the first detectors, and it isn't so. Table~\ref{tab:calibration} has ours and three public tools. Ours finds all cases of one kind and some of three others, and flags a correct control; none of the four finds a single case of K3. % \tier{tested}
+
+\paragraph{Language models.} We gave two models each crate as text, with Rattle's manual, and asked for contracts that say less than a reader would think. They find \pbMuseRecall{} (Muse) and \pbDeepRecall{} (DeepSeek; Table~\ref{tab:agents}). Of all that they reported, \pbMusePrecision{} and \pbDeepPrecision{} are what we planted. But both kept
+reporting one function of our own host program, and they were right: its contract allows any value in a range where its README says ``exact''. With the weaknesses of the hosts that we could confirm by hand, precision is \pbMuseChecked{} and \pbDeepChecked.
+
+\paragraph{Limits of that result.} The crates are small and have one defect each. The manual that the models get lists many misleading forms, and two of our cases have the same change.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{How Common Are Defects?}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/prevalence}}
+\caption{Projects with a confirmed defect.}\label{tab:prevalence}\end{table}
+Rare, among what we could check (Table~\ref{tab:prevalence}). Three of our four hypotheses were too gloomy about contracts or too hopeful about our own detectors, and are refuted; the one about empty contracts stays undecided. We take this as good news about the language: writing down what a function computes seems to be what its first
+users came for.
+
+\subsection{Where Nobody Complains}
+The weak places that we did find have one thing in common. The calendar, the order that isn't filled, the decoder without a contract and the 35 programs with a silent \texttt{main} all lie at an edge, where no other part of the project depends on the missing statement. Inside a program, the callers' proofs keep contracts
+honest. At the edge only a reader can.
+
+\subsection{Who Will Write the Missing Statement?}
+Three results of the four studies fit together. Here, language models that read a contract against its documents find nearly every weakness that we planted. In \emph{Proved, and Wrong}, agents that were asked for a full contract of one function got it accepted at about six times the cost of safety alone, and no accepted contract was wrong~\cite{rattldoom}. In \emph{What Should We Ask?}, agents that got one of eight rules in words, with the signature of a small function, wrote 64 contracts, and all refused every wrong version prepared~\cite{whatweask}. So
+the work that is missing at the edge can be asked for today: one agent to point at the weak statement, one to write the strong one, the prover to judge it, and a person to say what was meant.
+
+One warning goes with it. The same models that find planted defects so well were wrong about seven of ten claims on which they agreed. They are good at saying where to look, and their agreement doesn't settle what is there.
+
+\subsection{Corrections Made on the Way}
+Two of our own results were wrong until we repeated them, in the way that this paper is about: a tool said ``fine'', and the statement behind it was weaker than we thought. The probe reported ``no certificate'' for 832 functions whose answers the proof checker had refused for a missing header, before any of our tactics saw them; only the
+project's own tactic had tried. And our detectors were credited with nine planted defects for a warning that they also give on the unchanged program. We repeated both, and a test now fails if either comes back.
+
+\subsection{Advice}
+\begin{enumerate}
+\item \textbf{Look at \texttt{main} first.} What it promises is what the program's theorem is about.
+\item \textbf{Ask what the contract would still accept.} Return a constant, return nothing, change a number, and see whether the build stops you.
+\item \textbf{Let the README quote the contract.} A table of what is covered should name clauses, not topics.
+\item \textbf{Compare with somebody else's implementation} where a standard exists. The one wrong answer that we found was in a function without a contract, which no tool that reads contracts can see.
+\end{enumerate}
+
+\section{What Is Taken on Trust}\label{sec:trust}
+All our verdicts come from Rattle's prover, about the MIR that its front end makes. That the front end reads programs as they are written has no theorem. \emph{TwinRattle} tested it for 216 CPU-hours and found no fault that the documents don't list~\cite{twinrattle}. We also rely on the projects' documents meaning what we read in them.
+
+\section{Limitations}\label{sec:limits}
+\paragraph{Meaning.} What a project means is read from its documents, and a label is a judgement. We publish the labels, and count a defect only by majority. The raters are models or an agent, not people.
+\paragraph{Tools.} Our scanner may miss a form of contract. We changed the code of the crate that a project's main target names, and not of the libraries inside the project that it depends on, so two projects with many contracts have no changes in Table~\ref{tab:mutation}. The probe and the changed programs use the project's own tactics, which can fail on a true goal: then a change counts as refused though its contract allows it, so contracts can be weaker than we say. That a changed program keeps its proof is the answer of the quick check that
+Rattle has for development; we built from nothing only the ones that we reported.
+\paragraph{Selection.} These are the first days of one language, with much code by agents. The \pbProvedEntries{} projects that build for us needn't be like the others.
+\paragraph{Small numbers.} The intervals are wide: \pbKTwoEntries{} of \pbMutationEntries{} projects.
+\paragraph{The judge has an author.} The planted defects and our detectors were written by the same models. The public tools and the language models had no part in either.
+
+\section{Conclusion}\label{sec:conclusion}
+In its first days, Rattle's contracts are better than we feared: none that we could show empty, few weak, and one decoder that accepts too much. What is missing is the last step, from the functions to the program. A reader who wants to know what was proved should look at \texttt{main} first (\tier{tested}: \pbMainNothing{} of \pbMainPrograms{} promise nothing there).
+
+The four studies looked at one chain from both ends. The compiler's reading of a program held~\cite{twinrattle}. Proofs accepted what nobody had thought to exclude~\cite{rattldoom}, and a dozen sensible rules excluded little more~\cite{whatweask}. Between the two stands the contract, the only part of the chain that a person has to read. It is short, and it is where the attention should go.
+
+\paragraph{Reproducibility.} Tools, planted defects, labels and all data are at \url{https://github.com/SuarezPM/RATTLEd} and in the artifact of this paper
+(code Apache-2.0, our own data CC0 1.0), with a script that repeats the lint's results and one certificate in a container without network. The quantitative claims have entries in \texttt{paper/claims.jsonl}, and the records of their runs are in \texttt{paper/runs.jsonl}. The projects are named by commit. The data hold short excerpts of
+them (quoted sentences, contract clauses and changed lines), and not their code. Before this text we told the authors of the six projects in which we confirmed a weak contract, a wrong answer or a claim with no contract behind it. Rattle is at commit \texttt{3237c1496}. This work isn't affiliated with or endorsed by Anthropic or by the projects.
+
+\paragraph{Use of AI.} The author set the goals and the limits, directed the agents that did the technical work, approved every report before it was filed, and has read and approved the paper. Claude Opus 5.5 and 5.6, running in Claude Code, wrote the tools, ran the experiments, searched the literature and drafted this text; DeepSeek V4.1 Flash and Muse
+Ember~1.1 rated and were rated. The author hasn't read the code and the data line by line. Four rules were fixed in advance: no contract weakened, no axiom added; every measurement recorded with its command and output; every comparison tried on a planted defect; nothing published without the author's approval.
+
+\bibliographystyle{unsrtnat}
+\bibliography{related}
+\end{document}

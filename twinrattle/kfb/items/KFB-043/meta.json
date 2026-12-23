@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-043",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 333,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `move` closure doesn't capture a value that it only matches by an arm like `_ | None`, where `_` comes first, or by a range that takes every value, such as `0..=255`, so that value drops later, with its first owner.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "after drop1 "
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "drop1 after "
+  }
+ }
+}

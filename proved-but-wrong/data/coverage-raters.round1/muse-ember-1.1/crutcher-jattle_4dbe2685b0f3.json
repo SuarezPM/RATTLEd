@@ -1,0 +1,195 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:59Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "syntax lexer tokenize ensures result ≡ spec.lex src.now",
+   "why": "The contract states exactly that the returned tokens equal the lex specification applied to the source"
+  },
+  {
+   "claim": "c1",
+   "covered": "unclear",
+   "by": "tokenize ensures result ≡ spec.lex src.now; Lex specification and lemmas left out",
+   "why": "Equality to the lex specification is shown but its concatenation-to-source property could be in the omitted Lex material"
+  },
+  {
+   "claim": "c2",
+   "covered": "unclear",
+   "by": "Kinds specification lists Whitespace Comment and ErrorInvalidUTF8 kinds; Lex specification left out",
+   "why": "Those kinds existing does not show the lexer emits them for whitespace comments and invalid bytes and that could be in the omitted Lex material"
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "syntax crate #![total]; tokenize takes &[u8] with no requires",
+   "why": "Totality for the syntax crate plus an unbounded byte slice input covers every byte string including invalid UTF-8"
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "parse_all requires m.total tokens ≤ length src and ensures m.model src tokens result ≡ spec.parse_all depth src tokens",
+   "why": "The contract gives exactly the claimed model equality under exactly the claimed token coverage condition"
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "parse_all requires only m.total tokens ≤ length src; documents limit says validate_tokens follows as its own step",
+   "why": "Well-formedness over the whole source needs tokens covering the source and validation is a separate later step so losslessness over the source is not unconditional for parse_all alone"
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "syntax crate #![total] but parse_all requires m.total tokens ≤ length src",
+   "why": "Totality is shown only under the covering precondition which the claim omits for every token list"
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "parse_all depth parameter; Parse specification left out; stack overflow outside every theorem",
+   "why": "A depth limit is indicated but the exact diagnostic at that limit could be in the omitted Parse material and real stack overflow is excluded from the theorems"
+  },
+  {
+   "claim": "c9",
+   "covered": "unclear",
+   "by": "no lower contract or lowering specification shown; contracts left out",
+   "why": "Exact equality to the lower specification could rest on an omitted lowering contract and none is shown"
+  },
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "no lower contract or IR well-formedness specification shown; contracts left out",
+   "why": "Jump slot and prior-definition conditions could be in omitted lowering material and none is shown"
+  },
+  {
+   "claim": "c11",
+   "covered": "partial",
+   "by": "documents limit: completeness is proved for the fragment where it holds and that fragment is stated",
+   "why": "Unconditional exactness overstates completeness because completeness is limited to the stated fragment"
+  },
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "no is_subtype relation specification or lemma shown; contracts and specifications left out",
+   "why": "Reflexivity and transitivity could be in omitted subtype material and none is shown"
+  },
+  {
+   "claim": "c13",
+   "covered": "no",
+   "by": "marks list: syntax nat bigint expect facts show testkit and syntax matchers are total and no subtype crate is listed total or never_panics",
+   "why": "Nothing shown gives is_subtype a covering total or never_panics mark so termination is not shown to be proved"
+  },
+  {
+   "claim": "c15",
+   "covered": "yes",
+   "by": "documents limit: completeness is proved for the fragment where it holds and that fragment is stated",
+   "why": "This is exactly the fragment-limited completeness claim after the documents take back completeness outside the fragment"
+  },
+  {
+   "claim": "c16",
+   "covered": "unclear",
+   "by": "no dispatch contract shown; contracts left out",
+   "why": "Applicability and most-specific conditions could be in an omitted dispatch contract and none is shown"
+  },
+  {
+   "claim": "c17",
+   "covered": "unclear",
+   "by": "no dispatch contract shown; contracts left out",
+   "why": "Report of no method implying none applicable could be in an omitted dispatch contract and none is shown"
+  },
+  {
+   "claim": "c18",
+   "covered": "unclear",
+   "by": "no dispatch contract shown; contracts left out",
+   "why": "Ambiguity implying two maximal applicable methods could be in an omitted dispatch contract and none is shown"
+  },
+  {
+   "claim": "c19",
+   "covered": "unclear",
+   "by": "no heap specification or contract shown; contracts and specifications left out",
+   "why": "Reachability liveness and layout conditions could be in omitted heap material and none is shown"
+  },
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "no heap specification or contract shown; contracts and specifications left out",
+   "why": "Map lookup and update behaviour for reads and writes could be in omitted heap material and none is shown"
+  },
+  {
+   "claim": "c21",
+   "covered": "unclear",
+   "by": "no heap or collection specification shown; contracts and specifications left out",
+   "why": "Preservation of the reachable model under collection could be in omitted heap material and none is shown"
+  },
+  {
+   "claim": "c22",
+   "covered": "unclear",
+   "by": "no run contract shown; contracts left out; Julia has no formal semantics limit",
+   "why": "Refinement to the evaluation specification could be in an omitted run contract and none is shown"
+  },
+  {
+   "claim": "c23",
+   "covered": "no",
+   "by": "marks list has no total or never_panics crate covering run",
+   "why": "Nothing shown gives run a covering never_panics or total mark so panic-freedom is not shown"
+  },
+  {
+   "claim": "c24",
+   "covered": "unclear",
+   "by": "no run outcome specification shown; stack overflow outside every theorem",
+   "why": "Julia errors as modeled outcomes at a depth limit could be in omitted run material and real stack overflow is excluded from the theorems"
+  },
+  {
+   "claim": "c26",
+   "covered": "unclear",
+   "by": "no Int64 builtins contract shown; contracts left out",
+   "why": "Wrapping Int64 arithmetic could be in an omitted builtins contract and none is shown"
+  },
+  {
+   "claim": "c29",
+   "covered": "partial",
+   "by": "gap //tests/driver:driver_unproved with proved=False; proved target functions are free of undefined behaviour",
+   "why": "Proved library functions are free of undefined behaviour but the driver binary target itself is unproved so the claim rests on a gap"
+  },
+  {
+   "claim": "c30",
+   "covered": "partial",
+   "by": "gap //tests/driver:driver_unproved and no total or never_panics mark for driver in the marks list",
+   "why": "Memory safety has a proved-library part but panic-freedom is not marked and the driver binary rests on an unproved gap"
+  },
+  {
+   "claim": "c31",
+   "covered": "partial",
+   "by": "gap //tests/driver:driver_unproved",
+   "why": "The printing claim would rest on the unproved driver binary rather than a shown functional contract for the driver"
+  },
+  {
+   "claim": "c32",
+   "covered": "partial",
+   "by": "marks list: syntax syntax-matchers nat bigint expect facts show testkit are total; no never_panics crates listed",
+   "why": "Some input-handling crates are total but the marks do not show every such crate is never_panics or total"
+  },
+  {
+   "claim": "c33",
+   "covered": "unclear",
+   "by": "no run outcome or error-value specification shown; contracts left out",
+   "why": "Every Julia error being a value could be in omitted run material and none is shown"
+  },
+  {
+   "claim": "c34",
+   "covered": "yes",
+   "by": "expect Matcher::matches ensures result ≡ spec self.now actual.now",
+   "why": "The generic matcher contract states the matches result equals its specification for each matcher implementing it"
+  },
+  {
+   "claim": "c36",
+   "covered": "partial",
+   "by": "Nat divrem and divrem_small require 0 < divisor; Nat::to_digits requires 2 ≤ base ≤ 256; Nat::sub requires other ≤ self; other listed operations have shown ensures",
+   "why": "The listed operation categories are largely proved but division text conversion and subtraction omit conditions a reader needs"
+  }
+ ]
+}

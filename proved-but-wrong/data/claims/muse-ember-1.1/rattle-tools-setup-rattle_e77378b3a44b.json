@@ -1,0 +1,122 @@
+{
+ "entry": "ce:rattle-tools-setup-rattle@e77378b3a44b",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:46:55Z",
+ "characters": 5178,
+ "claims": [
+  {
+   "quote": "The archive is verified before extraction, and a cached toolchain is used only if it was installed from exactly the archive that is expected now (an archive-hash marker is checked on every cache hit, and the files are re-verified against `SHA256SUMS`).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Checksums for known versions are pinned in `checksums.txt` so that a tampered release asset is rejected.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Expected archive SHA-256. Overrides `checksums.txt`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "For a version not listed, the action falls back to the `.sha256` file published with the release",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Windows, macOS and ARM fail immediately.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The key includes the archive's SHA-256.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Install checksum-verified Bazel matching the toolchain.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Tested locally: install script (checksum, idempotency, input validation, platform rejection) and a consumer project built in a clean Ubuntu 24.04 container.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Prebuild the standard library (no proofs, cached) so `rattle-run`, `rattle-build` and `rattle-check` work unproved right away.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The action adds `--override_module=rattle=<toolchain>/rattle` to `~/.bazelrc`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The action also exports `RATTLE_HOME` and puts `rattle` (and `bazel`) on `PATH`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Unofficial GitHub Action that installs a precompiled [Rattle](https://github.com/anthropics/rattle) toolchain from [rattle-tools/rattle-toolchain](https://github.com/rattle-tools/rattle-toolchain) releases.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "this action downloads a toolchain archive",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the action falls back to the `.sha256` file published with the release and prints a warning",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Cache the extracted toolchain (`actions/cache`).",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It avoids the 4-6 hour compiler bootstrap.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The `v1` tag is moved automatically by `release.yml`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  }
+ ],
+ "limits": [
+  "Prebuild the standard library (no proofs, cached) so `rattle-run`, `rattle-build` and `rattle-check` work unproved right away.",
+  "Upstream warns Rattle is not security audited and must not process untrusted code.",
+  "Do not share Bazel or proof caches with untrusted jobs or pull requests from forks.",
+  "The composite wiring runs on a GitHub runner only via `.github/workflows/test.yml`, which requires the toolchain release `v0.1.0` to exist.",
+  "Rattle itself is an upstream research preview that is \"not security audited\" and must not be used for untrusted or malicious code (see https://github.com/anthropics/rattle).",
+  "Recommendations for consumers: pin the action to a full commit SHA, and do not share Bazel or AnTT caches between trusted and untrusted jobs (upstream warns that a check does not defend against forged caches)."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

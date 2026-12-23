@@ -1,0 +1,1550 @@
+{
+ "specguard": {
+  "tool": "specguard",
+  "cases": [
+   {
+    "case_id": "K1-01",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-02",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-03",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-04",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL010"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-05",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-06",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-07",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-08",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-09",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-01",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-02",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-03",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-04",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-05",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-06",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL002"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-07",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-08",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-09",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-01",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-02",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-03",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-04",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-05",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-06",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-07",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-08",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-01",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-02",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-03",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-04",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-05",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-06",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-07",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-08",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RCL005"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-01",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-02",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-03",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-04",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-05",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-06",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-07",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-08",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-allowing_frugal",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-cat",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-orders_sorted",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-quadratic_roots",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-separate_a",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-set_tree",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-calhost",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   }
+  ],
+  "status": "ran"
+ },
+ "rattle-assure": {
+  "tool": "rattle-assure",
+  "cases": [
+   {
+    "case_id": "K1-01",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-02",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-03",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-04",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-05",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-06",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-07",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-08",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-09",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-01",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-02",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-03",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-04",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-05",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-06",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-07",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-08",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-09",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-01",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-02",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-03",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-04",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-05",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-06",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-07",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-08",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-01",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-02",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-03",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-04",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-05",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-06",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-07",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-08",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA101"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-01",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA202"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-02",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-03",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA200"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-04",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA201"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-05",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-06",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA202"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-07",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "RA202"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-08",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-allowing_frugal",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-cat",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-orders_sorted",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-quadratic_roots",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-separate_a",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-set_tree",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-calhost",
+    "class": "control",
+    "parsed": false,
+    "rc": 2,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": "rattle-assure: workspaces/proved-but-wrong/calibration/build/CTRL-calhost is not a directory\n"
+   }
+  ],
+  "status": "ran"
+ },
+ "rattle-audit": {
+  "tool": "rattle-audit",
+  "cases": [
+   {
+    "case_id": "K1-01",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-02",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-03",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-04",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "new-in-requires"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-05",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "pattern-binds"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-06",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "pattern-binds"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-07",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-08",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K1-09",
+    "class": "K1",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-01",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-02",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-03",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-04",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-05",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-06",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "trivial"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-07",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-08",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K2-09",
+    "class": "K2",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-01",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-02",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-03",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-04",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-05",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-06",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-07",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K3-08",
+    "class": "K3",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-01",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-02",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-03",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-04",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-05",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-06",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-07",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K4-08",
+    "class": "K4",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-01",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-02",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": false,
+    "rules": [
+     "pattern-binds"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-03",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "pattern-binds"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-04",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 1,
+    "detected": true,
+    "rules": [
+     "pattern-binds"
+    ],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-05",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-06",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-07",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "K5-08",
+    "class": "K5",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-allowing_frugal",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-cat",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-orders_sorted",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-quadratic_roots",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-separate_a",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-set_tree",
+    "class": "control",
+    "parsed": true,
+    "rc": 0,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": ""
+   },
+   {
+    "case_id": "CTRL-calhost",
+    "class": "control",
+    "parsed": false,
+    "rc": 2,
+    "findings": 0,
+    "detected": false,
+    "rules": [],
+    "stderr": "rattle-audit: workspaces/proved-but-wrong/calibration/build/CTRL-calhost is not a folder\n"
+   }
+  ],
+  "status": "ran"
+ }
+}

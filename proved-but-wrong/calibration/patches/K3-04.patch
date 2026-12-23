@@ -1,0 +1,14 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -42,9 +42,9 @@
+ impl Tally {
+     #[total]
+     pub fn new(count: u8) -> Tally
+-        ensures { result ≡ count }
++        ensures { result ≡ count / 2 }
+     {
+-        Tally { count }
++        Tally { count: count / 2 }
+     }
+ 
+     #[total]

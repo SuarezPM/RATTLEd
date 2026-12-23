@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-052",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 342,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A derive macro can miss its type's own doc, so another of its rules can match.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 212,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 111,
+   "stdout_excerpt": ""
+  }
+ }
+}

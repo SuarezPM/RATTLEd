@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "KernelProof.antt `pub implements`, proving `Implements kernel_body arguments none ...`",
+   "why": "The proof file directly establishes the RattleAssembly.Body.Implements property for the AVX2 kernel under its stated validity and length-multiple-of-128 conditions."
+  }
+ ]
+}

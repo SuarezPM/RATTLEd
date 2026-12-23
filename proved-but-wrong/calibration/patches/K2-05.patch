@@ -1,0 +1,22 @@
+--- a/proofs/Lib.antt
++++ b/proofs/Lib.antt
+@@ -22,7 +22,7 @@
+ max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+ 
+ pub impl-Tally-new {𝓁} : needs.impl-Tally-new-needs {𝓁}
+-impl-Tally-new = record { returns = λ _. refl }
++impl-Tally-new = record { returns = λ _. omega }
+ 
+ pub impl-Tally-count {𝓁} : needs.impl-Tally-count-needs {𝓁}
+ impl-Tally-count = record { returns = λ known. grind_qf }
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -42,7 +42,7 @@
+ impl Tally {
+     #[total]
+     pub fn new(count: u8) -> Tally
+-        ensures { result ≡ count }
++        ensures { result ≤ count }
+     {
+         Tally { count }
+     }

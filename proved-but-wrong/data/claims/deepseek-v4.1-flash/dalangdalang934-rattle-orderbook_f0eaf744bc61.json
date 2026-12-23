@@ -1,0 +1,135 @@
+{
+ "entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:07:19Z",
+ "characters": 3725,
+ "claims": [
+  {
+   "quote": "It walks one ordered side of a static book and reports filled/unfilled quantity, volume-weighted average price, worst consumed price, quote notional and slippage from the best level.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Buy orders consume asks from **lowest to highest**.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Sell orders consume bids from **highest to lowest**.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Invalid ordering is rejected.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "A request larger than available depth returns a partial fill with an explicit unfilled quantity.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "The simulator never invents liquidity.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "VWAP = Σ(price × fill) / Σ(fill)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Unfilled = request − filled",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Notional and average price round half up to eight decimals.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Slippage uses the unrounded weighted average relative to the best price, rounded to the nearest basis point.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Absolute VWAP deviation from best price × 10,000 / best price",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "simulate"
+  },
+  {
+   "quote": "Prices and quantities use unsigned integers scaled by 100,000,000.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Input accepts at most eight decimals; scientific notation is not accepted.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "orderbook"
+  },
+  {
+   "quote": "The engine and CLI use Rattle's Rust dialect.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "[`src/pricing.rt`](src/pricing.rt) is plain Rattle",
+   "kind": "other",
+   "basis": "stated",
+   "about": "pricing.rt"
+  },
+  {
+   "quote": "`./orderbook` uses native Rattle on a supported configured host",
+   "kind": "other",
+   "basis": "stated",
+   "about": "orderbook"
+  },
+  {
+   "quote": "`./orderbook --local` is a rustc preview that reuses the engine but substitutes the small pricing kernel from [`compat/lib.rs`](compat/lib.rs).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "orderbook"
+  }
+ ],
+ "limits": [
+  "This is a static market-order estimate.",
+  "It excludes fees, latency, hidden liquidity, book changes and exchange-specific quantity rules.",
+  "Local preview does **not** check Rattle contracts.",
+  "Only the local rustc preview was tested.",
+  "Native compilation and AnTT proofs remain unverified until run on the required host.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run."
+ ],
+ "dropped": [
+  {
+   "quote": "不连接交易所",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "不读取账户",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

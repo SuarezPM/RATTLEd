@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c11",
+   "covered": "no",
+   "by": "no shown theorem from Kernel8xProof; Kernel8x.antt only shows kernel8x_body and kernel8x_encodes = refl, and avx2 has #![total]",
+   "why": "Nothing shown states RattleAssembly.Body.Implements for Kernel8x; encoding and totality marks do not prove that body-implementation claim."
+  }
+ ]
+}

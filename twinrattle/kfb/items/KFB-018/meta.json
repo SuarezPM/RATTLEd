@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-018",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 308,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A parameter's default, such as `O = <T as Widen>::Wide`, takes a blanket impl's type even if `T` is given a named impl.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: this would use the default impl of `Widen`, which bypasses the named one"
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,27 @@
+--- a/proofs/Invariants.antt
++++ b/proofs/Invariants.antt
+@@ -2,7 +2,7 @@
+ mod invariants ⦃this_target : ThisTarget⦄ where
+ 
+ from Rattle.calhost.crate.given use below-given, find-given
+-from Rattle.calhost.specs use below as below_spec
++from Rattle.calhost.specs use at_most as below_spec
+ from Prim.Native.Nat use suc, zero
+ from RattleGenerated.Prelude use
+     Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -64,11 +64,11 @@
+ 
+ #[total]
+ pub fn below(items: &[u32], limit: u32) -> Vec<u32>
+-    ensures { result ≡ specs.below limit items.now }
++    ensures { result ≡ specs.at_most limit items.now }
+ {
+     let mut kept = Vec::new();
+     for &x in items {
+-        if x < limit {
++        if x <= limit {
+             kept.push(x);
+         }
+     }

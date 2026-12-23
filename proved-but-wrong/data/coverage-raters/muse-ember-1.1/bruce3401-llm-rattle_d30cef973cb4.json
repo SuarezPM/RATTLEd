@@ -1,0 +1,27 @@
+{
+ "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:30Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "dot target in dot/src/lib.rt (#![total] and UB-free proved functions); gap //:llm.unproved",
+   "why": "Only the proved INT8 kernel is shown UB-free, while the llm target is a gap, so UB-freedom of every run for any model, prompt or schedule is not established."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "dot/src/lib.rt fn dot requires short/same_length and ensures result ≡ specs.sum_of_products, plus #![total]",
+   "why": "For equal-length inputs up to the stated limit, the contract gives exactly the integer spec sum with no overflow and the total mark guarantees return."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "none shown — assembly implements theorem states only result ≡ sum_of_products",
+   "why": "The shown contracts and theorems state the assembly result and specification lane lemmas but never state that the machine code uses the named instruction on the claimed width."
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "entry": "ce:pete-builds-rattle-workshop@7fe0833797b8",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:48:01Z",
+ "characters": 15427,
+ "claims": [
+  {
+   "quote": "**Blackout** blacks out passwords in text.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Blackout"
+  },
+  {
+   "quote": "**Base64** turns bytes into text and back",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Base64"
+  },
+  {
+   "quote": "Each tool is built twice, once in Python with tests and once in Rattle with a proof:",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`config.sh` asks the engine whether it is rootless Podman and, if so, adds `--userns=keep-id`, which maps your user to the same ID inside the container.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "config.sh"
+  },
+  {
+   "quote": "The scripts pass `RATTLE_JOBS` from `config.sh`, and the build refuses to start without it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`check_proof_bites.sh` therefore also builds each broken copy without proofs (`rattle build --unproved`) and runs it beside the proved program, to show its answer breaks the rule.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "check_proof_bites.sh"
+  },
+  {
+   "quote": "`compare_base64.py` counts both kinds separately and fails on any other difference.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "compare_base64.py"
+  },
+  {
+   "quote": "the Dockerfile deletes it before creating the workshop user.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "If your group ID already exists in the image (for example 100, `users`), it is reused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "The image's user is built with your IDs (`build-image.sh` passes them in).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "build-image.sh"
+  },
+  {
+   "quote": "`setup.sh` now turns that off with `rustup set auto-self-update disable`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup.sh"
+  },
+  {
+   "quote": "install `ca-certificates` first, then switch to the snapshot, and tell apt to treat any failed download as an error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "The in-container scripts in `in-container/` are not affected: they live in `/usr/local/bin`, outside the volumes, so a rebuild updates them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`RATTLE_MEMORY` (default `12g`): the hard cap for every workshop container.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Swap is capped at the same value.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`RATTLE_JOBS` (default `2`): parallel jobs in build stage 1.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`RATTLE_CPUS` (default `6`): CPUs the build may use.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the build runs under `taskset`, which limits the CPUs that `nproc` reports.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "measured speed against Go and Python",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "Base64"
+  },
+  {
+   "quote": "Nothing is installed on your computer outside Docker.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The only folder shared with the container is `projects/`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "This workshop only downloads it.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "This is a learning workshop, not a security tool.",
+  "Nothing here protects real secrets or real systems.",
+  "Rootless Docker is untested: files written in `projects/` may end up owned by a different user.",
+  "The installer script itself is not checksummed, and Claude Code updates itself after install",
+  "Rattle's full test suite needs about 100 GB, and this workshop does not run it.",
+  "These are learning demos, not security tools.",
+  "Stage 2 starts a compile for each part of the compiler as soon as the parts below it are ready, and that is not limited by either setting.",
+  "So a change to the image's home folder or `/toolchain` does not reach volumes that already exist.",
+  "This was added after the first build had started, so it takes effect after the image is rebuilt and `setup.sh` runs again.",
+  "That is still Rattle refusing, but it does not by itself show the broken code is wrong."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -57,7 +57,7 @@
+ 
+ #[total]
+ pub fn sum3(a: u8, b: u8, c: u8) -> u16
+-    ensures { result ≡ a + b + c }
++    ensures { result ≡ a + b + c -- 0 }
+ {
+     a as u16 + b as u16 + c as u16
+ }

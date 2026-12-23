@@ -1,0 +1,81 @@
+{
+ "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:31Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "build's ensures `(p : List ℕ) → specs.run result p ≡ specs.first p routes` and search's ensures `result ≡ specs.run tree path`",
+   "why": "Together they preserve the linear `specs.first` lookup for arbitrary route tables, paths, and depth values, with no gap."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "candidate's ensures `result ≡ specs.candidate group path`, where `specs.candidate` guards on `matches path g.0 Wildcard` (boundary at end or `/`), plus build's run=first contract",
+   "why": "The group contributes the index lookup result only when the prefix matches at a Wildcard boundary, and the built index's run is the linear first hit."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "grouped's ensures `result ≡ specs.grouped groups path None`, whose `earlier` keeps the hit with the smaller `hit.0` registration ID",
+   "why": "Folding `earlier` over all group candidate hits selects the minimum registration ID among them."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "matches, accepts, segments, and piece ensures equal `specs.matches`, `specs.accepts`, `specs.segments`, and `specs.piece`",
+   "why": "After the literal-prefix check, the specifications check literal segments by equality and parameter segments as nonempty slash-free values."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "head/boundary, request_line, field/headers, lower/same_name, and decimal ensures equal the corresponding `http.*` definitions",
+   "why": "Each named parser behavior is contracted directly against the Http byte-level specification."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "scan's `resume` ensures",
+   "why": "When scan returns None, for every suffix the concatenated boundary equals the boundary of the suffix resumed from `result.1` at `length bytes.now`."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "valid/visit = `json.valid`, advance/atom/string_step/space/marker/flush = their `json.*` specs, and step/flush enforce the 64-depth bound",
+   "why": "The contracts cover scanning, number syntax, escapes and surrogate-pair states, and container transitions with the 64-container limit."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "nibble, unit, and scalar ensures equal `json.nibble`, `json.unit`, and `json.scalar`",
+   "why": "These three contracts directly cover hex digits, four-digit UTF-16 units, and scalar conversion for single units and surrogate pairs."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "scalar's `bound` ensures `(v) → result ≡ Some v → v ≤ 1114111`",
+   "why": "1114111 is U+10FFFF, so every scalar result is bounded by it."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "frame's ensures and `bound` clause",
+   "why": "A Ready result is exactly `offset + size` and the contract guarantees `offset ≤ n ≤ available`."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "partition's ensures `result ≡ specs.select routes i mask side` and right's ensures `result ≡ specs.right bytes i mask`, with `specs.select`/`specs.keep` and `specs.matches` (starts_with)",
+   "why": "Kept prefixes satisfy the constrained bit test, and any prefix matching the request shares its bytes, so it agrees at every constrained bit."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "the `#[total]` annotations on the function contracts and the documented Rattle loop-invariant check in `proofs/Invariants.antt` under the toolchain/resource assumptions",
+   "why": "The proof records mark the total functions and the stated limit precisely scopes the loop-invariant checking to Rattle's toolchain and resource assumptions."
+  }
+ ]
+}

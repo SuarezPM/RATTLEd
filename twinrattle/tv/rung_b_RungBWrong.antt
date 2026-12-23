@@ -1,0 +1,76 @@
+from Build.Compiler1 use item4, item7, item9
+from Build.RungB use below_2_32, fits_u32, on_naturals
+from Build.Larger use declarations, given, mine, try_mine, try_theirs
+from Build.Outcome use result_of, same_function
+from Build.Promote use promote, without_terms
+from Build.Reference14183 use value as reference
+from Build.RungA use code_at
+from Prim.Native.Nat use ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌
+from RattleDenotation.Denotation use denotation
+from RattleIntegers.Integer use ltb_ℤ, pos
+from RattleLanguage.Types use scalar
+from RattleLanguage.Value use Value, fits, int
+from native.Bool use ltb
+from native.Numerals use unary_clauses
+from std.Bool use Bool, cond, false, true
+from std.List use [], ◌∷◌
+from std.Option use Option, none, some
+from std.Path use refl, ◌∙◌, ◌≡◌
+use RattleLanguage.Syntax as M
+
+-- Controls for Rung B. `*_gives` must be accepted: it shows what the changed function does. `*_wrong` must be refused.
+
+abbrev same_text : M.Function
+same_text = record item7 { body = M.seq (M.assign 3 (M.binary M.lt (M.int M.u32) (M.copy 0) (M.copy 1))) (M.seq (M.cond (M.copy 3) (M.seq (M.assign 2 (M.operand (M.copy 1))) M.skip) (M.seq (M.assign 2 (M.operand (M.copy 0))) M.skip)) (M.seq (M.return (M.copy 2)) M.skip)) }
+
+abbrev exchanged : M.Function
+exchanged = record item7 { body = M.seq (M.assign 3 (M.binary M.lt (M.int M.u32) (M.copy 0) (M.copy 1))) (M.seq (M.cond (M.copy 3) (M.seq (M.assign 2 (M.operand (M.copy 0))) M.skip) (M.seq (M.assign 2 (M.operand (M.copy 1))) M.skip)) (M.seq (M.return (M.copy 2)) M.skip)) }
+
+abbrev subtracts : M.Function
+subtracts = record (without_terms item4) { body = M.seq (M.assign 2 (M.binary (M.sub M.wrapping) (M.int M.u32) (M.copy 0) (M.copy 1))) (M.seq (M.return (M.copy 2)) M.skip) }
+
+abbrev doubles : M.Function
+doubles = record (without_terms item4) { body = M.seq (M.assign 2 (M.binary (M.add M.wrapping) (M.int M.u32) (M.copy 0) (M.copy 0))) (M.seq (M.return (M.copy 2)) M.skip) }
+
+same_text_is_item7 : same_text ≡ item7
+same_text_is_item7 = refl
+
+right_gives : result_of (declarations (λ _. none) (λ _. none) 0 (λ _. none)) item7 (int M.u32 (pos 3) ∷ int M.u32 (pos 5) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos 5))
+right_gives = refl
+
+exchanged_gives : result_of (declarations (λ _. none) (λ _. none) 0 (λ _. none)) exchanged (int M.u32 (pos 3) ∷ int M.u32 (pos 5) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos 3))
+exchanged_gives = refl
+
+subtracts_gives : result_of (declarations (λ _. none) (λ _. none) 0 (λ _. none)) subtracts (int M.u32 (pos 3) ∷ int M.u32 (pos 5) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos 4294967294))
+subtracts_gives = refl
+
+doubles_gives : result_of (declarations (λ _. none) (λ _. none) 0 (λ _. none)) doubles (int M.u32 (pos 3) ∷ int M.u32 (pos 5) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos 6))
+doubles_gives = refl
+
+exchanged_true_wrong : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → ltb a b ≡ true
+    → result_of (declarations types impls any locals) exchanged (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos (cond true b a)))
+exchanged_true_wrong types impls any locals a b small_a small_b is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ true = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+
+exchanged_false_wrong : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → ltb a b ≡ false
+    → result_of (declarations types impls any locals) exchanged (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos (cond false b a)))
+exchanged_false_wrong types impls any locals a b small_a small_b is =
+    let on_integers : ltb_ℤ (pos a) (pos b) ≡ false = on_naturals a b ∙ is in
+    simp (fits_u32 a small_a, fits_u32 b small_b, on_integers) refl
+
+subtracts_wrong : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) subtracts (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos ((a + b) % 4294967296)))
+subtracts_wrong types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a + b) % 4294967296) (below_2_32 (a + b))) refl steps 200000000
+
+doubles_wrong : (types : ℕ → Option M.TypeDefinition) (impls : ℕ → Option M.Impl) (any : ℕ) (locals : ℕ → Option M.ThreadLocal)
+    (a b : ℕ) → a < 4294967296 → b < 4294967296
+    → result_of (declarations types impls any locals) doubles (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32)) ≡ some (int M.u32 (pos ((a + b) % 4294967296)))
+doubles_wrong types impls any locals a b small_a small_b =
+    simp (fits_u32 a small_a, fits_u32 b small_b, fits_u32 ((a + b) % 4294967296) (below_2_32 (a + b))) refl steps 200000000

@@ -1,0 +1,111 @@
+{
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:47Z",
+ "characters": 4916,
+ "claims": [
+  {
+   "quote": "Gives places after the start with an edge from each to the next, and their cost.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "route"
+  },
+  {
+   "quote": "No route to the goal is cheaper.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "route"
+  },
+  {
+   "quote": "It gives `None` only if there is no route",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "route"
+  },
+  {
+   "quote": "Gives what a cheapest route to each place costs",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "costs"
+  },
+  {
+   "quote": "`None` exactly where there is no route",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "costs"
+  },
+  {
+   "quote": "found.places is [2, 1], and found.cost is 5",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "route"
+  },
+  {
+   "quote": "[Some(0), Some(5), Some(2)]",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "costs"
+  },
+  {
+   "quote": "An edge may lead to a place that the graph doesn't have, and then it leads nowhere.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Neither function panics",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "both end, for every graph",
+   "kind": "totality",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Edges may be free, double, or go back to their own place.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Costs are `u64` and their sums `u128`, so no sum is too large.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It is the algorithm of Dijkstra with the heap of Rattle's standard library.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The time grows with the number of edges times its logarithm",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "It doesn't mention how the search works.",
+  "The time grows with the number of edges times its logarithm, but this is not proved.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

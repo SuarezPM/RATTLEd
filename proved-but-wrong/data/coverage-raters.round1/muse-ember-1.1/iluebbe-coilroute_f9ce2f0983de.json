@@ -1,0 +1,39 @@
+{
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:26Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, whose some branch gives paths.IsRoute graph start route.places goal route.cost",
+   "why": "IsRoute recursively gives an edge from the start to each successive place and defines the route cost as the sum of those edge costs."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, whose some branch gives paths.IsLowest graph start goal route.cost",
+   "why": "IsLowest states that route.cost is at most the cost of every route from start to goal, so no route to the goal is cheaper."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "route ensures paths.IsCheapest, whose none branch is paths.HasNoRoute graph start goal",
+   "why": "HasNoRoute states that a route from start to goal leads to a contradiction, exactly covering a None result."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "costs ensures places and cheapest, with cost denoting each Option entry to which paths.IsCost is applied",
+   "why": "The length clause supplies an entry for every graph place, and IsCost gives a cheapest route cost for a Some entry while ruling out None where a route exists."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "costs ensures places and cheapest, with cost denoting each Option entry to which paths.IsCost is applied",
+   "why": "For each supplied entry, IsCost gives HasNoRoute exactly for None and an actual route exactly for Some, so None occurs exactly where there is no route."
+  }
+ ]
+}

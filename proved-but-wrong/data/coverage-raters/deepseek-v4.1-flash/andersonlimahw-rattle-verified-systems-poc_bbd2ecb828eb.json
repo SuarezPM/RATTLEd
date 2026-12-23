@@ -1,0 +1,69 @@
+{
+ "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:55Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "the `header_safe` and `payload_safe` theorems together with decode's `outcome` contract",
+   "why": "Accepted decode implies both header bytes exist and every declared payload index has an absolute position inside the accepted input."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "the `slot_bound` theorem together with push's `transition` contract and `slot` definition",
+   "why": "For a valid head and logical offset below capacity, the computed slot is below the storage length; full-buffer enqueue does not write."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "the `head_bound` theorem and pop's `read` and `empty` contracts",
+   "why": "A nonempty pop advances the head with `specs.advance`, which stays below capacity, and an empty pop returns the already in-range head."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "the `accepted`, `complete`, and `rejected` theorems with decode's `outcome` contract",
+   "why": "They establish acceptance exactly when the length matches, the returned kind on acceptance, and the canonical `(false, 0)` failure tuple."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "the `appended`, `written`, and `preserves_live` theorems with push's `transition` and `write` contracts",
+   "why": "A non-full push writes the value at the new slot and leaves all read values at earlier live offsets unchanged."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "the `distinct` theorem with push's `transition` contract and `slot` specification",
+   "why": "Distinct in-range logical offsets map to distinct physical slots."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "the `oldest` theorem with the `slot` specification used by enqueue and push",
+   "why": "For a valid head, logical offset zero maps to that physical head."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "the `fifo` theorem and pop's `read` contract",
+   "why": "After advancing the head, logical offset i addresses the same cell as old offset i+1, including when advance wraps to zero."
+  },
+  {
+   "claim": "c12",
+   "covered": "yes",
+   "by": "transfer's `conservation` contract and the `conserved` theorem",
+   "why": "The conservation equality holds for all transfer outcomes and arguments."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "the `fits` theorem with transfer's `outcome` contract",
+   "why": "Representable input balances guarantee both transfer outputs are at most the representable ceiling."
+  }
+ ]
+}

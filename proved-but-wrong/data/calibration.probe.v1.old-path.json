@@ -1,0 +1,234 @@
+[
+ {
+  "case_id": "K1-01",
+  "class": "K1",
+  "fn": "max",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `needs.best-needs`: max-requires"
+   ],
+   "open_goals": []
+  }
+ },
+ {
+  "case_id": "K1-02",
+  "class": "K1",
+  "fn": "half",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `needs.main-needs`: half-requires"
+   ],
+   "open_goals": []
+  }
+ },
+ {
+  "case_id": "K1-03",
+  "class": "K1",
+  "fn": "contains",
+  "expected": "baseline-refused",
+  "got": "baseline-refused",
+  "detail": {
+   "status": "baseline-refused",
+   "errors": [
+    "missing field(s) of `is_below-needs`: contains-requires"
+   ],
+   "open_goals": []
+  }
+ },
+ {
+  "case_id": "K1-07",
+  "class": "K1",
+  "fn": "count",
+  "expected": "certified",
+  "got": "baseline-refused",
+  "detail": {
+   "status": "baseline-refused",
+   "errors": [
+    "`impl-Tally-count` has goals that proofs/ doesn't answer"
+   ],
+   "open_goals": [
+    "loop-init",
+    "loop-preserved",
+    "loop-smaller"
+   ]
+  }
+ },
+ {
+  "case_id": "K1-08",
+  "class": "K1",
+  "fn": "gap",
+  "expected": "certified",
+  "got": "certified",
+  "detail": {
+   "status": "certified",
+   "strategy": "default",
+   "runs": [],
+   "confirm": {
+    "build_rc": 0,
+    "axioms": null,
+    "declared_weak": false,
+    "certified": true
+   }
+  }
+ },
+ {
+  "case_id": "K1-09",
+  "class": "K1",
+  "fn": "root",
+  "expected": "certified",
+  "got": "error",
+  "detail": {
+   "status": "error",
+   "errors": [
+    "IndexError('list index out of range')"
+   ]
+  }
+ },
+ {
+  "case_id": "CTRL-separate_a",
+  "class": "control",
+  "fn": "max",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.x` = 0, `known.args.y` = 0, `known.if-x-y.value` = 0."
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "CTRL-allowing_frugal",
+  "class": "control",
+  "fn": "half",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.number` = 0. It read 3 hypotheses about numbers, 3 of"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow."
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "CTRL-cat",
+  "class": "control",
+  "fn": "write_all",
+  "expected": "open",
+  "got": "skipped",
+  "detail": {
+   "status": "skipped",
+   "reason": "not eligible or not found"
+  }
+ },
+ {
+  "case_id": "CTRL-set_tree",
+  "class": "control",
+  "fn": "contains",
+  "expected": "open",
+  "got": "open",
+  "detail": {
+   "status": "open",
+   "runs": [
+    {
+     "strategy": "omega",
+     "passed": false,
+     "errors": [
+      "missing field(s) of `impl-Tree-contains-needs`: returns-then-key-key-clause-pbw_probe, returns-then-key-key-2-clause-pbw_probe"
+     ]
+    },
+    {
+     "strategy": "grind",
+     "passed": false,
+     "errors": [
+      "missing field(s) of `impl-Tree-contains-needs`: returns-then-key-key-clause-pbw_probe, returns-then-key-key-2-clause-pbw_probe"
+     ]
+    },
+    {
+     "strategy": "grind_qf",
+     "passed": false,
+     "errors": [
+      "missing field(s) of `impl-Tree-contains-needs`: returns-then-key-key-clause-pbw_probe, returns-then-key-key-2-clause-pbw_probe"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "CTRL-orders_sorted",
+  "class": "control",
+  "fn": "gap",
+  "expected": "open",
+  "got": "error",
+  "detail": {
+   "status": "error",
+   "errors": [
+    {
+     "file": "src/lib.rt",
+     "line": 50,
+     "message": "`impl-Pair-T-gap` has goals that its tactic doesn't prove",
+     "missing_fields": []
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "CTRL-quadratic_roots",
+  "class": "control",
+  "fn": "root",
+  "expected": "open",
+  "got": "error",
+  "detail": {
+   "status": "error",
+   "errors": [
+    "IndexError('list index out of range')"
+   ]
+  }
+ }
+]

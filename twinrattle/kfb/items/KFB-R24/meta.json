@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R24",
+ "source": "reference/README.md",
+ "line": 91,
+ "section": "Known faults",
+ "quote": "In a function, `&S { a: 5, ..BASE }` and `&[&*&1, &2]` stay on the stack, so a `&'static` to either dangles.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 7,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 7,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

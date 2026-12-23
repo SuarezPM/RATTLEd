@@ -1,0 +1,15 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -57,10 +57,10 @@
+ 
+ #[total]
+ pub async fn ready(x: u8) -> u8
+-    ensures { result ≡ x }
++    ensures { result ≡ x / 2 }
+ {
+     pause().await;
+-    x
++    x / 2
+ }
+ 
+ #[total]

@@ -1,0 +1,69 @@
+{
+ "entry": "ce:kakigit-termforge-rattle@656b5038e72f",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:49Z",
+ "characters": 4276,
+ "claims": [
+  {
+   "quote": "**Rattle safety verdict** — `rattle-run --proved --release .` compiles the program and returns an executable only after Rattle's safety check passes.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "spins a low-poly crown crystal in the terminal.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Software 3D rasterizer** — an elongated octahedron crystal with eight flat-shaded triangular faces, a perspective camera, a per-pixel depth buffer, and per-face diffuse lighting.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Half-block terminal pixels** — a 100 × 44 pixel framebuffer is packed into 100 × 22 terminal cells using `▀`, with foreground/background colours chosen per cell.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Fixed-timestep loop** — 120 frames at 30 fps with a drifting camera/tilt, twinkling procedural stars, orbiting glints, and a passing glint sweep.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "it runs the same in any 256-colour terminal.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**256-colour ANSI output** — true-colour lighting is quantized to the xterm 6×6×6 colour cube and emitted as compact SGR sequences with style run caching per scanline.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**Terminal presentation** — alternate screen, hidden cursor, cursor-addressed frame updates, no flicker, and clean terminal restoration on exit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "At 100 × 44 pixels the rendered animation is roughly 1.3 MB of ANSI output over 4 seconds — small enough for SSH and tmux",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "No hand-written functional contracts are used in this demo; the verdict proves memory safety, not the picture on screen."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

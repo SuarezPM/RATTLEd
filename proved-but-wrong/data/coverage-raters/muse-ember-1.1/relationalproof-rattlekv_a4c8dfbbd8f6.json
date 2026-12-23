@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:11Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "decimal valid and complete in src/bounds.rt",
+   "why": "valid restricts any Some result to bytes 48-57 with v <= 1048576 and v + 48 = n * 10 + byte, while complete yields Some exactly under the equivalent digit and bound conditions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "bulk_end valid and complete in src/bounds.rt",
+   "why": "valid gives Some only with end = start + size and end + 2 <= available, while complete gives Some exactly when start + size + 2 <= available."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "mset_pairs valid and complete in src/bounds.rt",
+   "why": "valid restricts any Some k to 1 <= k and argc = 2 * k + 1, while complete returns Some k for every such argument count."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "get ensures clause in src/kv.rt",
+   "why": "It states that the referent of result is identical to lookup rows.now (list_eq eqb key.now)."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "exists ensures clause in src/kv.rt",
+   "why": "It states that result is is_some of the lookup of the key in rows.now, which is exactly the membership test."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "put ensures stored in src/kv.rt",
+   "why": "It states that lookup(rows.new, key) is Some data.now, so the supplied bytes are stored under the key."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "remove ensures previous and deleted in src/kv.rt",
+   "why": "previous equates result with the lookup in rows.old and deleted makes that lookup in rows.new None, so it returns the previous value and leaves the key absent."
+  }
+ ]
+}

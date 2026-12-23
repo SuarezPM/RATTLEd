@@ -1,0 +1,18 @@
+
+
+
+
+
+
+
+
+
+Target //:a.dev up-to-date:
+  bazel-bin/a.dev
+error: `true` is not a constructor of `Tally-Value`: it is a constructor of `Bool`
+  --> src/lib.rt:45:28
+   |
+45 |         ensures { result ≡ true }
+   |                            ^^^^
+
+found 1 error

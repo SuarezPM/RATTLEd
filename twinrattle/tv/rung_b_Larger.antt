@@ -1,0 +1,37 @@
+from Build.Compiler1 use item7
+from Build.Outcome use result_of, same_function
+from Build.Promote use promote, without_terms
+from Build.Reference31672 use value as reference
+from Build.RungA use code_at
+from Prim.Native.Nat use ℕ, ◌<◌, ◌^◌
+from RattleDenotation.Denotation use denotation
+from RattleIntegers.Integer use pos
+from RattleLanguage.Target use x86_64
+from RattleLanguage.Types use Declarations, scalar
+from RattleLanguage.Value use Value, int
+from native.Bool use ltb
+from std.Bool use cond, true
+from std.List use List, [], ◌∷◌
+from std.Option use Option, none, some
+from std.Path use refl, ◌≡◌
+use RattleLanguage.Syntax as M
+
+-- The function that a lookup finds. One that isn't there becomes a body that no compiler's function equals, so that a wrong id
+-- makes a proof fail. (It was once the compiler's own function, which would have made the claim empty.)
+abbrev pub given : Option M.Function → M.Function
+given none = record { generics = record { parameter_count = 0; terms = [] }; parameters = []; result = M.bool; variables = []; body = M.seq M.unreachable M.skip }
+given (some f) = f
+
+abbrev pub mine : M.Function
+mine = without_terms (promote (given (code_at 31677 reference.definitions)))
+
+abbrev pub declarations : (ℕ → Option M.TypeDefinition) → (ℕ → Option M.Impl) → ℕ → (ℕ → Option M.ThreadLocal) → Declarations
+declarations types impls any locals = record {
+  target = x86_64; limits = record { max_type_depth = 128 }; types = types; impls = impls; any_trait = any; thread_locals = locals;
+}
+
+abbrev pub try_mine : (ℕ → Option M.TypeDefinition) → (ℕ → Option M.Impl) → ℕ → (ℕ → Option M.ThreadLocal) → ℕ → ℕ → Option Value
+try_mine types impls any locals a b = result_of (declarations types impls any locals) mine (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))
+
+abbrev pub try_theirs : (ℕ → Option M.TypeDefinition) → (ℕ → Option M.Impl) → ℕ → (ℕ → Option M.ThreadLocal) → ℕ → ℕ → Option Value
+try_theirs types impls any locals a b = result_of (declarations types impls any locals) item7 (int M.u32 (pos a) ∷ int M.u32 (pos b) ∷ []) (scalar (M.int M.u32))

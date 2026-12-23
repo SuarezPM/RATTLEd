@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-024",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 314,
+ "section": "It silently runs other code than you would expect",
+ "quote": "If `A: Send`, a method of `impl dyn A + Send` can run on a `&dyn A`, since they are one type.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,29 @@
+[project]
+name = "rattle-lab"
+version = "0.1.0"
+description = "Shared provenance, sandbox and lifecycle tooling for the Rattle research program"
+readme = "README.md"
+authors = [
+    { name = "SuarezPM", email = "SuarezPM@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = [
+    "jsonschema>=4.26.0",
+]
+
+[project.scripts]
+lab = "rattle_lab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not oom'"
+markers = ["oom: has the kernel kill a process at a limit of 0.2 GiB, which the desktop shows as a warning"]

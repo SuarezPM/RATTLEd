@@ -1,0 +1,58 @@
+{
+ "entry": "ce:fkodom-rattlings@d877896242b1",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:47Z",
+ "characters": 12086,
+ "claims": [
+  {
+   "quote": "behaves as intended when it is built without proofs",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "makes sure that every exercise fails as it is handed out",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tools/check-all.sh"
+  },
+  {
+   "quote": "Every solution compiles",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`tools/check-all.sh` builds every solution",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tools/check-all.sh"
+  },
+  {
+   "quote": "`tools/check-specs.sh` checks an exercise's AnTT specs and lemmas with AnTT alone",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tools/check-specs.sh"
+  },
+  {
+   "quote": "which takes seconds",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "tools/check-specs.sh"
+  }
+ ],
+ "limits": [
+  "**Rattlings is still under development, and none of it is verified yet.**",
+  "Their code compiles, but Rattle hasn't checked a single one of their proofs, and the proofs are the point.",
+  "Expect some exercises that don't build, or that can't be solved as written.",
+  "It isn't maintained or security audited, Rattle and AnTT both have known soundness holes, and it shouldn't be used in production or to verify untrusted code.",
+  "The exercises are still being reviewed, so expect gaps, mistakes and breaking changes, from both Rattlings and Rattle itself.",
+  "Every chapter below is written, but **none of their proofs has been checked yet**, as the notice at the top says.",
+  "Each was modeled on Rattle's own checked examples, and we still expect a good share to need fixes once their proofs are checked.",
+  "`./rattlings` itself hasn't been run against a built compiler yet either."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

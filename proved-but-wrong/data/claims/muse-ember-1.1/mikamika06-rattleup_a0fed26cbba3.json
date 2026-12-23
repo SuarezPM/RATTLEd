@@ -1,0 +1,163 @@
+{
+ "entry": "ce:mikamika06-rattleup@a0fed26cbba3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:32Z",
+ "characters": 25771,
+ "claims": [
+  {
+   "quote": "an executable only if the program gets a verdict",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-run"
+  },
+  {
+   "quote": "`rattle-run --proved` fills in the templates and runs the three steps with the frozen tree as its working folder, so the compiler sees the same relative paths as under Bazel.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattle-run"
+  },
+  {
+   "quote": "For a crate folder, `rattle-run` adds the options that the rules add for `specs/`, `lemmas/` and `proofs/` (`_antt_files` and `antt_name` in `bazel/proofs.bzl`): `--antt NAME=FILE` for each file of `proofs/`, and `--spec NAME=FILE` for each file of `specs/`, of `lemmas/` (as `Lemmas/...`) and for `proofs/Impls.antt` (as `../proofs/Impls.antt`).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattle-run"
+  },
+  {
+   "quote": "Without `--proved` the wrapper runs upstream's `rattle build --unproved`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattle-run"
+  },
+  {
+   "quote": "The checksum comes from the same place as the archive, so it detects a damaged download, not a replaced one.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "install.sh"
+  },
+  {
+   "quote": "The installer refuses anything else.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "install.sh"
+  },
+  {
+   "quote": "`tools/check-tree.py` fails the packaging if any file below is absent, and names the reader that needs it.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tools/check-tree.py"
+  },
+  {
+   "quote": "It refuses to run if the source tree differs from its commit.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "package.sh"
+  },
+  {
+   "quote": "Then [`package.sh`](package.sh) proves the logic and the standard library with that compiler through upstream's `bootstrap/pack-checked.sh`, collects the artifacts, tests them and writes the archive.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "package.sh"
+  },
+  {
+   "quote": "`package.sh` asks Bazel for the exact command lines and input lists of these three actions for a small probe program (`bazel aquery`), copies every input out of Bazel's execution root at the same relative path, and stores the command lines as templates with the probe's name, source and outputs replaced by placeholders. `tools/freeze.py` does this.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "tools/freeze.py"
+  },
+  {
+   "quote": "The patch falls back to the copy that Cargo already unpacked for the bootstrap.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "patches/notices-yanked-crate.patch"
+  },
+  {
+   "quote": "If `HISS` names a hiss executable, `package.sh` also runs `hiss doctor` on the staged and on the unpacked tree.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "package.sh"
+  },
+  {
+   "quote": "The installer downloads the archive from this repository's GitHub Releases, compares its SHA-256 with the `.sha256` file published beside it, and unpacks it into `~/.rattle` (or `$RATTLE_HOME`).",
+   "kind": "io",
+   "basis": "tested",
+   "about": "install.sh"
+  },
+  {
+   "quote": "`rattle-run` compiles one program against the prebuilt standard library and runs it.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "rattle-run"
+  },
+  {
+   "quote": "It works in a copy of the source tree (`/root/pkg/src`), so the tree that built the compiler stays as it is.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "package.sh"
+  },
+  {
+   "quote": "`rattle-bazel-setup DIR/rattle` copies `bin/rattle` to `build/rattle`, unpacks `checked.tar.gz` into `build/checked`, and adds `build --define checked=take` to `user.bazelrc`, which upstream's `.bazelrc` imports.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-bazel-setup"
+  },
+  {
+   "quote": "`docker/build.sh` builds the image from a release archive.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "docker/build.sh"
+  },
+  {
+   "quote": "It does not push.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "docker/build.sh"
+  },
+  {
+   "quote": "The Docker image does this at build time for a checkout in `/opt/rattle-src`, then runs upstream's `cat` example once so that Bazel's downloads (Bazel itself, the Rust toolchain, the module dependencies) and the library's compiled code are already in the image.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the same, optimized with -O3",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "rattle-run"
+  }
+ ],
+ "limits": [
+  "The Docker image is not built yet.",
+  "**Not available yet:** the image has not been built or pushed, so the commands in this section do not work today.",
+  "It is a separate project and was not tested here.",
+  "That has not been tested.",
+  "Upstream says of such builds that Rattle makes no guarantees for them and that even safe code can corrupt memory.",
+  "This covers a single crate that depends only on the standard library.",
+  "It does not prove the crate's `#[test]` functions, which a Bazel build does.",
+  "Its variants use the modules of `std` that have no proofs, and so get no verdict.",
+  "A verdict for it says only that the program is safe.",
+  "Rattle has no overflow check at run time, so without the `requires` the `+` would not prove.",
+  "The checksum comes from the same place as the archive, so it detects a damaged download, not a replaced one.",
+  "**x86-64 Linux with AVX2 only.**",
+  "Upstream describes Rattle as a research preview that is not maintained, says that it is not security audited, and asks that it not be used for production or for verifying untrusted or malicious code.",
+  "Its language and standard library are incomplete.",
+  "**The binaries are not verified.**",
+  "Upstream states that the `rattle` executable itself is not verified: it statically links AnTT and musl, and the bootstrap builds it without checking proofs.",
+  "On top of that, you are trusting this project's build machine and scripts.",
+  "Nobody has reported reproducing the rest of the archive.",
+  "**The library proofs are taken on trust.**",
+  "`rattle-run --proved` and `--define checked=take` reuse them and do not check them again.",
+  "**No guarantees for unproved builds.**",
+  "**Docker on ARM is untested**, as noted above.",
+  "Upstream describes `build/checked` as trusted.",
+  "A program with other crates of its own below it needs Bazel.",
+  "Programs that call C or Rust (`cc_deps`, `rust_deps`), `const_eval = True`, `sliced`, `processor` and the other rule attributes are not covered.",
+  "Proofs of anything larger than one crate need upstream's Bazel workspace.",
+  "The checkout has to be at the commit in `UPSTREAM_COMMIT`, since the recorded results are keyed by their inputs.",
+  "Tested on the build machine before the compiler existed, with a placeholder in place of `build/rattle`:",
+  "Not yet run with the real compiler: `rattle-bazel-setup` and the Docker image."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

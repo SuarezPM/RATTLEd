@@ -1,0 +1,156 @@
+{
+ "entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:48Z",
+ "characters": 12300,
+ "claims": [
+  {
+   "quote": "every slice and array access in `compress_at` (zero-copy 64-byte block reader + 8-round unrolled loop), `update`, `finalize`, `digest_to_hex`, path validation (`is_valid_path`), and streaming I/O is statically proven in bounds.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "compress_at, update, finalize, digest_to_hex, is_valid_path"
+  },
+  {
+   "quote": "`Sha256::new` establishes `buf_len == 0`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Sha256::new"
+  },
+  {
+   "quote": "`Sha256::update` preserves `buf_len < 64` across arbitrary streaming reads",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Sha256::update"
+  },
+  {
+   "quote": "`Sha256::finalize` uses `buf_len < 64` to prove zero out-of-bounds access when appending `0x80`, zero-padding across single-block (`<= 55 B`) vs two-block (`56..63 B`) boundaries, and writing the 64-bit big-endian bit length.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "Sha256::finalize"
+  },
+  {
+   "quote": "All 12 loop invariants and termination measures (`compress_at`, `update`, `finalize`, `digest_to_hex`) are proved in AnTT (`crate/sha256/proofs/Invariants.antt`), including the streaming invariant `buf_len < 64` across arbitrary chunk sizes and FIPS 180-4 Section 5.1.1 padding boundaries (`0 / 55 / 56 / 63 / 64 / 65 / 128` bytes).",
+   "kind": "other",
+   "basis": "proved",
+   "about": "compress_at, update, finalize, digest_to_hex"
+  },
+  {
+   "quote": "every loop in `sha256` carries an explicit decreasing natural-number measure in `crate/sha256/proofs/Invariants.antt`.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "sha256"
+  },
+  {
+   "quote": "neither the CLI parser, file/stdin streaming loops, nor SHA-256 core can panic on any input.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle's optimizing backend proves semantics preservation from MIR to the emitted x86-64 machine code.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "**Formally proved core (`crate/sha256`)**: marked `#![total]` with zero `unsafe`, zero panics, zero external dependencies, and zero libc.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "sha256"
+  },
+  {
+   "quote": "**4-way differential verification**: `0` diffs across all 5 NIST FIPS 180-4 vectors, 20 boundary sizes (`0, 1, 54, 55, 56, 57, 62, 63, 64, 65, 119, 120, 127, 128, 129, 4096, 65535, 65536, 65537, 1048576` bytes, tested on both stdin and files), CLI edge cases (`--version`, `--help`, multi-file, missing file exit `1`, unknown flag exit `2`), and `100 MiB` random data (`0b3e9262f69734e0e3da997ab5f4fa6e48a03101d35e50c4c4c89a89f1e990bb`).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Unit tests (`bazel test //rattle_sha256sum/sha256:sha256_test`)**: `7/7` passed (`nist_empty`, `nist_abc`, `nist_448bit_56bytes`, `nist_896bit_112bytes`, `nist_one_million_a`, `block_boundaries_55_56_63_64_65_128`, `streaming_chunked_matches_oneshot`).",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "sha256"
+  },
+  {
+   "quote": "CLI edge cases (`--version`, `--help`, multi-file, missing file exit `1`, unknown flag exit `2`)",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`rattle-sha256sum` streams `100 MiB` in `264 KiB` peak RSS",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Peak RSS on 100 MiB**: `264 KiB` (`14.3x` lower than GNU `sha256sum`'s `3,768 KiB`, `7.2x` lower than Go's `1,900 KiB`, `54.0x` lower than Python's `14,264 KiB`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Cold startup (0 B stdin)**: `1.11 ms` (`2.0x` faster than GNU `sha256sum`'s `2.23 ms`, `22.2x` faster than Python's `24.62 ms`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**100 MiB throughput**: `247.4 MiB/s` in pure formally verified scalar Rattle code (no assembly, no SIMD intrinsics), reaching `63.6%` of GNU `sha256sum`'s dynamically linked OpenSSL `libcrypto.so.3` AVX2 assembly (`388.9 MiB/s`) and `71.8%` of Go's hand-written AVX2 assembly (`344.6 MiB/s`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "keeping `1 MiB` total wall time (`5.52 ms`) within `10%` of GNU `sha256sum` (`5.03 ms`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**Binary size (`113.3 KiB` stripped static-PIE)**: Self-contained with zero shared libraries (`ldd` reports `statically linked`), `11.4x` smaller than stripped Go (`1,288.1 KiB`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "a `113.3 KiB` stripped (`127.0 KiB` unstripped) statically linked Linux x86-64 ELF executable.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Eliminating the per-block 64-byte stack copy (`compress_at` direct zero-copy slice read) and unrolling 8 rounds per iteration (eliminating register shuffles across `a..h`) lifted verified `-O3` 100 MiB throughput from `~213 MiB/s` (`470 ms`) to `247.4 MiB/s` (`404.2 ms`, `+16%`)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "compress_at"
+  },
+  {
+   "quote": "zero external dependencies, and zero libc.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "sha256"
+  },
+  {
+   "quote": "`rattle-sha256sum` is pure formally verified scalar Rattle code (zero assembly, zero SIMD intrinsics, zero `unsafe`).",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle emits a static-PIE zero-libc binary without a garbage collector or dynamic OpenSSL initialization",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle and AnTT are experimental, unmaintained, unaudited research previews with known soundness holes, not for production use.",
+  "**Functional equivalence to an AnTT mathematical specification of SHA-256**: cryptographic output correctness is verified via NIST FIPS 180-4 unit tests (`7/7` passing) and 4-way differential testing across 26 test payloads (`0` diffs), not via a separate AnTT functional reference spec of FIPS 180-4.",
+  "**Constant-time / side-channel resistance**: Rattle explicitly lists timing side channels and stack/heap aborts as out of scope in its threat model.",
+  "**Compiler trusted base**: per Rattle's README, `build/rattle` links AnTT and musl and is unverified; Rattle is an unmaintained research preview."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

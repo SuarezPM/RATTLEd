@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:49Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "known_version ensures result=true iff v=1 or v=2; contains ensures result=true iff offset+size<=limit; page_size ensures result=Some n iff 0<rows and n=rows*8 and n<2^31, and None otherwise",
+   "why": "The three total contracts exactly characterise version recognition, slice containment, and the 8-byte-per-row page size, with no gaps."
+  }
+ ]
+}

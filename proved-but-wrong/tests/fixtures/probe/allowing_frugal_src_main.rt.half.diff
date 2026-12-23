@@ -1,0 +1,6 @@
+--- a/allowing/frugal/src/main.rt
++++ b/allowing/frugal/src/main.rt
+@@ -8,2 +8,3 @@
+     spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }
++    ensures pbw_probe { ⊥ }
+ {

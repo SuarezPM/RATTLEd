@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-R12",
+ "source": "reference/README.md",
+ "line": 79,
+ "section": "Known faults",
+ "quote": "In the dialect, comparisons and hashing are still the traits with laws, and not the loose ones. So stage 0 refuses code that needs the loose ones.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "bound doesn't hold"
+}

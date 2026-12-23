@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "crates/syntax/src/parser.rt parse_all ensures m.model result ≡ spec.parse_all under requires m.total tokens ≤ length src, and crates/syntax/src/lib.rt #![total]",
+   "why": "These prove it returns with the spec result when the precondition holds, but total and the documents explicitly place running out of stack outside every theorem, so freedom from stack overflow is not proved."
+  }
+ ]
+}

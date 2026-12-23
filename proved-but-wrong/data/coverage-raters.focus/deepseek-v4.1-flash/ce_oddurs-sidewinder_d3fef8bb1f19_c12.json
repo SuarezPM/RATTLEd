@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "avx2/specs/Kernel6xProof.antt is not shown, and the listed theorem chacha20_xor_avx2_6x-asm-by_hand only gives the type name chacha20_xor_avx2_6x",
+   "why": "The omitted specification could define that theorem as RattleAssembly.Body.Implements, so the claim cannot be checked from what is shown."
+  }
+ ]
+}

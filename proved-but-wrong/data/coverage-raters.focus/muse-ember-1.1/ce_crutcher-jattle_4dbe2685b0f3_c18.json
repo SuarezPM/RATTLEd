@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c18",
+   "covered": "unclear",
+   "by": "no shown dispatch contract; 421 contracts, 609 theorems and 5 spec files left out",
+   "why": "Nothing shown mentions applicable methods, specificity, or ambiguity reporting, and a dispatch contract or theorem stating this could be among the omitted contracts, theorems, or specifications."
+  }
+ ]
+}

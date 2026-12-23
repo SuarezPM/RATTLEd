@@ -1,0 +1,71 @@
+{
+ "cases": 42,
+ "mutants": 118,
+ "labelled": 22,
+ "unlabelled": [],
+ "disagree": [
+  "ce:constantine3-rjaq@9aa324bcc1a9#builtins-time-impl-Date-ordinal",
+  "ce:constantine3-rjaq@9aa324bcc1a9#cli_modules-load",
+  "ce:constantine3-rjaq@9aa324bcc1a9#eval-calls-builtin",
+  "ce:constantine3-rjaq@9aa324bcc1a9#eval-collect",
+  "ce:constantine3-rjaq@9aa324bcc1a9#eval-machine-run",
+  "ce:constantine3-rjaq@9aa324bcc1a9#eval-product-window",
+  "ce:constantine3-rjaq@9aa324bcc1a9#eval-update-fold_paths",
+  "ce:dalangdalang934-rattle-base32@26c56ee8d078#trunc-dynamic_offset",
+  "ce:dalangdalang934-rattle-base32@26c56ee8d078#trunc-otp_digits",
+  "ce:dalangdalang934-rattle-perps@aa803bfa03a6#margin-band_width",
+  "ce:dalangdalang934-rattle-vpvr@69c6960fb073#bins-clamp_bin",
+  "ce:dalangdalang934-rattle-vpvr@69c6960fb073#bins-target_volume",
+  "ce:image-rt-rattle-png@1d87de948047#layout",
+  "ce:image-rt-rattle-png@1d87de948047#read-next",
+  "ce:image-rt-rattle-png@1d87de948047#read-reconstruct",
+  "ce:image-rt-rattle-png@1d87de948047#read-word",
+  "ce:image-rt-rattle-png@1d87de948047#write-chunk",
+  "ce:relationalproof-akashi@5b0e0112a2b2#router-pivot",
+  "ce:relationalproof-rason@0f8854b0a808#number-prefix",
+  "ce:relationalproof-rason@0f8854b0a808#writer-escape"
+ ],
+ "classes": {
+  "K2": 4,
+  "none": 18
+ },
+ "raters": [
+  "agent-1",
+  "opencode-2.6.5/deepseek-v4.1-flash",
+  "opencode-2.6.5/deepseek-v4.1-flash/clean",
+  "opencode-2.6.5/deepseek-v4.1-flash/clean+rattle"
+ ],
+ "double_share": 1.0,
+ "kappa": {
+  "agent-1/opencode-2.6.5/deepseek-v4.1-flash": {
+   "n": 42,
+   "agree": 24,
+   "kappa": 0.178
+  },
+  "agent-1/opencode-2.6.5/deepseek-v4.1-flash/clean": {
+   "n": 42,
+   "agree": 24,
+   "kappa": 0.182
+  },
+  "agent-1/opencode-2.6.5/deepseek-v4.1-flash/clean+rattle": {
+   "n": 42,
+   "agree": 28,
+   "kappa": 0.25
+  },
+  "opencode-2.6.5/deepseek-v4.1-flash/opencode-2.6.5/deepseek-v4.1-flash/clean": {
+   "n": 42,
+   "agree": 39,
+   "kappa": 0.866
+  },
+  "opencode-2.6.5/deepseek-v4.1-flash/opencode-2.6.5/deepseek-v4.1-flash/clean+rattle": {
+   "n": 42,
+   "agree": 36,
+   "kappa": 0.728
+  },
+  "opencode-2.6.5/deepseek-v4.1-flash/clean/opencode-2.6.5/deepseek-v4.1-flash/clean+rattle": {
+   "n": 42,
+   "agree": 35,
+   "kappa": 0.688
+  }
+ }
+}

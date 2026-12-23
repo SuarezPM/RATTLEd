@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-N23",
+ "source": "reference/README.md",
+ "line": 131,
+ "section": "No verdict: Typing",
+ "quote": "A call through a `dyn` to a method that names `Self` again, or takes `self` by value",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "Self|by value"
+}

@@ -1,0 +1,116 @@
+{
+ "entry": "ce:iluebbe-coilcsv@95ef900df909",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:55:28Z",
+ "characters": 5077,
+ "claims": [
+  {
+   "quote": "Gives records exactly if [`IsCsv`](coilcsv/specs/Csv.antt) says that the text stands for them.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "it takes all CSV",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "refuses everything else with `None`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "no text has two meanings",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Gives exactly the text that [`written`](coilcsv/specs/Csv.antt) describes, with quotes only where they are needed.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "If every record has a field, the text is CSV for the same records, so `read` gives them back",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "`write` puts quotes there",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "write"
+  },
+  {
+   "quote": "`read` is strict: quotes inside a field without quotes, anything between a closing quote and the separator, and a CR alone are errors.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Records may have different numbers of fields.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "A byte order mark isn't taken out.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "read"
+  },
+  {
+   "quote": "Fields are bytes",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "any encoding that contains ASCII works",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "read and write"
+  },
+  {
+   "quote": "Neither function panics",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "read and write"
+  },
+  {
+   "quote": "both end",
+   "kind": "totality",
+   "basis": "stated",
+   "about": "read and write"
+  },
+  {
+   "quote": "need one pass",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "read and write"
+  },
+  {
+   "quote": "The functions don't run in constant time",
+   "kind": "other",
+   "basis": "stated",
+   "about": "read and write"
+  }
+ ],
+ "limits": [
+  "Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time.",
+  "The functions don't run in constant time, so don't use them on secrets."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

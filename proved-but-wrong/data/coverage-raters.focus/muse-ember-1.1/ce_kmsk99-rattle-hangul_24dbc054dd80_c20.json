@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "hangul/src/pronunciation.rt standardize_pronunciation ensures result ≡ standardize text.now hard; the linking full-text theorem is among the 910 omitted theorems",
+   "why": "Shown step-level theorems are conditional fragments, but no shown theorem ties standardize to the standard said_text with exactly the seven stated exceptions, so coverage cannot be determined from what is visible."
+  }
+ ]
+}

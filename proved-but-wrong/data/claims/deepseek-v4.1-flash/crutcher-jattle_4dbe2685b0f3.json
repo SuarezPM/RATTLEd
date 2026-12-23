@@ -1,0 +1,260 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:31Z",
+ "characters": 21168,
+ "claims": [
+  {
+   "quote": "`tokenize(src)` returns exactly `specs.lex src`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "tokenize"
+  },
+  {
+   "quote": "Lossless: the texts of the tokens, joined, are the source.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "tokenize"
+  },
+  {
+   "quote": "Whitespace, comments and invalid bytes are tokens too.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "tokenize"
+  },
+  {
+   "quote": "Total: it ends without panicking on every byte string, including invalid UTF-8.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "tokenize"
+  },
+  {
+   "quote": "`parse_all(depth, src, tokens)` returns a state whose model is exactly `specs.parse_all depth src tokens`: the same tree and the same diagnostics, for tokens that cover no more of the source than there is, as the lexer's do.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "parse_all"
+  },
+  {
+   "quote": "Lossless: the tree is well formed over the source (`well_formed`), and its leaves follow the tokens in order, so the source is the concatenation of the leaves' bytes.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "parse_all"
+  },
+  {
+   "quote": "Total on every token list.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "parse_all"
+  },
+  {
+   "quote": "`depth` bounds nesting: each call of one parse function by another takes one, while a loop's iterations don't.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "parse_all"
+  },
+  {
+   "quote": "Past it, the parser stops there with the diagnostic \"expression is nested too deeply for the parser\", and not with a stack overflow.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "parse_all"
+  },
+  {
+   "quote": "`lower(tree)` returns exactly `specs.lower tree`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "lower"
+  },
+  {
+   "quote": "The IR it returns is well formed: every jump lands on a statement, every slot is in range, and every use of a value is of one that an earlier statement defines.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "lower"
+  },
+  {
+   "quote": "Stage A: `is_subtype(a, b)` is true exactly when the relation holds (sound and complete).",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_subtype"
+  },
+  {
+   "quote": "The relation is proved reflexive and transitive.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_subtype"
+  },
+  {
+   "quote": "Stage B: `is_subtype` ends",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "is_subtype"
+  },
+  {
+   "quote": "`is_subtype` ends, and is sound for the relation.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_subtype"
+  },
+  {
+   "quote": "Completeness is proved for the fragment where it holds, and that fragment is stated.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "is_subtype"
+  },
+  {
+   "quote": "If `dispatch` returns a method, that method is applicable to the argument types, and no other applicable method is strictly more specific.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dispatch"
+  },
+  {
+   "quote": "If it reports no method, none is applicable.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dispatch"
+  },
+  {
+   "quote": "If it reports an ambiguity, at least two applicable methods are each not less specific than every other.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dispatch"
+  },
+  {
+   "quote": "Every handle that is reachable from the roots names a live object whose layout matches its type.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "heap"
+  },
+  {
+   "quote": "Reads and writes act on the model as map lookup and update.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "heap"
+  },
+  {
+   "quote": "A collection leaves the model unchanged on everything reachable from the roots.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "heap"
+  },
+  {
+   "quote": "Refinement: if `run` returns an outcome (a value or a thrown exception) with an output trace, then for some fuel `specs.eval` returns the same outcome and trace.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "`run` never panics.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "Julia errors, including `StackOverflowError` at a stated depth limit, are outcomes.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "Builtins (integer and float arithmetic, comparisons, conversions) each have a contract that gives their result as a mathematical function.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "builtins"
+  },
+  {
+   "quote": "`Int64` arithmetic wraps",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "builtins"
+  },
+  {
+   "quote": "integer division by zero throws `DivideError`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "builtins"
+  },
+  {
+   "quote": "`Float64` follows IEEE 754 with NaN allowed.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "builtins"
+  },
+  {
+   "quote": "The driver that reads files and writes output is proved memory safe",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "driver"
+  },
+  {
+   "quote": "The driver that reads files and writes output is proved memory safe and free of panics.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "driver"
+  },
+  {
+   "quote": "Its functional claim is that it prints the output trace that `run` gives.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "driver"
+  },
+  {
+   "quote": "Code that handles Julia input never panics: the crates are `#![never_panics]` or `#![total]`.",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Every Julia error is a value.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Each matcher's result is proved to be its spec",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "expect"
+  },
+  {
+   "quote": "a failure says what was expected and found",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "expect"
+  },
+  {
+   "quote": "Naturals of any size, proved: arithmetic, bits, division, powers, roots, gcd, and text in a base.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "nat"
+  }
+ ],
+ "limits": [
+  "Julia has no formal semantics, so nothing can prove that Jattle \"is Julia\".",
+  "A wrong spec is a bug that the proofs cannot find.",
+  "Where Julia itself is proven wrong, Jattle may do the correct thing instead",
+  "Every Rattle proof also rests on Rattle's own trusted base",
+  "Rattle is a research preview and is not security audited.",
+  "A verified program can still abort when it runs out of stack or heap.",
+  "So lowering is part of the definition and has no semantic theorem.",
+  "Completeness is proved for the fragment where it holds, and that fragment is stated.",
+  "Reading literals' values is a later layer (#69, #70).",
+  "Julia has no such limit, so this is a stated difference for sources nested deeper than it.",
+  "Stack overflow is outside every theorem."
+ ],
+ "dropped": [
+  {
+   "quote": "Total.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "lower"
+  },
+  {
+   "quote": "Total.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "is_subtype"
+  }
+ ],
+ "dropped_limits": 0
+}

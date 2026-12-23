@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-022",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 312,
+ "section": "It silently runs other code than you would expect",
+ "quote": "On a `Box<F>` or a `&mut F`, `Future::poll` runs in place of `F`'s own `poll`.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

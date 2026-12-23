@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R05",
+ "source": "reference/README.md",
+ "line": 72,
+ "section": "Known faults",
+ "quote": "A call that comes before a `macro_rules` of the same name in its module takes that one.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ }
+}

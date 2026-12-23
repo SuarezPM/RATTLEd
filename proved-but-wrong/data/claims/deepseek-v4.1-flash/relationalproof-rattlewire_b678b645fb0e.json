@@ -1,0 +1,257 @@
+{
+ "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:14:24Z",
+ "characters": 11072,
+ "claims": [
+  {
+   "quote": "It keeps\none operation in flight per descriptor so buffers stay live through\n[partial writes](stream.c).",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "ring.c"
+  },
+  {
+   "quote": "An HTTP/1.1 and WebSocket echo server",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Returns `200 OK` with the body `ok`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Supports keep-alive.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Upgrades to WebSocket.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Echoes complete, masked text and binary frames up to 4,096 bytes",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "handles Ping, Pong and Close.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "rejects out-of-range or non-minimal lengths, and bounds the\ninput frame size at 4,104 bytes.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "src/limits.rt"
+  },
+  {
+   "quote": "The load generator checks every reply.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "load"
+  },
+  {
+   "quote": "Each connection waits for all replies in a batch before writing again.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "load"
+  },
+  {
+   "quote": "The client always waits for one reply per connection.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "load"
+  },
+  {
+   "quote": "Each burst sent one message\nper socket before reading replies.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "load"
+  },
+  {
+   "quote": "Each server handled 32 handshakes, 128 bursts of 32 verified 64-byte\nWebSocket echoes and 32 close exchanges.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "It binds to `127.0.0.1`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both servers decline client file descriptors numbered 4096 or higher.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "One listener distributes connections across workers",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "ws_echo"
+  },
+  {
+   "quote": "Each worker listens on the same port",
+   "kind": "io",
+   "basis": "tested",
+   "about": "ws_echo"
+  },
+  {
+   "quote": "The [host loop](ring.c) waits for one completion, then processes up to\nthe chosen limit (1–256, default 64) without a batching timer.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "ring.c"
+  },
+  {
+   "quote": "The pure Rattle server has its own buffer pool and no C boundary.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ws_echo"
+  },
+  {
+   "quote": "RattleWire runs on x86-64 Linux",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both use the [same protocol parser](src/protocol.rt).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "lacks TLS, authentication, fragmented messages and connection timeouts.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Throughput counts messages and latency covers the entire batch.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "load"
+  },
+  {
+   "quote": "The three C host configurations share buffers, protocol export and\nconnection layout.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ws_ring"
+  },
+  {
+   "quote": "In [eight follow-up rounds](RESULTS.md#follow-up-on-64-byte-frames-with-32-connections)\nwith one worker, 32 connections and 64-byte WebSocket messages, the median\nrates were **479,218 replies/s** for pure Rattle epoll and **484,219 replies/s**\nfor io_uring with a limit of 64.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Median trial p99 was 167 µs and 171 µs,\nrespectively.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The corresponding throughput gain was much smaller.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The experimental io_uring loop\nreduced server syscall counts substantially in a burst test.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "ws_ring"
+  },
+  {
+   "quote": "Throughput\ndepended on message size and concurrency.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Ring 64 showed its largest gain on 64-byte messages at 32 connections,\n23.2% relative to pure Rattle and 12.6% relative to C epoll.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Against\npure Rattle its median was 11.7% lower for 4096-byte messages and 7.6%\nlower for one connection.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "HTTP throughput differed by 1.8%.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Ring 64 beat pure Rattle\nin five of eight rounds and C epoll in four.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The differences between\nmedian rates were +1.0% and +3.8%, respectively.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Ring 64 beat Ring 1 in\nseven rounds (+12.2% by medians)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Its p99 remained slightly higher than pure\nRattle's.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Ring 64 used 88.1% fewer calls than C epoll.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "ws_ring"
+  }
+ ],
+ "limits": [
+  "Protocol conformance, progress under\nload and the socket lifecycle are tested empirically.",
+  "The joined `ws_ring` executable has **no end-to-end Rattle verdict**.",
+  "The Linux model excludes io_uring.",
+  "The C host, [foreign-call boundary](src/wire.rt)\nand kernel buffer lifetimes remain outside that guarantee.",
+  "These runs do not establish a\n10× improvement in end-to-end throughput or in the language runtime.",
+  "The small throughput difference varied across runs.",
+  "The trial ranges overlap.",
+  "The original 23.2% gain did **not** reproduce.",
+  "Tracing alters scheduling\nand batch sizes.",
+  "A single kernel entry can also process many operations.",
+  "These counts cannot predict CPU time or throughput.",
+  "This was a shared machine with no CPU frequency control.",
+  "The trials\nare short and the client can limit throughput.",
+  "These results concern\nthis application on loopback."
+ ],
+ "dropped": [
+  {
+   "quote": "ws_echo accepts 1–64 workers and defaults to round-robin distribution.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ws_echo"
+  }
+ ],
+ "dropped_limits": 0
+}

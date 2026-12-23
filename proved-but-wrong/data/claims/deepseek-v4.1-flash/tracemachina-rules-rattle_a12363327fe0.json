@@ -1,0 +1,157 @@
+{
+ "entry": "ce:tracemachina-rules-rattle@a12363327fe0",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:53:26Z",
+ "characters": 4030,
+ "claims": [
+  {
+   "quote": "The app prints `42`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "examples/app"
+  },
+  {
+   "quote": "Requires exit zero and exact stdout including trailing newlines.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_run_test"
+  },
+  {
+   "quote": "Signatures and layouts (.rti and .rtc)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_check"
+  },
+  {
+   "quote": "MIR files for a crate and its transitive dependencies",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_mir"
+  },
+  {
+   "quote": "Runs the named crate's `#[test]` functions through upstream harnesses",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle_test"
+  },
+  {
+   "quote": "The script analyzes the real upstream graph and checks for contract, theorem\nand verdict actions.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "A test-only shell driver then validates compiler inputs",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "test-only shell driver"
+  },
+  {
+   "quote": "writes placeholder artifacts under a separate configuration",
+   "kind": "io",
+   "basis": "stated",
+   "about": "test-only shell driver"
+  },
+  {
+   "quote": "It exercises\nthe link and launch path, including a deliberately mismatched stdout test.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "test-only shell driver"
+  },
+  {
+   "quote": "Finally, rustc independently compiles the Rust-dialect sources and runs the\nunit test and app.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "These checks do not invoke Rattle",
+   "kind": "io",
+   "basis": "stated",
+   "about": "tests/check.sh"
+  },
+  {
+   "quote": "Upstream crate builds with proofs enabled by default",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_library, rattle_binary"
+  },
+  {
+   "quote": "Supports Bazel test args",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_run_test"
+  },
+  {
+   "quote": "Upstream foreign code integration",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_exports, rattle_join"
+  },
+  {
+   "quote": "Upstream CrateInfo provider for custom rules",
+   "kind": "other",
+   "basis": "stated",
+   "about": "RattleInfo"
+  },
+  {
+   "quote": "Bazel 9 rules for [Rattle](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rules_rattle"
+  },
+  {
+   "quote": "This module exposes Anthropic's crate, proof, test and FFI rules through\n[defs.bzl](defs.bzl)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rules_rattle"
+  },
+  {
+   "quote": "adds three rules for interface builds, MIR collection\nand executable output tests.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rules_rattle"
+  },
+  {
+   "quote": "All use the same upstream crate provider.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rules_rattle"
+  },
+  {
+   "quote": "Library roots\ndefault to `src/lib.rt`, binaries to `src/main.rt`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_library, rattle_binary"
+  },
+  {
+   "quote": "Both accept `.rs` for\nRattle's Rust dialect.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle_library, rattle_binary"
+  },
+  {
+   "quote": "The crate macros include `core` automatically and\ndiscover source, specification, lemma and proof files.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "crate macros"
+  },
+  {
+   "quote": "The separate [proved example](examples/proved) uses the\ndefault proof pipeline.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "examples/proved"
+  }
+ ],
+ "limits": [
+  "Both select `proved = False`\nfor fast iteration.",
+  "Use trusted inputs and\ncaches only.",
+  "Unproved builds have no safety guarantees.",
+  "Signatures and layouts (.rti and .rtc), without linking or proving",
+  "These checks do not invoke Rattle or establish any proofs."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

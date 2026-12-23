@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:18Z",
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "clamp_bin: requires { 0 < count } ensures { result < count }, marked #[total]",
+   "why": "The contract states exactly that under 0 < count the result is less than count, so indexing with it is in bounds."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "target_volume: requires { share_bps ≤ 10000 } ensures { result ≤ total }",
+   "why": "The contract states exactly that the returned target volume is at most total when share_bps is at most 10000."
+  },
+  {
+   "claim": "c6",
+   "covered": "no",
+   "by": "no contract or mark about the Value Area expansion loop or its termination",
+   "why": "Nothing shown promises that any expansion loop terminates."
+  }
+ ]
+}

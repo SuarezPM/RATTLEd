@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rattle-lab.local/schemas/finding.schema.json",
+  "title": "Finding",
+  "description": "A discrepancy or defect with an enforced lifecycle (Constitution Art. VI, VII).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["finding_id", "project", "title", "class", "severity", "state", "history", "run_ids"],
+  "properties": {
+    "finding_id": {"type": "string", "pattern": "^(OR|PB|TR|RL)-F-[0-9]{4}$"},
+    "project": {"enum": ["OR", "PB", "TR", "RL"]},
+    "title": {"type": "string", "maxLength": 120},
+    "class": {"type": "string", "description": "Project taxonomy code, e.g. TR-D1, PB-K07, RL-UB-wrap"},
+    "severity": {"enum": ["S1", "S2", "S3", "S4", "S5"]},
+    "state": {"enum": ["candidate", "reproduced", "minimized", "deduped", "known", "new", "drafted", "approved", "filed", "acknowledged", "fixed", "wontfix", "duplicate", "invalid"]},
+    "history": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false, "required": ["to", "at", "by"],
+        "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "at": {"type": "string", "format": "date-time"}, "by": {"type": "string"}, "note": {"type": "string"}}}
+    },
+    "reproducer": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "lines": {"type": "integer", "minimum": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "irreducible_note": {"type": "string"}}},
+    "commands": {"type": "array", "items": {"type": "string"}},
+    "run_ids": {"type": "array", "items": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"}},
+    "observed": {"type": "string"},
+    "expected": {"type": "string"},
+    "oracle": {"enum": ["reference-frontend", "rustc", "interpreter", "spec-text", "standard", "reference-library", "threat-model-item", "native-c-build", "human-judgement"]},
+    "dedupe": {"type": "object", "additionalProperties": false,
+      "required": ["threat_model", "reference_readme", "antt_soundness", "issues_query", "issues_result"],
+      "properties": {
+        "threat_model": {"type": "string", "description": "'no-match' or 'match:<file>:<line>'"},
+        "reference_readme": {"type": "string"},
+        "antt_soundness": {"type": "string"},
+        "issues_query": {"type": "string"},
+        "issues_result": {"type": "string"}
+      }},
+    "tiers": {"type": "array", "items": {"enum": ["PROVED", "TESTED", "TRUSTED"]}, "minItems": 1},
+    "targets": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["repo", "kind"],
+      "properties": {"repo": {"type": "string"}, "kind": {"enum": ["issue", "pr", "comment"]}, "url": {"type": "string", "format": "uri"}}}},
+    "approval": {"type": "object", "additionalProperties": false, "required": ["by", "at"],
+      "properties": {"by": {"type": "string"}, "at": {"type": "string", "format": "date-time"}}},
+    "paper_claims": {"type": "array", "items": {"type": "string", "pattern": "^(PB|TR|RL)-C[0-9]{2}$"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"state": {"enum": ["deduped", "known", "new", "drafted", "approved", "filed", "acknowledged", "fixed", "wontfix", "duplicate"]}}}, "then": {"required": ["dedupe", "reproducer"]}},
+    {"if": {"properties": {"state": {"enum": ["drafted", "approved", "filed", "acknowledged", "fixed", "wontfix", "duplicate"]}}}, "then": {"required": ["tiers"]}},
+    {"if": {"properties": {"state": {"enum": ["approved", "filed", "acknowledged", "fixed", "wontfix", "duplicate"]}}}, "then": {"required": ["approval"]}},
+    {"if": {"properties": {"state": {"enum": ["filed", "acknowledged", "fixed", "wontfix", "duplicate"]}}}, "then": {"required": ["targets"]}}
+  ]
+}

@@ -1,0 +1,259 @@
+{
+ "entry": "ce:rattlesolana-rattle-svm@109dccc01e11",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:48:35Z",
+ "characters": 42542,
+ "claims": [
+  {
+   "quote": "Over 150 random buys and sells by three traders, every token amount, every lamport paid and received, and the curve's state match a reference model to the unit.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "After every trade, the curve's lamports are exactly its rent plus its SOL reserves plus unclaimed fees, and tokens held equal tokens sold.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "k never falls",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "a round trip never profits",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "selling out refunds the excess exactly",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "Attacks are refused, and change nothing:",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "Real SOL moves: buyers pay into the curve, and sellers are paid out of it.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "bonding_curve"
+  },
+  {
+   "quote": "300 random swaps match a 128-bit Rust reference to the unit",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "amm"
+  },
+  {
+   "quote": "`k` never falls",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "amm"
+  },
+  {
+   "quote": "swaps with reserves near `u64::MAX` stay exact",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "amm"
+  },
+  {
+   "quote": "Prices round down",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "amm"
+  },
+  {
+   "quote": "Reserves are virtual in this version: it moves no tokens yet.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "amm"
+  },
+  {
+   "quote": "an x · y = k pool with a 0.3% fee, slippage protection",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "amm"
+  },
+  {
+   "quote": "the unlock program opens for its code and for none of 10,000 random others",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "unlock"
+  },
+  {
+   "quote": "the counter counts, keeps the rest of the account's data, refuses accounts it shouldn't touch, and leaves the account unchanged when it would overflow.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "counter"
+  },
+  {
+   "quote": "adding past `u64::MAX` aborts.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "counter"
+  },
+  {
+   "quote": "SOL moves through the system program only with the payer's signature",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "token"
+  },
+  {
+   "quote": "the program creates an account at its own address and refuses any other",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "token"
+  },
+  {
+   "quote": "the mint's authority is the program's address",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "token"
+  },
+  {
+   "quote": "minting with another authority or a fake token program is refused, as is a transfer without the owner's signature.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "token"
+  },
+  {
+   "quote": "all four agree on every one of 113 calls before anything is measured.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "with every addition still checked unless the optimizer proves it can't overflow.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "rattlec"
+  },
+  {
+   "quote": "Arithmetic, bitwise, shift and comparison operators, with Rattle's checks: overflow, division by zero, oversized shifts and out-of-bounds indexing log where they happened and abort the program.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "logs a line.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "hello"
+  },
+  {
+   "quote": "rattlec is deterministic and has no toolchain to pin",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "compiles every example with both builds and checks that the programs are byte-identical.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattlec"
+  },
+  {
+   "quote": "generated programs that must log the same lines and end the same way in the interpreter and in Solana's VM",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "rattlec"
+  },
+  {
+   "quote": "rattlec reads the same `.rt` file that Rattle's prover reads: it compiles the code and sets aside the contracts (`requires`, `ensures`), `ghost` code and `prove!` blocks.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "The program refuses (code 101, with a log saying why) data that is too short or too long for its arguments, a `bool` or an `Option`'s first byte other than 0 or 1, and a string that isn't UTF-8.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each failed check also logs which account failed and why.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rattlec programs can call other programs and sign for their own program addresses, through `sol::invoke_signed`, `sol::try_find_program_address` and `sol::create_program_address`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "rattlec has no dependencies, so the compiler itself builds to WebAssembly.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "Nothing is sent to a server",
+   "kind": "io",
+   "basis": "stated",
+   "about": "playground"
+  },
+  {
+   "quote": "the page fetches its bytes from devnet, compiles the source in the editor, and compares the two.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "playground"
+  },
+  {
+   "quote": "A match means the program on chain is exactly that source.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "playground"
+  },
+  {
+   "quote": "when the current one doesn't match, it tries 0.1.0 and says which version matched.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "playground"
+  },
+  {
+   "quote": "It compiles the subset above, and its examples run in Solana's VM and on devnet.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattlec"
+  },
+  {
+   "quote": "every program smaller.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "rattlec"
+  },
+  {
+   "quote": "Rattle makes the smallest programs of the four, so they're the cheapest to deploy.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "More may follow; the program ignores them.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "These tests are not an audit, and the contracts in the source haven't been run through Rattle's prover.",
+  "Its own output is not yet verified: the contracts in a program are checked by Rattle's prover, not by rattlec.",
+  "It assumes no code reads the stack by address.",
+  "The first deployments, below, were compiled by an earlier version of rattlec, before `u128`, the optimizer and structs; they still run, and their transactions show the programs at work, but their bytes no longer match today's compiler output.",
+  "Run Rattle's prover on the contracts in our programs, so their `ensures` clauses are checked, not just written."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

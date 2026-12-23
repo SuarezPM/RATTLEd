@@ -1,0 +1,36 @@
+//! Runs many cases in one process for pbw.diff.data_pair: an operation's byte, a length of four bytes (lowest first) and
+//! data. The answer is 1, a length and bytes. 0: the digest. 1: the data starts with a chunk size, and is fed in pieces
+//! of that many bytes; the answer is the digest in hex.
+#![dialect(Rust)]
+
+use std::io::{self, Read, Write};
+
+fn run(operation: u8, data: &[u8]) -> Vec<u8> {
+    if operation == 0 {
+        return sha256::digest(data).to_vec();
+    }
+    let step = data[0] as usize + 1;
+    let mut state = sha256::Sha256::new();
+    for piece in data[1..].chunks(step) {
+        state.update(piece);
+    }
+    sha256::digest_to_hex(&state.finalize()).to_vec()
+}
+
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
+    let mut output: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at < input.len() {
+        let size = [input[at + 1], input[at + 2], input[at + 3], input[at + 4]];
+        let start = at + 5;
+        let end = start + u32::from_le_bytes(size) as usize;
+        let answer = run(input[at], &input[start..end]);
+        output.push(1);
+        output.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+        output.extend_from_slice(&answer);
+        at = end;
+    }
+    io::stdout().write_all(&output).unwrap();
+}

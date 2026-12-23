@@ -1,0 +1,57 @@
+{
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:10Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "code::parity ensures size",
+   "why": "The size clause ensures length result ≡ count, exactly as many bytes as requested."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "code::parity ensures valid",
+   "why": "The valid clause ensures twin.IsCodeword count (message.now ++ result), so the returned bytes make the message a codeword when appended."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "mend::mend ensures near and found",
+   "why": "Near proves any returned codeword is within count/2 places, but found guarantees that codeword is returned only for words of at most 255 bytes, so the claim omits a needed length condition."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "mend::mend ensures near and found",
+   "why": "Near implies None when no near codeword exists, but neither clause forces None for a word longer than 255 bytes rather than a near codeword."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "code::is_codeword ensures valid and damaged",
+   "why": "Together they prove result is true exactly when twin.IsCodeword count word.now holds, so the function decides codeword status."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "gaps::fill ensures result ≡ twin.fill and the twin.fill definition",
+   "why": "Twin.fill gives None when more than count are missing and otherwise returns filled only if it passes is_codeword, but it also gives None for length over 255 and no shown clause proves the only-fitting-codeword or none-exists parts."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "code::generator and code::remainder ensures clauses and specs.Code parity definition",
+   "why": "The spec defines parity as remainder applied to generator count, and the two contracts prove the Rust functions equal those spec functions."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "field::times, field::double and field::inverse ensures clauses",
+   "why": "The contracts identify them with the spec field operations, and the Field lemmas prove the multiplication laws and nonzero inverse law for bytes."
+  }
+ ]
+}

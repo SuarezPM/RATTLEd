@@ -1,0 +1,81 @@
+{
+ "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:07Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "`run`'s contract: `ensures result ≡ sbpf.run v3 prog.now text funcs.now sys.now budget entry regs mem`",
+   "why": "Exact equality with the specification's `Outcome` covers the exit/fault reason and the full returned state, including registers, memory, frames, budget used and log."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "`run_table`'s contract equating to `sbpf.run ... table.now.funcs`, plus `search` → `sbpf.lookup` and `search-halves-preserved`.",
+   "why": "The same Outcome theorem is stated for the table path, and the half-interval search is proved to compute the specified lookup."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "`verify`'s contract `ensures result ≡ sbpf.verify v3 prog.now`.",
+   "why": "It proves exact agreement with the specification's verifier."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "`run`'s contract to `sbpf.run`, with the ALU, memory, call/return, callx and charge contracts; the Agave match is only tested per the limits.",
+   "why": "All listed semantics are proved against the specification, but the proof does not establish that the specification's access checks are Agave's."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "`decode_jmp32`, `call3`/`rel`/`rel_ok`, `syscall`, and the version-3 branches of `run` and `verify`.",
+   "why": "The version-3 jump, relative-call, syscall and `dst`-based callx rules are in the proved specification and tied to the code."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "`verify`'s contract with the `v3` parameter and the `insn_ok` contracts for both versions.",
+   "why": "Both versions are covered by the exact agreement contract."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "`syscall` plus the `sys_*` contracts cover the eleven listed syscalls against the specification; Agave costs and checks are only tested per the limits.",
+   "why": "The syscall semantics and metering are proved versus the specification, but not proved identical to Agave."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "The proved target's no-undefined-behaviour guarantee and the vm crate's `#![total]`, with no gaps.",
+   "why": "Every function of the target, including `run`, is free of undefined behaviour within the stated memory and stack exclusion."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "The runner is in the Rattle dialect proved target, and the limits state it is proved memory safe.",
+   "why": "No proof gap is listed, and the ELF-loader mismatch limit does not affect memory safety."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "The vm crate's `#![total]` mark applying to `run`, which has no `requires`.",
+   "why": "`total` means that every function of the crate returns and does not panic."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "The vm crate's `#![total]` mark applying to `run`.",
+   "why": "`total` includes never panicking."
+  },
+  {
+   "claim": "c14",
+   "covered": "partial",
+   "by": "The optimized paths `search`, `quick` and `run_with` have contracts and theorems preserving `lookup`, `step` and `run`; no proof claims speed or exhaustive coverage of all speedups.",
+   "why": "Semantic preservation is shown for the fast paths present, but the universal speedup coverage and the speed property itself are not proved."
+  }
+ ]
+}

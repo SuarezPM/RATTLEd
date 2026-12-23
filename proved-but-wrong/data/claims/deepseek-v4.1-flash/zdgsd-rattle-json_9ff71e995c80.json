@@ -1,0 +1,54 @@
+{
+ "entry": "ce:zdgsd-rattle-json@9ff71e995c80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:43:52Z",
+ "characters": 1697,
+ "claims": [
+  {
+   "quote": "one JSON value",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "escapes resolved (`\\uXXXX` included)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "objects kept in document order",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "the inverse, up to whitespace",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "to_json"
+  },
+  {
+   "quote": "proved *safe*",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "This is [PORTING.md](../rattle-pkg/PORTING.md) rung 1 — a dialect port: it compiles and runs,\nproved *safe* but unproved *correct*.",
+  "`proved = false` in both `rattle.toml` and `BUILD.bazel`,\nhonestly.",
+  "bazel build //json      # proves nothing yet (proved = False)"
+ ],
+ "dropped": [
+  {
+   "quote": "whitespace-tolerant",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  }
+ ],
+ "dropped_limits": 0
+}

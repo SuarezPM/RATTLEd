@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:31Z",
+ "answers": [
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/limits.rt: frame_size, clauses bound, reject, minimal, and fits",
+   "why": "The contract bounds the result at 4104 and makes frame_size return 0 for lengths above 4096, extended non-minimal lengths below 126, and non-extended lengths above 125."
+  }
+ ]
+}

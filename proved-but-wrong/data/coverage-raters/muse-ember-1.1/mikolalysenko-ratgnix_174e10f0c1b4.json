@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:07Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "crates/http/src/lib.rt, crates/h2/src/lib.rt, crates/h3/src/lib.rt, crates/tls/src/lib.rt and crates/quic/src/lib.rt: #![never_panics]",
+   "why": "Each of the five crates carries the crate-level never_panics mark and there are no gaps."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "#[never_panics]/#[total] marks on src functions, totaling 224 of 282 with the other 58 listed as remaining",
+   "why": "The marked src functions cover exactly 224 of the 282 root src functions, and the documents explicitly list the 58-function remainder."
+  },
+  {
+   "claim": "c16",
+   "covered": "yes",
+   "by": "src/worker.rt: #[total] fn gap ensures result ≡ cond wanted (cond (moved || eqb old (2^64-1)) (min (now+timeout) (2^64-1)) old) (2^64-1)",
+   "why": "gap is marked total and its ensures clause gives an exact unconditional equality for its result."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "src/balance.rt: #[total] fn round_robin and #[total] fn least_loaded",
+   "why": "Both functions are explicitly marked total."
+  }
+ ]
+}

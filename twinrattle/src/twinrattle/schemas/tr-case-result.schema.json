@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rattle-lab.local/schemas/tr-case-result.schema.json",
+  "title": "TR CaseResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "batch_id", "source", "origin", "C", "I", "class", "run_ids"],
+  "$defs": {
+    "outcome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "built": {"type": "boolean"},
+        "stdout_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "stdout_excerpt": {"type": "string", "maxLength": 400},
+        "status": {"type": ["integer", "null"]},
+        "signal": {"type": ["integer", "null"]},
+        "timeout": {"type": "boolean"},
+        "refusal": {"type": "string", "description": "e.g. stage0 'invalid', 'undecided', 'no_fuel', compiler error code"}
+      }
+    },
+    "interp": {
+      "type": "object", "additionalProperties": false, "required": ["seed", "kind"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["normal", "ub", "fault", "abort", "limit"]},
+        "message": {"type": "string"},
+        "stdout_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "status": {"type": ["integer", "null"]}
+      }
+    }
+  },
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^TR-CASE-[0-9A-HJKMNP-TV-Z]{26}$"},
+    "batch_id": {"type": "string", "pattern": "^TR-BATCH-[0-9A-HJKMNP-TV-Z]{26}$"},
+    "source": {"type": "string", "pattern": "^(official|reference-tests|community|random-whole|random-topic:[a-z]+|gap:(linear|ghost|float|threads|lifetimes|macros|library)|kfb)$"},
+    "origin": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"}, "commit": {"type": "string"},
+        "generator": {"type": "string"}, "seed": {"type": "integer"}, "kfb_id": {"type": "string"}
+      }
+    },
+    "R": {"$ref": "#/$defs/outcome"},
+    "C": {"$ref": "#/$defs/outcome"},
+    "X": {"$ref": "#/$defs/outcome"},
+    "I": {"type": "array", "items": {"$ref": "#/$defs/interp"}, "minItems": 1},
+    "class": {"enum": ["agree", "ub-tainted", "reference-skipped", "rejected-by-C", "rejected-by-X", "TR-D0", "TR-D1", "TR-D2", "TR-D3", "TR-D4", "TR-D5", "TR-D6", "timeout"]},
+    "attribution": {"enum": ["compiler-suspect", "reference-suspect", "both", "semantics-choice", "manual"]},
+    "run_ids": {"type": "array", "items": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"}, "minItems": 1}
+  }
+}

@@ -1,0 +1,154 @@
+{
+ "entry": "ce:doxa-labs-rattle-coffee-bench@2ac2f70c6020",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:45Z",
+ "characters": 35188,
+ "claims": [
+  {
+   "quote": "Rattle proved each one memory safe in about 3 to 7 seconds.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "memory safety of about 7,900 functions",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle refuses to build it, and the error message gives two numbers that break it: 4294967295 and 1.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "midpoint_fixed"
+  },
+  {
+   "quote": "`(low + high) / 2` overflows for large values.",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "midpoint_fixed"
+  },
+  {
+   "quote": "After every edit I ran both binaries: all 21 outputs of Rattle's binary equal those of cargo's.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A follow-up built each file once with both compilers: all five outputs are equal.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The `f64` matrices hold the same values 0..999, so every sum is an exact integer below 2^53 and the checksum must equal the `i32` one.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Ours has none: floats are not checked, and the index arithmetic is outside the inner loop.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "matmul"
+  },
+  {
+   "quote": "The check costs about 12x in Rattle in both tables.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "reordered"
+  },
+  {
+   "quote": "In my harness, checked Rattle took 0.81 times as long as checked Rust, and unchecked Rattle 0.77 times as long as unchecked Rust.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "reordered"
+  },
+  {
+   "quote": "Of the `x86-64-v3` builds, Rattle's unchecked loop was the fastest.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "reordered"
+  },
+  {
+   "quote": "With row slices instead of an index in every step, checked Rattle and checked Rust are within 1 % (7.60 and 7.55 ms).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "In my own matrix program Rattle was the fastest.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "It took 0.77 to 0.80 times as long as `rustc`'s and clang's loop at 256, 512 and 1024, and 0.90 at 2048.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rattle was faster than Rust in two programs and slower in two.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Turning the checks on in Rust cost nothing in three programs and 5 % in the sieve.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "At 2048 part of the gap is memory: with huge pages (`glibc.malloc.hugetlb=1`) Rust and C come within 1.5 % of Rattle's time.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "the word count lead did not shrink with the same kind of hash function (0.719 against 0.965 of Rust's time).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "wordfreq"
+  },
+  {
+   "quote": "In the machine code the checked loops are scalar (`imul`, `jo`) and the unchecked ones use vectors: 256-bit with `x86-64-v3`, 128-bit with Rust's default flags.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "reordered"
+  },
+  {
+   "quote": "I looked at the machine code of Rattle's and `rustc`'s loops: both use `vmulpd` and `vaddpd` (no FMA), four 256-bit vectors a round.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "matmul"
+  }
+ ],
+ "limits": [
+  "One machine, small programs: please read every number as \"on my machine, on my inputs\".",
+  "So 0.81 and 0.77 hold for my file only.",
+  "I have not written that proof yet.",
+  "A real project has generics, traits and dependencies, and may behave differently.",
+  "Rattle and Rust compile the same `main.rs`: plain Rust, no contracts, no proofs from me.",
+  "Two of them are float programs with nothing to check, so this says little about integer code.",
+  "I measured both, without proofs and without optimization: `rattle build --unproved` against `rustc -C opt-level=0`, the same file for both.",
+  "generated code is not a real project.",
+  "An unproved build has no guarantee.",
+  "T5 and T6 have not run yet.",
+  "CS21B043's spec already says why no overflow is possible (N at most 2048, values 0..999).",
+  "The proof says the loop is safe, not that the product is right.",
+  "The coffee contract says nothing before hour four, so mutants there survive: the joke of the second message, as a number.",
+  "It ranks no language.",
+  "I did not run Rattle with huge pages.",
+  "Everything ran on one AMD EPYC 9B45 (Zen 5).",
+  "My VM exposes none, so I have no cache or TLB numbers.",
+  "It explains two programs, not vectorization in general.",
+  "It says nothing about bugs of other kinds.",
+  "The exception is the compile times: their outputs were compared afterwards, because my first gate there tested nothing."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

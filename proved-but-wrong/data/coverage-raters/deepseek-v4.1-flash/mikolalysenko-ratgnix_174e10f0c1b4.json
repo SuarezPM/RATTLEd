@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:44Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "crate marks #![never_panics] on crates/http, h2, h3, tls, and quic",
+   "why": "Each of the five named crates carries the whole-crate never_panics mark."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "the 224 root src contracts with #[never_panics]/#[total] and the listed 58 remaining functions",
+   "why": "The contracts show those 224 root src functions marked never_panics or total, and the limits identify exactly the 58 remaining functions."
+  },
+  {
+   "claim": "c16",
+   "covered": "yes",
+   "by": "src/worker.rt #[total] fn gap and its ensures clause",
+   "why": "The contract marks gap total and gives an exact conditional update rule for its result."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "src/balance.rt #[total] on round_robin and least_loaded",
+   "why": "Both functions carry the total mark directly."
+  }
+ ]
+}

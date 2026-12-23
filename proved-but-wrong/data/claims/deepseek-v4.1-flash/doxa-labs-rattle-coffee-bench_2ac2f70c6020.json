@@ -1,0 +1,136 @@
+{
+ "entry": "ce:doxa-labs-rattle-coffee-bench@2ac2f70c6020",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:04:24Z",
+ "characters": 35188,
+ "claims": [
+  {
+   "quote": "Rattle proved each one memory safe in about 3 to 7 seconds.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "n-body, sieve, matmul, wordfreq"
+  },
+  {
+   "quote": "The proved build of the 110,316-line file (memory safety of about 7,900 functions)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "generated, 110,316 lines"
+  },
+  {
+   "quote": "After every edit I ran both binaries: all 21 outputs of Rattle's binary equal those of cargo's.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A follow-up built each file once with both compilers: all five outputs are equal.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "In my harness, checked Rattle took 0.81 times as long as checked Rust, and unchecked Rattle 0.77 times as long as unchecked Rust.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "At 1024 x 1024 my harness shows the same picture: 472 and 586 ms with checks, 42 and 55 ms without.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "With row slices instead of an index in every step, checked Rattle and checked Rust are within 1 % (7.60 and 7.55 ms).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "Of the `x86-64-v3` builds, Rattle's unchecked loop was the fastest.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "In my own matrix program Rattle was the fastest.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rattle was faster than Rust in two programs and slower in two.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "n-body, sieve, matmul, wordfreq"
+  },
+  {
+   "quote": "Turning the checks on in Rust cost nothing in three programs and 5 % in the sieve.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "n-body, sieve, matmul, wordfreq"
+  },
+  {
+   "quote": "In these four programs I did not see the 12x of section 1 again.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "n-body, sieve, matmul, wordfreq"
+  },
+  {
+   "quote": "It took 0.77 to 0.80 times as long as `rustc`'s and clang's loop at 256, 512 and 1024, and 0.90 at 2048.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "At 2048 part of the gap is memory: with huge pages (`glibc.malloc.hugetlb=1`) Rust and C come within 1.5 % of Rattle's time.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "mm.rs"
+  },
+  {
+   "quote": "But Rust with FNV-1a gained only 3.5 %.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "wordfreq"
+  },
+  {
+   "quote": "the word count lead did not shrink with the same kind of hash function (0.719 against 0.965 of Rust's time).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "wordfreq"
+  },
+  {
+   "quote": "For the small file, `rustc`'s binary is 4.5 MB and Rattle's is 0.2 MB",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "n-body"
+  }
+ ],
+ "limits": [
+  "One machine, small programs: please read every number as \"on my machine, on my inputs\".",
+  "I have not written that proof yet.",
+  "So 0.81 and 0.77 hold for my file only.",
+  "A real project has generics, traits and dependencies, and may behave differently.",
+  "For the small file, `rustc`'s binary is 4.5 MB and Rattle's is 0.2 MB, so linking may be part of the difference. Not measured.",
+  "Two of them are float programs with nothing to check, so this says little about integer code.",
+  "The allocator or the map itself may be the reason. Not tested.",
+  "`&Vec` against slices is my first guess. Not tested.",
+  "I did not run Rattle with huge pages.",
+  "At the small sizes I have no explanation.",
+  "CS21B043's own run is not pinned, as his script runs it.",
+  "Everything ran on one AMD EPYC 9B45 (Zen 5).",
+  "A cloud VM (Spot): other tenants share the hardware.",
+  "My VM exposes none, so I have no cache or TLB numbers.",
+  "The exception is the compile times: their outputs were compared afterwards, because my first gate there tested nothing.",
+  "T5 and T6 have not run yet.",
+  "generated code is not a real project. An unproved build has no guarantee.",
+  "one CPU family. It explains two programs, not vectorization in general.",
+  "still four small programs. It ranks no language.",
+  "The proof says the loop is safe, not that the product is right."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

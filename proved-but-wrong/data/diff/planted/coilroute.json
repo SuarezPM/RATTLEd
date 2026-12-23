@@ -1,0 +1,94 @@
+{
+ "pair": "coilroute",
+ "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 14,
+ "seen": 14,
+ "faults": [
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "if goal >= graph.len()",
+   "new": "if goal > graph.len()",
+   "result": "seen: dies"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "if start >= graph.len()",
+   "new": "if start > graph.len()",
+   "result": "seen: dies"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "if edge.to >= table.len()",
+   "new": "if edge.to > table.len()",
+   "result": "seen in 48"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "search(graph, start, graph.len())",
+   "new": "search(graph, start, 0)",
+   "result": "seen in 1783"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "if place.is_found { Some",
+   "new": "if place.steps > 0 { Some",
+   "result": "seen in 6442"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "cost: 0, from: start, steps: 0 }",
+   "new": "cost: 1, from: start, steps: 0 }",
+   "result": "seen in 6442"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "for index in 0..graph[at].len()",
+   "new": "for index in 1..graph[at].len()",
+   "result": "seen in 2698"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "heap.push(Reverse((cost, edge.to)))",
+   "new": "heap.push(Reverse((edge.cost as u128, edge.to)))",
+   "result": "seen in 65"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "old.is_found && old.cost <= cost",
+   "new": "old.is_found",
+   "result": "seen in 1213"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "let cost = last.cost + edge.cost as u128;",
+   "new": "let cost = last.cost + edge.cost as u128 + 1;",
+   "result": "seen in 3722"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "let cost = last.cost + edge.cost as u128;",
+   "new": "let cost = edge.cost as u128;",
+   "result": "seen in 1935"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "steps: last.steps + 1 }",
+   "new": "steps: last.steps }",
+   "result": "seen in 1678"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "    places.reverse();\n",
+   "new": "",
+   "result": "seen in 731"
+  },
+  {
+   "file": "coilroute/src/search.rt",
+   "old": "at = table[at].from;",
+   "new": "at = table[table[at].from].from;",
+   "result": "seen in 731"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "contracts of the AMM and related modules could not be read",
+   "why": "The claim concerns Withdraw and its reserves, but the relevant contracts may be among those unavailable, so it cannot be judged from what is shown."
+  }
+ ]
+}

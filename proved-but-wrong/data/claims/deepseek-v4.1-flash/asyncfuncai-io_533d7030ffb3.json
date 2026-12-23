@@ -1,0 +1,273 @@
+{
+ "entry": "ce:asyncfuncai-io@533d7030ffb3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:58:17Z",
+ "characters": 105360,
+ "claims": [
+  {
+   "quote": "The port uses saturating addition for fit and avoids adding three before token division.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Context fit and token estimate"
+  },
+  {
+   "quote": "a call that may touch a file an earlier `write`/`edit` in the step changes (the same file, or `grep`, `glob`, `bash`, `codemode`, `agent`) waits for it.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Turn"
+  },
+  {
+   "quote": "Only the main thread touches SQLite or a JS runtime.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "Kernel"
+  },
+  {
+   "quote": "trimSpace in this revision trims only space, tab, CR and LF.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "trimSpace"
+  },
+  {
+   "quote": "Kernel.isOiBinary now recognizes the exact io name so the agent can invoke its own sandbox helper.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Kernel.isOiBinary"
+  },
+  {
+   "quote": "These validate tool names, match wildcard and command rules, detect shell substitutions and redirects, estimate tokens, and decide context limits, fit and retention.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "core/src/lib.rt"
+  },
+  {
+   "quote": "The partial port matched all 180,000 sampled results.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Both stock oi and the corrected io passed 308 of 308 upstream end-to-end checks with separate temporary home and scratch directories, including shell and MCP confinement.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`write` and `edit` canonicalise paths, symlinks included, against the agent's write roots (the workspace and `write_roots` for a root agent).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "write and edit"
+  },
+  {
+   "quote": "A write outside them is never a silent edit: the reviewer judges it in `auto` mode and the user in `ask` mode; a sub-agent's own write roots are a hard limit.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "write and edit"
+  },
+  {
+   "quote": "Roots that would cover a credential store or oi's config are refused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Credential stores such as `~/.ssh` and `~/.aws` are unreadable.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Plaintext credentials in `mcp.json` and provider config are rejected.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Secret-looking variables are stripped from child environments.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Tracked secrets and well-known token formats are redacted from every tool output before it is logged or shown to the model.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A plugin's credentials (`plugins.<name>.secrets`, keychain or env refs) never enter its isolate.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "plugin runtime"
+  },
+  {
+   "quote": "`oi.secret(name)` is a placeholder; the fetch worker resolves it while building the request, after the host check, and refuses a value that would change the URL's host.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "oi.secret"
+  },
+  {
+   "quote": "The value is redacted from the reply and tracked for tool-output redaction, so a granted host that echoes it back can't hand it to the plugin.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "oi.fetch"
+  },
+  {
+   "quote": "Each script runs in a fresh isolate with no filesystem or network access of its own.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "Codemode"
+  },
+  {
+   "quote": "Every tool call inside it is approved and recorded like a normal call.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Codemode"
+  },
+  {
+   "quote": "File, shell, MCP, plugin, Codemode and sub-agent output reaches the model inside `<untrusted-data source=\"…\">` frames that the content cannot close early.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`web_fetch` refuses loopback, private, link-local and metadata addresses at every redirect hop unless a rule names the host.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "web_fetch"
+  },
+  {
+   "quote": "A child's mode ceiling, tool allowlist, write roots and network can only narrow its parent's.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "agent"
+  },
+  {
+   "quote": "Hooks can only make a call stricter; a plugin hook that throws blocks the call.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hooks"
+  },
+  {
+   "quote": "a compound shell command is allowed only when every part is, and deny rules hold in `auto` and `yolo` mode too",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "permission rules"
+  },
+  {
+   "quote": "in `auto` mode, allow rules broad enough to run any program don't skip the reviewer.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "permission rules"
+  },
+  {
+   "quote": "Each inner call is gated on its own and recorded as an `inner_tool_call` event.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Codemode"
+  },
+  {
+   "quote": "A result over `tools.max_output` is saved to a file and previewed",
+   "kind": "io",
+   "basis": "stated",
+   "about": "spill.zig"
+  },
+  {
+   "quote": "a cut tool call is never run",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Turn"
+  },
+  {
+   "quote": "an identical failing call is flagged at its second failure and stops the turn at its fourth.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Turn"
+  },
+  {
+   "quote": "Results are recorded in request order, so the history is deterministic however they interleave.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Turn"
+  },
+  {
+   "quote": "Compaction appends a summary event; it never rewrites history.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Store"
+  },
+  {
+   "quote": "A file whose contents are not what oi last wrote is left alone unless forced, and restores stay inside the session's directory and write roots",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rewind"
+  },
+  {
+   "quote": "A child that runs out of steps gets one last step, without tools, to write its report.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "agent"
+  },
+  {
+   "quote": "The host bridge now uses no_std and aborts on panic.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "host bridge"
+  },
+  {
+   "quote": "Nothing in a turn blocks, so any number of turns advance side by side on one pump",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Turn"
+  },
+  {
+   "quote": "Guest JS never blocks.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "plugin runtime"
+  },
+  {
+   "quote": "io had lower median times on **4 of 9** functions in speed builds and **5 of 9** in size builds.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**No consistent whole-agent speedup across 1,800 launches.**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "In speed builds, shell command matching took **15.0% less time** and calculating how much context to keep took **8.4% less**.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "Shell command matching and retained context budget"
+  }
+ ],
+ "limits": [
+  "The Rattle compiler and proof checker have not been run.",
+  "Even a successful core proof would exclude the bridge and host.",
+  "The bound on retained context is a proposed contract.",
+  "The native build has no formal assurance.",
+  "These measurements do not establish Rattle compiler performance.",
+  "There is no convincing speed advantage.",
+  "It measures neither model quality nor live network latency.",
+  "Rattle code generation and proof checking remain untested.",
+  "Inputs are synthetic, and matching the original does not establish correctness.",
+  "Matching oi on these examples cannot establish permission safety.",
+  "Open limits include extreme integer behavior, arbitrary file paths, and shell semantics beyond the original heuristic.",
+  "The sampled numbers are nonnegative and below ten million.",
+  "The proposed Rattle contract remains unchecked.",
+  "The review covered an earlier revision and is not an approval of the final code.",
+  "Only a native Linux x86-64 build is targeted.",
+  "The Seatbelt profile has not yet run in CI.",
+  "One machine, one run.",
+  "The single-read advantage disappeared on the second CPU core.",
+  "The 87.6% reduction for retained context in size builds shrank to 8.4% in speed builds."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

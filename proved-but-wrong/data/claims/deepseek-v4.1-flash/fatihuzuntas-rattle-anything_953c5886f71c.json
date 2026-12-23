@@ -1,0 +1,284 @@
+{
+ "entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:48:09Z",
+ "characters": 46044,
+ "claims": [
+  {
+   "quote": "It runs one honest port and fifteen cheats through the gate on a **fake** toolchain",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "selftest"
+  },
+  {
+   "quote": "`selftest` needs no worker.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "selftest"
+  },
+  {
+   "quote": "Each cheat (a hard-coded table, the wrong function, a vacuous `requires`, a harness that bypasses the port, edited recordings or build files, and others) must fail on the named check.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "selftest"
+  },
+  {
+   "quote": "In the gate it also needs the recording, tables and sources checks to pass, so a stray file in `rattle/` fails it even when every input matches.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Every other check still runs, `contracts` included, so a port with no accepted, frozen clause fails it with exit 1.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "Held-out coverage is exhaustive only when the domain is at most 2^20 inputs and `--held-out` does not limit it",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "The recording check also fails when the original can no longer be run on the recorded inputs, since their answers are then unconfirmed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "recording"
+  },
+  {
+   "quote": "A `requires` that skips an input where the original returned `ok` therefore fails.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "A crash, timeout or nondeterministic original aborts `record`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "record"
+  },
+  {
+   "quote": "Change the original or signature and the lock is stale.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "record"
+  },
+  {
+   "quote": "It is atomic: a failure leaves files untouched.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "accept"
+  },
+  {
+   "quote": "It never overwrites without `--force`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scaffold"
+  },
+  {
+   "quote": "It never synthesises proofs.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "Open goals are printed, never filled in.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "`prove --only` on a real worker is a trial and reports `TRIAL — no verdict`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "A proved build with no accepted clause says `built`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "A missing or abbreviated `rattle_rev` is a configuration error: `gate`, `prove`, `compare --proved` and `doctor` exit 2 before anything is staged.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A lost worker connection exits 3.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A failed check exits 3",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "doctor"
+  },
+  {
+   "quote": "A build is the port's failure only when Bazel exits 1, a failed target.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "`prove` leaves `contracts.toml` as it was.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "`compare` installs only accepted clauses in the guard, so it does not see them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "compare"
+  },
+  {
+   "quote": "Clauses the port adds on its own, such as a vacuous `requires`, fail here",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "contracts"
+  },
+  {
+   "quote": "Everything except your `port/` globs is byte-equal to regenerated output; no stray files (Finder's `.DS_Store` is ignored).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "sources"
+  },
+  {
+   "quote": "Plain `gate` needs a real `proved` verdict.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "The gate's verdict never reads it, and every run except a `prove` whose real build just proved the clauses prints it as `[proved by an earlier build]`: stored evidence, not that run's verdict.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "gate"
+  },
+  {
+   "quote": "the core-only port and the generated harness cannot exit that way.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "it compiles the port without overflow checks, so arithmetic wraps, unless some port module declares `#![dialect(Rust)]`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "fake"
+  },
+  {
+   "quote": "It calls only `guard`, never a function with a `requires` directly.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "A harness that ends any other way, such as SIGKILL, is a replay error, not an answer.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "harness"
+  },
+  {
+   "quote": "Staging tars an allowlist of regular files, checks the sha256 remotely and unpacks into a new read-only `workdir/<project>-<sha>-<nonce>/`, used once.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Every staged build gets a fresh Bazel output base, deleted with the stage",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "No build reads that cache, so no verdict rests on it.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Builds read no other Bazel configuration: they run with `--nohome_rc --nosystem_rc` and without `BAZELRC`, so `~/.bazelrc` and `/etc/bazel.bazelrc` cannot select another compiler.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "After a proved build succeeds, `build/rattle` and any copy of it the build left must still have the sha256 the checks recorded before it; otherwise the build is the worker's failure.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "prove"
+  },
+  {
+   "quote": "An ssh worker enforces it itself with `timeout`, stopping Bazel's whole process group, so a build outlives neither its deadline nor a lost connection; the client waits a minute longer.",
+   "kind": "totality",
+   "basis": "stated",
+   "about": "worker"
+  },
+  {
+   "quote": "It fails, and leaves no `user-data.yaml`, if the key file is missing, empty or not exactly one public key line.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "user-data.sh"
+  },
+  {
+   "quote": "The script stops at the first command that exits non-zero, `prove` and `gate` included; that is a result too.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "demo-real.sh"
+  },
+  {
+   "quote": "The script ends with `demo finished: every step exited 0` and exit 0 only when every step passed and `SHA256SUMS` was written completely.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "demo-real.sh"
+  },
+  {
+   "quote": "the replay keeps up to 1024 inputs in flight, so it takes seconds to a few minutes rather than one round trip per input.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "gate"
+  }
+ ],
+ "limits": [
+  "On the fake toolchain the verification is **SIMULATED** in every mode, `prove --only` included.",
+  "Nothing is proved.",
+  "This is testing, not proof.",
+  "Recorded cases only suggest contracts.",
+  "They never establish them.",
+  "A proved `ensures` is partial correctness: it holds whenever the function returns.",
+  "The port template sets neither `#![total]` nor `#![never_panics]`, so a port may still panic or loop on inputs the gate never sampled.",
+  "A proved contract is not equivalence with the original.",
+  "Every `compare`, `infer`, `prove`, `gate` and `selftest` report ends with `not proved: equivalence with the original`; `init`, `scaffold` and `doctor` claim nothing and print no statuses.",
+  "Rattle's frontend is trusted and has known holes.",
+  "The checks run on the worker and trust what it reports",
+  "It has not been run, and nothing here claims a proved result yet.",
+  "The templates are written against Rattle's public rules but have not been validated against a real build.",
+  "It can miss true contracts.",
+  "That inference is complete, or that a clause is strong.",
+  "When a `requires` is opaque the engine cannot tell which inputs it admits, so pinning is printed as `unknown (at most P/T; ...)` rather than a percentage.",
+  "With `checked = take`, that proofs were rechecked here; the verdict states the mode.",
+  "That a port's proofs use no axioms.",
+  "A `[port]` table may allow `Prim.Axiom.lem` and `Prim.Axiom.ac`; the proof then holds only in classical logic, and the verdict line names them.",
+  "That the worker is honest.",
+  "That a replayed abort, runtime overflow or crash on an ssh worker was a signal.",
+  "That a `proved` label in `contracts.toml` is authentic.",
+  "It is bound to a hash of `rattle/port/` (Finder's `.DS_Store` aside) and drops to `accepted` when the port changes, but anyone who edits the file can write it.",
+  "A table that avoids these shapes is caught only by the held-out inputs.",
+  "A correct truth table over the whole domain, such as `match (a, b)` over four `bool` pairs, a large honest decision tree, or a constant answer written out eight times in recording order, is flagged too.",
+  "an unproved build, such as `harness.fast`, guarantees nothing about it.",
+  "It may wrap or crash.",
+  "Unproved builds can corrupt memory.",
+  "Rattle trusts a given compiler as it is, so keep it where only you can change it.",
+  "no functional contract was proved"
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

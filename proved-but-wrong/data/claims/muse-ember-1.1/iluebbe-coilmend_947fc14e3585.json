@@ -1,0 +1,152 @@
+{
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:52Z",
+ "characters": 5919,
+ "claims": [
+  {
+   "quote": "As many bytes as asked for",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::parity"
+  },
+  {
+   "quote": "which make the message a codeword when they follow it",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::parity"
+  },
+  {
+   "quote": "no other bytes would do as the parity",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::parity"
+  },
+  {
+   "quote": "The only codeword that differs from a word in at most `count / 2` places.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mend::mend"
+  },
+  {
+   "quote": "`None` if there is none, or the word has more than 255 bytes",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "mend::mend"
+  },
+  {
+   "quote": "Whether a word is a codeword",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::is_codeword"
+  },
+  {
+   "quote": "The only codeword with the bytes that aren't missing",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gaps::fill"
+  },
+  {
+   "quote": "`None` if there is none, or more than `count` are missing",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gaps::fill"
+  },
+  {
+   "quote": "finds it whenever there is one ([`fill-complete`](coilmend/proofs/GapsLaws.antt)), in up to 255 bytes",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "gaps::fill"
+  },
+  {
+   "quote": "The two halves of `parity`, to keep the generator for many messages",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::generator"
+  },
+  {
+   "quote": "The two halves of `parity`, to keep the generator for many messages",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "code::remainder"
+  },
+  {
+   "quote": "Products in the field of 256 elements",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "field::times"
+  },
+  {
+   "quote": "Products in the field of 256 elements",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "field::double"
+  },
+  {
+   "quote": "Products in the field of 256 elements",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "field::inverse"
+  },
+  {
+   "quote": "Rattle proves every contract here",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "refuses build files that skip proofs, assume axioms or call foreign code, and proofs that nothing checks.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "check_policy.py"
+  },
+  {
+   "quote": "`bazel build //...` checks the proofs.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`bazel test //...` compares with published QR codes.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "compares the executable with Python that multiplies with logarithms, divides in one go, fills gaps by solving equations, and finds damage with the algorithms of Berlekamp, Massey, Chien and Forney.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "differential.py"
+  },
+  {
+   "quote": "It tries every product and every generator.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "differential.py"
+  },
+  {
+   "quote": "plants bugs in the source, and fails unless the proofs refuse each.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "refused.py"
+  },
+  {
+   "quote": "needs no Rattle: it takes the contracts out, tests what is left as ordinary Rust, and plants bugs that the tests have to find.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "logic.py"
+  }
+ ],
+ "limits": [
+  "**Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.**",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "In a longer word some damage to two bytes doesn't show.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "The contracts say nothing about time.",
+  "The functions don't run in constant time, so don't use them on secrets."
+ ],
+ "dropped": [],
+ "dropped_limits": 1
+}

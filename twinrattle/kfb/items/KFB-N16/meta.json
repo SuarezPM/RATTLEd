@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N16",
+ "source": "reference/README.md",
+ "line": 121,
+ "section": "No verdict: Traits",
+ "quote": "An associated type that is given twice",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses",
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0284]: type annotations needed: cannot satisfy `<T as Iterator>::Item == u8`\n --> workspaces/lab/scratch/tr-kfb-n/KFB-N16/case.twin.rs:4:59\n  |\n4 | impl<T: Iterator<Item = u8> + Iterator<Item = u16>> A for W<T> { fn n(&self) -> u8 { 1 } }\n  |         "
+  },
+  "R": {
+   "refused": "cases::case5::_: an associated type is given twice",
+   "skipped": [
+    "skipped 31745 cases::case5::_: an associated type is given twice"
+   ]
+  }
+ },
+ "expected_refusal": "given twice"
+}

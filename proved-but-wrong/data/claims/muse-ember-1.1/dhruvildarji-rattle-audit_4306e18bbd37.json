@@ -1,0 +1,266 @@
+{
+ "entry": "ce:dhruvildarji-rattle-audit@4306e18bbd37",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:06Z",
+ "characters": 11451,
+ "claims": [
+  {
+   "quote": "`rattle-audit` lists what a person still has to read, and flags contracts that may say less than they seem to.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "`rattle-mutate` breaks the code on purpose, and shows which wrong versions the contract still allows.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "**Review**: the public contracts and every definition, constant, invariant and model that they cite.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "For a program whose `main` has a contract, that is `main`'s alone.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "Internal contracts are left out, since the proofs check them against their callers.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "`--against OLD` compares the files on disk with a git commit, branch or tag, or with another folder.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "**weaker** contracts: a claim that an `ensures` lost, a `requires` that asks for more, a lost `#[total]`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "**changed** ones, where text can't show the direction",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "**new meaning**: a definition, constant, invariant or model that changed beneath contracts whose own text didn't, and the contracts that rest on it",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "what is newly trusted without proof, and new warnings",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "Moving code, renaming a clause, reordering claims and editing comments or bodies are no change.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "With `--strict` it exits with 1 if a person should look, and contracts that only got stronger pass.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "So the tool writes a function that has the old contract and only calls the new function, as here for `f`:",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It skips methods of trait impls.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "`rattle-mutate` changes one thing at a time in each function that has an `ensures`: it swaps an operator, changes a number, negates an `if`, or deletes a statement.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "It also tries whole bodies that do no work, which return a constant, give an argument back, or fill a list with zeros.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "Then it asks Rattle to prove the result.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "Survivors in internal functions come last, since the proofs check whether their contracts are enough for their callers.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "**It writes some proofs itself.**",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "For a whole new body, it tries again without the function's own answers and invariants.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "For zeros, it also tries to prove by induction that each spec holds of a list of zeros.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "Rattle checks all of this, so a wrong guess can't make a body survive.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "It tries a change with the crate's own proofs and `NAME.dev`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "It skips functions without an `ensures` of their own, such as an impl's methods that get theirs from the trait, and those that don't prove to begin with.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "It covers a few of the documented traps.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "**\"Stronger\" and \"weaker\" go by text.**",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It says which names it couldn't find.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It has since learned to try more bodies that do no work, and to write some missing proofs, so it would find more survivors now.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "Without `--prove` it only reads files",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "Like `rattle-mutate`, it works on a copy and runs the trial, which is no verdict.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It works on a copy",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "never edits your files",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "On `demo` it takes seconds",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "rattle-mutate"
+  },
+  {
+   "quote": "Without `--prove` it only reads files, and needs no Rattle compiler",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It needs Python 3.10 or later and nothing else.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It needs Bazel, a built Rattle compiler and new code that proves.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-audit"
+  },
+  {
+   "quote": "It needs Bazel and a built Rattle compiler.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-mutate"
+  }
+ ],
+ "limits": [
+  "It can't show that the contract asks for the right thing.",
+  "**Trusted without proof**: foreign functions, axioms, `proved = False`, `unproved` modules, and build macros that it can't see into.",
+  "It sees a change in another crate's definitions only if that crate is in the folder that it compares, since `--deps` gives both sides the same files.",
+  "Text can't tell whether `2 * n` promises as much as `n + n`.",
+  "Like `rattle-mutate`, it works on a copy and runs the trial, which is no verdict.",
+  "It doesn't ask if a definition, type or import that the old contract rests on changed too, since the old text may mean something else now.",
+  "It can't see such a change in a library that it doesn't compare.",
+  "A claim that follows only by induction gets \"can't show\", as when Base64's `length` is dropped but its exact spec stays.",
+  "**A survivor isn't always a problem.**",
+  "The change may make no difference, as with `<=` in `cap`, or the contract may leave that choice open on purpose.",
+  "The crate's proofs speak of the old body, so they can refuse a new one that meets the contract.",
+  "**A refused change still doesn't show that the contract is strong.**",
+  "It may need a proof that the tool doesn't think of, above all if it has a loop.",
+  "It tries a change with the crate's own proofs and `NAME.dev`, which is a trial and no verdict.",
+  "**It doesn't prove or build anything,** except with `--prove`.",
+  "A clean report doesn't mean that the proofs pass.",
+  "**A warning is a hint.**",
+  "`old-forgotten` is wrong for a function that only fills an output buffer, for example.",
+  "**No warning doesn't mean that a contract is right.**",
+  "It splits `A × B` into claims and doesn't know what they mean, so a claim that is stated another way is `changed`, unless `--prove` settles it.",
+  "**It reads text, and doesn't resolve names as the compiler does.**",
+  "It doesn't expand macros, evaluate `cfg`, or read build macros.",
+  "**It isn't for hostile code,** which can hide things from it.",
+  "The others passed only the prover's trial.",
+  "A refused change doesn't show that a contract is strong.",
+  "Its proof may only be missing.",
+  "The numbers are from commit `a50eec6` of this tool.",
+  "Three crates are left out: `assuming` and `quadratic/solve`, whose `.dev` target didn't build, and `reports`, which has no one rule to pick.",
+  "So are functions without an `ensures` of their own.",
+  "\"Public\" is `rattle-audit`'s reading of which contracts a person has to read."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

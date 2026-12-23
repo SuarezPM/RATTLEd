@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:27Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "Date::new ensures same and found; Date ghost valid; calendar.IsDate",
+   "why": "For every IsDate input found guarantees a result and same gives its fields, while same plus ghost valid excludes every non-IsDate input, and IsDate spans exactly 0000-01-01 through 9999-12-31 with each valid month and day."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Date ghost valid",
+   "why": "The ghost invariant IsDate holds for every Date value that any code can make, so no constructible Date can violate it."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Date::number ensures; calendar.number, years, and months definitions",
+   "why": "The contract equates the result with calendar.number, whose definition adds the days in earlier years and earlier months plus day minus one from 0000-01-01."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Date::from_number ensures same and found",
+   "why": "Any Some result has the requested calendar number, and found excludes None below 3652425, the count immediately after the last valid day."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Date::weekday ensures; calendar.weekday definition",
+   "why": "The contract equates the result with calendar.weekday of the date number, and that specification maps the seven-day cycle to 1 for Monday through 7 for Sunday."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "Date::write ensures; calendar.write and calendar.two definitions",
+   "why": "For a valid Date the contract equates the result with calendar.write, which builds a four-digit year, hyphens, and two-digit month and day."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "Date::read ensures found; Date::write ensures",
+   "why": "When the input is the calendar.write text of a valid date, found guarantees that date back with identical year, month, and day fields, and the Date::write contract connects that text to write output."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "Date::read ensures same; Date::write ensures",
+   "why": "Whenever read returns Some, same equates the text with calendar.write of the returned date, and Date::write ensures that this is exactly what write returns for that date."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "CalendarLaws number-first, number-next, and number-unique theorems",
+   "why": "The three named theorems state respectively that the first date has number 0, that next increments the number by one, and that distinct valid dates cannot share a number."
+  }
+ ]
+}

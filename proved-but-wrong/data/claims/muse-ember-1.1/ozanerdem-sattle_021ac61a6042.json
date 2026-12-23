@@ -1,0 +1,222 @@
+{
+ "entry": "ce:ozanerdem-sattle@021ac61a6042",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:09Z",
+ "characters": 53160,
+ "claims": [
+  {
+   "quote": "returns the Boolean it receives",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "the function terminates without panicking",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "the function terminates without panicking",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Its contract requires a successful result exactly when the mathematical magnitude is in 1 through n, with the original sign as the polarity.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "the returned index is positive",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The function computes the magnitude as an unsigned integer, so even `i64::MIN` can be rejected by the range check.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The parser preserves the declared variables, original clauses and exact bytes read from a file or stdin.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The decoder checks the number of terminated clauses against `m` and checks each nonzero literal's magnitude against `n`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The DIMACS decoder interprets zero as a clause terminator, preserves empty clauses and rejects out-of-range literals, unterminated clauses and header count mismatches.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Every accepted literal becomes a positive variable index and a sign.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The result retains all clauses and literals in input order alongside the original bytes.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The decoder skips blank lines and comment lines whose first non-whitespace byte is `c`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The working copy keeps the first occurrence of each literal, skips tautologies and preserves empty clauses.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The database normalizes a copy of the input.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The database keeps the declared variable range and assigns clause IDs in the order it retains clauses.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The trail uses those IDs to record reasons",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The trail can undo one decision level at a time and keep root assignments.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Undoing one decision level clears its assignments and reasons.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "If the propagation cursor was beyond the retained prefix, undo moves it to the end of that prefix.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The working database keeps clause IDs stable.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The acceptance script uses pinned DRAT-trim to check additions by reverse unit propagation and requires a final empty clause.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Its scripted session checks the sequence of requests without solving a formula.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "For the three clauses above, `unsatisfied` returns the two variable indices of the first false clause.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "unsatisfied"
+  },
+  {
+   "quote": "The walk uses a seeded xorshift generator to choose which variable to flip.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "walk"
+  },
+  {
+   "quote": "Seed 1 picks `z` on the first flip, giving the model `-1 -2 3`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "walk"
+  },
+  {
+   "quote": "After restarting, the policy doubles its budget without wrapping to zero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "positive_restart"
+  },
+  {
+   "quote": "The input loader reads its supplied stream through EOF, including stdin",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "that prints `Hello, world!`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [DIMACS decoder](../dimacs/src/lib.rt) reads one `p cnf n m` header.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "A ghost field proves that the returned index is positive without taking space at runtime.",
+   "kind": "performance",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The starter calls the function before printing its greeting.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The starter runs with proofs disabled.",
+  "The starter target uses Rattle's unproved build mode.",
+  "The test harness runs with proofs disabled.",
+  "The starter and the smoke test harness skip proofs.",
+  "Parsing and I/O remain trusted.",
+  "Document trust in decoding, serialization, process supervision, the Rattle frontend and execution environment.",
+  "A theorem over decoded values alone cannot establish that the bytes were interpreted correctly.",
+  "The remaining work is to prove total model checking and test rejection of invalid models.",
+  "**Missing** — [Total model checking](https://github.com/ozanerdem/sattle/issues/10).",
+  "**Missing** — [Watched propagation](https://github.com/ozanerdem/sattle/issues/12), [clause learning and checked UNSAT proofs](https://github.com/ozanerdem/sattle/issues/4).",
+  "**Missing** — [Session methods and bounded search](https://github.com/ozanerdem/sattle/issues/5), the [solver CLI](https://github.com/ozanerdem/sattle/issues/6) and [strategy interaction tests](https://github.com/ozanerdem/sattle/issues/7).",
+  "The solver does not implement these techniques yet.",
+  "The unproved Bazel target and run-specific certificates give no formal guarantee about the implementation.",
+  "Sattle’s first release has no such request, so this example runs independently of the session.",
+  "A failed walk cannot establish UNSAT.",
+  "A policy can still restart forever or never return control.",
+  "This abstract argument still requires a proof that the concrete engine implements each transition.",
+  "This bounds engine operations but cannot interrupt a strategy looping between calls.",
+  "Checking one trace establishes a result for that input.",
+  "Level 1 also requires a general soundness proof for the Rattle checker.",
+  "The examples below preview the proposed interface.",
+  "**UNKNOWN** makes no satisfiability claim."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

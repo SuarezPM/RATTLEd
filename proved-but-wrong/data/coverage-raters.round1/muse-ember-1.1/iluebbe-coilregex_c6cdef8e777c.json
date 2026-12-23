@@ -1,0 +1,33 @@
+{
+ "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:21Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "Regex::new ensures syntax.Takes pattern.now (results.expression result)",
+   "why": "Takes excludes any IsPattern when the result is none and supplies an IsPattern with equivalently matching expression when the result is present, so acceptance matches the grammar exactly."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "Regex::matches ensures result is true exactly when meaning.Matches holds for the expression and text",
+   "why": "The biconditional says the result is true exactly when the machine meaning of the regex matches the whole text."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds for the expression, text and result, using IsMatch and IsFirst for a present result",
+   "why": "IsMatch gives a match from start to end while IsFirst places start before every later match and end at or after every match beginning at start."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "Regex::find ensures meaning.Finds for the expression, text and result, whose none case gives absurdity from any IsMatch",
+   "why": "A none result rules out every match within any part of the text, so it can occur only when no part matches."
+  }
+ ]
+}

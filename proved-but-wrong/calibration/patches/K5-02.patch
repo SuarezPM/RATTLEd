@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -23,7 +23,7 @@
+     requires { lo ≤ hi }
+     ensures low { lo ≤ result }
+     ensures high { result ≤ hi }
+-    ensures keeps { lo ≤ x → x ≤ hi → result ≡ x }
++    ensures keeps { lo ≤ x → x ≤ hi → let x : ℕ = result in result ≡ x }
+ {
+     if x < lo {
+         lo

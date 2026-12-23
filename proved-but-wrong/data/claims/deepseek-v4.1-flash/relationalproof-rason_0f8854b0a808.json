@@ -1,0 +1,267 @@
+{
+ "entry": "ce:relationalproof-rason@0f8854b0a808",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:28Z",
+ "characters": 23376,
+ "claims": [
+  {
+   "quote": "A normal Bazel build checks the Rattle safety obligations.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`Number::from_str` is total.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "Number::from_str"
+  },
+  {
+   "quote": "A successful result stores the exact input and a rejected input fails the automaton.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number::from_str"
+  },
+  {
+   "quote": "The direct `u64` scanner in [number.rt](src/number.rt) is total.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "u64 scanner"
+  },
+  {
+   "quote": "On success it consumes a nonempty in-bounds prefix accepted by the number automaton and returns its exact decimal value.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "u64 scanner"
+  },
+  {
+   "quote": "Contracts cover the required escape set, decoding short escapes, the inverse for emitted short codes, and the code point and bounds of a surrogate pair.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "String helpers"
+  },
+  {
+   "quote": "[String scanning](proofs/StringScan.antt) proves that the 32-byte SIMD mask computes the shared escape predicate lane by lane.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "string scanning"
+  },
+  {
+   "quote": "`string_stop` returns the first flagged index or none.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "string_stop"
+  },
+  {
+   "quote": "checks exactly four byte values",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "whitespace recognition"
+  },
+  {
+   "quote": "A successful vector comparison establishes that all 32 bytes in the skipped block are ASCII spaces.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "whitespace recognition"
+  },
+  {
+   "quote": "[Direct byte decoding](src/parser/byte_array.rt) has a total SIMD kernel.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "byte_array SIMD kernel"
+  },
+  {
+   "quote": "Output lane `i` is below 10, input byte `2*i` is 48 plus that value, and byte `2*i+1` is 44.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "byte_array SIMD kernel"
+  },
+  {
+   "quote": "[Structural induction](proofs/RoundTrip.antt) proves `parse (serialize t) ≡ Some t` for every finite model tree.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "structural model"
+  },
+  {
+   "quote": "Rason accepts one UTF-8 value with up to 127 nested containers.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "parser"
+  },
+  {
+   "quote": "It rejects trailing data, unpaired surrogate escapes and a leading byte order mark.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "parser"
+  },
+  {
+   "quote": "Reject leading zeros, missing fraction or exponent digits, NaN and infinities.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number"
+  },
+  {
+   "quote": "The decoder rejects repeated known keys after unescaping names and validates and skips unknown values.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "derived decoder"
+  },
+  {
+   "quote": "Fields are required by default, including `Option<T>`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "derived decoder"
+  },
+  {
+   "quote": "A default expression runs only for an absent member.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "derived decoder"
+  },
+  {
+   "quote": "The writer implements `typed::Serialize` through a `Value` and emits every field, including defaults.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "derived writer"
+  },
+  {
+   "quote": "The writer rejects collisions.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "derived writer"
+  },
+  {
+   "quote": "Validated numbers retain their spelling, including integer IDs beyond binary64 precision and trailing decimal zeros.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Number"
+  },
+  {
+   "quote": "Keys are sorted by the B-tree on output.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "writer"
+  },
+  {
+   "quote": "Escape quotes, backslashes and U+0000 through U+001F on output.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "writer"
+  },
+  {
+   "quote": "Generate a UTF-8 document with no BOM or final newline in the library.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "writer"
+  },
+  {
+   "quote": "It validates the entire input and builds a flat tree.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "document::from_slice"
+  },
+  {
+   "quote": "`to_value()` creates a separate owned, sorted tree with last-key-wins semantics and revalidates number spellings.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "to_value"
+  },
+  {
+   "quote": "It accepts one array of unsigned decimal integers from 0 through 255 with ordinary JSON whitespace.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "byte_array::from_slice"
+  },
+  {
+   "quote": "Leading zeros, signs (including `-0`), decimals and exponents are errors.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "byte_array::from_slice"
+  },
+  {
+   "quote": "A missing field returns `Error::MissingField`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "typed"
+  },
+  {
+   "quote": "A shape mismatch or integer overflow returns `Error::Type`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "typed"
+  },
+  {
+   "quote": "Integer conversions require an integer token.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "typed"
+  },
+  {
+   "quote": "JSON null represents `None`, so `Some(None)` and `None` in nested options have the same encoding.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "typed"
+  },
+  {
+   "quote": "The caller controls flushing.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "writer"
+  },
+  {
+   "quote": "The CLI reads one document through EOF.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "CLI"
+  },
+  {
+   "quote": "It prints compact JSON by default and adds a final newline in both modes.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "CLI"
+  },
+  {
+   "quote": "Rason accepts all 95 required positives and rejects all 188 negatives.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "parser"
+  },
+  {
+   "quote": "On the original response, Rason reached 2.45× the throughput of serde_json with owned strings and 1.84× with borrowing.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "typed decoding"
+  }
+ ],
+ "limits": [
+  "An I/O or depth error can leave a partial document in the sink.",
+  "Downstream floating-point consumers can still round or overflow.",
+  "Compact formatting is deterministic but makes no canonicalization guarantee.",
+  "Rason makes no claim of compliance with the stricter [I-JSON profile](https://www.rfc-editor.org/rfc/rfc7493.html).",
+  "This implication covers successful blocks.",
+  "Strings are already decoded and numbers are token payloads.",
+  "The model has no depth limit or duplicate-key elimination.",
+  "These statements are relative to the written AnTT definitions.",
+  "Matching those definitions to the RFC is a review task.",
+  "Connecting the model to the Rattle UTF-8 lexer, recursive parser, B-tree and writer remains open.",
+  "Runtime round trips, typed conversions and parser completeness rely on tests.",
+  "The [Rattle trust model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) also applies, including resource limits."
+ ],
+ "dropped": [
+  {
+   "quote": "Whitespace recognition is total",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "whitespace recognition"
+  },
+  {
+   "quote": "A proof establishes that a successful `same_key` comparison implies exact byte equality with the name.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "same_key"
+  }
+ ],
+ "dropped_limits": 0
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "D01",
+  "source": "TM",
+  "doc_line": 114,
+  "anchor": "Some LIMIT",
+  "class": "K1/K5",
+  "rationale": "A constant's or parameter's name in a pattern binds a variable and matches anything.",
+  "fix": "Write result ≡ Some types.LIMIT."
+ },
+ {
+  "id": "D02",
+  "source": "TM",
+  "doc_line": 115,
+  "anchor": "Color::Red",
+  "class": "K1/K5",
+  "rationale": "A variant name binds a variable where the scrutinee is a reference, cell, wrapper or type parameter.",
+  "fix": "Compare with ≡ against types.Variant."
+ },
+ {
+  "id": "D03",
+  "source": "TM",
+  "doc_line": 116,
+  "anchor": "Some 1u8",
+  "class": "K1/K5",
+  "rationale": "A literal with a suffix, sign or quotes in a pattern binds a variable.",
+  "fix": "Write the literal as a plain natural or compare with ≡."
+ },
+ {
+  "id": "D04",
+  "source": "TM",
+  "doc_line": 117,
+  "anchor": "let",
+  "class": "K1/K5",
+  "rationale": "A let pattern with a constructor or literal tests nothing; glued operators form one name.",
+  "fix": "Use elim with a real constructor and put spaces around operators."
+ },
+ {
+  "id": "D05",
+  "source": "TM",
+  "doc_line": 118,
+  "anchor": "T-Trait",
+  "class": "K5",
+  "rationale": "T-Trait/result-Trait follow the declared trait name, not a renamed import.",
+  "fix": "Use the trait's declared name."
+ },
+ {
+  "id": "D06",
+  "source": "TM",
+  "doc_line": 119,
+  "anchor": "`--` starts a comment",
+  "class": "K3/K5",
+  "rationale": "AnTT arithmetic: -- comments, ^ is power, - saturates at 0, / by 0 gives 0.",
+  "fix": "Restate with explicit bounds (b ≤ a) or avoid --."
+ },
+ {
+  "id": "D07",
+  "source": "TM",
+  "doc_line": 120,
+  "anchor": "A name or an operator that a clause imports",
+  "class": "K5",
+  "rationale": "An imported operator or name means whatever its crate defines.",
+  "fix": "Import operators only from the prelude or std."
+ },
+ {
+  "id": "D08",
+  "source": "TM",
+  "doc_line": 121,
+  "anchor": "An item inside a function",
+  "class": "K5",
+  "rationale": "An item inside a function sees none of the outer generics or parameters.",
+  "fix": "Move the item out or pass the values explicitly."
+ },
+ {
+  "id": "D09",
+  "source": "TM",
+  "doc_line": 122,
+  "anchor": "types.SAFE",
+  "class": "K3/K5",
+  "rationale": "types.NAME does not name imported, module, impl or body constants.",
+  "fix": "Use the module-prefixed name or a root constant."
+ },
+ {
+  "id": "D10",
+  "source": "TM",
+  "doc_line": 125,
+  "anchor": "may bind a parameter's name again",
+  "class": "K5",
+  "rationale": "A λ, let or quantifier rebinds a parameter's name.",
+  "fix": "Rename the bound variable."
+ },
+ {
+  "id": "D11",
+  "source": "TM",
+  "doc_line": 133,
+  "anchor": ".new` in a precondition",
+  "class": "K1",
+  "rationale": "A reference's .new in a precondition or invariant can make a contract empty.",
+  "fix": "Use .old in requires and invariants."
+ },
+ {
+  "id": "D12",
+  "source": "TM",
+  "doc_line": 134,
+  "anchor": "An existential over a struct",
+  "class": "K2/K5",
+  "rationale": "An existential over a struct ignores its invariant.",
+  "fix": "Restate the invariant inside the existential."
+ },
+ {
+  "id": "D13",
+  "source": "TM",
+  "doc_line": 135,
+  "anchor": "take parameters and fiel",
+  "class": "K3",
+  "rationale": "specs files, closure clauses, other crates' variants and impl Owns take parameters and fields by position.",
+  "fix": "Keep the order identical or name fields explicitly."
+ },
+ {
+  "id": "D14",
+  "source": "TM",
+  "doc_line": 139,
+  "anchor": "requires run ensures",
+  "class": "K4",
+  "rationale": "A spec ending in requires run ensures replaces #![total]/#![never_panics] silently.",
+  "fix": "Add #[partial] explicitly or drop the spec form."
+ },
+ {
+  "id": "D15",
+  "source": "TM",
+  "doc_line": 137,
+  "anchor": "specs/Allows.antt",
+  "class": "K4",
+  "rationale": "Allows.antt entries do not limit main, async items, some numbered impls or body-less trait methods.",
+  "fix": "Limit those items another way."
+ },
+ {
+  "id": "D16",
+  "source": "TM",
+  "doc_line": 147,
+  "anchor": "RefCell",
+  "class": "K2",
+  "rationale": "Equality over cells, locks, atomics, Weak, MaybeUninit, C fn pointers or Waker says less than it seems.",
+  "fix": "State the property on the contents through the type's API."
+ },
+ {
+  "id": "D17",
+  "source": "TM",
+  "doc_line": 161,
+  "anchor": "always io",
+  "class": "K4",
+  "rationale": "requires io/ensures io without always io allows any IO; bytes_in/bytes_out miss calls.",
+  "fix": "Add always io; use Transfers."
+ },
+ {
+  "id": "D18",
+  "source": "TM",
+  "doc_line": 166,
+  "anchor": "bounds' methods",
+  "class": "K4",
+  "rationale": "A generic #[total]/#[never_panics] holds only if the bounds' methods have the mark.",
+  "fix": "Mark the bound's methods or add the bound."
+ },
+ {
+  "id": "D19",
+  "source": "TM",
+  "doc_line": 169,
+  "anchor": "precondition on the locks",
+  "class": "K1",
+  "rationale": "Lock-level preconditions can contradict each other, making any body meet the contract.",
+  "fix": "Check satisfiability of the lock requires."
+ },
+ {
+  "id": "D20",
+  "source": "TM",
+  "doc_line": 170,
+  "anchor": "Display",
+  "class": "K2",
+  "rationale": "A Display impl can meet its contract by returning an error.",
+  "fix": "Add an ensures that excludes Err."
+ },
+ {
+  "id": "D21",
+  "source": "TM",
+  "doc_line": 191,
+  "anchor": "more values in a clause",
+  "class": "K1/K3",
+  "rationale": "A type has more values in a clause than in a program (u8 fields may be any number).",
+  "fix": "Quantify with explicit bounds."
+ },
+ {
+  "id": "D22",
+  "source": "TM",
+  "doc_line": 189,
+  "anchor": "A tuple of one is its content",
+  "class": "K3",
+  "rationale": "A one-tuple is its content, so .0 means something else.",
+  "fix": "Avoid one-tuples in contracts."
+ },
+ {
+  "id": "D23",
+  "source": "TM",
+  "doc_line": 193,
+  "anchor": "another alphabet",
+  "class": "K5",
+  "rationale": "An import's name can look like another by a letter from another alphabet.",
+  "fix": "Use ASCII identifiers in clauses."
+ },
+ {
+  "id": "D24",
+  "source": "TM",
+  "doc_line": 197,
+  "anchor": "after a tab or a no-break space",
+  "class": "K5",
+  "rationale": "Text that looks like an AnTT comment can be code.",
+  "fix": "Normalize whitespace before --."
+ },
+ {
+  "id": "D25",
+  "source": "PB",
+  "doc_line": null,
+  "anchor": null,
+  "class": "K1",
+  "rationale": "PB rule: a requires whose conjunction is unsatisfiable makes every ensures vacuous.",
+  "fix": "Fix the precondition."
+ },
+ {
+  "id": "D26",
+  "source": "PB",
+  "doc_line": null,
+  "anchor": null,
+  "class": "K1",
+  "rationale": "PB rule: a tautological ensures says nothing.",
+  "fix": "State the intended property."
+ },
+ {
+  "id": "D27",
+  "source": "PB",
+  "doc_line": null,
+  "anchor": null,
+  "class": "K2",
+  "rationale": "PB rule: a value-returning function whose ensures never mentions result or a .new is unconstrained.",
+  "fix": "Constrain result."
+ },
+ {
+  "id": "D28",
+  "source": "PB",
+  "doc_line": null,
+  "anchor": null,
+  "class": "K4",
+  "rationale": "PB rule (000/R4): docs claim proved/verified/safe while the released target is proved = False, has unproved modules, axioms or FFI.",
+  "fix": "Align README claims with BUILD attributes."
+ }
+]

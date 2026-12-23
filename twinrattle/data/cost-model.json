@@ -1,0 +1,89 @@
+{
+ "task": "TR-T011",
+ "grid_note": "reduced grid D-TR-06: N in {1,105} x (JOBS,JOB_MEMORY) in {(4,4),(4,8),(8,4)}; (8,8) excluded by host safety",
+ "points": [
+  {
+   "run": "01MAASQCNB21BP30V5FMP0X6NA",
+   "n": 1,
+   "jobs": 4,
+   "job_memory": 4,
+   "wall_s": 1168.099,
+   "tree_rss_peak_kib": 3848276
+  },
+  {
+   "run": "01MAAVE09W2JNQBEM06XNBGXPA",
+   "n": 1,
+   "jobs": 4,
+   "job_memory": 8,
+   "wall_s": 1164.207,
+   "tree_rss_peak_kib": 3842688
+  },
+  {
+   "run": "01MAAWJBYSCF218AHY459QT5GK",
+   "n": 1,
+   "jobs": 8,
+   "job_memory": 4,
+   "wall_s": 934.108,
+   "tree_rss_peak_kib": 3983340
+  },
+  {
+   "run": "01MAAXTFVQD7SSSXMHHPHZ00WW",
+   "n": 105,
+   "jobs": 4,
+   "job_memory": 4,
+   "wall_s": 1261.363,
+   "tree_rss_peak_kib": 3881408
+  },
+  {
+   "run": "01MAB8KRTTPZ8YSSH1ZJTFNTP2",
+   "n": 105,
+   "jobs": 4,
+   "job_memory": 8,
+   "wall_s": 1254.178,
+   "tree_rss_peak_kib": 3842416
+  },
+  {
+   "run": "01MAB9T1RBSRG9PW7MYM179X9G",
+   "n": 105,
+   "jobs": 8,
+   "job_memory": 4,
+   "wall_s": 1013.264,
+   "tree_rss_peak_kib": 4278032
+  }
+ ],
+ "linear_fit": [
+  {
+   "jobs": 4,
+   "job_memory": 4,
+   "fixed_s": 1167.2,
+   "per_case_s": 0.897,
+   "pred_wall_s_N255": 1395.9
+  },
+  {
+   "jobs": 4,
+   "job_memory": 8,
+   "fixed_s": 1163.3,
+   "per_case_s": 0.865,
+   "pred_wall_s_N255": 1383.9
+  },
+  {
+   "jobs": 8,
+   "job_memory": 4,
+   "fixed_s": 933.3,
+   "per_case_s": 0.761,
+   "pred_wall_s_N255": 1127.4
+  }
+ ],
+ "chosen": {
+  "N": 255,
+  "JOBS": 8,
+  "JOB_MEMORY": 4,
+  "pred_wall_s": 1127.4,
+  "max_observed_tree_rss_gib": 4.08,
+  "limits": {
+   "wall_s": 7200,
+   "rss_gib": 30
+  },
+  "note": "wall is dominated by a fixed stage0/toolchain cost; per-case cost is linear-fit from N=1 and N=105; N*=255 per batch from the plan"
+ }
+}

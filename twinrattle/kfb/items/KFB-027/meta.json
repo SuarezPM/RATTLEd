@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-027",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 317,
+ "section": "It silently runs other code than you would expect",
+ "quote": "`needs_drop` is false of a `?Sized` parameter's stand-in.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: the address, the size and the type's name of a `?Sized` value aren't supported yet"
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

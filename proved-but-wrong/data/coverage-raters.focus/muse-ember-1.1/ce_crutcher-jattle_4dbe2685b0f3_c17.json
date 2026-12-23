@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c17",
+   "covered": "unclear",
+   "by": "omitted dispatch/parser contracts, Model theorems and Parse spec (421 contracts, 585 theorems and 5 spec files left out)",
+   "why": "Visible run-once and runs-step mention dispatch but do not state that reporting no method implies none is applicable, and the relevant definition or completeness proof could be in the omitted material."
+  }
+ ]
+}

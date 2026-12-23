@@ -1,0 +1,81 @@
+{
+ "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:15Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "vm/src/lib.rt run ensures result ≡ sbpf.run v3 prog.now text funcs.now sys.now budget entry regs mem",
+   "why": "The unconditional Outcome equality covers the exit or fault, registers, memory, frames, units used and log contained in that Outcome."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "vm/src/lib.rt run_table ensures result ≡ sbpf.run v3 prog.now text table.now.funcs sys.now budget entry regs mem, with search requiring ascending and Table ghost invariant ascending flag to sbpf.ascending funcs",
+   "why": "Run_table carries the same unconditional run equivalence, and the invariant ties the by-halves search to the specified lookup."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "vm/src/lib.rt verify ensures result ≡ sbpf.verify v3 prog.now",
+   "why": "The verifier equivalence to the specification verifier is unconditional."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "vm/src/lib.rt run ensures result ≡ sbpf.run for both v3 values, with alu32_op, alu64_op, bswap, load, store, push, call_to, ret and charge contracts tied to sbpf",
+   "why": "Spec equivalence covers the listed operations and metering as specified, with Agave matching already taken back to test-only checking by the stated limits."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "vm/src/lib.rt decode_jmp32, rel, rel_ok, call3 and execute/step contracts for v3 tied to sbpf",
+   "why": "The v3 spec equivalence and named helpers cover 32-bit jumps, relative calls, static syscalls and callx on dst."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "vm/src/lib.rt verify ensures result ≡ sbpf.verify v3 prog.now and insn_ok for v3",
+   "why": "Verifier equivalence is unconditional for both versions."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "vm/src/lib.rt syscall ensures result ≡ sbpf.syscall, with sys_panic, sys_log, sys_log64, sys_units, sys_pubkey, sys_memcpy, sys_memmove, sys_memset, sys_memcmp and sys_sha256 contracts tied to sbpf",
+   "why": "Dispatcher equivalence covers the eleven named syscalls at spec costs and checks, with Agave matching already taken back to test-only checking by the stated limits."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "vm/src/lib.rt #![total] crate mark applying to run in a proved target with gaps none",
+   "why": "A function of a proved target is free of undefined behaviour with or without a contract."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "runner/src/main.rt main as Rattle-dialect proved-target code with gaps none",
+   "why": "Memory safety follows for proved-target Rattle code, separately from the ELF loader matching Agave not being proved."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "vm/src/lib.rt #![total] crate mark applying to run",
+   "why": "Total means run always returns, apart from stack or heap exhaustion excluded by the stated limits."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "vm/src/lib.rt #![total] crate mark applying to run",
+   "why": "Total means run never panics."
+  },
+  {
+   "claim": "c14",
+   "covered": "partial",
+   "by": "vm/src/lib.rt run_with, run_table and quick contracts preserving sbpf.run or sbpf.step equivalence",
+   "why": "Those contracts show named fast paths kept the theorem, but no contract says anything about speed or that every project speedup is among them."
+  }
+ ]
+}

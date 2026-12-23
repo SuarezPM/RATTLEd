@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-061",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 358,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "An impl can meet a bound on an associated type by way of itself. So any type can pass as `Copy` or `Send`, and calling that bound's method traps.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: no bound in scope and no impl shows what this type needs"
+  },
+  "X": {
+   "refused": "error[E0275]: overflow evaluating the requirement `<W<T> as Tr>::A == _`\n --> workspaces/lab/scratch/tr-kfb/KFB-061/case.twin.rs:3:1\n  |\n3 | impl<T> Tr for W<T> where <W<T> as Tr>::A: Copy { type A = T; }\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  "
+  }
+ }
+}

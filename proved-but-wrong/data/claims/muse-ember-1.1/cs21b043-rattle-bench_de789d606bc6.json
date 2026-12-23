@@ -1,0 +1,131 @@
+{
+ "entry": "ce:cs21b043-rattle-bench@de789d606bc6",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:56:54Z",
+ "characters": 8492,
+ "claims": [
+  {
+   "quote": "Upstream's `rattle_binary` rule proved them memory safe and compiled them at `-O3`.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The optimized matrix multiplication is safe Rattle with no `unsafe`: a packed 4×16 micro-kernel on `Simd<i32, 8>`, with rows split over threads by `thread::join`.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Every language gave the same checksum at every size.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle's `-wrapping` variants are the same code with every addition and multiplication wrapping, as in Rust's release builds",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each cell is the median of the best time in each of three processes, with their range.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Every number below comes from one GitHub Actions run that anyone can repeat.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The bootstrap's last two stages matched byte for byte.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "rattle"
+  },
+  {
+   "quote": "It is byte-identical to the compiler in [Decryptu/rattle-prebuilt](https://github.com/Decryptu/rattle-prebuilt/releases/tag/build-3237c1496), an independent build of the same commit published earlier by Decryptu, and to the compilers from at least six more independent bootstraps on other machines, listed in [setup-rattle's README](https://github.com/CS21B043/setup-rattle#readme), several of them in [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13):",
+   "kind": "other",
+   "basis": "tested",
+   "about": "rattle"
+  },
+  {
+   "quote": "[This repository's release](https://github.com/CS21B043/rattle-bench/releases/tag/rattle-3237c1496) has one for x86-64 Linux, built from commit `3237c1496` by the **Build Rattle** workflow in one free GitHub-hosted run (3 h 59 min on 4 vCPUs and 15 GiB).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle"
+  },
+  {
+   "quote": "It downloads the compiler from your latest **Build Rattle** run or, in a fork that has none, from this repository's release, checked against its pinned hash.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "Benchmark all"
+  },
+  {
+   "quote": "It chains up to six runs on free runners, each going on from the last, though one was enough.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Build Rattle"
+  },
+  {
+   "quote": "The script pins the upstream commit, runs upstream's own bootstrap steps, and packages the compiler with upstream's license and notice files.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "scripts/build-rattle.sh"
+  },
+  {
+   "quote": "Locally, `matmul/run.sh` and `levenshtein/run.sh` run the other languages.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both are drawn from a run's results, and every caption is computed from the numbers.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "visuals"
+  },
+  {
+   "quote": "At every size from 256 to 2048, on one core or four, it runs within 1–6% of Rust's hand-written AVX2 intrinsics.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "With its checks, Rattle's reordered loop is scalar: each element is a multiply, an overflow branch (`jo`), an add and another `jo`.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "With wrapping arithmetic the same loop compiles to AVX2 (`vpmulld`, eight lanes, unrolled four times), which is why it beats Rust's default build, whose baseline target only has SSE2.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The same Levenshtein program, from the same source and compiler, took 1.12× Rust's time for the two-row version on an AMD EPYC 9V74 runner ([run 50460037378](https://github.com/CS21B043/rattle-bench/actions/runs/50460037378)) and 2.32× on this Intel runner",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The checked reordered loop also changed with code layout: in an earlier build of a smaller program, its index checks sat outside the inner loop and it ran in about half the time.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle is a research preview that Anthropic does not maintain; see its README for what it does and does not guarantee.",
+  "In plain Rattle, as opposed to its Rust dialect, overflow is a proof obligation rather than a run-time check, according to [upstream's guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md); these benchmarks don't measure that.",
+  "It is unofficial and unsigned, so check the hash, or build it yourself as below."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

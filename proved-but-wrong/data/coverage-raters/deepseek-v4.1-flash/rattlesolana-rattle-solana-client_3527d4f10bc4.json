@@ -1,0 +1,87 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "Those unreadable AMM contracts could state the constant-product output property, so the shown material does not settle it."
+  },
+  {
+   "claim": "c1",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could cover the trader's minimum check, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c2",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state non-decrease of the reserve product, so the shown material does not settle it."
+  },
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state positivity of the output reserve, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c4",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state that deposit shares match the formula, so the shown material does not settle it."
+  },
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could cover upward rounding of each payment, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c6",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state the stated maximum bound, so the shown material does not settle it."
+  },
+  {
+   "claim": "c7",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state that no reserve's amount per share decreases, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could cover downward rounding of each payout, so the shown material does not settle it."
+  },
+  {
+   "claim": "c9",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state that each payout stays within its reserve, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state that both reserves stay positive, so the shown material does not settle it."
+  },
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "contracts in amm/RefineRuntime.rt and amm/verification/v2/*.rt could not be read",
+   "why": "The unreadable AMM contracts could state that each remaining share's value never decreases, so the claim cannot be decided from what is shown."
+  },
+  {
+   "claim": "c26",
+   "covered": "no",
+   "by": "no contract or mark for lib/Solana/Wire.rt; the limits say overflow and bad indices abort and abort-freedom is not claimed",
+   "why": "Nothing shown proves absence of out-of-bounds indices or overflow; general UB-freedom only excludes undefined behaviour, not those aborts."
+  }
+ ]
+}

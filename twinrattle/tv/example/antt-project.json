@@ -1,0 +1,43 @@
+{
+ "name": "Build",
+ "mounts": {
+  "RattleReference": "../../../../rattle/rattle/reference",
+  "RattleStage0": "../../../../rattle/rattle/reference/stage0",
+  "RattleMini": "../../../../rattle/rattle/bootstrap/backend",
+  "RattleMiniProof": "../../../../rattle/rattle/bootstrap/proof",
+  "Rattle.link": "../../../../rattle/rattle/build/mounts/link",
+  "Rattle.linux": "../../../../rattle/rattle/build/mounts/linux",
+  "Rattle.object": "../../../../rattle/rattle/build/mounts/object",
+  "Rattle.base.specs": "../../../../rattle/rattle/reference/mounts/base",
+  "Rattle.body.specs": "../../../../rattle/rattle/reference/mounts/body",
+  "Rattle.limits.specs": "../../../../rattle/rattle/reference/mounts/limits",
+  "Rattle.syntax.specs": "../../../../rattle/rattle/reference/mounts/syntax",
+  "RattleDenotation": "../../../../rattle/rattle/logic/semantics/denotation",
+  "RattleIeee": "../../../../rattle/rattle/logic/semantics/ieee",
+  "RattleIntegers": "../../../../rattle/rattle/logic/semantics/integers",
+  "RattleLanguage": "../../../../rattle/rattle/logic/semantics/language",
+  "RattleTypeCheck": "../../../../rattle/rattle/logic/guarantees/typecheck",
+  "RattleMachine": "../../../../rattle/rattle/logic/semantics/machine",
+  "RattleMemory": "../../../../rattle/rattle/logic/semantics/memory",
+  "RattleTrees": "../../../../rattle/rattle/logic/semantics/trees",
+  "std": "../../../../rattle/antt/lib",
+  "native": "../../../../rattle/antt/lib/native",
+  "text": "../../../../rattle/antt/lib/native-text",
+  "Rattle.syntax.types": "../../../../rattle/rattle/reference/mounts/syntax_types",
+  "RattleLemmas": "../../../../rattle/rattle/reference/mounts/lemmas",
+  "RattleGenerated": "../../../../rattle/rattle/logic/generated",
+  "RattleAssertions": "../../../../rattle/rattle/logic/assertions",
+  "RattleDescriptions": "../../../../rattle/rattle/logic/descriptions",
+  "RattleGuarantees": "../../../../rattle/rattle/logic/guarantees",
+  "RattleLinuxInputs": "../../../../rattle/rattle/logic/linux/inputs",
+  "RattleLinuxSignatures": "../../../../rattle/rattle/logic/linux/signatures",
+  "RattleOwnership": "../../../../rattle/rattle/logic/ownership",
+  "RattleSpecs": "../../../../rattle/rattle/logic/specs",
+  "RattleTriples": "../../../../rattle/rattle/logic/triples"
+ },
+ "native-extensions": [
+  "nat",
+  "char",
+  "string"
+ ]
+}

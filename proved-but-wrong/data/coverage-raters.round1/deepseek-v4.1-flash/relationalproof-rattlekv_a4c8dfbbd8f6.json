@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:25Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "decimal's valid and complete ensures clauses, with #[total]",
+   "why": "The clauses require an ASCII digit and a result within 1048576, and return Some exactly when the next value is within that bound."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "bulk_end's valid and complete ensures clauses, with #[total]",
+   "why": "The clauses require both end = start + size and end + 2 ≤ available for success, and guarantee success exactly when start + size + 2 ≤ available."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "mset_pairs's valid and complete ensures clauses, with #[total]",
+   "why": "The clauses require result Some k exactly when k ≥ 1 and argc = 2*k + 1, and return that k."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "get's ensures clause",
+   "why": "It states that the returned referent equals lookup rows.now with the key."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "exists's ensures clause",
+   "why": "It states the result is true exactly when lookup finds the key."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "put's stored ensures clause (with others)",
+   "why": "It states that the key now maps to Some data.now while other keys are unchanged."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "remove's previous and deleted ensures clauses (with others)",
+   "why": "It states that the result is the old lookup value, the key is absent afterward, and other keys are unchanged."
+  }
+ ]
+}

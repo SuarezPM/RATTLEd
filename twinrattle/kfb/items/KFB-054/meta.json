@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-054",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 344,
+ "section": "It silently runs other code than you would expect",
+ "quote": "In a `.rs` file, `r#gen` matches a macro rule's `gen`, and a `$t:ty` takes `gen`, so another rule can run.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ }
+}

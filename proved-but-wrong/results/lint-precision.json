@@ -1,0 +1,236 @@
+{
+ "by_detector": {
+  "D01": {
+   "hit": 4,
+   "n": 4,
+   "either": 4,
+   "present": 4,
+   "agree": 4,
+   "ci95": [
+    0.51,
+    1.0
+   ]
+  },
+  "D02": {
+   "hit": 0,
+   "n": 20,
+   "either": 0,
+   "present": 3,
+   "agree": 9,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  },
+  "D04": {
+   "hit": 3,
+   "n": 12,
+   "either": 3,
+   "present": 3,
+   "agree": 11,
+   "ci95": [
+    0.089,
+    0.532
+   ]
+  },
+  "D06": {
+   "hit": 0,
+   "n": 20,
+   "either": 0,
+   "present": 20,
+   "agree": 20,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  },
+  "D07": {
+   "hit": 0,
+   "n": 20,
+   "either": 0,
+   "present": 0,
+   "agree": 20,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  },
+  "D11": {
+   "hit": 3,
+   "n": 13,
+   "either": 3,
+   "present": 13,
+   "agree": 13,
+   "ci95": [
+    0.082,
+    0.503
+   ]
+  },
+  "D13": {
+   "hit": 0,
+   "n": 2,
+   "either": 0,
+   "present": 2,
+   "agree": 2,
+   "ci95": [
+    0.0,
+    0.658
+   ]
+  },
+  "D14": {
+   "hit": 1,
+   "n": 1,
+   "either": 1,
+   "present": 1,
+   "agree": 1,
+   "ci95": [
+    0.207,
+    1.0
+   ]
+  },
+  "D16": {
+   "hit": 1,
+   "n": 4,
+   "either": 1,
+   "present": 4,
+   "agree": 4,
+   "ci95": [
+    0.046,
+    0.699
+   ]
+  },
+  "D17": {
+   "hit": 1,
+   "n": 8,
+   "either": 5,
+   "present": 8,
+   "agree": 4,
+   "ci95": [
+    0.022,
+    0.471
+   ]
+  },
+  "D18": {
+   "hit": 1,
+   "n": 1,
+   "either": 1,
+   "present": 1,
+   "agree": 1,
+   "ci95": [
+    0.207,
+    1.0
+   ]
+  },
+  "D20": {
+   "hit": 3,
+   "n": 3,
+   "either": 3,
+   "present": 3,
+   "agree": 3,
+   "ci95": [
+    0.438,
+    1.0
+   ]
+  },
+  "D23": {
+   "hit": 1,
+   "n": 1,
+   "either": 1,
+   "present": 1,
+   "agree": 1,
+   "ci95": [
+    0.207,
+    1.0
+   ]
+  },
+  "D25": {
+   "hit": 1,
+   "n": 1,
+   "either": 1,
+   "present": 1,
+   "agree": 1,
+   "ci95": [
+    0.207,
+    1.0
+   ]
+  },
+  "D26": {
+   "hit": 1,
+   "n": 2,
+   "either": 2,
+   "present": 2,
+   "agree": 1,
+   "ci95": [
+    0.095,
+    0.905
+   ]
+  },
+  "D27": {
+   "hit": 2,
+   "n": 3,
+   "either": 3,
+   "present": 3,
+   "agree": 2,
+   "ci95": [
+    0.208,
+    0.939
+   ]
+  },
+  "D28": {
+   "hit": 0,
+   "n": 2,
+   "either": 0,
+   "present": 0,
+   "agree": 1,
+   "ci95": [
+    0.0,
+    0.658
+   ]
+  }
+ },
+ "all": {
+  "hit": 22,
+  "n": 117,
+  "either": 28,
+  "present": 69,
+  "agree": 98,
+  "ci95": [
+   0.128,
+   0.268
+  ]
+ },
+ "staged": {
+  "hit": 17,
+  "n": 24,
+  "either": 19,
+  "present": 23,
+  "agree": 21,
+  "ci95": [
+   0.508,
+   0.851
+  ]
+ },
+ "in the wild": {
+  "hit": 5,
+  "n": 93,
+  "either": 9,
+  "present": 46,
+  "agree": 77,
+  "ci95": [
+   0.023,
+   0.12
+  ]
+ },
+ "answers": {
+  "deepseek-v4.1-flash": {
+   "misleads": 26,
+   "absent": 46,
+   "harmless": 45
+  },
+  "muse-ember-1.1": {
+   "misleads": 24,
+   "harmless": 56,
+   "absent": 37
+  }
+ }
+}

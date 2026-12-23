@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N06",
+ "source": "reference/README.md",
+ "line": 108,
+ "section": "No verdict: Names",
+ "quote": "An alias or a default that repeats a `_`",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case4::main: an inferred type is repeated",
+   "skipped": [
+    "skipped 31723 cases::case4::main: an inferred type is repeated"
+   ]
+  }
+ },
+ "expected_refusal": "inferred type is repeated"
+}

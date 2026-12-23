@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-047",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 337,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `dyn` hides the impls that its trait's arguments were given. A method's own bound on such an argument, or generic code that is given the `dyn`, gets the caller's impl, which may be another, so that both run.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 21,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 22,
+   "stdout_excerpt": ""
+  }
+ }
+}

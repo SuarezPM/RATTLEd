@@ -1,0 +1,721 @@
+{"entry": "official", "target": "//allocator/allocator:allocator", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["allocator"], "result": "other-code", "runs": {"allocator": [8, 8]}}
+{"entry": "official", "target": "//allocator/app:app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//allocator/dyn_app:dyn_app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//allowing/fallible:fallible", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/frugal:frugal", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/growing:growing", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/jumping:jumping", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/leveled:leveled", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/library:library", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/listed:listed", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/logs:logs", "rule": "program_test", "ghost_files": 1, "crates": 1, "changed": ["executable"], "result": "same-run", "with": {"built": true, "status": 0, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "without": {"built": true, "status": 0, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"entry": "official", "target": "//allowing/machine_code:machine_code", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/marked:marked", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/reading:reading", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing/system:system", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//allowing:allowing", "rule": "program_test", "ghost_files": 10, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//asm_identity:asm_identity", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/avx512:avx512", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/avx512_copies:avx512_copies", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/avx512_instructions:avx512_instructions", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/floats:floats", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/fma:fma", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/instructions:instructions", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly/structs:structs", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assembly:assembly", "rule": "program_test", "ghost_files": 8, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//assuming/numbers:numbers", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//bare:bare", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `bump` is in scope"}
+{"entry": "official", "target": "//blocks:blocks", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//boxes:boxes", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `arena` is in scope"}
+{"entry": "official", "target": "//by_hand/atomic:atomic", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/block:block", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/borrows:borrows", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/clauses:clauses", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/held:held", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/lifetime:lifetime", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/scan:scan", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/slice:slice", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//by_hand/slots:slots", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cancel:cancel", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cat/vectored:vectored", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cat:cat", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cells:cells", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//chosen:chosen", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `bump` is in scope"}
+{"entry": "official", "target": "//counter:counter", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cp/named:named", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//cp:cp", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//dekker:dekker", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/branch:branch", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/cache:cache", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/chain:chain", "rule": "program_test", "ghost_files": 2, "crates": 3, "result": "same-code"}
+{"entry": "official", "target": "//destructors/counted:counted", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/detached:detached", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/diamond/bottom:bottom", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/diamond/left:left", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//destructors/diamond/right:right", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//destructors/diamond/top:top", "rule": "program_test", "ghost_files": 4, "crates": 4, "result": "same-code"}
+{"entry": "official", "target": "//destructors/initial:initial", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/late:late", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/layers/app:app", "rule": "program_test", "ghost_files": 3, "crates": 3, "result": "same-code"}
+{"entry": "official", "target": "//destructors/layers/low:low", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/layers/mid:mid", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//destructors/layouts:layouts", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/merging:merging", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/nested:nested", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//destructors/uses/buffer:buffer", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//destructors/uses/pool:pool", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//ended:ended", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//endless:endless", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//families/app:app", "rule": "program_test", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//families/store:store", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["store"], "result": "other-code", "runs": {"store": [8, 8]}}
+{"entry": "official", "target": "//feeding/app:app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//feeding/sinks:sinks", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["sinks"], "result": "other-code", "runs": {"sinks": [8, 8]}}
+{"entry": "official", "target": "//forks:forks", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//head:head", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//hello:hello", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//impl_trait/cards:cards", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["cards"], "result": "other-code", "runs": {"cards": [8, 8]}}
+{"entry": "official", "target": "//impl_trait/game:game", "rule": "program_test", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//impl_trait/pipes:pipes", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//impl_trait/plumber:plumber", "rule": "program_test", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//importing:importing", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//inputs/echo:echo", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//inputs/variable:variable", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//keyed/app:app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//keyed/bank:bank", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//keyed/channel:channel", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["channel"], "result": "other-code", "runs": {"channel": [8, 8]}}
+{"entry": "official", "target": "//keyed/counting:counting", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//keyed/in_order:in_order", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//keyed/oneshot:oneshot", "rule": "program_test", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//keyed/pairs:pairs", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["pairs"], "result": "other-code", "runs": {"pairs": [8, 8]}}
+{"entry": "official", "target": "//keyed/wrapper:wrapper", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["wrapper"], "result": "other-code", "runs": {"wrapper": [8, 8]}}
+{"entry": "official", "target": "//later/app:app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//later/delays:delays", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//lending/lend:lend", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["lend"], "result": "other-code", "runs": {"lend": [8, 8]}}
+{"entry": "official", "target": "//lending/reader:reader", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//levels/app:app", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//levels/assembly:assembly", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/block:block", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/claim:claim", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/code:code", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/hidden:hidden", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["hidden"], "result": "other-code", "runs": {"hidden": [8, 8]}}
+{"entry": "official", "target": "//levels/inherits:inherits", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/instances:instances", "rule": "program_test", "ghost_files": 3, "crates": 3, "result": "same-code"}
+{"entry": "official", "target": "//levels/leveled:leveled", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["leveled"], "result": "other-code", "runs": {"leveled": [8, 8]}}
+{"entry": "official", "target": "//levels/linked:linked", "rule": "program_test", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//levels/lists:lists", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/printing:printing", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//levels/specs:specs", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linear/emptied:emptied", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linear:linear", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linux/exists:exists", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linux/options:options", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linux/others:others", "rule": "program_test", "ghost_files": 1, "crates": 1, "changed": ["executable"], "result": "same-run", "with": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "without": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"entry": "official", "target": "//linux/signals:signals", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linux/sockets:sockets", "rule": "program_test", "ghost_files": 1, "crates": 1, "changed": ["executable"], "result": "same-run", "with": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "without": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"entry": "official", "target": "//linux/tcp:tcp", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//linux/unclaimed:unclaimed", "rule": "program_test", "ghost_files": 1, "crates": 1, "changed": ["executable"], "result": "same-run", "with": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4"}, "without": {"built": true, "status": 42, "signal": null, "timeout": false, "stdout_sha256": "98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4"}}
+{"entry": "official", "target": "//local:local", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//macros:macros", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//migrating:migrating", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//mutex:mutex", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/official/mutex/src/main.rt: No such file or directory (os error 2)"}
+{"entry": "official", "target": "//noting/hooks:hooks", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//noting:noting", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `bump` is in scope"}
+{"entry": "official", "target": "//operations:operations", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//orders/across:across", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["across", "sorted"], "result": "other-code", "runs": {"across": [8, 8, 8], "sorted": [8, 8]}}
+{"entry": "official", "target": "//orders/app:app", "rule": "program_test", "ghost_files": 4, "crates": 4, "result": "same-code"}
+{"entry": "official", "target": "//orders/rivals:rivals", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//orders/scalars:scalars", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//orders/sorted:sorted", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["sorted"], "result": "other-code", "runs": {"sorted": [8, 8]}}
+{"entry": "official", "target": "//orders/up:up", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["sorted", "up"], "result": "other-code", "runs": {"sorted": [8, 8], "up": [8, 8, 8]}}
+{"entry": "official", "target": "//owner/app:app", "rule": "program_test", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//owner/pointer:pointer", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//printers:printers", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//quadratic/roots:roots", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//quadratic/solve:solve", "rule": "program_test", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//quadratic:quadratic", "rule": "program_test", "ghost_files": 4, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//queue/app:app", "rule": "program_test", "ghost_files": 3, "crates": 3, "result": "same-code"}
+{"entry": "official", "target": "//queue/tasks:tasks", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["tasks"], "result": "other-code", "runs": {"tasks": [8, 8]}}
+{"entry": "official", "target": "//queue/tree:tree", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["tasks", "tree"], "result": "other-code", "runs": {"tasks": [8, 8], "tree": [8, 8]}}
+{"entry": "official", "target": "//reopen:reopen", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//replace/durable:durable", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//replace:replace", "rule": "rattle_binary", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//reports/never:never", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//reports:reports", "rule": "rattle_binary", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//save:save", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//separate/a:a", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["a"], "result": "other-code", "runs": {"a": [8, 8]}}
+{"entry": "official", "target": "//separate/b:b", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["a", "b"], "result": "other-code", "runs": {"a": [8, 8], "b": [7, 8, 8]}}
+{"entry": "official", "target": "//separate/c:c", "rule": "program_test", "ghost_files": 3, "crates": 3, "result": "same-code"}
+{"entry": "official", "target": "//set/app:app", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/official/set/tree/src/lib.rt: No such file or directory (os error 2)"}
+{"entry": "official", "target": "//set/tree:tree", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/official/set/tree/src/lib.rt: No such file or directory (os error 2)"}
+{"entry": "official", "target": "//shapes/app:app", "rule": "program_test", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "official", "target": "//shapes/shape:shape", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["shape"], "result": "other-code", "runs": {"shape": [8, 8]}}
+{"entry": "official", "target": "//showing:showing", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//steps/gauges:gauges", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//steps/natives:natives", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//steps/payloads:payloads", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//steps/twins:twins", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//steps:steps", "rule": "program_test", "ghost_files": 5, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//text:text", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//tied:tied", "rule": "program_test", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//triples/closure_specs:closure_specs", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//triples/marks/conditions:conditions", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//triples/marks:marks", "rule": "program_test", "ghost_files": 3, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//triples/reports:reports", "rule": "program_test", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//triples/trait_specs:trait_specs", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["trait_specs"], "result": "other-code", "runs": {"trait_specs": [8, 8]}}
+{"entry": "official", "target": "//triples:triples", "rule": "program_test", "ghost_files": 7, "crates": 1, "result": "same-code"}
+{"entry": "official", "target": "//vec/app:app", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/official/vec/vec/src/lib.rt: No such file or directory (os error 2)"}
+{"entry": "official", "target": "//vec/vec:vec", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/official/vec/vec/src/lib.rt: No such file or directory (os error 2)"}
+{"entry": "official", "target": "//writers:writers", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/official/vec/vec/src/lib.rt: No such file or directory (os error 2)"}
+{"entry": "ce:bndrwe-bob@dfaadbf5f467", "target": "//:bob_proved", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:bndrwe-bob@dfaadbf5f467", "target": "//:bob_with_symbols", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:bndrwe-bob@dfaadbf5f467", "target": "//kernel:kernel", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:bndrwe-bob@dfaadbf5f467", "target": "//tools/strip:strip", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/div/guard:guard", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//port:port'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/div/harness:harness", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//guard:guard'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/div/harness:harness.fast", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//guard:guard'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/div/port:port", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/max/guard:guard", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//port:port'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/max/harness:harness", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//guard:guard'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/max/harness:harness.fast", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//guard:guard'"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "target": "//tests/golden/scaffold/max/port:port", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:boracomet-rattly@092deb96a3be", "target": "//:rattle_web", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:boracomet-rattly@092deb96a3be", "target": "//examples/blog:blog", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:boracomet-rattly@092deb96a3be", "target": "//examples/hello:hello", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:boracomet-rattly@092deb96a3be", "target": "//examples/rest_api:rest_api", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c", "target": "//runner:runner", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c", "target": "//vm:vm", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["vm"], "result": "other-code", "runs": {"vm": [8, 8]}}
+{"entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224", "target": "//examples/formal-verification/rejected:rejected", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224", "target": "//examples/formal-verification/verified:verified", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224", "target": "//examples/hello-world:hello", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:rattle-tools-setup-rattle@e77378b3a44b", "target": "//tests/consumer:hello", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/A0_baseline_true:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/A1_ignore_i_unchanged_proof:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/A2_vacuous_ignore_i_refl:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/A3_vacuous_zero_refl:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/A4_vacuous_double_mul:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B0_strengthened_true:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B1_strengthened_reject_ignore_i:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B2_strengthened_reject_zero:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B3_strengthened_reject_double:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B4_strengthened_reject_i_r2:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B5_strengthened_reject_bad_series:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//evidence/rattle/kernel-vacuity/B6_antt_refutations:openscilang", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/boyle:openscilang_boyle", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/cooling:openscilang_cooling", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/coulomb:openscilang_coulomb", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/galileo:openscilang_galileo", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/heat:openscilang_heat", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/heat_io/app:heat_io", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//openscilang_heat_core:openscilang_heat_core'"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/heat_io/core:openscilang_heat_core", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/hooke:openscilang_hooke", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/kepler:openscilang_kepler", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/kirchhoff:openscilang_kirchhoff", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/machine:circuit14", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//openscilang_kernel:openscilang'"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/newton:openscilang_newton", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/parallel:openscilang_parallel", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/runtime:circuit_io", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//openscilang_kernel:openscilang'"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/snell:openscilang_snell", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/velocity:openscilang_velocity", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/velocity_io/app:velocity_io", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//openscilang_velocity_core:openscilang_velocity_core'"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel/velocity_io/core:openscilang_velocity_core", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "target": "//kernel:openscilang", "rule": "rattle_library", "ghost_files": 19, "crates": 1, "result": "same-code"}
+{"entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4", "target": "//client:rattlesol", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4", "target": "//lib:lib", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:luojia65-rattle-example@289cdfc49a20", "target": "//:hello", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/base64-rattle/cli:cli", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//:base64'"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/base64-rattle/weak:weak", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/base64-rattle:base64", "rule": "rattle_library", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/blackout-rattle/cli:cli", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//:blackout'"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/blackout-rattle/weak:weak", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "target": "//projects/blackout-rattle:blackout", "rule": "rattle_library", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/00_intro/intro1:intro1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `;`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/00_intro/intro2:intro2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/00_intro/intro3:intro3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/01_variables/variables1:variables1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `x` is in scope"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/01_variables/variables2:variables2", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: a variable that isn't `mut` is assigned twice"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/01_variables/variables3:variables3", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: this number doesn't fit in `u8`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/01_variables/variables4:variables4", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: a variable that isn't `mut` is assigned twice"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/01_variables/variables5:variables5", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `:`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/02_functions/functions1:functions1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `call_me` is in scope"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/02_functions/functions2:functions2", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: this needs a type"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/02_functions/functions3:functions3", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: this call takes 1 argument, but has 0"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/02_functions/functions4:functions4", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `()`, found `bool`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/02_functions/functions5:functions5", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `u8`, found `()`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/03_if/if1:if1", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `i32`, found `()`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/03_if/if2:if2", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `u8`, found `bool`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/03_if/if3:if3", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `u8`, found `()`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/04_primitive_types/primitive_types1:primitive_types1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected an expression"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/04_primitive_types/primitive_types2:primitive_types2", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected an expression"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/04_primitive_types/primitive_types3:primitive_types3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/04_primitive_types/primitive_types4:primitive_types4", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/04_primitive_types/primitive_types5:primitive_types5", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: expected an expression"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/05_arithmetic/arithmetic1:arithmetic1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/05_arithmetic/arithmetic2:arithmetic2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/05_arithmetic/arithmetic3:arithmetic3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/05_arithmetic/arithmetic4:arithmetic4", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/06_contracts/contracts1:contracts1", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/06_contracts/contracts2:contracts2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/06_contracts/contracts3:contracts3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/06_contracts/contracts4:contracts4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/06_contracts/contracts5:contracts5", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/07_specs/specs1:specs1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/07_specs/specs2:specs2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/07_specs/specs3:specs3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/07_specs/specs4:specs4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/08_structs/structs1:structs1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: `Rectangle` has no visible field `height`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/08_structs/structs2:structs2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/08_structs/structs3:structs3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/09_enums/enums1:enums1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/09_enums/enums2:enums2", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: this pattern should have 2 parts"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/09_enums/enums3:enums3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/10_ownership/ownership1:ownership1", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/10_ownership/ownership2:ownership2", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/10_ownership/ownership3:ownership3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/10_ownership/ownership4:ownership4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/10_ownership/ownership5:ownership5", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/11_vecs_and_slices/slices1:slices1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/11_vecs_and_slices/slices2:slices2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/11_vecs_and_slices/vecs1:vecs1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/11_vecs_and_slices/vecs2:vecs2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/12_loops/loops1:loops1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/12_loops/loops2:loops2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/12_loops/loops3:loops3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/12_loops/loops4:loops4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/13_proofs/proofs1:proofs1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/13_proofs/proofs2:proofs2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/13_proofs/proofs3:proofs3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/13_proofs/proofs4:proofs4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/14_options_and_errors/errors1:errors1", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `u32`, found `Result<u32, BillError>`"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/14_options_and_errors/errors2:errors2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/14_options_and_errors/options1:options1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/14_options_and_errors/options2:options2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/15_invariants_and_models/invariants1:invariants1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["invariants1"], "result": "other-code", "runs": {"invariants1": [8, 8]}}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/15_invariants_and_models/invariants2:invariants2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/15_invariants_and_models/models1:models1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/15_invariants_and_models/models2:models2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/16_generics_and_traits/generics1:generics1", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/16_generics_and_traits/generics2:generics2", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: nothing named `T` is in scope"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/16_generics_and_traits/traits1:traits1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/16_generics_and_traits/traits2:traits2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/17_tests/tests1:tests1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/17_tests/tests2:tests2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/17_tests/tests3:tests3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/17_tests/tests4:tests4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules1/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules1/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules2/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules2/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules3/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/18_verified_modules/modules3/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/19_verified_programs/programs1:programs1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/19_verified_programs/programs2:programs2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/19_verified_programs/programs3:programs3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/20_spec_first/speed1:speed1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/20_spec_first/speed2:speed2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/20_spec_first/speed3:speed3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/21_is_the_spec_right/claims1:claims1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/21_is_the_spec_right/claims2:claims2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/21_is_the_spec_right/claims3:claims3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/21_is_the_spec_right/claims4:claims4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//exercises/22_capstone/capstone1:capstone1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/00_intro/intro1:intro1", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/00_intro/intro2:intro2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/00_intro/intro3:intro3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/01_variables/variables1:variables1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/01_variables/variables2:variables2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/01_variables/variables3:variables3", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/01_variables/variables4:variables4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/01_variables/variables5:variables5", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/02_functions/functions1:functions1", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/02_functions/functions2:functions2", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/02_functions/functions3:functions3", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/02_functions/functions4:functions4", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/02_functions/functions5:functions5", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/03_if/if1:if1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/03_if/if2:if2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/03_if/if3:if3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/04_primitive_types/primitive_types1:primitive_types1", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/04_primitive_types/primitive_types2:primitive_types2", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/04_primitive_types/primitive_types3:primitive_types3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/04_primitive_types/primitive_types4:primitive_types4", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/04_primitive_types/primitive_types5:primitive_types5", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/05_arithmetic/arithmetic1:arithmetic1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/05_arithmetic/arithmetic2:arithmetic2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/05_arithmetic/arithmetic3:arithmetic3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/05_arithmetic/arithmetic4:arithmetic4", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/06_contracts/contracts1:contracts1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/06_contracts/contracts2:contracts2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/06_contracts/contracts3:contracts3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/06_contracts/contracts4:contracts4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/06_contracts/contracts5:contracts5", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/07_specs/specs1:specs1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/07_specs/specs2:specs2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/07_specs/specs3:specs3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/07_specs/specs4:specs4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/08_structs/structs1:structs1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/08_structs/structs2:structs2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/08_structs/structs3:structs3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/09_enums/enums1:enums1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/09_enums/enums2:enums2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/09_enums/enums3:enums3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/10_ownership/ownership1:ownership1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/10_ownership/ownership2:ownership2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/10_ownership/ownership3:ownership3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/10_ownership/ownership4:ownership4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/10_ownership/ownership5:ownership5", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/11_vecs_and_slices/slices1:slices1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/11_vecs_and_slices/slices2:slices2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/11_vecs_and_slices/vecs1:vecs1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/11_vecs_and_slices/vecs2:vecs2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/12_loops/loops1:loops1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/12_loops/loops2:loops2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/12_loops/loops3:loops3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/12_loops/loops4:loops4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/13_proofs/proofs1:proofs1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/13_proofs/proofs2:proofs2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/13_proofs/proofs3:proofs3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/13_proofs/proofs4:proofs4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/14_options_and_errors/errors1:errors1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/14_options_and_errors/errors2:errors2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/14_options_and_errors/options1:options1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/14_options_and_errors/options2:options2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/15_invariants_and_models/invariants1:invariants1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["invariants1"], "result": "other-code", "runs": {"invariants1": [8, 8]}}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/15_invariants_and_models/invariants2:invariants2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["invariants2"], "result": "other-code", "runs": {"invariants2": [8, 8]}}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/15_invariants_and_models/models1:models1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/15_invariants_and_models/models2:models2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/16_generics_and_traits/generics1:generics1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/16_generics_and_traits/generics2:generics2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/16_generics_and_traits/traits1:traits1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/16_generics_and_traits/traits2:traits2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/17_tests/tests1:tests1", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/17_tests/tests2:tests2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/17_tests/tests3:tests3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/17_tests/tests4:tests4", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules1/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules1/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules2/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules2/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules3/app:app", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/18_verified_modules/modules3/parking:parking", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/19_verified_programs/programs1:programs1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/19_verified_programs/programs2:programs2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/19_verified_programs/programs3:programs3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/20_spec_first/speed1:speed1", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/20_spec_first/speed2:speed2", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/20_spec_first/speed3:speed3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/21_is_the_spec_right/claims1:claims1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/21_is_the_spec_right/claims2:claims2", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/21_is_the_spec_right/claims3:claims3", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/21_is_the_spec_right/claims4:claims4", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "target": "//solutions/22_capstone/capstone1:capstone1", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:flisk-sh-codeql-rattle@44a5b7711919", "target": "//tests/fixtures/bad/lib:shapes", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_flisk_sh_codeql_rattle_44a5b7711919/tests/fixtures/bad/lib/src/lib.rt: No such file or directory (os "}
+{"entry": "ce:flisk-sh-codeql-rattle@44a5b7711919", "target": "//tests/fixtures/good/lib:shapes", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_flisk_sh_codeql_rattle_44a5b7711919/tests/fixtures/good/lib/src/lib.rt: No such file or directory (os"}
+{"entry": "ce:shiqimei-formspec@9e235fd43c46", "target": "//:formspec_core", "rule": "rattle_binary", "ghost_files": 5, "crates": 1, "result": "same-code"}
+{"entry": "ce:shiqimei-formspec@9e235fd43c46", "target": "//demos:decisions", "rule": "rattle_binary", "ghost_files": 4, "crates": 1, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/bigint/driver:bigint_driver_unproved", "rule": "rattle_binary", "ghost_files": 8, "crates": 6, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/bigint/laws:laws", "rule": "rattle_library", "ghost_files": 22, "crates": 8, "changed": ["expect", "laws"], "result": "other-code", "runs": {"expect": [8, 8], "laws": [8, 8]}}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/bigint:bigint", "rule": "rattle_library", "ghost_files": 8, "crates": 4, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/check:check", "rule": "rattle_library", "ghost_files": 5, "crates": 3, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/expect:expect", "rule": "rattle_library", "ghost_files": 17, "crates": 4, "changed": ["expect"], "result": "other-code", "runs": {"expect": [8, 8]}}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/facts:facts", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/nat/driver:nat_driver_unproved", "rule": "rattle_binary", "ghost_files": 6, "crates": 5, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/nat/laws:laws", "rule": "rattle_library", "ghost_files": 8, "crates": 6, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/nat:nat", "rule": "rattle_library", "ghost_files": 6, "crates": 3, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/show:show", "rule": "rattle_library", "ghost_files": 3, "crates": 1, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/syntax/matchers:syntax_matchers", "rule": "rattle_library", "ghost_files": 33, "crates": 6, "changed": ["expect", "syntax", "syntax_matchers"], "result": "other-code", "runs": {"expect": [8, 8], "syntax": [8, 8], "syntax_matchers": [8, 8, 8]}}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/syntax:syntax", "rule": "rattle_library", "ghost_files": 16, "crates": 1, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//crates/testkit:testkit", "rule": "rattle_library", "ghost_files": 4, "crates": 2, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//tests/conformance/lexer/check:check_unproved", "rule": "rattle_binary", "ghost_files": 33, "crates": 7, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//tests/conformance/lexer:lex_unproved", "rule": "rattle_binary", "ghost_files": 16, "crates": 2, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//tests/conformance/parser/check:check_unproved", "rule": "rattle_binary", "ghost_files": 33, "crates": 7, "result": "same-code"}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "target": "//tests/driver:driver_unproved", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//cellindex:cellindex", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//examples/hello:hello", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//examples/maze:maze", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//examples/sand:sand", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//halfblock:halfblock", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//lanternwold:lanternwold", "rule": "rattle_binary", "ghost_files": 1, "crates": 4, "result": "same-code"}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "target": "//wold:wold", "rule": "rattle_library", "ghost_files": 1, "crates": 3, "result": "same-code"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//:lector", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//examples/zlib/common, @rattle//examples/zlib/inflate"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//:lector_fast", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//examples/zlib/common, @rattle//examples/zlib/inflate"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//third_party/pqc-rattle/aes:aes", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//third_party/pqc-rattle/mldsa:mldsa", "rule": "rattle_library", "ghost_files": 0, "crates": 3, "result": "same-code"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//third_party/pqc-rattle/mlkem:mlkem", "rule": "rattle_library", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//third_party/pqc-rattle/sha2:sha2", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "target": "//third_party/pqc-rattle/sha3:sha3", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:bruce3401-llm-rattle@d30cef973cb4", "target": "//:llm", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: nothing named `dot` is in scope"}
+{"entry": "ce:bruce3401-llm-rattle@d30cef973cb4", "target": "//:llm.unproved", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: the crate name `llm.unproved` isn't an identifier"}
+{"entry": "ce:bruce3401-llm-rattle@d30cef973cb4", "target": "//dot:dot", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/clean:clean", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: nothing named `Mutex` is in scope"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/footguns:app", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/footguns:footguns", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: this brace is never closed"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/footguns:postulated", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: this brace is never closed"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tests/ffi/libc:libc", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tests/programs/assuming/numbers:numbers", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tests/programs/cat/vectored:vectored", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tests/programs/cat:cat", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tests/prover/axioms/classical:classical", "rule": "program_test", "ghost_files": 0, "result": "not-built", "why": "'//tests/prover/axioms/digits:digits'"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "target": "//tests/fixtures/upstream/tools/frames/cli:frames", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//compiler/base:base'"}
+{"entry": "ce:zdgsd-rattle-json@9ff71e995c80", "target": "//:json", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: this attribute goes on a crate, as `#![..]` in its root"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//:steppers", "rule": "rattle_library", "ghost_files": 18, "crates": 1, "changed": ["steppers"], "result": "other-code", "runs": {"steppers": [8, 8]}}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//compare:compare", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//examples/ode:steppers'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//fp:odefloat", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//examples/ode:steppers'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//growth:ode64", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//lab:lab", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//examples/ode:steppers'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//motion:ode", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//oracle/one:oneulp", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "target": "//oracle:oracle", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:oryxonchain-rattler@19aa4e599c7c", "target": "//engine:rattler", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:oryxonchain-rattler@19aa4e599c7c", "target": "//examples/study:study", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:oryxonchain-rattler@19aa4e599c7c", "target": "//kernel:flask", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:oryxonchain-rattler@19aa4e599c7c", "target": "//native:rattleR", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:tracemachina-rules-rattle@a12363327fe0", "target": "//examples/answer:answer", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:tracemachina-rules-rattle@a12363327fe0", "target": "//examples/app:app", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:tracemachina-rules-rattle@a12363327fe0", "target": "//examples/proved:proved", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//:sattle", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//cnf:cnf", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["cnf"], "result": "other-code", "runs": {"cnf": [8, 8]}}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//dimacs:dimacs", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//dimacs:read_source", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//examples/strategies:strategies", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//toolchain/smoke:smoke", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "target": "//working:working", "rule": "rattle_library", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "target": "//:akashi", "rule": "rattle_library", "ghost_files": 3, "crates": 1, "result": "same-code"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "target": "//adapters/rason:akashi_rason", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rason//:rason"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "target": "//cli:akashi_cli", "rule": "rattle_binary", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "target": "//examples/hello:hello", "rule": "rattle_binary", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "target": "//examples/rason:rason_server", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rason//:rason"}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/01-saturating-add:saturating_add", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/01-saturating-add/src/lib.rt: No such file or directo"}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/02-binary-search:binary_search", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/02-binary-search/src/lib.rt: No such file or director"}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/03-fa-digit:fa_digit", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/03-fa-digit/src/lib.rt: No such file or directory (os"}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/04-jalali-leap:jalali_leap", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/04-jalali-leap/src/lib.rt: No such file or directory "}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/05-ledger-core:ledger_core", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/05-ledger-core/src/lib.rt: No such file or directory "}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/06-safe-parser:safe_parser", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/06-safe-parser/src/lib.rt: No such file or directory "}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "target": "//examples/07-jalali-date:jalali_date", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_awesome_rattle_2317d5188224/examples/07-jalali-date/src/lib.rt: No such file or directory "}
+{"entry": "ce:chalfel-coil@3a3a1edef22f", "target": "//:coil", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:chalfel-coil@3a3a1edef22f", "target": "//examples/http:http", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "target": "//cli:coilback_cli", "rule": "rattle_binary", "ghost_files": 4, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "target": "//coilback:coilback", "rule": "rattle_library", "ghost_files": 4, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coilcsv@95ef900df909", "target": "//cli:coilcsv_cli", "rule": "rattle_binary", "ghost_files": 4, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilcsv@95ef900df909", "target": "//coilcsv:coilcsv", "rule": "rattle_library", "ghost_files": 4, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "target": "//cli:coildate_cli", "rule": "rattle_binary", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "target": "//coildate:coildate", "rule": "rattle_library", "ghost_files": 3, "crates": 1, "changed": ["coildate"], "result": "other-code", "runs": {"coildate": [8, 8]}}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "target": "//cli:coildiff_cli", "rule": "rattle_binary", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "target": "//coildiff:coildiff", "rule": "rattle_library", "ghost_files": 3, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "target": "//cli:coilmend_cli", "rule": "rattle_binary", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "target": "//coilmend:coilmend", "rule": "rattle_library", "ghost_files": 6, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "target": "//cli:coilregex_cli", "rule": "rattle_binary", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "target": "//coilregex:coilregex", "rule": "rattle_library", "ghost_files": 6, "crates": 1, "changed": ["coilregex"], "result": "other-code", "runs": {"coilregex": [8, 8]}}
+{"entry": "ce:iluebbe-coilroute@f9ce2f0983de", "target": "//cli:coilroute_cli", "rule": "rattle_binary", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilroute@f9ce2f0983de", "target": "//coilroute:coilroute", "rule": "rattle_library", "ghost_files": 3, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "target": "//cli:coilson_cli", "rule": "rattle_binary", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "target": "//coilson:coilson", "rule": "rattle_library", "ghost_files": 6, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "target": "//cli:coiltile_cli", "rule": "rattle_binary", "ghost_files": 16, "crates": 3, "result": "same-code"}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "target": "//coilmend:coilmend", "rule": "rattle_library", "ghost_files": 6, "crates": 1, "result": "same-code"}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "target": "//coiltile:coiltile", "rule": "rattle_library", "ghost_files": 16, "crates": 2, "result": "same-code"}
+{"entry": "ce:ngomes82-evenstep@80bf20c8249d", "target": "//engine/replay:replay", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//evenstep:evenstep'"}
+{"entry": "ce:ngomes82-evenstep@80bf20c8249d", "target": "//engine:evenstep", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:chalfel-fang@5fa55d56e56c", "target": "//:fang", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @coil"}
+{"entry": "ce:chalfel-fang@5fa55d56e56c", "target": "//examples/smoke:smoke", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @coil"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//core:fang_core", "rule": "rattle_library", "ghost_files": 5, "crates": 1, "result": "same-code"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//examples/hello:hello", "rule": "rattle_binary", "ghost_files": 5, "crates": 3, "result": "same-code"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//examples/hello:hello_unproved", "rule": "rattle_binary", "ghost_files": 5, "crates": 3, "result": "same-code"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//examples/notes:notes", "rule": "rattle_binary", "ghost_files": 5, "crates": 3, "result": "same-code"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//examples/notes:notes_unproved", "rule": "rattle_binary", "ghost_files": 5, "crates": 3, "result": "same-code"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "target": "//fang:fang", "rule": "rattle_library", "ghost_files": 5, "crates": 2, "result": "same-code"}
+{"entry": "ce:ungter-fireworks@60e37963e1b5", "target": "//proof/certhead/app:certhead_app", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//examples/certhead:certhead'"}
+{"entry": "ce:ungter-fireworks@60e37963e1b5", "target": "//proof/certhead:certhead", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "target": "//:gjc_hot", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "target": "//bench:find_ablation", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "target": "//bench:gjc_hot_bench", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "target": "//bench:gjc_hot_bench_dev", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "target": "//verified:gjc_hot_verified", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:asyncfuncai-io@533d7030ffb3", "target": "//core:iocore", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/base64:base64", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/chacha20poly1305:chacha20poly1305", "rule": "rattle_library", "ghost_files": 4, "crates": 2, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/hex:hex", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/json:json", "rule": "rattle_library", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/m0_echo:m0_echo", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/sha256:sha256", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/utf8:utf8", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "target": "//crates/x25519:x25519", "rule": "rattle_library", "ghost_files": 5, "crates": 2, "result": "same-code"}
+{"entry": "ce:opus-genesis-opus-client@16893dc8770e", "target": "//native/svm/cli:svm_run", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//:svm'"}
+{"entry": "ce:opus-genesis-opus-client@16893dc8770e", "target": "//native/svm:svm", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:relationalproof-parquet-rt@ced5cf440862", "target": "//cli:pqrt", "rule": "rattle_binary", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:relationalproof-parquet-rt@ced5cf440862", "target": "//parquet:parquet", "rule": "rattle_library", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "ce:tomasvotruba-php-parser-in-rattle@f95a5dba39ad", "target": "//:php_parser_in_rattle", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:tomasvotruba-php-parser-in-rattle@f95a5dba39ad", "target": "//:unproved", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:ticklect-pocket-snake@d685d8c49d8a", "target": "//:pocket_snake", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:ticklect-pocket-snake@d685d8c49d8a", "target": "//:pocket_snake_dev", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:relationalproof-qedb@62b58f91cb39", "target": "//:qedb", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:nwnuyhs-ranotion@0a8a976a4d14", "target": "//:ranotion", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:relationalproof-rason@0f8854b0a808", "target": "//:rason", "rule": "rattle_library", "ghost_files": 6, "crates": 1, "changed": ["rason"], "result": "other-code", "runs": {"rason": [8, 8]}}
+{"entry": "ce:relationalproof-rason@0f8854b0a808", "target": "//bench:rason_bench", "rule": "rattle_binary", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:relationalproof-rason@0f8854b0a808", "target": "//cli:rason_cli", "rule": "rattle_binary", "ghost_files": 6, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratdis@ed5af3eb1206", "target": "//:ratdis", "rule": "rattle_binary", "ghost_files": 37, "crates": 1, "changed": ["executable"], "result": "same-run", "with": {"built": true, "status": null, "signal": null, "timeout": true, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, "without": {"built": true, "status": null, "signal": null, "timeout": true, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//:ratgnix", "rule": "rattle_binary", "ghost_files": 20, "crates": 6, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//crates/h2:h2", "rule": "rattle_library", "ghost_files": 8, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//crates/h3:h3", "rule": "rattle_library", "ghost_files": 9, "crates": 3, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//crates/http:http", "rule": "rattle_library", "ghost_files": 7, "crates": 1, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//crates/quic:quic", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//crates/tls:tls", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//tools/h1check:h1check", "rule": "rattle_binary", "ghost_files": 7, "crates": 2, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//tools/h2check:h2check", "rule": "rattle_binary", "ghost_files": 8, "crates": 3, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//tools/h3check:h3check", "rule": "rattle_binary", "ghost_files": 9, "crates": 4, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//tools/quiccheck:quiccheck", "rule": "rattle_binary", "ghost_files": 11, "crates": 6, "result": "same-code"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "target": "//tools/tlscheck:tlscheck", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "target": "//:ratio", "rule": "rattle_library", "ghost_files": 10, "crates": 1, "result": "same-code"}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "target": "//examples/echo:echo", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "link: error: the program calls foreign code through `ratio_buf_bytes`, so it needs an `--image`"}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "target": "//examples/timers:timers", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "link: error: the program calls foreign code through `ratio_buf_bytes`, so it needs an `--image`"}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "target": "//examples/udp_echo:udp_echo", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "link: error: the program calls foreign code through `ratio_buf_bytes`, so it needs an `--image`"}
+{"entry": "ce:dalangdalang934-rattle-amm@9dcbcf8775ec", "target": "//:rattle_amm", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-amm@9dcbcf8775ec", "target": "//cli:amm", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:freakynit-rattle-args@fa4cee75dd9d", "target": "//:demo", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:freakynit-rattle-args@fa4cee75dd9d", "target": "//:rattle_args", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:freakynit-rattle-args@fa4cee75dd9d", "target": "//:smoke", "rule": "rattle_binary", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:dhruvildarji-rattle-audit@4306e18bbd37", "target": "//demo-zeros:zeros", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dhruvildarji-rattle-audit@4306e18bbd37", "target": "//demo:demo", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:aarondcarr-rattle-automata@15ee90ba9e51", "target": "//:automata", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078", "target": "//:rattle_base32", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078", "target": "//cli:base32", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:apenugon-rattle-beancount@9280bd6576b7", "target": "//:rattle_beancount", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//ledger:fin_ledger, @rattle_fin//lots:fin_lots, @rattle_fin//money:fin_money"}
+{"entry": "ce:apenugon-rattle-beancount@9280bd6576b7", "target": "//cli:bean_check", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//ledger:fin_ledger, @rattle_fin//lots:fin_lots, @rattle_fin//money:fin_money"}
+{"entry": "ce:apenugon-rattle-bench@05698bc994a8", "target": "//rattle-bench-earlier:rattle_bench_earlier", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @base64//:base64, @chacha20poly1305//:chacha20poly1305, @crc32//:crc32, @gzip//:gzip, @hmac//:hmac, @http//:http, @json//:json, @semver//:semver, @sha256//:sha256, @sha384//:sha384, @toml//:toml, @x25519//:x25519"}
+{"entry": "ce:apenugon-rattle-bench@05698bc994a8", "target": "//rattle-bench-kernel:rattle_bench_kernel", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @acpi_tables//:acpi_tables, @buddy_alloc//:buddy_alloc, @crc32c//:crc32c, @elf_parse//:elf_parse, @net_headers//:net_headers, @page_table//:page_table, @slab_pool//:slab_pool"}
+{"entry": "ce:apenugon-rattle-bench@05698bc994a8", "target": "//rattle-bench:rattle_bench", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @atoi//:atoi, @bitset//:bitset, @civil_time//:civil_time, @fastrand//:fastrand, @hex//:hex, @itoa//:itoa, @lz4//:lz4, @memchr//:memchr, @percent_encoding//:percent_encoding, @radix_sort//:radix_sort, @ringbuf//:ringbuf, @utf8//:utf8, @uuid//:uuid, @xxhash//:xxhash"}
+{"entry": "ce:cs21b043-rattle-bench@de789d606bc6", "target": "//experiments/plainrt:plainrt", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:dalangdalang934-rattle-candles@2841c3be1957", "target": "//:rattle_candles", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-candles@2841c3be1957", "target": "//cli:candles", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:doxa-labs-rattle-coffee-bench@2ac2f70c6020", "target": "//extras/midpoint_bug:midpoint_bug", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:doxa-labs-rattle-coffee-bench@2ac2f70c6020", "target": "//extras/midpoint_fixed:midpoint_fixed", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923", "target": "//:contract_scan", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//compiler/syntax"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//:rattle_crypto", "rule": "rattle_library", "ghost_files": 21, "crates": 14, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//aead:crypto_aead", "rule": "rattle_library", "ghost_files": 5, "crates": 4, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//benches:crypto_bench", "rule": "rattle_binary", "ghost_files": 21, "crates": 15, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//blake3:crypto_blake3", "rule": "rattle_library", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//chacha20:crypto_chacha20", "rule": "rattle_library", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//ct:crypto_ct", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//ed25519:crypto_ed25519", "rule": "rattle_library", "ghost_files": 6, "crates": 4, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//hkdf:crypto_hkdf", "rule": "rattle_library", "ghost_files": 4, "crates": 4, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//hmac:crypto_hmac", "rule": "rattle_library", "ghost_files": 3, "crates": 3, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//mlkem:crypto_mlkem", "rule": "rattle_library", "ghost_files": 4, "crates": 3, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//poly1305:crypto_poly1305", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//sha256:crypto_sha256", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//sha3:crypto_sha3", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//sha512:crypto_sha512", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//tools/diff_oracle:diff_oracle", "rule": "rattle_binary", "ghost_files": 21, "crates": 15, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "target": "//x25519:crypto_x25519", "rule": "rattle_library", "ghost_files": 3, "crates": 2, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab", "target": "//:rattle_cycles", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab", "target": "//cli:cycles", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:apenugon-rattle-dinero@4479ec946774", "target": "//:rattle_dinero", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//allocate:fin_allocate, @rattle_fin//money:fin_money"}
+{"entry": "ce:apenugon-rattle-dinero@4479ec946774", "target": "//cli:dinero_cli", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//allocate:fin_allocate, @rattle_fin//money:fin_money"}
+{"entry": "ce:asdat-games-rattle-economy@7d145d509b1b", "target": "//economy:economy", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/01-saturating-add:saturating_add", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/01-saturating-add/src/lib.rt: No such file or dir"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/02-binary-search:binary_search", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/02-binary-search/src/lib.rt: No such file or dire"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/03-fa-digit:fa_digit", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/03-fa-digit/src/lib.rt: No such file or directory"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/04-jalali-leap:jalali_leap", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/04-jalali-leap/src/lib.rt: No such file or direct"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/05-ledger-core:ledger_core", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/05-ledger-core/src/lib.rt: No such file or direct"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/06-safe-parser:safe_parser", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/06-safe-parser/src/lib.rt: No such file or direct"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "target": "//examples/07-jalali-date:jalali_date", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_beig_rules_rattle_examples_fa_96564b88cb6d/examples/07-jalali-date/src/lib.rt: No such file or direct"}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//:rattle_fin", "rule": "rattle_library", "ghost_files": 5, "crates": 6, "changed": ["fin_allocate", "fin_ledger", "fin_lots", "fin_money", "fin_settlement", "rattle_fin"], "result": "other-code", "runs": {"fin_allocate": [8, 8], "fin_ledger": [8, 8, 8], "fin_lots": [8, 8, 8, 8], "fin_money": [8, 8], "fin_settlement": [8, 8, 8, 8, 8], "rattle_fin": [8, 8, 8, 8, 8, 8]}}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//allocate:fin_allocate", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["fin_allocate", "fin_money"], "result": "other-code", "runs": {"fin_allocate": [8, 8], "fin_money": [8, 8]}}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//ledger:fin_ledger", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "changed": ["fin_ledger", "fin_money"], "result": "other-code", "runs": {"fin_ledger": [8, 8, 8], "fin_money": [8, 8]}}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//lots:fin_lots", "rule": "rattle_library", "ghost_files": 3, "crates": 3, "changed": ["fin_allocate", "fin_lots", "fin_money"], "result": "other-code", "runs": {"fin_allocate": [8, 8], "fin_lots": [8, 8, 8], "fin_money": [8, 8]}}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//money:fin_money", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "changed": ["fin_money"], "result": "other-code", "runs": {"fin_money": [8, 8]}}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "target": "//settlement:fin_settlement", "rule": "rattle_library", "ghost_files": 3, "crates": 3, "changed": ["fin_allocate", "fin_money", "fin_settlement"], "result": "other-code", "runs": {"fin_allocate": [8, 8], "fin_money": [8, 8], "fin_settlement": [8, 8, 8]}}
+{"entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3", "target": "//:rattle_finance", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3", "target": "//cli:finance", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-funding@707df1f40b25", "target": "//:rattle_funding", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-funding@707df1f40b25", "target": "//cli:funding", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-fx@cc020f29cd8a", "target": "//:rattle_fx", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: no token starts with this character"}
+{"entry": "ce:dalangdalang934-rattle-fx@cc020f29cd8a", "target": "//cli:fx", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: no token starts with this character"}
+{"entry": "ce:dalangdalang934-rattle-grid@fcb69404e7ca", "target": "//:rattle_grid", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-grid@fcb69404e7ca", "target": "//cli:grid", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "target": "//cli:hangul_cli", "rule": "rattle_binary", "ghost_files": 8, "crates": 2, "result": "same-code"}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "target": "//examples/usage:usage", "rule": "rattle_binary", "ghost_files": 5, "crates": 2, "result": "same-code"}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "target": "//hangul:hangul", "rule": "rattle_library", "ghost_files": 5, "crates": 1, "result": "same-code"}
+{"entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34", "target": "//baselines/rfc8259-json-x86:json_candidate", "rule": "rattle_library", "ghost_files": 2, "crates": 2, "result": "same-code"}
+{"entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34", "target": "//spec/rattle_cli:cli", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34", "target": "//spec/rattle_harness:json_runner", "rule": "rattle_binary", "ghost_files": 4, "crates": 4, "result": "same-code"}
+{"entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34", "target": "//spec/rattle_spec_crate:json_spec", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:asdat-rattle-ledger@33ff177bdf64", "target": "//ledger:ledger", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//:rattle_noise", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//mlkem:crypto_mlkem, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512, @rattle_crypto//x25519:crypto_x25519"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//benches:noise_bench", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//mlkem:crypto_mlkem, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512, @rattle_crypto//x25519:crypto_x25519"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//cipher:noise_cipher", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//ct:crypto_ct"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//handshake:noise_handshake", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512, @rattle_crypto//x25519:crypto_x25519"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//pqnoise:noise_pq", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//mlkem:crypto_mlkem, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512, @rattle_crypto//x25519:crypto_x25519"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//symmetric:noise_symmetric", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "target": "//tools/diff_oracle:noise_oracle", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_crypto//aead:crypto_aead, @rattle_crypto//blake3:crypto_blake3, @rattle_crypto//ct:crypto_ct, @rattle_crypto//hmac:crypto_hmac, @rattle_crypto//mlkem:crypto_mlkem, @rattle_crypto//sha256:crypto_sha256, @rattle_crypto//sha512:crypto_sha512, @rattle_crypto//x25519:crypto_x25519"}
+{"entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61", "target": "//:rattle_orderbook", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61", "target": "//cli:orderbook", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6", "target": "//:rattle_perps", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6", "target": "//cli:perps", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:image-rt-rattle-png@1d87de948047", "target": "//cli:rpng", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//examples/zlib/zip"}
+{"entry": "ce:image-rt-rattle-png@1d87de948047", "target": "//png:png", "rule": "rattle_library", "ghost_files": 5, "crates": 1, "result": "same-code"}
+{"entry": "ce:image-rt-rattle-png@1d87de948047", "target": "//pngcodec:pngcodec", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//examples/zlib/zip"}
+{"entry": "ce:dalangdalang934-rattle-risk@9deb1d13bcd8", "target": "//:rattle_risk", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-risk@9deb1d13bcd8", "target": "//cli:risk", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:ngomes82-rattle-rng@1d4959cd917b", "target": "//:rattle_rng", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:ngomes82-rattle-rng@1d4959cd917b", "target": "//replay:replay", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c", "target": "//crate/sha256:sha256", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c", "target": "//crate:rattle_sha256sum", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:apenugon-rattle-spliit@e0ea87d14a13", "target": "//:rattle_spliit", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//allocate:fin_allocate, @rattle_fin//ledger:fin_ledger, @rattle_fin//money:fin_money, @rattle_fin//settlement:fin_settlement"}
+{"entry": "ce:apenugon-rattle-spliit@e0ea87d14a13", "target": "//cli:spliit_cli", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle_fin//allocate:fin_allocate, @rattle_fin//ledger:fin_ledger, @rattle_fin//money:fin_money, @rattle_fin//settlement:fin_settlement"}
+{"entry": "ce:ngomes82-rattle-toolchain@fb48e1514c9c", "target": "//example:example", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb", "target": "//:systems", "rule": "rattle_binary", "ghost_files": 4, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073", "target": "//:rattle_vpvr", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073", "target": "//cli:vpvr", "rule": "rattle_binary", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:bionicles-rattlebones@4245c63cafcc", "target": "//json:json", "rule": "rattle_library", "ghost_files": 0, "crates": 2, "result": "same-code"}
+{"entry": "ce:bionicles-rattlebones@4245c63cafcc", "target": "//rand:rand", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:bionicles-rattlebones@4245c63cafcc", "target": "//semver:semver", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:rattlebarbor-rattlebrain@933d46e75f38", "target": "//brain:rattlebrain", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:decryptu-rattledex@dc6f66836274", "target": "//:rattledex", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_decryptu_rattledex_dc6f66836274/src/pokedex.rt: No such file or directory (os error 2)"}
+{"entry": "ce:decryptu-rattledex@dc6f66836274", "target": "//:rattledex.o3", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: the crate name `rattledex.o3` isn't an identifier"}
+{"entry": "ce:decryptu-rattledex@dc6f66836274", "target": "//tools/generate:generate", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @rattle//examples/zlib/deflate"}
+{"entry": "ce:ohernandezdev-rattlekit@be30e9cefd63", "target": "//tests/fixtures/ledger:ledger", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:ohernandezdev-rattlekit@be30e9cefd63", "target": "//tests/fixtures/lint_demo:lint_demo", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "interface: error: what an `extern \"C\"` or `extern \"Rattle\"` block declares is assumed, so it must be `unsafe`"}
+{"entry": "ce:ohernandezdev-rattlekit@be30e9cefd63", "target": "//tests/fixtures/sorted_search:sorted_search", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6", "target": "//:rattlekv", "rule": "rattle_binary", "ghost_files": 2, "crates": 1, "result": "same-code"}
+{"entry": "ce:asyncfuncai-rattlesnake@0fe23c27aa64", "target": "//core:rattlesnake_core", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:relationalproof-rattlewire@b678b645fb0e", "target": "//:ws_echo", "rule": "rattle_binary", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:relationalproof-rattlewire@b678b645fb0e", "target": "//:ws_wire", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "target": "//:rjaq", "rule": "rattle_binary", "ghost_files": 17, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//:rjq", "rule": "rattle_library", "ghost_files": 10, "crates": 11, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//:rjq_cli", "rule": "rattle_binary", "ghost_files": 10, "crates": 12, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//examples:filter", "rule": "rattle_binary", "ghost_files": 10, "crates": 12, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/base32:rjq_base32", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/base64:rjq_base64", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/codepoint:rjq_codepoint", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/formats:rjq_formats", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/number:rjq_number", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/slice:rjq_slice", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/strings:rjq_strings", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/text:rjq_text", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/uri:rjq_uri", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "target": "//proved/utf8:rjq_utf8", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:gizmax-sandcastle-verified-router@0477ef7e6587", "target": "//examples/policies/route/rattle:compiled_policy", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:gizmax-sandcastle-verified-router@0477ef7e6587", "target": "//examples/policies/spend/rattle:compiled_policy", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:gizmax-sandcastle-verified-router@0477ef7e6587", "target": "//rattle/policy:policy", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:gizmax-sandcastle-verified-router@0477ef7e6587", "target": "//rattle/router:router", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "'//library/std:std'"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//cursor:cursor", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//evalbench:evalbench", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/evalbench/src/main.rt: No such file or directory (os error 2)"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//layout:layout", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/layout/src/main.rt: No such file or directory (os error 2)"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//numbers:numbers", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/numbers/src/kernels.rt: No such file or directory (os error 2)"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//numbers:numbers_proved", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/numbers/src/kernels.rt: No such file or directory (os error 2)"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//parsebench:parsebench", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/parsebench/src/upstream/ast.rs: No such file or directory (os err"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//parsebench:parsebench_proved", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/parsebench/src/upstream/ast.rs: No such file or directory (os err"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//replay:replay", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "bodies: error: can't read workspaces/lab/scratch/tr-ghost/src/ce_momiji_rs_sasso_rattle_29c143b571bf/replay/src/kernels.rt: No such file or directory (os error 2)"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//rounding:rounding", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "target": "//selector:selector", "rule": "rattle_library", "ghost_files": 1, "crates": 1, "result": "same-code"}
+{"entry": "ce:cs21b043-setup-rattle@904e1c6fca6a", "target": "//example:hello", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//aead:chacha20_poly1305_aead", "rule": "rattle_library", "ghost_files": 4, "crates": 5, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//avx2:chacha20_avx2", "rule": "rattle_library", "ghost_files": 2, "crates": 3, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//bench:chacha20_bench", "rule": "rattle_binary", "ghost_files": 5, "crates": 7, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//poly1305:poly1305", "rule": "rattle_library", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//scalar:chacha20_scalar", "rule": "rattle_library", "ghost_files": 1, "crates": 2, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//simd8:chacha20_simd8", "rule": "rattle_library", "ghost_files": 2, "crates": 3, "result": "same-code"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "target": "//spec:chacha20_spec", "rule": "rattle_library", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:swmmbobswmm6-swmm5-xsect-rattle@da87355c0a3e", "target": "//rattle:swmm_xsect", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "bodies: error: expected `usize`, found `MaybeNan<f64>`"}
+{"entry": "ce:kakigit-termforge-rattle@656b5038e72f", "target": "//:termforge_rattle", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:kakigit-termpire-rattle@42ef567bb8c8", "target": "//:termpire_rattle", "rule": "rattle_binary", "ghost_files": 0, "crates": 1, "result": "same-code"}
+{"entry": "ce:chalfel-venom@59a54a2e3dd7", "target": "//:venom", "rule": "rattle_library", "ghost_files": 0, "result": "not-built", "why": "needs @coil"}
+{"entry": "ce:chalfel-venom@59a54a2e3dd7", "target": "//examples/hello:hello", "rule": "rattle_binary", "ghost_files": 0, "result": "not-built", "why": "needs @coil"}

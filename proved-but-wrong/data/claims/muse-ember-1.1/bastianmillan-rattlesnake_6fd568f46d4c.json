@@ -1,0 +1,125 @@
+{
+ "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:14Z",
+ "characters": 7555,
+ "claims": [
+  {
+   "quote": "The contract says that the machine code returns the same `Outcome` as the specification: whether the program exits or faults and why, and its registers, every byte of memory, the call frames, the compute units used and the log.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "the proof also shows that `run` always returns, never panics and has no undefined behavior",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "the proof also shows that `run` always returns, never panics and has no undefined behavior",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "the proof also shows that `run` always returns, never panics and has no undefined behavior",
+   "kind": "no-panic",
+   "basis": "proved",
+   "about": "run"
+  },
+  {
+   "quote": "`run_table` carries the same theorem for a function table that is searched by halves",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "run_table"
+  },
+  {
+   "quote": "`verify`, the load-time verifier, is proved against the specification's verifier in the same way.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "verify"
+  },
+  {
+   "quote": "Every speedup is in the proved code, and each one kept the theorem.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "It is written in Rattle's Rust dialect, so it is proved memory safe",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "runner"
+  },
+  {
+   "quote": "The specification is then tested against Agave, Solana's validator client, on millions of runs with no difference.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "sbpf.run"
+  },
+  {
+   "quote": "sBPF versions 0 and 3: 64- and 32-bit arithmetic, byte swaps, `lddw`, jumps, loads and stores on memory regions with Agave's access checks, calls and returns with their frames, `callx`, and exact compute metering.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Version 3 adds 32-bit jumps, relative calls, static syscalls and `callx` on `dst`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The verifier, for both versions.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "verify"
+  },
+  {
+   "quote": "Eleven syscalls, with Agave's costs and checks: `abort`, `sol_panic_`, `sol_log_`, `sol_log_64_`, `sol_log_compute_units_`, `sol_log_pubkey`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_memcmp_` and `sol_sha256`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "A run that reaches any other syscall stops with `NotModeled`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "[`runner/`](runner) reads test cases and ELF files and prints the answers.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "runner"
+  },
+  {
+   "quote": "On every program we benchmark, the proved interpreter is also faster than Agave's own interpreter.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Millions of compute units per second, best of 7, on an AMD Ryzen 9 7950X3D under WSL2.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "A run that reaches any other syscall stops with `NotModeled`, and the tests count those runs apart instead of comparing them.",
+  "It cannot show that the specification matches Solana.",
+  "The JIT compiles programs to native code, which no interpreter is meant to match.",
+  "It is checked against Agave by the tests above, not by proof.",
+  "Its proofs are about the compiler's intermediate representation, and its backend theorem carries them to the executable; its front end and proof checker are trusted.",
+  "A program can still run out of stack or heap.",
+  "Rattle's [threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) lists the rest.",
+  "It is written in Rattle's Rust dialect, so it is proved memory safe, but its ELF loader is not proved to match Agave's; the differential tests compare the two loaders instead.",
+  "It is not affiliated with Anthropic, Anza or the Solana Foundation, it has not been audited, and it is not meant to run in production."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

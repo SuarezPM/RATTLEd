@@ -1,0 +1,56 @@
+{
+ "claims": 297,
+ "kappa": {
+  "counts / deepseek-v4.1-flash": {
+   "n": 297,
+   "agree": 171,
+   "kappa": 0.194,
+   "ac1": 0.487
+  },
+  "counts / muse-ember-1.1": {
+   "n": 297,
+   "agree": 163,
+   "kappa": 0.196,
+   "ac1": 0.448
+  },
+  "deepseek-v4.1-flash / muse-ember-1.1": {
+   "n": 297,
+   "agree": 233,
+   "kappa": 0.598,
+   "ac1": 0.738
+  }
+ },
+ "answers": {
+  "counts": {
+   "partial": 84,
+   "yes": 186,
+   "no": 27
+  },
+  "deepseek-v4.1-flash": {
+   "partial": 48,
+   "no": 20,
+   "yes": 200,
+   "unclear": 29
+  },
+  "muse-ember-1.1": {
+   "partial": 50,
+   "yes": 184,
+   "no": 10,
+   "unclear": 53
+  }
+ },
+ "both models": {
+  "partial/partial": 28,
+  "partial/yes": 9,
+  "no/no": 9,
+  "yes/yes": 171,
+  "unclear/unclear": 25,
+  "partial/unclear": 10,
+  "yes/partial": 13,
+  "no/unclear": 2,
+  "yes/unclear": 16,
+  "no/partial": 9,
+  "partial/no": 1,
+  "unclear/yes": 4
+ }
+}

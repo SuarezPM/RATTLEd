@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R19",
+ "source": "reference/README.md",
+ "line": 86,
+ "section": "Known faults",
+ "quote": "A `MutDyn<D>` isn't reborrowed if `D` is a parameter, so stage 0 skips four methods of `&mut dyn Iterator`.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 32,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 32,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case30::main: a bound doesn't hold",
+   "skipped": [
+    "skipped 31837 cases::case30::main: a bound doesn't hold"
+   ]
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "entry": "ce:bruce3401-llm-rattle@d30cef973cb4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:49:10Z",
+ "characters": 6459,
+ "claims": [
+  {
+   "quote": "No run of the executable has undefined behavior, for any model file, prompt or thread schedule.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "llm"
+  },
+  {
+   "quote": "That includes the thread pool, the file parser and the machine code below.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "llm"
+  },
+  {
+   "quote": "has no `unsafe`",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "For rows of up to 65,536 numbers it returns exactly [the sum of the products](dot/specs/Lib.antt) over the integers, without overflow.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "dot"
+  },
+  {
+   "quote": "the proved build gives the same tokens for all 9 prompts of up to 200 tokens, with 1, 4 and 16 threads.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "llm"
+  },
+  {
+   "quote": "stories110M also agrees on all 9.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "llm"
+  },
+  {
+   "quote": "Built by rustc to add in llama2.c's order (`IN_ORDER=1 tools/with-rustc.sh`, then `STRICT=1`), all 36 cases agree.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "llm"
+  },
+  {
+   "quote": "SIMD adds floats in another order than llama2.c, which can change a sampled token.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "llm"
+  },
+  {
+   "quote": "240 runs with corrupted or truncated models and tokenizers each ended normally or with an error message.",
+   "kind": "totality",
+   "basis": "tested",
+   "about": "llm"
+  },
+  {
+   "quote": "runs the models of [llama2.c](https://github.com/karpathy/llama2.c) as floats or as INT8.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It reads llama2.c's float checkpoints (its version 0) into memory.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "llm"
+  },
+  {
+   "quote": "There is no GGUF, `mmap`, batching or GPU",
+   "kind": "io",
+   "basis": "stated",
+   "about": "llm"
+  },
+  {
+   "quote": "This engine has one scale for each row of weights",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The program doesn't check for them",
+   "kind": "other",
+   "basis": "stated",
+   "about": "llm"
+  },
+  {
+   "quote": "[Its machine code](dot/src/lib.rt) uses `vpdpbusd` on 64 bytes at a time.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "dot"
+  },
+  {
+   "quote": "`bazel build //:llm` fails unless all of this checks, with no axioms",
+   "kind": "other",
+   "basis": "stated",
+   "about": "llm"
+  },
+  {
+   "quote": "The build refused each one.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "dot"
+  },
+  {
+   "quote": "Rattle's build is about as fast as rustc's.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "More than 16 threads are slower on these small models.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "It is about 1,200 lines",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "It is not a project of Anthropic's, and Rattle itself is a research preview with known holes.",
+  "These rest on [what Rattle trusts](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md), such as its proof checker and its models of x86 and Linux.",
+  "**The rest is tested and not proved.**",
+  "That covers the transformer, the tokenizer, the sampler, the float kernels and the rounding to INT8.",
+  "The program may also panic, run out of memory or fail to end, and nothing is proved about deadlocks or speed.",
+  "The INT8 formats differ, so those columns aren't the same work.",
+  "How much quality `--q8` costs hasn't been measured.",
+  "The program doesn't check for them, and the proof says nothing about other processors.",
+  "Nothing is proved then.",
+  "There is no GGUF, `mmap`, batching or GPU, and only stories15M and stories110M have been tried.",
+  "SIMD adds floats in another order than llama2.c, which can change a sampled token."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

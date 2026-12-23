@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:39:35Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "closing_part ensures (result ≤ open_units) × (result ≤ fill_units); opening_remainder ensures closed_units + result ≡ fill_units under closed_units ≤ fill_units",
+   "why": "The contracts prove bounded closing and, under its precondition, fill-sum conservation, but they do not state full closure or the excess when fill exceeds open size and do not by themselves show the cited dialect or proof-file use."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "closing_part ensures { (result ≤ open_units) × (result ≤ fill_units) }",
+   "why": "The claim restates exactly the proved ensures clause of closing_part, which has no requires condition."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "opening_remainder ensures { closed_units + result ≡ fill_units } under requires { closed_units ≤ fill_units }",
+   "why": "The equation is exactly the ensures clause, but the claim omits the required precondition closed_units ≤ fill_units."
+  }
+ ]
+}

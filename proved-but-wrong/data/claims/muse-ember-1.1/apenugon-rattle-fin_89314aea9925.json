@@ -1,0 +1,254 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:54Z",
+ "characters": 3730,
+ "claims": [
+  {
+   "quote": "exact 128-bit monetary arithmetic",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "penny-conserving allocation",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "zero-tolerance double-entry ledgers",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_ledger"
+  },
+  {
+   "quote": "cost-basis-conserving lot booking",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_lots"
+  },
+  {
+   "quote": "strictly-positive debt settlement",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_settlement"
+  },
+  {
+   "quote": "`round_div_error_bound` (strict `< 1` minor unit error across all 10 modes)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`half_even_tie_is_even` (banker's rounding tie-to-even)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`sum_z-perm` (permutation invariance)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`IsAllocation` (`length shares == length weights` & `sum_z shares == amount`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "Hamilton largest-remainder `apportion`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "apportion"
+  },
+  {
+   "quote": "Overflow-resistant Hamilton largest-remainder `apportion`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "apportion"
+  },
+  {
+   "quote": "Dinero-compat `allocate_first`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "allocate_first"
+  },
+  {
+   "quote": "`balanced_append` (Fundamental Accounting Equation preservation)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_ledger"
+  },
+  {
+   "quote": "`partial_lot_conserves` (unit & cost-basis conservation on partial sales)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_lots"
+  },
+  {
+   "quote": "`units > 0` ghost invariant",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Lot"
+  },
+  {
+   "quote": "`amount > 0`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Transfer"
+  },
+  {
+   "quote": "`from != to` ghost invariants",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Transfer"
+  },
+  {
+   "quote": "`base >= 2`, `exp <= 18`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Currency"
+  },
+  {
+   "quote": "`#[total]` on every pure financial operation",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "100% formally verified in Rattle + AnTT down to x86-64 machine code",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "All proofs are checked with zero axioms and zero unproved modules.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [],
+ "dropped": [
+  {
+   "quote": "`upscale_preserves_value`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`floor_div_identity`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`round_div_exact`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`round_div_brackets`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`sum_z-append`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`sum_z-set`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`sum_z-inc_at`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_money"
+  },
+  {
+   "quote": "`sum_z-replicate`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "`zero_weight_base`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "`inc_list_sum`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "`even_split_sum`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_allocate"
+  },
+  {
+   "quote": "`currency_sum-append`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_ledger"
+  },
+  {
+   "quote": "`empty_balanced`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_ledger"
+  },
+  {
+   "quote": "`interpolate_balances`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_ledger"
+  },
+  {
+   "quote": "`partial_head_conserves`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_lots"
+  },
+  {
+   "quote": "`split_preserves_cost_basis`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_lots"
+  },
+  {
+   "quote": "`single_xfer_zero_sum`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_settlement"
+  },
+  {
+   "quote": "`settlement_step_preserves_sum`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_settlement"
+  },
+  {
+   "quote": "`valid_transfers_snoc`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fin_settlement"
+  }
+ ],
+ "dropped_limits": 0
+}

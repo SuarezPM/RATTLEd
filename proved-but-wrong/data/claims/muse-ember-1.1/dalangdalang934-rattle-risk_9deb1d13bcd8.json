@@ -1,0 +1,116 @@
+{
+ "entry": "ce:dalangdalang934-rattle-risk@9deb1d13bcd8",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:46Z",
+ "characters": 4011,
+ "claims": [
+  {
+   "quote": "Divide the risk budget by the absolute stop distance",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "Equity and prices must be positive, with entry different from stop.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "Budget, quantity and entry notional round down.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "A zero budget or sub-tick position produces zero quantity.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "Given `quantity × distance ≤ budget × SCALE`, the kernel rounds the modelled loss **up** and requires it to fit within equity.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "kernel"
+  },
+  {
+   "quote": "Overflow returns an error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "p × win − (1 − p) × loss; supply both as positive magnitudes or zero",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "expectancy"
+  },
+  {
+   "quote": "Round once to the nearest tick, ties away from zero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "expectancy"
+  },
+  {
+   "quote": "min(cap, fraction × max(0, p − (1 − p) / payoff))",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kelly"
+  },
+  {
+   "quote": "Apply the fraction before flooring to basis points.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kelly"
+  },
+  {
+   "quote": "The example caps a half-Kelly value of 1,625 bps at 1,000 bps.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kelly"
+  },
+  {
+   "quote": "The CLI accepts decimals with up to eight places.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Rates and probabilities are integer basis points in [0, 10000].",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Prices and quantities use integer ticks, `SCALE = 100_000_000`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rates use integer basis points, `BPS = 10_000`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An offline fixed-point library and CLI",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Binary outcomes only: a win earns a positive net payoff per unit staked, a loss costs one unit.",
+  "These contracts concern the kernel, not the entire financial model.",
+  "No proof checking.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "Experimental formal-methods reference, not exchange settlement advice."
+ ],
+ "dropped": [],
+ "dropped_limits": 3
+}

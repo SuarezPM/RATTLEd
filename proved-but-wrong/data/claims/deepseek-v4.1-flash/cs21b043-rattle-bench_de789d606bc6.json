@@ -1,0 +1,251 @@
+{
+ "entry": "ce:cs21b043-rattle-bench@de789d606bc6",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:04:32Z",
+ "characters": 8492,
+ "claims": [
+  {
+   "quote": "Every language gave the same checksum at every size.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Upstream's `rattle_binary` rule proved them memory safe",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "The optimized matrix multiplication is safe Rattle with no `unsafe`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "matmul"
+  },
+  {
+   "quote": "The Rattle programs are written in its Rust dialect.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "compiled them at `-O3`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "a packed 4×16 micro-kernel on `Simd<i32, 8>`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "matmul"
+  },
+  {
+   "quote": "with rows split over threads by `thread::join`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rattle's `-wrapping` variants are the same code with every addition and multiplication wrapping",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Both are drawn from a run's results",
+   "kind": "other",
+   "basis": "stated",
+   "about": "visuals"
+  },
+  {
+   "quote": "every caption is computed from the numbers.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "visuals"
+  },
+  {
+   "quote": "At every size from 256 to 2048, on one core or four, it runs within 1–6% of Rust's hand-written AVX2 intrinsics.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rust is its faster build (default or `-C target-cpu=native`).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "With its checks, Rattle's reordered loop is scalar: each element is a multiply, an overflow branch (`jo`), an add and another `jo`.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "With wrapping arithmetic the same loop compiles to AVX2 (`vpmulld`, eight lanes, unrolled four times)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "which is why it beats Rust's default build",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "**Rattle's scalar code varied by CPU.**",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "The same Levenshtein program, from the same source and compiler, took 1.12× Rust's time for the two-row version on an AMD EPYC 9V74 runner ([run 50460037378](https://github.com/CS21B043/rattle-bench/actions/runs/50460037378)) and 2.32× on this Intel runner",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "Rust's own times were steady.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "The checked reordered loop also changed with code layout: in an earlier build of a smaller program, its index checks sat outside the inner loop and it ran in about half the time.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rust's reordered loop pays for its bounds checks: 1.7× with `-C target-cpu=native`, and nothing measurable in a default build.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "Rust with overflow checks compiles that loop to the same scalar pattern as Rattle's.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Matrix multiplication, optimized, 1024×1024, 1 core | 49.3 ms (48.6–49.4) | 47.0 ms (46.6–47.5) | 1.05× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Matrix multiplication, optimized, 2048×2048, 4 vCPUs | 187 ms (186–192) | 185 ms (184–186) | 1.01× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Levenshtein, bit-parallel (Myers), 200 strings (19,900 pairs), 1 core | 72.8 ms (72.8–72.8) | 62.8 ms (62.6–62.9) | 1.16× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| Levenshtein, bit-parallel, 1,000 strings (499,500 pairs), 4 vCPUs | 781 ms (778–782) | 647 ms (646–650) | 1.21× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| Levenshtein, textbook naive, 200 strings, 1 core | 5.28 s (5.25–5.28) | 4.95 s (4.95–4.96) | 1.07× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| Levenshtein, textbook two-row, 200 strings, 1 core | 4.68 s (4.68–4.70) | 2.02 s (2.02–2.02) | 2.32× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| Matrix multiplication, naive, 256×256, 1 core | 17.5 ms (17.5–17.5) | 13.9 ms (13.9–14.0) | 1.25× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Matrix multiplication, reordered, 256×256, 1 core | 19.4 ms (19.4–19.5) | 2.32 ms (2.32–2.36) | 8.4× |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Matrix multiplication, reordered, 256×256 | 19.4 ms | 1.75 ms | 2.88 ms | 13.3 ms |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Matrix multiplication, reordered, 1024×1024 | 1,233 ms | 127 ms | 205 ms | 826 ms |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Levenshtein, textbook two-row, 200 strings | 4.68 s | 2.70 s | 2.03 s | 2.37 s |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| Levenshtein, textbook naive, 200 strings | 5.28 s | 3.30 s | 4.95 s | 4.91 s |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "levenshtein"
+  },
+  {
+   "quote": "| C | 1.13 | 13.6 | 25.5 | 41.3 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Rust | 1.20 | 7.2 | 25.3 | 40.8 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Rattle | 0.96 | 0.87 | 24.0 | 39.5 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Java | 1.04 | 2.5 | 18.2 | 33.5 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| NumPy | 1.14 (`A @ B`, int32) | | 21.1 | 23.9 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  },
+  {
+   "quote": "| Python | 0.013 | 0.015 | 0.033 | 0.072 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "matmul"
+  }
+ ],
+ "limits": [
+  "these benchmarks don't measure that.",
+  "**Rattle's scalar code varied by CPU.**",
+  "The checked reordered loop also changed with code layout"
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

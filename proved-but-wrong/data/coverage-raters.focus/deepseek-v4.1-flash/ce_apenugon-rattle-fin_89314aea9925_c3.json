@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "the definition of IsAllocation in the specifications left out for lack of room",
+   "why": "The shown contracts ensure IsAllocation or give the two length/sum clauses only for scaled variants, but do not state what IsAllocation itself unfolds to."
+  }
+ ]
+}

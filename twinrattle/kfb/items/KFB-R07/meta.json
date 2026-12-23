@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R07",
+ "source": "reference/README.md",
+ "line": 74,
+ "section": "Known faults",
+ "quote": "In `let [_, rest @ ..] = &array`, `rest` is a slice and not an array.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 16,
+   "stdout_excerpt": ""
+  }
+ }
+}

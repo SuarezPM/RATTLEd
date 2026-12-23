@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c3",
+   "covered": "unclear",
+   "by": "contracts of amm/RefineRuntime.rt, amm/verification/v2/CpiFrame.rt, amm/verification/v2/NetFees.rt, amm/verification/v2/Ordinary.rt and amm/verification/v2/Payout.rt couldn't be read",
+   "why": "The 40 shown functions have no contract or mark about Swap's output reserve, and potentially relevant AMM contracts were unread, so coverage cannot be determined."
+  }
+ ]
+}

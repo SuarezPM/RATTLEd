@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N17",
+ "source": "reference/README.md",
+ "line": 125,
+ "section": "No verdict: Typing",
+ "quote": "Branches where a later one's type would coerce the earlier ones",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case14::main: earlier branches need a coercion",
+   "skipped": [
+    "skipped 31784 cases::case14::main: earlier branches need a coercion"
+   ]
+  }
+ },
+ "expected_refusal": "coercion"
+}

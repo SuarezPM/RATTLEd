@@ -1,0 +1,51 @@
+{
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:43:02Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt: #![total], together with the proved-target guarantee of UB-freedom",
+   "why": "All pngcodec functions are total, so bounds-check failures cannot occur, and out-of-bounds access would be UB, which is excluded; only resource exhaustion is outside Rattle's assumptions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt: #![total]",
+   "why": "The crate mark makes every pngcodec function always return, so its loops terminate."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "filter_row and unfilter_row ensure clauses with model.relates under f < 5 and 0 < stride, plus RoundTrip.round_trip",
+   "why": "Every filter value below 5 is related to its coded row, and round_trip shows the two relations uniquely determine the same row for any positive stride and row length."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "crc32 ensures result ≡ model.crc seed bytes.now, with model.crc/step/bit using 0xedb88320",
+   "why": "The model defines the reflected CRC-32 step recurrence and the incremental seed/final XOR."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "predict requires filter < 5 and ensures result ≡ model.predict filter a b c; model.predict/model.paeth",
+   "why": "The model gives all five filter formulas and Paeth's tie priority a, then b, then c."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "only filter_row's ensures model.relates f stride prev raw coded gives raw ≡ coded + prediction (mod 256); there is no contract for encode",
+   "why": "The row-filtering subtraction is proved, but no contract ties the higher-level encoder to it, and write-encode is only a specification-level theorem."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "only unfilter_row's ensures model.relates gives the per-byte recurrence using prev and left raw.new; reconstruct has no ensures",
+   "why": "The row-reconstruction recurrence is proved, but no contract covers the higher-level decoder, and read-reconstruct is only a specification-level theorem."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:apenugon-rattle-fin@89314aea9925",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "no",
+   "by": "no contract, invariant, or theorem for balanced_append; BalancedTx only has its balanced invariant and contracts for validate, interpolate, and postings",
+   "why": "Nothing shown establishes a balanced_append operation or Fundamental Accounting Equation preservation."
+  }
+ ]
+}

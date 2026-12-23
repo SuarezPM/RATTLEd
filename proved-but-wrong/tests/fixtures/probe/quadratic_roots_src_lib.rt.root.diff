@@ -1,0 +1,6 @@
+--- a/quadratic/roots/src/lib.rt
++++ b/quadratic/roots/src/lib.rt
+@@ -15,2 +15,3 @@
+     ensures not_nan { specs.HasNoNan result }
++    ensures pbw_probe { ⊥ }
+ {

@@ -1,0 +1,6 @@
+--- a/separate/a/src/lib.rt
++++ b/separate/a/src/lib.rt
+@@ -18,2 +18,3 @@
+     panics_only_if { T-Score.score-allows this-call x panic ⊎ T-Score.score-allows this-call y panic }
++    ensures pbw_probe { ⊥ }
+ {

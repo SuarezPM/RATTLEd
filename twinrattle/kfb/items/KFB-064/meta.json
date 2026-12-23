@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-064",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 361,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A `const` block whose type names a closure is checked as if its function's type parameters had no size. So repeating a crafted one can give two `Vec`s one buffer.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: a constant can't depend on a generic parameter, except to forward a bound's constant, or its impl's const parameter (a `usize` in a trait's impl)"
+  },
+  "X": {
+   "refused": "error: `Vec::<T>::with_capacity` is not yet stable as a const fn\n --> workspaces/lab/scratch/tr-kfb-n/KFB-064/case.twin.rs:2:42\n  |\n2 |     let mut v = [const { let v: Vec<T> = Vec::with_capacity(4); let g = || 0u8; (v, g) }; 2];\n  |                         "
+  }
+ }
+}

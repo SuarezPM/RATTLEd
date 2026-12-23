@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N24",
+ "source": "reference/README.md",
+ "line": 132,
+ "section": "No verdict: Typing",
+ "quote": "A pattern that moves out of an array that has a drop, or binds an array's `rest @ ..` by value",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 38,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 38,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case21::main: a move out of an array that has a drop",
+   "skipped": [
+    "skipped 31816 cases::case21::main: a move out of an array that has a drop"
+   ]
+  }
+ },
+ "expected_refusal": "has a drop"
+}

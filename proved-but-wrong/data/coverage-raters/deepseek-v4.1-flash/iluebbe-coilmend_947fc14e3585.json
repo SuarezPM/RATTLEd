@@ -1,0 +1,57 @@
+{
+ "entry": "ce:iluebbe-coilmend@947fc14e3585",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:55Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "code::parity ensures size { length result ≡ count }",
+   "why": "The contract states that the returned vector has exactly count bytes."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "code::parity ensures valid { twin.IsCodeword count (message.now ++ result) }",
+   "why": "The contract states that appending the returned bytes to the message produces a codeword."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "mend ensures near and found, together with IsNear",
+   "why": "Every returned word is the unique IsNear codeword and every such codeword is returned for words up to 255 bytes, which is what remains after the long-word caveat."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "mend ensures near and found",
+   "why": "The near clause forces None when no near codeword exists, but for words over 255 bytes no clause forces None when a near codeword does exist."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "code::is_codeword ensures valid and damaged",
+   "why": "The two clauses establish the biconditional between returning true and IsCodeword."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "gaps::fill ensures result ≡ twin.fill count word.now, with fill-sound and fill-complete",
+   "why": "The contract ties the code to fill, whose lemmas give the fitting codeword and its uniqueness within the supported length and give None when no codeword fits or too many bytes are missing."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "code::generator and code::remainder ensures clauses and the definition parity count = remainder (generator count)",
+   "why": "The contracts tie both functions to the specifications from which parity is defined as their composition."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "field::times, field::double and field::inverse ensures clauses, with the field laws in Lemmas.Field",
+   "why": "The contracts tie the functions to the field operations and the proved laws establish the field arithmetic on the 256 bytes."
+  }
+ ]
+}

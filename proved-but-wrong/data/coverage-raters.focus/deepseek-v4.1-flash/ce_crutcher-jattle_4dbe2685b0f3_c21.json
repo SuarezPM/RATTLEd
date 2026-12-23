@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c21",
+   "covered": "no",
+   "by": "no heap or collection contract, invariant, theorem, or crate mark shown",
+   "why": "Nothing in the shown proofs says anything about heap collection or preserving the model of everything reachable from the roots."
+  }
+ ]
+}

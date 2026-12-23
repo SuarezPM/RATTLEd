@@ -1,0 +1,51 @@
+{
+ "entry": "ce:image-rt-rattle-png@1d87de948047",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:58Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt #![total], with the UB-free guarantee for every proved function",
+   "why": "Total functions never panic and every function is free of undefined behaviour, so out-of-bounds accesses are excluded under Rattle's stated assumptions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "pngcodec/src/lib.rt #![total] and png/src/lib.rt #![total]",
+   "why": "The total marks hold for every function, so every codec function always returns and its loops terminate."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "filter_row and unfilter_row ensure model.relates, and RoundTrip.round_trip proves uniqueness under 0 < stride",
+   "why": "For every f < 5, positive stride and matching row lengths, both directions satisfy the same relation and the round-trip proof shows the reconstruction equals the original row."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "crc32 ensures result ≡ model.crc seed bytes.now, using model.step and model.bit",
+   "why": "The specification defines the reflected CRC-32 recurrence through repeated LSB-first bit steps with the 0xedb88320 polynomial."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "predict requires filter < 5 and ensures model.predict, with model.paeth's leb comparisons",
+   "why": "The four non-Paeth branches and the Paeth formula are specified, and the ≤ comparisons enforce the a-then-b-then-c tie priority."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "filter_row ensures model.relates (equivalently coded = raw - prediction mod 256), but encode has no contract",
+   "why": "The row-filter contract proves the subtraction for filter_row, but no shown contract ties the encoder function itself to that operation."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "unfilter_row ensures model.relates using left raw, but reconstruct/decode has no ensures clause",
+   "why": "The row primitive is shown to rebuild each byte from residual, previous row and already reconstructed left bytes, but the decoder function's functional behaviour is not contracted."
+  }
+ ]
+}

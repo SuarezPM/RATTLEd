@@ -1,0 +1,229 @@
+{
+ "pairs": 16,
+ "entries": 14,
+ "entries_with_disagreement": 1,
+ "cases": 1600000,
+ "min_cases": 100000,
+ "planted": 196,
+ "seen": 187,
+ "rows": [
+  {
+   "name": "base32",
+   "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+   "reference": "RFC 4648",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 12689,
+   "labels": {
+    "accepts-invalid": 12689
+   },
+   "left_open": {
+    "pad-count": 6217,
+    "trailing-bits": 5080
+   },
+   "upper": null,
+   "planted": null,
+   "seen": null
+  },
+  {
+   "name": "coilback",
+   "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+   "reference": "RFC 4648",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 8,
+   "seen": 8
+  },
+  {
+   "name": "coilcsv",
+   "entry": "ce:iluebbe-coilcsv@95ef900df909",
+   "reference": "strict RFC 4180 in Python",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 13,
+   "seen": 13
+  },
+  {
+   "name": "coildate",
+   "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+   "reference": "Python datetime",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 18,
+   "seen": 18
+  },
+  {
+   "name": "coildiff",
+   "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+   "reference": "table of longest common subsequences",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 11,
+   "seen": 11
+  },
+  {
+   "name": "coilmend",
+   "entry": "ce:iluebbe-coilmend@947fc14e3585",
+   "reference": "reedsolo, linear algebra over GF(256)",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 25,
+   "seen": 25
+  },
+  {
+   "name": "coilregex",
+   "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+   "reference": "go-regexp-longest",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 20,
+   "seen": 20
+  },
+  {
+   "name": "coilroute",
+   "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+   "reference": "Bellman-Ford in Python",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 14,
+   "seen": 14
+  },
+  {
+   "name": "coilson-trees",
+   "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+   "reference": "Python json, int and float",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 23,
+   "seen": 21
+  },
+  {
+   "name": "coilson",
+   "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+   "reference": "python-json-strict",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {
+    "range": 126
+   },
+   "upper": 2.995687401941005e-05,
+   "planted": 23,
+   "seen": 16
+  },
+  {
+   "name": "rason",
+   "entry": "ce:relationalproof-rason@0f8854b0a808",
+   "reference": "python-json-strict",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {
+    "range": 126
+   },
+   "upper": 2.995687401941005e-05,
+   "planted": null,
+   "seen": null
+  },
+  {
+   "name": "rattle-png",
+   "entry": "ce:image-rt-rattle-png@1d87de948047",
+   "reference": "PNG standard in Python, with zlib",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 16,
+   "seen": 16
+  },
+  {
+   "name": "sha256sum",
+   "entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c",
+   "reference": "hashlib (FIPS 180-4)",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 11,
+   "seen": 11
+  },
+  {
+   "name": "sidewinder-kernels",
+   "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+   "reference": "OpenSSL by pyca/cryptography (RFC 8439)",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": null,
+   "seen": null
+  },
+  {
+   "name": "sidewinder",
+   "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+   "reference": "OpenSSL by pyca/cryptography (RFC 8439)",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": 14,
+   "seen": 14
+  },
+  {
+   "name": "textcheck",
+   "entry": "ce:saromanov-textcheck@570b23c31b93",
+   "reference": "RFC 3629",
+   "cases": 100000,
+   "seed": 20261222,
+   "disagreements": 0,
+   "labels": {},
+   "left_open": {},
+   "upper": 2.995687401941005e-05,
+   "planted": null,
+   "seen": null
+  }
+ ],
+ "pb_sc_005": true
+}

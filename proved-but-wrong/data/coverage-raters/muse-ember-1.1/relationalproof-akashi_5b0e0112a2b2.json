@@ -1,0 +1,81 @@
+{
+ "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:38Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "src/router.rt build ensures specs.run result p ≡ specs.first p routes, and search ensures search result ≡ specs.run tree.now path.now",
+   "why": "For arbitrary route tables, byte paths, and u8 depth inputs, composing the two ensures gives search(build(routes, depth), path) ≡ specs.first path routes."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/router.rt candidate ensures result ≡ specs.candidate group.now path.now",
+   "why": "The specification returns run on the stripped path exactly when specs.matches with Wildcard holds, meaning the suffix after the prefix is empty or begins with '/', so candidate contributes the group index's first hit exactly at a path boundary."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/router.rt grouped ensures result ≡ specs.grouped groups.now path.now None, and earlier ensures result ≡ specs.earlier best next",
+   "why": "The grouped fold applies earlier over each candidate, and earlier selects the hit with the smaller first component, so the selected hit has the lowest registration ID among candidate hits."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/router.rt matches, accepts, segments, and piece ensures clauses equating them to specs.matches, specs.accepts, specs.segments, and specs.piece",
+   "why": "After the literal prefix, the specification checks segment-wise that literals are same and parameter segments are nonempty and slash-free, and the matcher contracts tie the code to exactly that specification."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/parser.rt boundary, head, request_line, headers, field, apply, same_name, lower, and decimal ensures clauses equating them to the corresponding http specifications",
+   "why": "Those clauses respectively cover the CRLFCRLF head boundary, the request-line path/query split at '?', header field parsing, ASCII lower-casing comparisons, and decimal length parsing exactly as specified."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "src/parser.rt scan ensures resume clause for result.0 ≡ None and arbitrary tail",
+   "why": "The resume clause states http.boundary (bytes.now ++ tail) initial 0 ≡ http.boundary tail result.1 (length bytes.now) for every tail, so resuming from the returned state preserves the boundary."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "src/grammar.rt valid ensures result ≡ json.valid, with advance, atom, string_step, scalar, step, and flush ensures clauses; step and flush carry depth ≤ 64",
+   "why": "The valid equivalence ties the whole grammar decision to the AnTT specification, whose components cover tokenization, numbers, escapes, surrogate pairing, and containers, while the step specification and the depth condition enforce the stated 64-container limit."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/grammar.rt nibble, unit, and scalar ensures clauses equating them to json.nibble, json.unit, and json.scalar",
+   "why": "Nibble gives the hexadecimal digit values, unit combines four nibbles into a UTF-16 code unit, and scalar performs the specified single-unit and surrogate-pair conversions."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "src/grammar.rt scalar ensures bound clause",
+   "why": "The bound clause states that any Some scalar value v satisfies v ≤ 1114111, which is U+10FFFF."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "src/parser.rt frame ensures clause and ensures bound clause",
+   "why": "Frame produces Ready (offset + size) only in the branch where offset + size ≤ available, and the bound clause also gives offset ≤ n ≤ available for a Ready n."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "proofs/Lib.antt retains theorem, together with src/router.rt partition ensures result ≡ specs.select routes.now i mask side",
+   "why": "Retains quantifies over all p, b, i, and m and shows starts_with p b implies keep b i m (right p i m), while partition implements select/keep, so every matching prefix is retained at each constrained bit."
+  },
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "the #[total] marks on the contracted functions, the Invariants.antt theorems, and the documents' limit sentence stating that Rattle checks the total functions and their loop invariants under its toolchain and resource assumptions",
+   "why": "The total marks and invariant theorems are part of the proved build, and the claim repeats that check with the same toolchain and resource-assumption qualification."
+  }
+ ]
+}

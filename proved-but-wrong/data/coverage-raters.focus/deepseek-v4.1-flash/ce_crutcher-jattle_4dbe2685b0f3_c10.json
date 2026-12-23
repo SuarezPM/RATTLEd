@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "contracts and theorems left out for lack of room (421 contracts left out; 613 theorems left out)",
+   "why": "No contract or theorem for lower is shown, but the omitted lists could contain one covering this structural well-formedness claim, and the limit that lowering has no semantic theorem does not by itself retract a structural claim."
+  }
+ ]
+}

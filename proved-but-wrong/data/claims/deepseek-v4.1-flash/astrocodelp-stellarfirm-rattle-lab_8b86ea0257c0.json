@@ -1,0 +1,54 @@
+{
+ "entry": "ce:astrocodelp-stellarfirm-rattle-lab@8b86ea0257c0",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:12:30Z",
+ "characters": 3207,
+ "claims": [
+  {
+   "quote": "MCP server for `antt check`, `info`, `type`, `nf`, and `fmt`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "antt-mcp"
+  },
+  {
+   "quote": "Composite GitHub Action that checks AnTT projects in CI",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "action"
+  },
+  {
+   "quote": "rejects paths outside `ANTT_WORKSPACE_ROOT`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "antt-mcp"
+  },
+  {
+   "quote": "Rattle program exit status: 55",
+   "kind": "io",
+   "basis": "stated",
+   "about": "rattle-core-demo"
+  },
+  {
+   "quote": "The server passes arguments directly to `antt` without a shell",
+   "kind": "io",
+   "basis": "stated",
+   "about": "antt-mcp"
+  },
+  {
+   "quote": "It uses `core` only.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-core-demo"
+  }
+ ],
+ "limits": [
+  "It does not make an untrusted project safe to execute.",
+  "Treat project files and build scripts as untrusted input.",
+  "The program was built with Rattle's reference/bootstrap compiler and `--unproved`.",
+  "It is a pipeline test, not a verified Rattle application."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

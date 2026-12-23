@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "crates/syntax/src/parser.rt parse_all ensures { m.model src.now tokens.now result ≡ spec.parse_all depth src.now tokens.now }, but the Parse spec defining spec.parse_all and relevant theorems are left out",
+   "why": "The shown contract only ties parse_all to the undefined spec.parse_all and requires m.total tokens.now ≤ length src.now, so the stated well_formed and leaf-concatenation properties cannot be confirmed or denied from the shown material."
+  }
+ ]
+}

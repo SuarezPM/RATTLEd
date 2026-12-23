@@ -1,0 +1,277 @@
+{
+ "entry": "ce:innovisora-ai-rattle-alu@3c35f5dfe852",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:52:14Z",
+ "characters": 15389,
+ "claims": [
+  {
+   "quote": "| 0 | ADD | Low 8 bits of a + b |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 1 | SUB | Low 8 bits of a − b |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 2 | AND | Bitwise AND of a and b |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 3 | OR | Bitwise OR of a and b |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 4 | XOR | Bitwise XOR of a and b |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 5 | NOT | Bitwise complement of a |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 6 | SHL | a shifted left by b modulo 8, truncated to 8 bits |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "| 7 | SHR | a shifted right by b modulo 8, zero-filled |",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "All other opcodes return zero.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "PASS 16777216 / 16777216 input combinations, 0 mismatches",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "alu"
+  },
+  {
+   "quote": "Addition and subtraction use 16-bit intermediates in Rattle to keep all intermediate values in range.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "alu.rt"
+  },
+  {
+   "quote": "Explicit masking gives the 8-bit wraparound behavior.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "alu.rt"
+  },
+  {
+   "quote": "The shift amount is always in the range 0 through 7.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "alu.rt"
+  },
+  {
+   "quote": "It needs no CPU, clock or reset.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "alu.v"
+  },
+  {
+   "quote": "The example takes two 8-bit operands and an 8-bit opcode and returns an 8-bit result.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "alu"
+  },
+  {
+   "quote": "This small hardware compiler uses Anthropic's Rattle reference frontend, translates scalar MIR into XLS IR and emits a combinational Verilog module.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "XLS reduces the arithmetic to 8 bits.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "alu.v"
+  },
+  {
+   "quote": "The ALU uses only built-in operations.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "alu.rt"
+  },
+  {
+   "quote": "The translator contains no ALU opcode table.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "lower.py"
+  },
+  {
+   "quote": "replaces directly addressed scalar temporaries with locals, follows both paths through conditional blocks, and joins their results with multiplexers.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "lower.py"
+  },
+  {
+   "quote": "It checks integer ranges and emits [XLS IR](../generated/alu.ir).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "lower.py"
+  },
+  {
+   "quote": "The exporter serializes the relevant MIR constructors into a [JSON representation](../generated/alu.mir.json).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Export.antt.in"
+  },
+  {
+   "quote": "An empty core crate fills the required first crate slot.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compile.py"
+  },
+  {
+   "quote": "[compile.py](../compiler/compile.py) passes the original source bytes to [Export.antt.in](../compiler/Export.antt.in).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compile.py"
+  },
+  {
+   "quote": "This module calls the upstream [Rattle reference frontend](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference) using AnTT.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Export.antt.in"
+  },
+  {
+   "quote": "The saved RTL came from [Google XLS v0.0.0-11520-gb7e7f178a](https://github.com/google/xls/releases/tag/v0.0.0-11520-gb7e7f178a) on Linux x64 via Rosetta.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "alu.v"
+  },
+  {
+   "quote": "The native Apple Silicon tools from [XLSynth v0.66.0](https://github.com/xlsynth/xlsynth/releases/tag/v0.66.0) produced byte-identical Verilog in a separate run.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "This experimental backend supports a single function with the fixed positional signature `(u8, u8, u8) -> u8`, scalar integer and Boolean operations, and acyclic control flow.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The independent [C++ testbench](tests/exhaustive.cpp) checks 65,536 operand pairs for each opcode.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "exhaustive.cpp"
+  },
+  {
+   "quote": "The mutation test changes XOR to OR in a temporary source copy and requires the testbench to detect it.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "mutation.sh"
+  },
+  {
+   "quote": "It requires the testbench to catch the first mismatch at `op=4, a=1, b=1`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "mutation.sh"
+  },
+  {
+   "quote": "The source mutation test uses a separate build directory and never edits the checked-in design.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "mutation.sh"
+  },
+  {
+   "quote": "The 7-series total includes 24 LUT2, 11 LUT3, 16 LUT4, 28 LUT5 and 13 LUT6 primitives.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "None of the mappings uses flip-flops, RAM or DSP blocks.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "| Xilinx 7-series | **92** | 4 CARRY4 | Pass |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "| Lattice iCE40 HX | **132** | 27 SB_CARRY | Pass |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "| Generic 4-input LUTs | 150 | None | Pass |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "| Generic 6-input LUTs | 78 | None | Pass |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  },
+  {
+   "quote": "The 96 total cells also include four carry-chain primitives.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  }
+ ],
+ "limits": [
+  "The reference frontend does not prove Rattle contracts.",
+  "Those checks leave the source-to-IR translation and physical implementation outside the proof.",
+  "No physical board has been tested.",
+  "These are synthesis counts before packing, placement and routing.",
+  "Treat source, HDL, testbenches, build scripts, caches and tool paths as trusted inputs.",
+  "The reference frontend does not check contracts or borrows.",
+  "Equivalence checks cover specific transformations and binary logic models.",
+  "They do not establish physical timing, board compatibility or a proof from Rattle source to silicon.",
+  "No programming command, board constraints or bitstream is supplied.",
+  "The reference frontend does not check Rattle contracts or borrows.",
+  "The `#[total]` annotation has not been proved.",
+  "XLS checked equivalence across its optimization step only.",
+  "Exhaustive two-state simulation compares RTL against the independent ALU specification.",
+  "The project has no end-to-end correctness theorem, timing constraints or physical board test.",
+  "It does not handle general pointers, calls, arrays, loops or pipelines.",
+  "Exploring both branch paths can be expensive for larger functions.",
+  "Range checks are conservative.",
+  "These checks assume binary inputs and Yosys's cell models.",
+  "Timing, routing, I/O standards, power, hazards and physical behavior require a board-specific implementation flow.",
+  "A generic LUT mapping has a different cost model and available primitives, so it cannot predict a specific device's utilization.",
+  "A tool revision or mapping option change can alter cell counts.",
+  "Neither step provides isolation."
+ ],
+ "dropped": [
+  {
+   "quote": "Yosys 0.72 mapped the same Verilog four ways.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "alu.v"
+  }
+ ],
+ "dropped_limits": 0
+}

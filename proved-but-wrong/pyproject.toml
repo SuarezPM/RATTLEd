@@ -1,0 +1,33 @@
+[project]
+name = "pbw"
+version = "0.1.0"
+description = "Proved-but-Wrong: how verified Rattle programs still go wrong"
+readme = "README.md"
+authors = [
+    { name = "SuarezPM", email = "SuarezPM@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = [
+    "cryptography>=51.0.1",
+    "hypothesis>=6.177.1",
+    "jsonschema>=4.26.0",
+    "networkx>=3.7",
+    "rattle-lab",
+    "reedsolo>=1.7.0",
+]
+
+[project.scripts]
+pbw = "pbw.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+rattle-lab = { path = "../rattle-lab", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

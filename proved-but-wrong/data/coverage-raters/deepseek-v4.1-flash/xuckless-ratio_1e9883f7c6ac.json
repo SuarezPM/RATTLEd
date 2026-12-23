@@ -1,0 +1,63 @@
+{
+ "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:41:45Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "Contracts for proved modules such as `runtime`/`task` are shown, but gaps list `//:ratio_test` and the example targets as `proved = False`, with 3 foreign imports taken on trust.",
+   "why": "Only the proved Rattle modules are covered; the driver test, examples, and C FFI side are not proved, so not every module nor the full driver safety claim is established."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "`lifecycle::next` ensures `table`, `wake_is_kept`, `done_is_final`, `start_needs_queue`, `notified_reruns`; `lifecycle::queues`; and `Queued` ghost `queued`/`Queued::run` turn clauses.",
+   "why": "These cover the task transition table, wake retention and finality, and the single queued turn per entry in proved `//:ratio`."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "`steal::victim` and `kept` (`in_range`, `not_self`, `wraps`, `within`, `thief_gets_half`, `keeps_last`, `robbed_if_*`, all `#[total]`) plus `slab::next_generation`, `key`, and `Slab::vacancy` (`positive`, `bounded`, `changes`, `not_unwatched`, `not_max`, `index_of`, `generation_of`).",
+   "why": "The steal indexing bounds and non-self/wrap conditions and the slab key encoding bounds are all stated and totality excludes overflow panics."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "Task `Lifecycle` transitions and op `reap`/`discard`/`output` have `panics_only_if { ⊥ }` and turn/turn-count clauses (`held`), but the limits say `op::Inner::poll`, `op::complete`, and drops reaching a stored `Waker` or `dyn Future` may panic.",
+   "why": "Task/op ghost turns and many transitions are proved non-panicking, but op polling/completion and relevant drops are explicitly left capable of panic."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "No contract states the refusal condition: `submit` only ensures on `Err` that `it.1 ≡ entry` and has no `panics_only_if`; the limits say `submit`, `schedule`, `cancel`, and `try_current` still have goals or can panic.",
+   "why": "Nothing shown ties an `Err` to being off a worker or on a busy worker, so refusal instead of panicking is not covered."
+  },
+  {
+   "claim": "c20",
+   "covered": "yes",
+   "by": "`Stream::read` and `Stream::write` ensure `length result.1 ≡ length buffer` and `Ok count ↦ count ≤ length result.1`.",
+   "why": "Both return the original buffer length and an `Ok` count no larger than that length."
+  },
+  {
+   "claim": "c21",
+   "covered": "partial",
+   "by": "`Datagram::recv_from` ensures only `Ok` with `Unix path ↦ length path ≤ 108`, and `SocketAddr::decode` gives the same; `send`, `send_to`, and `recv` have no address-validity clause, and V4/V6/Unnamed branches are `⊤`.",
+   "why": "Only the Unix-path bound on `recv_from`/decoded addresses is covered, not valid-address guarantees for all four operations or non-Unix cases."
+  },
+  {
+   "claim": "c22",
+   "covered": "yes",
+   "by": "`Stream::write_all` ensures `length result.1 ≡ length buffer` regardless of `Ok` or `Err`.",
+   "why": "The buffer is returned whole on both success and error."
+  },
+  {
+   "claim": "c24",
+   "covered": "yes",
+   "by": "`time::Timeout` ghost `reaches` requires `Poll.Ready (Some output)` to satisfy `F-Future.reaches ... (Poll.Ready output)`; `time::cancels` ensures `F-Drop.dropped future`; `timeout` ensures `result.future ≡ future`.",
+   "why": "The ghost invariant permits `Some` only from the future's own reached output, and cancellation drops that future."
+  }
+ ]
+}

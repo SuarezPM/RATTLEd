@@ -1,0 +1,39 @@
+{
+ "entry": "ce:olivetty-lector@408f58f8cb45",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:40Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "no clause in the shown contracts",
+   "why": "No shown contract or mark states stopping on overflow instead of wrapping, and the total marks shown state only that those functions never panic and always return."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/huf4.rt #[total] fn fast4",
+   "why": "The total mark on fast4 means it always returns and never panics, and fast4 is shown with no requires."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/tokenizer.rt #[total] fn next",
+   "why": "The total mark on next means the tokenizer entry point always returns and never panics, and next is shown with no requires."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/tree.rt #[total] fn parse and #[total] fn build",
+   "why": "The total marks on parse and build mean those entry points always return and never panic, and they are shown with no requires."
+  },
+  {
+   "claim": "c21",
+   "covered": "no",
+   "by": "no inflate contract among the shown functions",
+   "why": "No inflate function or contract is shown, and no shown clause states equivalence to a reference RFC 1951 decoder."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R03",
+ "source": "reference/README.md",
+ "line": 70,
+ "section": "Known faults",
+ "quote": "In the Rust dialect, an operator that overflows is undefined, where it should panic.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "signal": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 101,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 0,
+   "stdout_excerpt": ""
+  }
+ }
+}

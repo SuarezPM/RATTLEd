@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-066",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 370,
+ "section": "Unsafe code can use freed memory where you wouldn't expect it",
+ "quote": "Moving a field out of a `Box` frees the box, so a raw pointer to another field dangles. So does one into an array, once a pattern moves an element.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 7,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 42,
+   "stdout_excerpt": ""
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:07:45Z",
+ "characters": 3773,
+ "claims": [
+  {
+   "quote": "At candidate price P, equity is collateral plus signed quantity × (P − entry).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Liquidation is the boundary where equity no longer covers maintenance.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The model recalculates the applicable tiers at each candidate notional instead of freezing the mark-price tier.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Cross margin holds other positions' P&L and maintenance fixed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Notionals round half up to eight decimals.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "P&L uses their signed difference.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Maintenance rounds once after summing all bands.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The liquidation search uses unrounded P&L and maintenance.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It returns the highest liquidatable long tick or lowest liquidatable short tick",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`none` means no positive boundary in range",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "ROE 的分母为初始保证金。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "使用 8 位定点数计算单向永续合约的初始保证金、阶梯维持保证金、未实现盈亏、ROE 和清算价。",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Prices and quantities use integer ticks, `SCALE = 100_000_000`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "rates use integer basis points, `BPS = 10_000`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [preview shim](compat/lib.rs) substitutes the kernel and reuses the domain code.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "compat/lib.rs"
+  },
+  {
+   "quote": "An offline, fixed-point model of isolated and cross margin for linear USDⓈ-M perpetual futures",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "These contracts concern the kernel, not the entire financial model.",
+  "No proof checking.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run."
+ ],
+ "dropped": [
+  {
+   "quote": "逐仓使用独立保证金",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "全仓可用额为钱包余额加其他仓位未实现盈亏、减去其他仓位维持保证金",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 1
+}

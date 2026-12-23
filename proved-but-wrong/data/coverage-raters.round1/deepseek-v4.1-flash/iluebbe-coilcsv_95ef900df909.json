@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coilcsv@95ef900df909",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:17Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "read's ensures `(records : _) → result ≡ some records ↔ csv.IsCsv separator text.now records`, under `requires { csv.IsSeparator separator }`",
+   "why": "The exact correspondence with IsCsv is proved, but only when the separator satisfies IsSeparator, which the claim omits."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "read's ensures and the crate's `#![total]` mark",
+   "why": "Every text satisfying IsCsv is accepted, but only for separators satisfying IsSeparator, which the claim omits."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "read's ensures converse and the crate's `#![total]` mark",
+   "why": "The biconditional forces None whenever no record list satisfies IsCsv, but only for separators satisfying IsSeparator, which the claim omits."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "read's ensures plus the fact that read always returns a single Option value",
+   "why": "Two different records satisfying IsCsv would both have to equal the single value inside the result, so uniqueness holds, but the claim omits the IsSeparator precondition."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "write's ensures `result ≡ csv.written separator records.now` and the definitions of `written`, `record_text`, `field_text`, and `has_special`",
+   "why": "The exact text and the quoting policy are specified and proved, but only under the omitted IsSeparator precondition."
+  },
+  {
+   "claim": "c5",
+   "covered": "partial",
+   "by": "write's ensures `csv.HaveFields records.now → csv.IsCsv separator result records.now` together with read's ensures",
+   "why": "For nonempty records the written text is CSV and read returns the same records, but both contracts require IsSeparator, which the claim omits."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "write's ensures result is `csv.written separator records`, with quoting determined by `field_text` and `has_special`",
+   "why": "Quotes are inserted in the specified needing positions, but only under the omitted IsSeparator precondition."
+  },
+  {
+   "claim": "c7",
+   "covered": "partial",
+   "by": "read's ensures together with IsCsv/IsField and the Machine states that reject those malformed forms (with CR inside quotes allowed as data)",
+   "why": "For valid separators those malformed texts are not IsCsv and total read returns None, but the claim omits the IsSeparator precondition."
+  },
+  {
+   "claim": "c9",
+   "covered": "partial",
+   "by": "read's ensures with `csv.IsCsv`, whose Field contents are exact byte lists with no BOM removal, under the IsSeparator precondition",
+   "why": "A BOM cannot be stripped because the specified parse must use the input bytes unchanged, but this is guaranteed only for separators satisfying IsSeparator, which the claim omits."
+  }
+ ]
+}

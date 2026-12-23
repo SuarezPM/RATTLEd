@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-R10",
+ "source": "reference/README.md",
+ "line": 77,
+ "section": "Known faults",
+ "quote": "In the dialect, a `dyn Fn` lacks `Unconditional`, and a struct that has `I: Iterator` also needs `I::Item: Drop`.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "bound doesn't hold|Unconditional"
+}

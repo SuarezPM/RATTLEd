@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-051",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 341,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A borrowed `const` block may compute the size of an `async` block without the function's type parameters, if only a variable that is never assigned names them.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: closures, and pointers to functions with a `pin` parameter or over 16 parameters, in a length, a const argument, a discriminant or a generic function's `const` block aren't supported yet"
+  },
+  "X": {
+   "refused": "error[E0658]: `async` blocks are not allowed in constants\n --> workspaces/lab/scratch/tr-kfb-n/KFB-051/case.twin.rs:3:34\n  |\n3 |     let inner = &const { let b = async { #[allow(unused)] let x: T; }; let n = std::mem::size_of_val(&b); std::mem::forget(b); n "
+  }
+ }
+}

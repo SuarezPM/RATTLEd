@@ -1,0 +1,1 @@
+{"pair": "coilregex↔go-regexp-longest", "entry": "ce:iluebbe-coilregex@c6cdef8e777c", "seed": 20261222, "cases": 100000, "literals_only": false, "both_accept": 94138, "refused_by_entry": 5862, "matched": 72449, "disagreements": 0, "minimized": []}

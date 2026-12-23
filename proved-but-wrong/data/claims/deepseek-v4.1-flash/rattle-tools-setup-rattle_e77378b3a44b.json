@@ -1,0 +1,142 @@
+{
+ "entry": "ce:rattle-tools-setup-rattle@e77378b3a44b",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:58Z",
+ "characters": 5178,
+ "claims": [
+  {
+   "quote": "The archive is verified before extraction",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "a cached toolchain is used only if it was installed from exactly the archive that is expected now",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "an archive-hash marker is checked on every cache hit",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "the files are re-verified against `SHA256SUMS`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Versions listed in `checksums.txt` are pinned in the\naction itself.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "a tampered release asset is\nrejected",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "For a version not listed, the action falls back to the `.sha256` file published with\nthe release and prints a warning",
+   "kind": "io",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Windows, macOS and ARM fail immediately.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "input validation",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "install script"
+  },
+  {
+   "quote": "Install checksum-verified Bazel matching the toolchain.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Overrides `checksums.txt`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "The key includes the archive's SHA-256.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "installs a precompiled [Rattle](https://github.com/anthropics/rattle)\ntoolchain from [rattle-tools/rattle-toolchain](https://github.com/rattle-tools/rattle-toolchain)\nreleases.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "It avoids the 4-6 hour compiler bootstrap.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "The action adds `--override_module=rattle=<toolchain>/rattle` to `~/.bazelrc`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "The action also exports `RATTLE_HOME` and puts\n`rattle` (and `bazel`) on `PATH`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "the action puts them on `PATH`",
+   "kind": "io",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Cache the extracted toolchain (`actions/cache`).",
+   "kind": "io",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Prebuild the standard library",
+   "kind": "other",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "The `v1` tag\nis moved automatically by `release.yml`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  }
+ ],
+ "limits": [
+  "Prebuild the standard library (no proofs, cached) so `rattle-run`, `rattle-build` and `rattle-check` work unproved right away."
+ ],
+ "dropped": [
+  {
+   "quote": "idempotency",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "install script"
+  }
+ ],
+ "dropped_limits": 0
+}

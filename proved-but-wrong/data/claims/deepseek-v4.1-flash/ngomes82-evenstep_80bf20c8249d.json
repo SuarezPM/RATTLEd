@@ -1,0 +1,262 @@
+{
+ "entry": "ce:ngomes82-evenstep@80bf20c8249d",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:11Z",
+ "characters": 55939,
+ "claims": [
+  {
+   "quote": "Same inputs. Same state. Every tick.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "All\nparts share one pose, velocity, mass, inertia and sleep state.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Each collider\nhas its own local transform, filter, sensor flag and optional surface material.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Siblings never collide.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Joint exclusions apply to both bodies' full sets of colliders.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Multiple\n  parts can touch the same object and each contact acts on its owner at\n  the contact point.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "CCD sweeps each offset around the body's center.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A later `material` edit scales aggregate\n  inertia with the new total mass and keeps the local centers fixed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A `surface` override stays with that collider across body material edits.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Removing a body retires all its collider IDs.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The hull fills any recesses in a\n  concave outline.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Polygon::hull"
+  },
+  {
+   "quote": "A sensor flag alone does not change mass.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Area, centroid and inertia include the rounded edges and\n  corners.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Bodies linked\nby joints share sleep and wake islands with bodies in physical contact.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [rigid solver](engine/src/rigid_solver.rt) solves contacts, friction\nand [joint constraints](engine/src/joint_solver.rt) in the same iteration\nloop.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "It reuses accumulated impulses to start the next solve.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "An explicit substep count stays in effect after the last joint is removed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Motor force and torque limits scale with substep duration.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Extra collision\npasses within a substep do not grant another motor impulse budget.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Scheduled\nedits, sleep counters and replay frames still use whole ticks.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Connected bodies skip collision with each other by default.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Removing a body also removes all its joints.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The solver zeros locked\nvelocity components and accounts for the locks when distributing impulses.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "If either collider\nis a sensor, the pair reports overlaps without applying impulses,\nsupporting stacks or connecting sleep islands.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "They leave velocities, contacts, sleep state\nand simulation counters unchanged.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Overlap queries include edge contact.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Results list walls first, then\n  colliders, each in ascending ID order.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A cast starting in penetration returns fraction zero, its\n  initial center as the point and a zero normal.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A rotating body\n  is sampled at its current angle.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Bounds include the excursion\nbetween endpoints from acceleration and spin.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The solver receives candidates in stable\ncollider order, walls first, with duplicate IDs removed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [contact solver](engine/src/rigid_solver.rt) computes slip at the\ncontact, including both bodies' spin.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "It cancels slip when the required\nimpulse fits the static limit `μs × total normal impulse`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "After breakaway\nit uses the dynamic limit `μd × total normal impulse` until that smaller\nimpulse can stop the slip.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "Matching faces retain both the signed impulse and\nsliding state for the next tick.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rigid_solver"
+  },
+  {
+   "quote": "The search bounds relative acceleration and rotating corners, then checks\nuncertain intervals in time order at a resolution of 2⁻³⁰ ticks.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ccd"
+  },
+  {
+   "quote": "When a budget or time resolution is exhausted, affected bodies\nstop at the last safe time for that tick.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ccd"
+  },
+  {
+   "quote": "The engine keeps the full product when computing `torque / I` and angular\nimpulses.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "rotation"
+  },
+  {
+   "quote": "By default an island sleeps after\n30 undisturbed ticks with unchanged poses and speeds at most 655 raw\nunits per second.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Edits and new contacts wake\naffected islands.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Multiple crossings within that flight can merge.",
+  "An exhausted sensor\nsearch can miss a transient crossing.",
+  "Sensor sweeps check only\nthe part of the trajectory the solver actually took.",
+  "The\nquadratic follows constant-acceleration RK4 up to rounding.",
+  "A custom\nintegrator with higher-order motion is approximated by the same curve.",
+  "The original `rotation::inertia(body)`\nstill assumes a box.",
+  "Comparative results\nagainst other engines are still unmeasured.",
+  "No cross-engine performance comparison has been established."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

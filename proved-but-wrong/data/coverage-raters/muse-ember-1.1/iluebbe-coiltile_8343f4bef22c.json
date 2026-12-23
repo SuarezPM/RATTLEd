@@ -1,0 +1,21 @@
+{
+ "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:46Z",
+ "answers": [
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt #![total] crate mark applying to encode in coiltile/src/code.rt",
+   "why": "Total means encode always returns and thus always ends, with no gaps shown."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "coiltile/src/lib.rt #![total] crate mark applying to encode in coiltile/src/code.rt",
+   "why": "Total means encode never panics, with no gaps shown."
+  }
+ ]
+}

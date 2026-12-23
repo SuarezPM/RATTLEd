@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R16",
+ "source": "reference/README.md",
+ "line": 83,
+ "section": "Known faults",
+ "quote": "`repr(packed)` is ignored, and so is `repr(C)` on an enum.",
+ "status": "reproduced",
+ "detected_by": [
+  "C-refuses",
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "refused": "error: not supported yet: a `repr` other than a struct's `C`, `transparent` or `align`, or an enum's integer type of up to 64 bits"
+  },
+  "X": {
+   "status": 5,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 8,
+   "stdout_excerpt": ""
+  }
+ }
+}

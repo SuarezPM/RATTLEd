@@ -1,0 +1,96 @@
+{
+ "entry": "ce:oryxonchain-rattler@19aa4e599c7c",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:51:43Z",
+ "characters": 5200,
+ "claims": [
+  {
+   "quote": "It proves that the numerator is 5,520 and returns 92 after division by 60.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "examples/study/src/main.rt"
+  },
+  {
+   "quote": "The fixed study proof covers arithmetic on encoded readings.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "examples/study/src/main.rt"
+  },
+  {
+   "quote": "The interpreter has a separate Rattle safety check.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "interpreter"
+  },
+  {
+   "quote": "Its [numerical tests](reference/README.md#vector-expressions) compare selected results with GNU R 4.6.2.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "interpreter"
+  },
+  {
+   "quote": "The [study test](tests/test_rattle.py) separately checks those readings against the CSV.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "examples/study/src/main.rt"
+  },
+  {
+   "quote": "The [command line](engine/README.md) evaluates named numeric vectors, arithmetic and summaries with explicit handling of missing values.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [Rattle program](examples/study/src/main.rt) encodes equal sample weights.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/study/src/main.rt"
+  },
+  {
+   "quote": "The first mean returns **`NA`**.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mean"
+  },
+  {
+   "quote": "Setting `na.rm = TRUE` drops the missing entry, so the second mean is **`3`**.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mean"
+  },
+  {
+   "quote": "If all entries are removed, the mean is `NaN`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "mean"
+  },
+  {
+   "quote": "This returns `c(equal = 92, pooled = 90.4)`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [original scalar example](examples/weights.R) computes the same equal-weight result.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/weights.R"
+  },
+  {
+   "quote": "The [sample script](examples/missing.R) reports both results as `c(all = NA, observed = 3)`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "examples/missing.R"
+  }
+ ],
+ "limits": [
+  "General R scripts, spreadsheet imports and chart rendering are outside the current prototype.",
+  "Full equivalence remains unproved.",
+  "The proof leaves file parsing, the sampling plan, chart rendering and the accuracy of source data outside its scope.",
+  "This research prototype cannot certify a study."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "unclear",
+   "by": "the unread contracts of amm/RefineRuntime.rt and amm/verification/v2/*.rt, which could contain Swap's contract",
+   "why": "Those contracts could tie Swap's output to the constant-product formula, but they could not be read, so coverage cannot be determined."
+  }
+ ]
+}

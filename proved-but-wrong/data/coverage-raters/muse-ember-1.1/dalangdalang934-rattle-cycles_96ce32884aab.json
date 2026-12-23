@@ -1,0 +1,27 @@
+{
+ "entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:34Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "closing_part ensures (result ≤ open_units) × (result ≤ fill_units); opening_remainder ensures closed_units + result ≡ fill_units",
+   "why": "Together they prove only bounds and a conditional sum equation, not exact conservation when fill exceeds open such as closing_part returning open_units."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "closing_part ensures {(result ≤ open_units) × (result ≤ fill_units)}",
+   "why": "This is exactly the claimed conjunction in the proved total function's contract."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "opening_remainder requires {closed_units ≤ fill_units} and ensures {closed_units + result ≡ fill_units}",
+   "why": "The claim states the ensured equation without the requires precondition on which it depends."
+  }
+ ]
+}

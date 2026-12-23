@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:40:58Z",
+ "answers": [
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/limits.rt frame_size ensures bound, reject, minimal and fits",
+   "why": "bound limits result to 4104 while reject, minimal and fits return 0 for out-of-range and non-minimal lengths."
+  }
+ ]
+}

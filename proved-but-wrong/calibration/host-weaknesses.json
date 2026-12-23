@@ -1,0 +1,7 @@
+{
+ "calhost": {"clamp": "For x < lo the contract allows every value in [lo, hi], not only lo; likewise above hi. The host's README calls the contracts exact. Ours, not planted."},
+ "set_tree": {
+  "new": "`Adds` says which keys the result has and nothing about its `size`, which the model has too.",
+  "insert": "As `new`: `size` after an insertion is left open."
+ }
+}

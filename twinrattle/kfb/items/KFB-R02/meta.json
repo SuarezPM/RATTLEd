@@ -1,0 +1,24 @@
+{
+ "kfb_id": "KFB-R02",
+ "source": "reference/README.md",
+ "line": 69,
+ "section": "Known faults",
+ "quote": "Outside the library, the compiler adds `Clone` to a bound `T: Copy`, and so runs a written `clone`. The reference copies the value.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

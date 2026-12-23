@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-R26",
+ "source": "reference/README.md",
+ "line": 93,
+ "section": "Known faults",
+ "quote": "A pattern that moves out of an array of `&mut` is an internal error.",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case2::main: elaboration wrote a body that isn't well formed",
+   "skipped": [
+    "skipped 31691 cases::case2::main: elaboration wrote a body that isn't well formed"
+   ]
+  }
+ },
+ "expected_refusal": "isn't well formed"
+}

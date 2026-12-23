@@ -1,0 +1,1 @@
+{"pair": "sha256sum↔hashlib (FIPS 180-4)", "entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c", "seed": 20261222, "cases": 100000, "kinds": {"digest": 50058, "stream": 49942}, "labels": {}, "minimized": {}}

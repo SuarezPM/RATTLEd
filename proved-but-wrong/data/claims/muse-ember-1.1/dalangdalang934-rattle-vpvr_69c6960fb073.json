@@ -1,0 +1,82 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:00:27Z",
+ "characters": 3103,
+ "claims": [
+  {
+   "quote": "proves `0 < count` implies `result < count`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "clamp_bin"
+  },
+  {
+   "quote": "eliminating out-of-bounds bin indexing when `typical_price == max_high`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "clamp_bin"
+  },
+  {
+   "quote": "proves `share_bps ≤ 10000` implies ceiling target volume `result ≤ total`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "target_volume"
+  },
+  {
+   "quote": "guaranteeing the outward Value Area expansion loop always terminates",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "target_volume"
+  },
+  {
+   "quote": "Buckets price-volume bars into equal-width 8-decimal fixed-point bins",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "identifies the **Point of Control (POC)**",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Price bucket with maximum accumulated volume",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "expands outward to locate the **70% Value Area (`VAL` / `VAH`)**",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Lowest and highest price bounds enclosing `>= VALUE_AREA_BPS` volume",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "without IEEE-754 floating-point drift",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "- **Local Preview (`--local`)**: Compiles directly with `rustc --edition=2024` (no Cargo required) on macOS/ARM64 using [`compat/lib.rs`](compat/lib.rs) for rapid functional testing; prints an explicit notice that AnTT formal proofs are not checked in preview mode."
+ ],
+ "dropped": [
+  {
+   "quote": "不连接交易所，无需网络请求。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

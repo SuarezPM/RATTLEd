@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "hangul/src/number.rt contracts for amount_to_hangul and number_to_hangul, which tie them only separately to amount_words and hangul_number; the Number spec and relating NumberAmount theorems are left out",
+   "why": "After the documents' stated exclusion of the bug-pattern groups, no shown contract or theorem relates amount_words to hangul_number with a leading '일' for positive integers below 10^20, but the omitted spec and theorems could contain that relation."
+  }
+ ]
+}

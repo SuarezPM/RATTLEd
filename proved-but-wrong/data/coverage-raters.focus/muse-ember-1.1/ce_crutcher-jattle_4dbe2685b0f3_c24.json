@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c24",
+   "covered": "unclear",
+   "by": "omitted Parse/run spec and parse_all contract (421 contracts and 5 spec files left out); shown run-spent/run-once only cover fuel/depth stepping",
+   "why": "Nothing shown defines StackOverflowError as a run outcome or ties code to it, and the relevant spec and contracts are omitted, so coverage cannot be determined."
+  }
+ ]
+}

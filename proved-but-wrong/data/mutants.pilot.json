@@ -1,0 +1,496 @@
+[
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "baseline": "passed",
+  "tests_baseline": true,
+  "rows": [
+   {
+    "mutant_id": "M-9b13fe71d2",
+    "status": "killed",
+    "errors": [
+     "`base64-symbol` has goals that its tactic doesn't prove"
+    ],
+    "op": "ROR",
+    "goal": "base64-symbol",
+    "line": 18,
+    "original": "<",
+    "replacement": "<="
+   },
+   {
+    "mutant_id": "M-f9d2e63f50",
+    "status": "killed",
+    "errors": [
+     "`base64-symbol` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-symbol",
+    "line": 19,
+    "original": "71",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-9ebbb6dc11",
+    "status": "killed",
+    "errors": [
+     "`base64-symbol` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-symbol",
+    "line": 21,
+    "original": "-",
+    "replacement": "+"
+   },
+   {
+    "mutant_id": "M-cf59840eb4",
+    "status": "killed",
+    "errors": [
+     "`base64-symbol` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-symbol",
+    "line": 21,
+    "original": "4",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-57c1a4a6ba",
+    "status": "killed",
+    "errors": [
+     "`base64-symbol` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-symbol",
+    "line": 22,
+    "original": "63",
+    "replacement": "64"
+   },
+   {
+    "mutant_id": "M-b109398783",
+    "status": "killed",
+    "errors": [
+     "`base64-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-value_of",
+    "line": 36,
+    "original": "44",
+    "replacement": "43"
+   },
+   {
+    "mutant_id": "M-a447d9b1f1",
+    "status": "killed",
+    "errors": [
+     "`base64-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-value_of",
+    "line": 38,
+    "original": "47",
+    "replacement": "46"
+   },
+   {
+    "mutant_id": "M-0234a97159",
+    "status": "killed",
+    "errors": [
+     "`base64-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-value_of",
+    "line": 43,
+    "original": "4",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-0f181a2a1f",
+    "status": "killed",
+    "errors": [
+     "`base64-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-value_of",
+    "line": 51,
+    "original": "-",
+    "replacement": "+"
+   },
+   {
+    "mutant_id": "M-a55c2b526e",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 64,
+    "original": "1",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-6d310d873f",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 64,
+    "original": "2",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-9925d7959b",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 64,
+    "original": "2",
+    "replacement": "1"
+   },
+   {
+    "mutant_id": "M-75a751f427",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 65,
+    "original": "4",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-83b13205de",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-encode",
+    "line": 66,
+    "original": "%",
+    "replacement": "/"
+   },
+   {
+    "mutant_id": "M-383f18f2ac",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 66,
+    "original": "4",
+    "replacement": "5"
+   },
+   {
+    "mutant_id": "M-0c25fe3d50",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-encode",
+    "line": 66,
+    "original": "+",
+    "replacement": "-"
+   },
+   {
+    "mutant_id": "M-da5046bb44",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 67,
+    "original": "16",
+    "replacement": "15"
+   },
+   {
+    "mutant_id": "M-b2e471d98f",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 67,
+    "original": "4",
+    "replacement": "5"
+   },
+   {
+    "mutant_id": "M-282e68aadb",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-encode",
+    "line": 68,
+    "original": "%",
+    "replacement": "/"
+   },
+   {
+    "mutant_id": "M-32df591fd8",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 68,
+    "original": "64",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-005655adf1",
+    "status": "killed",
+    "errors": [
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 69,
+    "original": "3",
+    "replacement": "2"
+   },
+   {
+    "mutant_id": "M-0d3dfacb10",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no ",
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-encode",
+    "line": 71,
+    "original": "-",
+    "replacement": "+"
+   },
+   {
+    "mutant_id": "M-34d8b7df12",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no ",
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 73,
+    "original": "4",
+    "replacement": "3"
+   },
+   {
+    "mutant_id": "M-99ef26316a",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no ",
+     "`base64-encode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-encode",
+    "line": 74,
+    "original": "/",
+    "replacement": "*"
+   },
+   {
+    "mutant_id": "M-0f12121436",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no "
+    ],
+    "op": "CRP",
+    "goal": "base64-encode",
+    "line": 75,
+    "original": "4",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-2be45be972",
+    "status": "killed",
+    "errors": [
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "AOR",
+    "goal": "base64-decode",
+    "line": 104,
+    "original": "/",
+    "replacement": "*"
+   },
+   {
+    "mutant_id": "M-66a5a54b3b",
+    "status": "killed",
+    "errors": [
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 105,
+    "original": "4",
+    "replacement": "3"
+   },
+   {
+    "mutant_id": "M-188e1bfb15",
+    "status": "killed",
+    "errors": [
+     "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs "
+    ],
+    "op": "SDL",
+    "goal": "base64-decode",
+    "line": 115,
+    "original": "bytes.push(w * 4 + x / 16);",
+    "replacement": ""
+   },
+   {
+    "mutant_id": "M-bc248bca75",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no ",
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 117,
+    "original": "2",
+    "replacement": "3"
+   },
+   {
+    "mutant_id": "M-eab79e5593",
+    "status": "killed",
+    "errors": [
+     "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs "
+    ],
+    "op": "AOR",
+    "goal": "base64-decode",
+    "line": 119,
+    "original": "%",
+    "replacement": "/"
+   },
+   {
+    "mutant_id": "M-08b6fd506c",
+    "status": "killed",
+    "errors": [
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 121,
+    "original": "2",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-69dbb834ea",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no ",
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 121,
+    "original": "2",
+    "replacement": "3"
+   },
+   {
+    "mutant_id": "M-861009a1e2",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no "
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 126,
+    "original": "16",
+    "replacement": "15"
+   },
+   {
+    "mutant_id": "M-3926ca4baf",
+    "status": "killed",
+    "errors": [
+     "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no "
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 126,
+    "original": "16",
+    "replacement": "15"
+   },
+   {
+    "mutant_id": "M-7df031cde2",
+    "status": "killed",
+    "errors": [
+     "`base64-decode` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "base64-decode",
+    "line": 127,
+    "original": "16",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-d67f650ce8",
+    "status": "killed",
+    "errors": [
+     "`hex-digit` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "hex-digit",
+    "line": 10,
+    "original": "10",
+    "replacement": "11"
+   },
+   {
+    "mutant_id": "M-ed884e9dae",
+    "status": "killed",
+    "errors": [
+     "`hex-digit` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "hex-digit",
+    "line": 10,
+    "original": "48",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-5b6265de1a",
+    "status": "killed",
+    "errors": [
+     "`hex-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "hex-value_of",
+    "line": 18,
+    "original": "48",
+    "replacement": "0"
+   },
+   {
+    "mutant_id": "M-d4fe707ac9",
+    "status": "killed",
+    "errors": [
+     "`hex-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "hex-value_of",
+    "line": 20,
+    "original": "58",
+    "replacement": "57"
+   },
+   {
+    "mutant_id": "M-b3f4f55b0b",
+    "status": "killed",
+    "errors": [
+     "`hex-value_of` has goals that its tactic doesn't prove"
+    ],
+    "op": "CRP",
+    "goal": "hex-value_of",
+    "line": 24,
+    "original": "71",
+    "replacement": "72"
+   }
+  ],
+  "runs": 42
+ }
+]

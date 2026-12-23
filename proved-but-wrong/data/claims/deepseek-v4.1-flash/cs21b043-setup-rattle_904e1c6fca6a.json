@@ -1,0 +1,77 @@
+{
+ "entry": "ce:cs21b043-setup-rattle@904e1c6fca6a",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:12:17Z",
+ "characters": 4683,
+ "claims": [
+  {
+   "quote": "stops unless the archive and the compiler match SHA-256 hashes written in [`action.yml`](action.yml).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The compiler it installs is byte-identical to the ones at least eight people bootstrapped independently.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "so a workflow can prove and build Rattle programs with upstream's own Bazel rules.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Downloads the compiler for the requested upstream commit from [rattle-bench's release](https://github.com/CS21B043/rattle-bench/releases/tag/rattle-3237c1496)",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Fetches upstream's sources at the same commit, and puts the compiler where upstream's Bazel rules expect it (`rattle/build/rattle`).",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It sets `RATTLE_WORKSPACE` (upstream's Bazel module) and `RATTLE_COMMIT`, and puts `rattle` on the `PATH`.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Adds swap",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Keeps Bazel's results between runs",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`0` adds none.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A GitHub Action that installs [Rattle](https://github.com/anthropics/rattle)'s compiler on an x86-64 Linux runner",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "The compiler is part of what a Rattle proof trusts, and upstream recommends building it yourself.",
+  "This action trusts a binary instead, so here is what backs it:",
+  "Only the commits listed in `action.yml` are supported."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

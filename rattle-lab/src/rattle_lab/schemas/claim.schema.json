@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rattle-lab.local/schemas/claim.schema.json",
+  "title": "Claim",
+  "description": "A paper/README statement bound to evidence (Constitution Art. II, III, X).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_id", "project", "text", "tier", "evidence", "status"],
+  "properties": {
+    "claim_id": {"type": "string", "pattern": "^(PB|TR|RL)-C[0-9]{2}$"},
+    "project": {"enum": ["PB", "TR", "RL"]},
+    "text": {"type": "string"},
+    "tier": {"enum": ["PROVED", "TESTED", "TRUSTED"]},
+    "rq": {"type": "string", "pattern": "^(PB|TR|RL)-RQ[0-9]+$"},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "run_ids": {"type": "array", "items": {"type": "string"}},
+        "finding_ids": {"type": "array", "items": {"type": "string"}},
+        "data_files": {"type": "array", "items": {"type": "string"}}
+      },
+      "anyOf": [{"required": ["run_ids"]}, {"required": ["finding_ids"]}, {"required": ["data_files"]}]
+    },
+    "artifact": {"type": "string", "description": "Figure/table id, e.g. fig:prevalence, tab:divergences"},
+    "status": {"enum": ["draft", "supported", "unsupported", "retracted"]},
+    "notes": {"type": "string"}
+  }
+}

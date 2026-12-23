@@ -1,0 +1,45 @@
+//! Runs many cases in one process for pbw.diff.data_pair: an operation's byte, a length of four bytes (lowest first) and
+//! data. The answer is 1, a length and bytes, or 0 where the entry gives `None`.
+//!   0  a PNG: its width, height, channels and pixels
+//!   1  width, height (four bytes each), channels, filter, level, pixels: a PNG
+#![dialect(Rust)]
+
+use std::io::{self, Read, Write};
+
+fn number(data: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]])
+}
+
+fn run(operation: u8, data: &[u8]) -> Option<Vec<u8>> {
+    if operation == 1 {
+        return pngcodec::encode(number(data, 0), number(data, 4), data[8], &data[11..], data[9], data[10]);
+    }
+    let image = pngcodec::decode(data)?;
+    let mut out = Vec::new();
+    out.extend_from_slice(&image.width.to_le_bytes());
+    out.extend_from_slice(&image.height.to_le_bytes());
+    out.push(image.channels);
+    out.extend_from_slice(&image.pixels);
+    Some(out)
+}
+
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
+    let mut output: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at < input.len() {
+        let start = at + 5;
+        let end = start + number(&input, at + 1) as usize;
+        match run(input[at], &input[start..end]) {
+            Some(answer) => {
+                output.push(1);
+                output.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+                output.extend_from_slice(&answer);
+            }
+            None => output.push(0),
+        }
+        at = end;
+    }
+    io::stdout().write_all(&output).unwrap();
+}

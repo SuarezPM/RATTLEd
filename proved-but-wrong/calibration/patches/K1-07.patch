@@ -1,0 +1,27 @@
+--- a/proofs/Lib.antt
++++ b/proofs/Lib.antt
+@@ -25,7 +25,7 @@
+ impl-Tally-new = record { returns = λ _. refl }
+ 
+ pub impl-Tally-count {𝓁} : needs.impl-Tally-count-needs {𝓁}
+-impl-Tally-count = record { returns = λ known. grind_qf }
++impl-Tally-count = record { }
+ 
+ pub ready {𝓁} : ⦃hidden : pause-future-Hidden {𝓁}⦄ → needs.ready-needs {𝓁}
+ ready = record { returns = λ _. record { lower = refl } }
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -47,11 +47,11 @@
+         Tally { count }
+     }
+ 
+-    #[total]
++    #[partial]
+     pub fn count(&self) -> u8
+         ensures { result ≡ self.now }
+     {
+-        self.count
++        loop {}
+     }
+ }
+ 

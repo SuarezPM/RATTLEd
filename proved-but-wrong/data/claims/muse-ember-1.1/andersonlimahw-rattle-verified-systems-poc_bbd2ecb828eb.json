@@ -1,0 +1,238 @@
+{
+ "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:01:13Z",
+ "characters": 26211,
+ "claims": [
+  {
+   "quote": "`slot_bound` and `distinct` show that valid logical offsets land inside storage",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "enqueue"
+  },
+  {
+   "quote": "different offsets do not collide",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "enqueue"
+  },
+  {
+   "quote": "`count_bound` keeps occupancy within capacity.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "enqueue"
+  },
+  {
+   "quote": "`written` and `preserves_live` use the list update operation to show that a write stores its value",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "enqueue"
+  },
+  {
+   "quote": "leaves every earlier live sample readable",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "enqueue"
+  },
+  {
+   "quote": "`head_bound` and `fifo` show that advancing the head stays in range",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "pop"
+  },
+  {
+   "quote": "shifts the interpretation of remaining entries by exactly one, including wraparound",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "pop"
+  },
+  {
+   "quote": "`oldest` identifies offset zero with the physical head.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "pop"
+  },
+  {
+   "quote": "A full queue returns the same count and leaves the array alone.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "push"
+  },
+  {
+   "quote": "This avoids overflowing an intermediate sum before a modulo operation.",
+   "kind": "no-panic",
+   "basis": "stated",
+   "about": "push"
+  },
+  {
+   "quote": "`conserved` covers every outcome.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "transfer"
+  },
+  {
+   "quote": "`fits` proves representability of both outputs given representable balances.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "transfer"
+  },
+  {
+   "quote": "`paid` rules out an implementation that rejects every transfer.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "transfer"
+  },
+  {
+   "quote": "A debit beyond available funds or a credit beyond the unsigned 64-bit maximum fails without changing either account.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "transfer"
+  },
+  {
+   "quote": "`insolvent` and `overflow` specify the exact failure tuple, including both original balances.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "transfer"
+  },
+  {
+   "quote": "Moving zero succeeds.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "transfer"
+  },
+  {
+   "quote": "The deposit guard compares the amount with the space left in the destination.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "transfer"
+  },
+  {
+   "quote": "the transition is deterministic",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "transfer"
+  },
+  {
+   "quote": "Here the transition is deterministic and pure.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "transfer"
+  },
+  {
+   "quote": "`accepted`, `complete` and `rejected` establish exact acceptance, the returned kind and a canonical failure tuple.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "decode"
+  },
+  {
+   "quote": "`header_safe` and `payload_safe` put both header bytes",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "decode"
+  },
+  {
+   "quote": "every declared payload offset inside the accepted input",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "decode"
+  },
+  {
+   "quote": "The implementation checks the two-byte header before indexing or subtracting.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "It accepts unknown kinds.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "The first byte counts payload bytes, the second identifies the kind and the rest is opaque.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "decode"
+  },
+  {
+   "quote": "Pop returns a presence flag because a measured zero is meaningful.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "pop"
+  },
+  {
+   "quote": "The ring test covers all 11,968 triples of capacity (1 through 32), head and occupancy including full, then drains each queue.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "push"
+  },
+  {
+   "quote": "The ledger test checks 343 triples against checked addition and subtraction, with a 128-bit sum oracle.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "transfer"
+  },
+  {
+   "quote": "The parser test covers the empty input plus all 256 length bytes, three kinds and input sizes 1 through 258, for 198,145 calls.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "decode"
+  }
+ ],
+ "limits": [
+  "The standalone AnTT laws describe the models shared with the Rattle contracts.",
+  "Checking them does not verify the implementations.",
+  "The full Rattle build and its linked verdict are pending on x86-64 Linux.",
+  "Treat this as a research exercise.",
+  "Upstream warns against deployment and verification of hostile code.",
+  "Do not treat a successful setup, query or analysis as a verified build.",
+  "The recipe has not been run here.",
+  "The standalone checker never sees the Rattle code or `proofs/Lib.antt`.",
+  "The laws are universally quantified over natural numbers and lists.",
+  "A successful standalone proof leaves the connection between the implementations and their contracts to this step.",
+  "A full build may expose open obligations.",
+  "Development mode and Bazel analysis alone give no verdict.",
+  "Never rely on a build with proofs skipped.",
+  "Rust and Rattle have different semantics and toolchains.",
+  "This check cannot establish refinement or memory safety of the Rattle executable.",
+  "A missing rejection case, overly strong premise or incorrect choice of units can survive every checker.",
+  "The front end must elaborate the intended statement.",
+  "The fast kernel, serialization, native arithmetic, supporting libraries, Rust build and input artifacts matter.",
+  "Never reuse an untrusted cache.",
+  "These checks share inputs and implementation components.",
+  "Trust extends to source lowering, contracts, logical definitions, the build system, caches, driver and bootstrap.",
+  "The self-hosted compiler binary itself links AnTT and musl and is outside the backend guarantee.",
+  "The model assumes a particular processor and kernel behavior, resource availability and an environment without interference such as debugger writes.",
+  "It can miss real executions.",
+  "Resource exhaustion may abort a verified program.",
+  "Timing, side channels and durable storage are outside these claims.",
+  "Foreign calls add assumptions and change the verification boundary.",
+  "Treat build scripts and proof sources as trusted inputs.",
+  "It does not make this toolchain suitable for hostile source code.",
+  "This repository contains no comparative performance measurements or runs of Kani, Verus or Lean.",
+  "The implementation contracts still require a Rattle build.",
+  "The producer calls [push](../src/ring.rt) with a nonempty buffer, a head inside the array and a count from zero through capacity.",
+  "These are caller obligations.",
+  "The latter quantifies over every index below the old count.",
+  "The model covers a single owner.",
+  "Thread synchronization, atomic publication of the counters, sensor accuracy and the choice to drop or retry belong to the caller.",
+  "[transfer](../src/ledger.rt) uses minor units of one currency.",
+  "It takes two distinct account balances and a requested amount.",
+  "Even summing two perfectly valid balances can overflow a register.",
+  "Persistence, concurrent debits, authentication, duplicate requests, conversion and settlement need separate designs.",
+  "This is an example for reasoning about code, not a financial service.",
+  "Bounds on accepted frames alone cannot prove safe control flow on rejected ones.",
+  "That question belongs to the unexecuted MIR verification.",
+  "No payload interpretation, integrity check or stream reassembly is claimed.",
+  "It is far below the Rattle compiler bootstrap requirements.",
+  "Zero actions means the target graph resolved.",
+  "Neither the compiler nor the prover for the Rattle source ran.",
+  "No x86-64 guest was started or measured for AVX2 support.",
+  "The host alone has less than the recommended bootstrap memory.",
+  "The Docker recipe, Linux x86-64 bootstrap, contract discharge and executable remain untested."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

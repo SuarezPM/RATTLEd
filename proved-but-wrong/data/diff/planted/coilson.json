@@ -1,0 +1,148 @@
+{
+ "pair": "coilson",
+ "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 23,
+ "seen": 16,
+ "faults": [
+  {
+   "file": "coilson/src/read.rt",
+   "old": "low < 0xDC00",
+   "new": "low < 0xDBFF",
+   "result": "seen in 8"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "high > 0xDBFF",
+   "new": "high > 0xDBFE",
+   "result": "seen in 368"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "(high - 0xD800) * 0x400",
+   "new": "(high - 0xD800) * 0x200",
+   "result": "seen in 801"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "*byte < 32 ",
+   "new": "*byte < 31 ",
+   "result": "seen in 9"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "byte < 103",
+   "new": "byte < 104",
+   "result": "seen in 11"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": " && *byte != b'\\r'",
+   "new": "",
+   "result": "seen in 2413"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "        b'/' => '/',\n",
+   "new": "",
+   "result": "seen in 383"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "skip_space(rest).is_empty()",
+   "new": "skip_space(rest).len() < 2",
+   "result": "seen in 296"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "[b'}', rest @ ..] => return",
+   "new": "[b'}' | b']', rest @ ..] => return",
+   "result": "seen in 8"
+  },
+  {
+   "file": "coilson/src/read.rt",
+   "old": "[b']', rest @ ..] => return",
+   "new": "[b'}' | b']', rest @ ..] => return",
+   "result": "seen in 6"
+  },
+  {
+   "file": "coilson/src/number.rt",
+   "old": "[b'0', rest @ ..] => Some(rest)",
+   "new": "[b'0', b'0', rest @ ..] => Some(rest)",
+   "result": "seen in 6"
+  },
+  {
+   "file": "coilson/src/number.rt",
+   "old": "rest.len() < text.len()",
+   "new": "rest.len() <= text.len()",
+   "result": "seen in 44"
+  },
+  {
+   "file": "coilson/src/number.rt",
+   "old": "b'+' | b'-'",
+   "new": "b'-'",
+   "result": "seen in 471"
+  },
+  {
+   "file": "coilson/src/number.rt",
+   "old": "*byte > b'9'",
+   "new": "*byte > b'8'",
+   "result": "seen in 1352"
+  },
+  {
+   "file": "coilson/src/write.rt",
+   "old": "byte >= 32",
+   "new": "byte >= 31",
+   "result": "seen in 400"
+  },
+  {
+   "file": "coilson/src/write.rt",
+   "old": "value + 87",
+   "new": "value + 55",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/write.rt",
+   "old": "                put_string(name.as_str(), text);\n                text.push(b':');",
+   "new": "                put_string(name.as_str(), text);\n                text.push(b',');",
+   "result": "seen in 1261"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": "Json::Bool(*is_true)",
+   "new": "Json::Bool(!*is_true)",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": "*left == *right",
+   "new": "*left || !*right",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": "if *first != *other",
+   "new": "if *first == *other",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": "first.0.as_str() != other.0.as_str() || ",
+   "new": "",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": " || first.1 != other.1",
+   "new": "",
+   "result": "MISSED"
+  },
+  {
+   "file": "coilson/src/tree.rt",
+   "old": "left.is_empty() && right.is_empty()\n            }\n            (Json::Object",
+   "new": "left.is_empty()\n            }\n            (Json::Object",
+   "result": "MISSED"
+  }
+ ]
+}

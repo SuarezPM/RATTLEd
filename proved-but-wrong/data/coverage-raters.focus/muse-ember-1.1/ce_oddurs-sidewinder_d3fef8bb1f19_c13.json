@@ -1,0 +1,14 @@
+{
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c13",
+   "covered": "yes",
+   "by": "avx2/specs/KernelProof.antt pub implements: AreValid arguments → length buf % 128 ≡ 0 → Implements kernel_body arguments none (λ _ left. IsChaCha20Xor key counter nonce buf left.0)",
+   "why": "The file defines and proves implements with exactly that RattleAssembly.Body.Implements type under its stated validity and alignment hypotheses, and the gaps list is none."
+  }
+ ]
+}

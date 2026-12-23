@@ -1,0 +1,19 @@
+--- a/proofs/Lib.antt
++++ b/proofs/Lib.antt
+@@ -28,4 +28,4 @@
+ impl-Tally-count = record { returns = λ known. grind_qf }
+ 
+ pub ready {𝓁} : ⦃hidden : pause-future-Hidden {𝓁}⦄ → needs.ready-needs {𝓁}
+-ready = record { returns = λ _. record { lower = refl } }
++ready = record { returns = λ _. record { lower = omega } }
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -57,7 +57,7 @@
+ 
+ #[total]
+ pub async fn ready(x: u8) -> u8
+-    ensures { result ≡ x }
++    ensures { result ≤ x }
+ {
+     pause().await;
+     x

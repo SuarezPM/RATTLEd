@@ -1,0 +1,13 @@
+{
+ "random-topic:named": {
+  "tried": 765,
+  "both_accept": 765,
+  "ub_tainted": 0,
+  "divergences": 765,
+  "cpu_h": 2.868491583611112,
+  "classes": {
+   "TR-D0": 765
+  },
+  "next_seed": 1765
+ }
+}

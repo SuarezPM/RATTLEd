@@ -1,0 +1,80 @@
+{
+ "entry": "ce:dalangdalang934-rattle-risk@9deb1d13bcd8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:08:35Z",
+ "characters": 4011,
+ "claims": [
+  {
+   "quote": "Divide the risk budget by the absolute stop distance",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "Budget, quantity and entry notional round down.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "A zero budget or sub-tick position produces zero quantity.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "Given `quantity × distance ≤ budget × SCALE`, the kernel rounds the modelled loss **up** and requires it to fit within equity.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "kernel"
+  },
+  {
+   "quote": "Overflow returns an error.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "size"
+  },
+  {
+   "quote": "p × win − (1 − p) × loss",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "expectancy"
+  },
+  {
+   "quote": "Round once to the nearest tick, ties away from zero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "expectancy"
+  },
+  {
+   "quote": "min(cap, fraction × max(0, p − (1 − p) / payoff))",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kelly"
+  },
+  {
+   "quote": "Apply the fraction before flooring to basis points.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "kelly"
+  },
+  {
+   "quote": "用 8 位定点数计算止损仓位、以 R 为单位的收益期望和带上限的分数凯利比例。",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Binary outcomes only: a win earns a positive net payoff per unit staked, a loss costs one unit.",
+  "These contracts concern the kernel, not the entire financial model.",
+  "No proof checking.",
+  "Only the local rustc preview was tested.",
+  "Native x86-64 Linux AVX2 Rattle compilation and AnTT proof checking have not been run.",
+  "仅验证了本地兼容版，尚未执行原生 Rattle 构建及 AnTT 证明检查。"
+ ],
+ "dropped": [],
+ "dropped_limits": 3
+}

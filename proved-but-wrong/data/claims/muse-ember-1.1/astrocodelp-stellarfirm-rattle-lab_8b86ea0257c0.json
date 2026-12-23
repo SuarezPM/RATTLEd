@@ -1,0 +1,47 @@
+{
+ "entry": "ce:astrocodelp-stellarfirm-rattle-lab@8b86ea0257c0",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:02:10Z",
+ "characters": 3207,
+ "claims": [
+  {
+   "quote": "rejects paths outside `ANTT_WORKSPACE_ROOT`",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Rattle program exit status: 55",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The agent checks a project, explains the first error, and proposes a fix for your approval.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The server passes arguments directly to `antt` without a shell",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It uses `core` only.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "It does not make an untrusted project safe to execute.",
+  "The program was built with Rattle's reference/bootstrap compiler and `--unproved`.",
+  "It is a pipeline test, not a verified Rattle application."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

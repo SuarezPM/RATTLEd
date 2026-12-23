@@ -1,0 +1,21 @@
+{
+ "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:25Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "src/trunc.rt: dynamic_offset ensures result ≤ 15",
+   "why": "The unconditional bound gives offset+4 ≤ 19, so the slice is in bounds for a 20-byte digest."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "src/trunc.rt: otp_digits requires 0 < modulus and ensures result < modulus",
+   "why": "The contract proves result < modulus under 0 < modulus, but does not prove the specific bounds result < 10^6 or result < 10^8 for arbitrary modulus."
+  }
+ ]
+}

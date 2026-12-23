@@ -1,0 +1,93 @@
+{
+ "entry": "ce:relationalproof-rason@0f8854b0a808",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:40:32Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "Gaps: none; the successful-build premise and proved-target UB-freedom, with no Bazel or normal-build clause in any contract or mark",
+   "why": "The safety obligations are shown proved for the successful build, but nothing shown says a normal Bazel build performs that check."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str #[total]",
+   "why": "Its total mark means it always returns and never panics."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str ensures: Ok spelling ≡ text.now and valid_number true; Err valid_number false",
+   "why": "A successful result stores the exact input spelling, and a rejected input is exactly one whose valid_number automaton check is false."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/number.rt unsigned #[total] -> Option<(u64, usize)>",
+   "why": "The u64-returning unsigned scanner is marked total."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/number.rt unsigned ensures sound",
+   "why": "On Some it guarantees a positive in-bounds taken length, valid_number true for that prefix, and the first component equal to specs.decimal 0 on that prefix."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "must_escape ensures result ≡ needs_escape; decode ensures result ≡ unescape; encode ensures unescape inverts Some codes; pair requires surrogate ranges and ensures formula and scalar bounds",
+   "why": "Together these tie the escape set and short-escape decoding to the specifications, invert emitted codes, and give the surrogate-pair code point with its 65536 to 1114111 bounds."
+  },
+  {
+   "claim": "c6",
+   "covered": "partial",
+   "by": "src/parser.rt string_stop ensures first: flags = map needs_escape block and result from any/leading_unset",
+   "why": "This proves the first-flagged outcome from the lane-wise needs_escape map, but no clause states every lane of a SIMD mask computes that predicate."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "src/parser.rt string_stop ensures first and fits",
+   "why": "It returns Some leading_unset of the needs_escape flags when any flag is present and None otherwise."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "src/parser.rt whitespace ensures result ≡ eqb 32 or 9 or 10 or 13",
+   "why": "Whitespace is true exactly for those four byte values."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "src/parser/byte_array.rt unpack #[total] (a: u8x32, b: u8x32)",
+   "why": "The two-vector unpack kernel is marked total."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "src/parser/byte_array.rt closure@75 ensures",
+   "why": "When it returns Some values, for each lane i below 32 it guarantees its output lane below 10 and the paired input bytes are 48 plus that lane and 44."
+  },
+  {
+   "claim": "c15",
+   "covered": "yes",
+   "by": "src/number.rt Number::from_str ensures with specs Lib step/accepts/valid_number and invalid_stays",
+   "why": "ZeroInt followed by a digit, ending in Dot, Exp or ExpSign, and letter-initial NaN or infinity spellings all make valid_number false, and from_str errors exactly then."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "Number::from_str Ok spelling ≡ text.now; Number ghost valid; Number::as_str ensures exact",
+   "why": "Validated numbers keep the exact accepted spelling, so long integer text and trailing decimal zeros are retained textually."
+  },
+  {
+   "claim": "c23",
+   "covered": "partial",
+   "by": "must_escape/decode/encode and needs_escape in specs; writer escape only requires needs_escape, with the stated limit that connecting the model to the writer remains open",
+   "why": "The shown contracts classify and encode the required bytes, but none guarantees that writer output actually emits those escapes."
+  }
+ ]
+}

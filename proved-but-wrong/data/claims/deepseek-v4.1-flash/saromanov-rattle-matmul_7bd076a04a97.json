@@ -1,0 +1,262 @@
+{
+ "entry": "ce:saromanov-rattle-matmul@7bd076a04a97",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:08:32Z",
+ "characters": 5625,
+ "claims": [
+  {
+   "quote": "AnTT checks totality of exact and bounded",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "exact and bounded"
+  },
+  {
+   "quote": "the preconditions of exact at its call site",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "exact"
+  },
+  {
+   "quote": "that exact returns the mathematical sum c + a*b in [0,c+65025]",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "exact"
+  },
+  {
+   "quote": "The masks restrict the operands even for arbitrary i32 inputs.",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "exact"
+  },
+  {
+   "quote": "The input masks preserve 0..255.",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "exact"
+  },
+  {
+   "quote": "After k updates C is at most k*65025, so all 256 updates fit within 16646400, below the 24-bit mask 16777215.",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "exact"
+  },
+  {
+   "quote": "At the start of step k every entry is in [0,k*65025].",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "Inside the j loop all entries are bounded by (k+1)*65025, and entries at or beyond column j still satisfy the tighter bound k*65025.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "Thus the largest final value is 256*65025 = 16646400.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "The compiler verified #[total]",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "This is a safety and termination proof",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "direct"
+  },
+  {
+   "quote": "The independent Python oracle checks all 65536 outputs on two input pairs.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "checks every output against independent Python integer dot products for random and all-255 inputs.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "bench.py"
+  },
+  {
+   "quote": "verify_masks.py checks these finite ranges.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "verify_masks.py"
+  },
+  {
+   "quote": "The timed function checks the slice lengths once",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "zeros each output row before accumulating it.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "The direct/ crate uses ordinary i32 arithmetic in plain Rattle",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "writes to C in i,k,j order.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "No bit masks, wrapping operations, or per-element range tests are needed in the source.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "The masked checked control vectorizes even with --unproved (control.sh).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "masked checked"
+  },
+  {
+   "quote": "The direct product symbol contains 32 vpmulld/vpaddd pairs on YMM registers and a scalar fallback for nearby addresses.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "Independent, disjoint matrices take the vector path.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "direct"
+  },
+  {
+   "quote": "The matched checked dialect uses imul and two jo branches.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "direct_checked"
+  },
+  {
+   "quote": "The 1272 bytes of the direct function match direct_unproved exactly (hashes.txt).",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "Scalar remainder code also exists.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "matmul::product"
+  },
+  {
+   "quote": "the optimizer emitted SIMD even without running the proof checker.",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "Only the proved variant uses the plain Rattle multiply-add in app/src/mac.rt.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "proved"
+  },
+  {
+   "quote": "| Rust dialect, checked | 25.693 | scalar imul, jo |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "checked"
+  },
+  {
+   "quote": "| Rust dialect, wrapping | 1.901 | AVX2 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "wrapping"
+  },
+  {
+   "quote": "| Rust dialect, masked checked | 2.202 | AVX2 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "masked checked"
+  },
+  {
+   "quote": "| Rust dialect, masked wrapping | 2.208 | AVX2 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "masked wrapping"
+  },
+  {
+   "quote": "| Plain Rattle exact MAC, masked arguments | 2.234 | AVX2 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "exact"
+  },
+  {
+   "quote": "| direct (plain, proved) | 1.695 | 1.768 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct"
+  },
+  {
+   "quote": "| direct_unproved | 1.668 | 1.833 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct_unproved"
+  },
+  {
+   "quote": "| direct_checked (Rust dialect) | 22.338 | 24.525 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct_checked"
+  },
+  {
+   "quote": "| direct_wrapping | 1.913 | 2.005 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct_wrapping"
+  },
+  {
+   "quote": "| direct_masked | 2.258 | 2.505 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "direct_masked"
+  },
+  {
+   "quote": "| invariant (local row) | 1.707 | 1.821 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "invariant"
+  },
+  {
+   "quote": "| proved (original masked MAC) | 2.365 | 2.512 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "proved"
+  }
+ ],
+ "limits": [
+  "Outside this experiment's domain they can change the answer.",
+  "The default tactic did not discharge a stronger mask-identity postcondition.",
+  "The induction over the whole matrix, mask identity, and equality to a mathematical matrix product are not proved in AnTT.",
+  "This is a safety and termination proof, not a proof of the complete matrix formula.",
+  "direct_unproved instead uses the identical plain source without verification.",
+  "It does not show that the optimizer uses proofs to remove checks.",
+  "They do not measure proof checking time."
+ ],
+ "dropped": [
+  {
+   "quote": "The masks remain in the vector loop.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "proved"
+  }
+ ],
+ "dropped_limits": 0
+}

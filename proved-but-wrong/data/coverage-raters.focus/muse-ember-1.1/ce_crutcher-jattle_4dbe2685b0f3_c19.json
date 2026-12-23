@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c19",
+   "covered": "yes",
+   "by": "every function of a proved target is free of undefined behaviour, with or without a contract",
+   "why": "That UB-freedom rules out reachable handles to dead or layout-mismatched objects in the proved targets, leaving only the documented development-binary and resource-exhaustion exclusions."
+  }
+ ]
+}

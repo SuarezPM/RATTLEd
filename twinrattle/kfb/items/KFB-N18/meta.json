@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N18",
+ "source": "reference/README.md",
+ "line": 126,
+ "section": "No verdict: Typing",
+ "quote": "Dereferencing a raw pointer to `!`",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case15::g: a `!` is behind a raw pointer",
+   "skipped": [
+    "skipped 31790 cases::case15::g: a `!` is behind a raw pointer"
+   ]
+  }
+ },
+ "expected_refusal": "behind a raw pointer"
+}

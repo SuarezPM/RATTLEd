@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-060",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 357,
+ "section": "Safe code can corrupt memory in an unproved build",
+ "quote": "A reference to a closure, an async block, a returned `impl Trait` or its associated type is taken to be no longer than its function's lifetimes, though such a type can outlive them. So a closure or an impl that takes one at every lifetime can make any borrow `'static`.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: this has to work for every lifetime, and doesn't"
+  },
+  "X": {
+   "refused": "error[E0310]: the parameter type `F` may not live long enough\n --> workspaces/lab/scratch/tr-kfb-n/KFB-060/case.twin.rs:5:5\n  |\n5 |     both(g, Box::leak(Box::new(_f)), x)\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |     |\n  |     the parameter type `F` m"
+  }
+ }
+}

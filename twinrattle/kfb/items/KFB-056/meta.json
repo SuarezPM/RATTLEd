@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-056",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 346,
+ "section": "It silently runs other code than you would expect",
+ "quote": "Only the library should implement `DerefMove`, but an impl for a `&dyn A` or a `&mut dyn A` of your own trait is accepted. Calls of its `deref` and `deref_mut` are then left out after a move out of such a pointer, and where a pattern such as `_` reads nothing.",
+ "status": "not-reproduced",
+ "detected_by": [
+  "C-refuses"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "refused": "error: a supertrait, or the bound of an associated type, needs an impl of `Deref`"
+  },
+  "X": {
+   "status": 99,
+   "stdout_excerpt": ""
+  }
+ }
+}

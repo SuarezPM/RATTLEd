@@ -1,0 +1,67 @@
+{
+ "entry": "ce:asyncfuncai-rattlesnake@0fe23c27aa64",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:11:40Z",
+ "characters": 5267,
+ "claims": [
+  {
+   "quote": "With 32-pixel rows, a 4-pixel gap and two extra rows on each side, the calculation returns these ranges.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "demo"
+  },
+  {
+   "quote": "A height of 16.1 and gap of 0.2 put row 999,999 at 16,299,984.844408035 pixels",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Rust fallback"
+  },
+  {
+   "quote": "The next pass consumes the remaining 23,504 pixels and lands on row 5,000.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Rust fallback"
+  },
+  {
+   "quote": "All 10,000 inputs matched MyGo at commit 803ebee for row lookup, row top, total height, move-to and scrollbar metrics.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Rust fallback"
+  },
+  {
+   "quote": "A layout pass can walk 4,096 rows.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "Rust fallback"
+  },
+  {
+   "quote": "The demo computes ranges without drawing a window.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "demo"
+  }
+ ],
+ "limits": [
+  "Fixed-height list calculations only.",
+  "Native Rattle compilation and proof checking remain unverified.",
+  "No window, renderer or webview has been ported.",
+  "Use finite offsets, positive fixed heights, nonnegative gaps and valid indices with representable arithmetic.",
+  "The window model leaves out pinned rows, transitions, measurement and scheduling.",
+  "Variable-height lists and platform integration are future work.",
+  "It does not cover the full layout loop.",
+  "Integer tests alone cannot establish fractional parity.",
+  "It does not run the Rust tests or verify the foreign interface.",
+  "No claim of a faster framework or verified binary follows from a passing math test."
+ ],
+ "dropped": [
+  {
+   "quote": "All 17 demo checks passed against a simplified Go reference.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "demo"
+  }
+ ],
+ "dropped_limits": 0
+}

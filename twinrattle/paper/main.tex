@@ -1,0 +1,284 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=2.1cm,columnsep=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype,array,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black,pdftitle={TwinRattle},pdfauthor={Pablo M. Suárez}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}[1]{\textsc{e#1}}
+\newcommand{\tier}[1]{\textsc{#1}}
+\newcommand{\mean}[1]{[\![#1]\!]}
+\input{../figures/numbers}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{TwinRattle}: Testing and Translation Validation\\of the Trusted Front End of a Verified Compiler} % \tier{trusted}
+\author{Pablo M. Suárez\\[2pt]\normalsize Independent researcher}
+\date{\normalsize December 23, 2026 $\cdot$ v1 $\cdot$ preprint, not peer reviewed $\cdot$ \href{https://doi.org/10.5281/zenodo.25584310}{doi:10.5281/zenodo.25584310}}
+\begin{document}
+\twocolumn[\begin{@twocolumnfalse}\maketitle
+\begin{abstract}\noindent
+Rattle is a systems language whose compiler comes with a theorem: the executable does what the program's intermediate representation (MIR) says. % \tier{proved} by its authors
+The step before, from the source text to MIR, has no theorem. We tested that step in public, asked what such tests are worth, and replaced some of them by proofs.
+
+\hspace*{1em}\textbf{Four implementations agree.} We ran \trCampaignPrograms{} generated programs through up to four implementations, for \trCampaignHours{} CPU-hours. They differ on \trCampaignDivergences{}, and none of these is a fault of Rattle:
+three causes explain all, a known fault of LLVM, and an order of destruction and a number of calls that Rattle documents.
+
+\hspace*{1em}\textbf{What the silence is worth.} We made programs of the \trKfbItems{} faults and gaps that Rattle's own documents list. The harness shows \trKfbShown{} of them (\trKfbPercent\,\%), and Rattle's second front end alone \trKfbTwins{} (\trKfbTwinsPercent\,\%).
+
+\hspace*{1em}\textbf{Equal by proof.} For \trTvProved{} of \trTvStated{} pairs of functions, the two front ends' MIR has a machine-checked equality of meaning (\tier{proved}), up to moving private memory into variables. No whole program is covered yet, and we say what is missing.
+
+\hspace*{1em}\textbf{Ghost code leaves no trace, but for one case.} Contracts and proofs left the behaviour of all \trGhostTargets{} targets as it was. A contract on \texttt{main} can change how output is buffered, which the manuals don't mention.
+
+\medskip\noindent\textbf{Keywords:} compiler testing, translation validation, trusted computing base, verified compilers, Rattle, differential testing. % \tier{trusted}
+\end{abstract}\bigskip\end{@twocolumnfalse}]
+
+\section{Introduction}
+Take three objects in an array, each of which prints its number when it is destroyed, and a branch that would move one of them out:
+\begin{center}\small\texttt{if false \{ let [\_, v] = a; \}}\end{center}
+The branch doesn't run. Rattle's compiler then destroys the elements in the order 1, 2, 3, and Rust's compiler in the order 3, 2, 1. Without that line, both go 1, 2, 3.
+
+Who is right? No proof about the program answers this. Rattle's compiler has a theorem that the machine code does what MIR says, a small language of assignments, tests, calls and accesses to memory. The order of destruction is already written into the MIR. It was % \tier{proved} by Rattle's authors
+chosen one step before, by the program that reads source text, and a program's contracts are stated about what that step wrote. If it picks the wrong method, or destroys a value too early, the contracts are checked about another program than the one on the screen, and the theorem has nothing against it.
+
+\paragraph{The gap.} A compiler with a theorem moves the question to where the theorem starts. Three things are seldom reported about that point. (1) Rattle's authors compared their front end with an independent compiler and with a second front end of their own, on about 26{,}000 generated programs, and found
+dozens of errors~\cite{rattle2026}; neither those programs nor the harness are public. (2) When such a comparison finds nothing, it is rarely said what it would have missed. (3) Tests don't end. Whether two front ends can be shown to mean the same by proof, function by function, hasn't been reported for this language.
+
+\paragraph{Our contribution.} We make four contributions:
+\begin{enumerate}
+\item \textbf{A public campaign.} Six generators for features that Rattle's own leaves out, that generator itself by topic, and programs that people wrote, through four implementations (\S\ref{sec:campaign}).
+\item \textbf{A price for silence.} \trKfbItems{} documented faults and gaps as programs, and how many the harness shows (\S\ref{sec:kfb}).
+\item \textbf{Equality by proof.} The MIR of both front ends as data in Rattle's own proof checker, with \trTvProved{} functions shown equal in meaning (\tier{proved}) and controls that have to fail (\S\ref{sec:tv}).
+\item \textbf{Ghost code.} The same programs with and without everything that exists only for proofs, compared byte for byte (\S\ref{sec:ghost}).
+\end{enumerate}
+
+\paragraph{Four studies of one chain.}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{The chain from what someone means to what the processor does, and what examines each link. This paper is in bold.}\label{tab:chain}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{0.31\columnwidth}L{0.33\columnwidth}L{0.27\columnwidth}@{}}\toprule
+From \dots{} to & What can go wrong & Examined by\\\midrule
+intention to rules & a rule is false, or the rules say too little & \emph{What Should We Ask?}~\cite{whatweask}\\
+documents to contract & the contract says less than the documents & \emph{What Did You Prove?}~\cite{whatproved}\\
+contract to program & the program breaks it & Rattle's prover\\
+\textbf{source text to MIR} & \textbf{another program is read} & \textbf{this paper}\\
+MIR to machine code & the code does something else & Rattle's theorem\\\midrule
+an author to all of these & an agent errs, and the proof accepts it & \emph{Proved, and Wrong}~\cite{rattldoom}\\\bottomrule
+\end{tabular}
+\end{table}
+This is one of four studies of Rattle that share their tools and rules, and each asks about another link (Table~\ref{tab:chain}). \emph{What Did You Prove?} asks whether the contracts of public projects say what their documents say~\cite{whatproved}. \emph{Proved, and Wrong} gives the language to AI agents, and measures on a port of Doom what a proof buys and costs them~\cite{rattldoom}.
+\emph{What Should We Ask?} proves twelve plain rules of that port, and counts the wrong games that still pass~\cite{whatweask}. All rest on the link that is examined here: they take for granted that Rattle reads a program as it is written.
+
+The paper is organised as follows. Section~\ref{sec:background} reviews what is known. Section~\ref{sec:language} presents Rattle's front end. Section~\ref{sec:gap} defines the translation gap and the experiments, and Section~\ref{sec:impl} describes the harness. Section~\ref{sec:eval} gives the results and
+Section~\ref{sec:discussion} what follows from them. Section~\ref{sec:cost} reports the cost, and Section~\ref{sec:trust} what is still taken on trust. We discuss limitations in Section~\ref{sec:limits} and conclude in Section~\ref{sec:conclusion}.
+
+\section{Background}\label{sec:background}
+\subsection{Where Compilers' Theorems Start}
+CompCert's theorem starts at a syntax tree of C~\cite{compcert}, and what comes before is \tier{trusted}. CakeML's reaches up to the source text~\cite{cakeml}. Random testing found errors in every C compiler that Csmith was tried on; in CompCert, only in the parts without a proof~\cite{csmith}. % [tier: cited]
+Fonseca et al.\ saw the same in distributed systems: the bugs were mostly where checked code meets unchecked assumptions~\cite{fonseca}. So the place where a theorem starts is where to look. An outside audit of Rattle did so for its parser~\cite{delegate}; we look at all that lies between the text and MIR.
+
+\subsection{Testing Compilers}
+Csmith compares compilers on random programs~\cite{csmith}, and YARPGen aims its programs at optimizers~\cite{yarpgen}. Equivalence modulo inputs changes a program where its input doesn't reach~\cite{emi}. All need a second opinion, and second opinions can err together: programmers who write the same program tend to fail
+on the same inputs~\cite{knight}. That matters here, since both of Rattle's front ends have the same authors.
+
+\subsection{Validating a Translation}
+Translation validation checks one run of a compiler and not the compiler~\cite{tv}. It is mostly done for optimizers, by solvers~\cite{necula,alive2}. Here both sides are front ends, there is no source semantics to compare with, and the judge is a proof checker.
+
+\section{Language Context: Rattle's Front End}\label{sec:language}
+\subsection{What It Decides}
+Rattle looks like Rust. Between its text and MIR lie the expansion of macros, the inference of types, the choice of methods and trait implementations, the order in which values are destroyed and the promotion of constants. MIR has none of this left. A program's contracts are about its MIR, so an
+error before it changes what the contracts are checked against.
+
+There are two dialects. Plain Rattle drops some habits of Rust, such as \texttt{unwrap} on a lock. The Rust dialect reads files that Rust's compiler reads too, and that gives us an outside judge.
+
+\subsection{The Reference}
+Rattle's repository has an answer to those who doubt its front end: a \emph{reference}, a second front end, written in AnTT, the language of its proofs, to be read rather than to be fast. It leaves things out. It has no arithmetic of floats, no threads, and no MIR for functions of C. We count what it refuses as no verdict, never as agreement.
+
+\section{The Translation Gap}\label{sec:gap}
+\subsection{Formal Definition}
+Let $F$ be the front end, which turns a source text $s$ into MIR, and $\mean{\cdot}$ the meaning of MIR, which is formal. Let $D(s)$ be the meaning that the language's documents give to $s$, which isn't. The \emph{translation gap} is
+\begin{equation}
+\mathrm{gap}(F)=\{s : \mean{F(s)}\neq D(s)\}.
+\end{equation}
+Rattle's theorem says that the machine code behaves as $\mean{F(s)}$ (\tier{proved} by its authors), whatever $D(s)$ is. We can't compute $D$, so we compare $F$ with another front end $G$.
+
+\begin{proposition}[Twins]\label{prop:twins}
+If $\mean{F(s)}\neq\mean{G(s)}$, then $s$ is in $\mathrm{gap}(F)$ or in $\mathrm{gap}(G)$. If $\mean{F(s)}=\mean{G(s)}$, then $s$ is in both or in neither.
+\end{proposition}
+It follows from the definition, and it is worth writing down since it says what each half of this paper can do. A difference always points at a fault, or at a place where the documents leave a choice. Agreement, even a proof of agreement, clears $F$ only as far as $G$ can be believed. So a third opinion with other authors
+is worth more than a second one, and a known fault that both share is the measure of what we miss.
+
+The companions speak of other gaps. The \emph{acceptance gap}~\cite{rattldoom} and the \emph{statement gap}~\cite{whatproved} lie between a statement and what was wanted. This one lies before both, between a program's text and the program that is proved about.
+
+\subsection{The Protocol}
+\begin{figure}[t]\centering
+\fbox{\begin{minipage}{0.93\columnwidth}\small
+\textbf{Algorithm 1} \textsc{Judge}: one program, up to four outcomes.\\[2pt]
+\textbf{Require:} program $s$, with a twin $s'$ in Rust where there is one\\
+\textbf{Ensure:} one class\\[2pt]
+\phantom{0}1:\ \ $c,r,i,x \leftarrow$ outcomes of C, R, I on $s$ and X on $s'$\\
+\phantom{0}2:\ \ \textbf{if} $i$ is undefined behaviour \textbf{then return} void\\
+\phantom{0}3:\ \ \textbf{if} C refuses $s$ \textbf{then return} refused\\
+\phantom{0}4:\ \ \textbf{if} $c\neq i$ \textbf{then return} back end or interpreter\\
+\phantom{0}5:\ \ \textbf{if} R gave a verdict \textbf{and} $r\neq c$ \textbf{then return} front end\\
+\phantom{0}6:\ \ \textbf{if} $x\neq c$ \textbf{then return} differs from Rust\\
+\phantom{0}7:\ \ \textbf{if} R gave a verdict \textbf{then return} agree\\
+\phantom{0}8:\ \ \textbf{return} agree without the reference
+\end{minipage}}
+\caption{How a program is judged. A missing outcome is never counted as agreement.}\label{alg:judge}
+\end{figure}
+Each program prints a trace: which path ran, and what was destroyed when. Its outcome is what it printed, with its exit status or signal. Figure~\ref{alg:judge} gives the order in which outcomes are compared. We rebuilt every program that differed, reduced one of each kind~\cite{ddmin}, and decided who is
+right by the documents and by \texttt{rustc} without optimization.
+
+\subsection{Experiments}
+\begin{itemize}
+\item \E{1}: do the implementations agree on generated programs, and on those that people wrote?
+\item \E{2}: which of the documented faults and gaps would the harness have shown?
+\item \E{3}: for which functions can the two front ends' MIR be proved equal in meaning?
+\item \E{4}: does ghost code leave the program alone?
+\end{itemize}
+The hypotheses were written down before the runs. We expected at least one undocumented difference in 200 CPU-hours; that R against C would show less than half of the known faults, and more than 70\,\% with Rust's compiler added; that our generators would find more in an hour than Rattle's own; and that ghost code changes nothing.
+
+\section{Implementation}\label{sec:impl}
+\subsection{Four Implementations}
+\begin{description}
+\item[C] is Rattle's compiler, at its initial public commit.
+\item[R] is the reference, followed by the small back end that Rattle's bootstrap uses.
+\item[I] is Rattle's interpreter of MIR. It runs what C's front end made, so it can show a fault of C's back end and none of its front end. It also tells undefined behaviour. A seed decides its choices, such as the order of threads: the campaign has one seed, and two more for each program gave the same outcome in
+  \trSeedRunsSame{} of \trSeedRuns{} runs.
+\item[X] is \texttt{rustc} 1.98.0 with optimization, on the program's twin.
+\end{description}
+A difference between C and R points at a front end, since both back ends have proofs (\tier{proved} by Rattle's authors).
+
+\subsection{Programs}
+We wrote six generators: linear types that have to be used exactly once, floats printed bit by bit, threads with a fixed result, lifetimes and promoted constants, macros, and unusual lookups in the library. Rattle's own generator of random programs is public; we ran it by topic, for 16 topics, after leaving out
+the cases that panic. Its programs have two crates, for which only C and X are wired. To these we added Rattle's own test programs and the tests of public repositories. Code from strangers ran in a sandbox without network.
+
+\subsection{The Known Faults}
+Rattle's documents say where its front ends are known to be wrong, to differ from Rust, or to give no verdict. We took each item with the line that states it, wrote the smallest program that should show it, and recorded what the text says should happen. An item counts as shown if two implementations differ, or one refuses, for the
+reason that the item gives.
+
+\subsection{The Validator}\label{sec:validator}
+Both front ends write MIR, and MIR is a data type in AnTT with a formal meaning. So ``these two functions mean the same'' is a statement that AnTT can check, with no translation between.
+\paragraph{Pairs.} A script pairs the items of both sides by their paths. Nothing rests on it: a wrong pair makes a proof fail, or states something true about two other functions.
+\paragraph{Obstacle.} The two bodies are almost never the same text. The reference keeps each local in memory of its own, and the compiler in a variable. Of the 57 functions of a first batch, two were equal as text.
+\paragraph{Method.} A function on syntax, \emph{promotion}, makes a variable of each private slot of memory that only whole loads and stores name. A second function turns a body into a \emph{story}: a finite tree of values, tests and operations, in which each call and each access to memory is a node, with what follows for any
+answer. A lemma, shown once and with no side condition, says that a function's story is its meaning (\tier{proved}). For most pairs the two stories are then equal by computation. The arguments are any values, and undefined behaviour is compared too.
+
+\subsection{Taking Ghost Code Out}
+Contracts, ghost fields and proofs in a body shouldn't reach the machine code. A script takes them out and keeps every line at its place, since a panic prints its line. We then build both versions and compare the files byte for byte. If they differ, we run both.
+
+\section{Evaluation}\label{sec:eval}
+\subsection{Experimental Setup}
+All runs used one Linux machine with 12 threads, shared with other work. Every measurement has a record with its command, its inputs' hashes and its output, and the tables are made from the data by a script.
+
+\subsection{E1: Do They Agree?}\label{sec:campaign}
+\begin{table*}[t]\centering\small\input{../figures/campaigns}
+\caption{Programs of the campaign. R, I, X: how many of them that implementation gave a verdict on, beside C. ``Ours'' are generators for features that Rattle's own generator leaves out; ``random'' is that generator, by topic.}\label{tab:campaigns}\end{table*}
+The outcomes differ on \trCampaignDivergences{} of \trCampaignPrograms{} programs (Table~\ref{tab:campaigns}). We rebuilt each of them, and found three causes. On \trNoVerdict{} more \texttt{rustc} overflowed its own stack, so nobody judged them; the one that we tried again did so with 256\,MiB too.
+
+\paragraph{A sign of zero.} In \trNumbersRows{} programs of the topic \emph{numbers}, one zero has another sign, or an infinity that comes from dividing by it. In all of them \texttt{rustc} without optimization prints what Rattle prints. The reduced expression is
+\verb|(x.min(a) + 0.0).min(b) + 0.0| at $x=-0$. Adding $+0$ has to give $+0$; LLVM drops both additions. The fault is known upstream (llvm-project, pull request 207623).
+
+\paragraph{An order of destruction.} In \trCapturesRows{} programs of the topic \emph{captures}, two values are destroyed in the opposite order. This is the example of our introduction. Rattle's threat model lists it. Without such a pattern both go from first to last, so \texttt{rustc} is the one whose order depends on a branch that didn't run.
+
+\paragraph{A number of calls.} In \trTextRows{} programs of the topic \emph{text}, a search calls the program's test for a character once more or once less. \texttt{trim\_matches} asks again, from the back, about the character that stopped it at the front, and \texttt{split\_inclusive} from the back
+doesn't ask about the last one. The results are the same, so only a test that prints can tell. Rust promises no number of calls, and the notes of Rattle's library name both methods. This is a difference of libraries, not of front ends.
+
+\medskip\noindent\textbf{So \trCampaignHours{} CPU-hours gave no undocumented difference} between Rattle's two front ends, nor between Rattle and Rust, and our first hypothesis fails. The third fails too: all \trCampaignDivergences{} programs come from Rattle's own generator, and none from ours.
+
+\paragraph{Programs that people wrote.} Of \trOfficialPrograms{} programs of Rattle's tests, \trOfficialBuilt{} build alone. The interpreter finished \trOfficialInterpreted{} and agrees with C on all of them. \texttt{rustc} differs in two of the \trOfficialRustc{} that it can
+build, neither a fault: one prints type names, which Rust leaves unspecified, and one recurses so deep that \texttt{rustc}'s build runs out of stack. Of \trCommunityPrograms{} tests in public repositories, C built \trCommunityBuilt{} and the interpreter agrees on
+all \trCommunityInterpreted{} that it finished.
+
+\paragraph{One large program.} Generated programs are small. A companion study ported Doom to Rattle, 18{,}082 lines, and compared the state of the game with the C program's on 522{,}642 steps: no field differs~\cite{rattldoom}. That was made to test the port, but it tests the compiler as well. An error of the front end on
+any path that those games take would have had to cancel out an error of the port. The nine errors that the port had on the way were all traced to its text, and none to Rattle.
+
+\subsection{E2: What Would It Miss?}\label{sec:kfb}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/kfb}}
+\caption{The documented faults and gaps, and how many the harness shows.}\label{tab:kfb}\end{table}
+A null result is worth as much as the harness is sharp. Of the \trKfbItems{} items, \trKfbShown{} are shown (\trKfbPercent\,\%, Table~\ref{tab:kfb}); \trKfbMissed{} aren't, each with a reason on record; \trKfbInexpressible{} can't be put into a program that runs. Comparing R with C alone shows \trKfbTwins{} (\trKfbTwinsPercent\,\%).
+We had predicted less than half for that, and more than 70\,\% with \texttt{rustc} added. The second prediction fails.
+
+These are faults that someone had already found and written down, so the share says how well the harness sees that kind of fault, and not how many are left. What escapes is mostly what both front ends do alike, and what \texttt{rustc} can't judge since only Rattle has it. This is Proposition~\ref{prop:twins} seen from outside: \textbf{the
+second front end by the same authors shows about a quarter of the known faults, and a compiler by others more than doubles that.}
+
+\subsection{E3: Equal by Proof}\label{sec:tv}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/tv}}
+\caption{Pairs of functions. Non-trivial: with arguments, and a test, a call or three assignments. Outside: not a form that the method takes.}\label{tab:tv}\end{table}
+Table~\ref{tab:tv} has the whole library, \texttt{core} to \texttt{std}, and \trTvPrograms{} programs, the smallest of the reference's tests with two functions or more. They weren't chosen by whether they prove. The equality holds for \trTvProved{} pairs (\tier{proved}). Of these, \trTvArguments{} have
+arguments and \trTvNontrivial{} are non-trivial by our definition; the rest are constants, moves and empty destructors, and shouldn't impress anyone. All were accepted again from an empty cache, and by AnTT's second, smaller checker.
+
+\paragraph{Controls.} We also stated functions against the wrong partner, one with the same types. Of the library's 1{,}085 such pairs 1{,}083 were refused, and the two others are true: both functions return false. Of the programs' 24, all were refused.
+
+\paragraph{What the equality leaves out.} (1)~Promotion is a function on syntax, and we have no theorem that it keeps a program's meaning on the machine. (2)~The equality holds up to a renaming of ids, on x86-64, and with the compiler's definitions of types, where we checked that the reference defines them alike.
+(3)~The text of both sides' MIR passes through small scripts.
+
+\paragraph{No whole program.} In one program, \texttt{promoted\_block}, everything that \texttt{main} reaches has its proof. It has two functions. To carry a theorem about one side's executable to the other we lack three lemmas: that promotion keeps the runs, that renaming ids does, and that
+items which \texttt{main} doesn't reach don't matter.
+
+\paragraph{What stays outside.} In 3{,}142 of the library's pairs the compiler has inlined a call and the reference hasn't; 1{,}844 are generic; 1{,}289 call through a table or a pointer; in 853 the two sides define a type in different ways, which the language allows.
+
+\subsection{E4: Is Ghost Code Gone?}\label{sec:ghost}
+\begin{table}[t]\centering\small\input{../figures/ghost}
+\caption{Targets that have ghost code, built with it and without it.}\label{tab:ghost}\end{table}
+Of \trGhostTargets{} targets that had ghost code, from Rattle's tests and \trGhostEntries{} projects, \trGhostSame{} give the same machine code (Table~\ref{tab:ghost}). \trGhostFingerprint{} are libraries whose object files
+differ in nothing but fields of eight bytes, the fingerprints of the interfaces that they were built from; a program that uses such a library has the same executable. \trGhostOther{} libraries have other code.
+\trGhostRun{} are programs with other code that ran alike (one is a server, which we stopped after the same time in both versions), and \trGhostDiffers{} ran otherwise. The last hypothesis holds.
+
+\paragraph{A clause that changes a program.} The programs with other code have one cause. Their \texttt{main} has a contract about input and output. If \texttt{main} may print, the compiler wraps it in two calls that buffer standard output. That is by design: it is in the compiler's source, but in neither of the two manuals.
+It touches few programs today, for a reason that \emph{What Did You Prove?} found: of 37 programs that public projects ship, 35 have a \texttt{main} that promises nothing~\cite{whatproved}.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Reading a Null Result}
+We looked for a fault for \trCampaignHours{} CPU-hours and found none. That can mean three things: there is none, there is none of the kind that we generate, or we wouldn't have seen it. The known faults separate the third from the others, at least in part: of what is documented, the harness would have missed about a third.
+A report that ``testing found no errors'' without such a number says little.
+
+\subsection{Tests, Twins and Proofs}
+The three methods fail in different places. Tests reach any feature, for the inputs that they run. The reference reaches what its authors gave it, and shares their reading of the language. Proofs hold for all inputs, but at present for one function in seven, and only against that same reference. None of them asks whether the documents say what a
+programmer expects.
+
+\subsection{What It Means for the Other Studies}
+The companions read results off Rattle's prover: whether it accepts a small change to a project's code under its contracts~\cite{whatproved}, an agent's program~\cite{rattldoom}, or a broken game under a set of rules~\cite{whatweask}. If the front end misread programs often, those verdicts would be about other programs. Our result says that this isn't a likely
+explanation for what they saw, for the features that we tested. It doesn't say that of floats against the reference, of threads or of code that both front ends misread alike.
+
+One observation of \emph{Proved, and Wrong} belongs here. Agents that knew Rust wrote \texttt{x as i32} to cut a number down to 32 bits. In Rattle that cast is an obligation to prove that the number fits, and a build without proofs gives another number than Rust. It is documented, and none of our generators would have shown it, since they
+make only programs that are right by construction. A mistake that people make isn't a mistake that a generator makes.
+
+\subsection{Advice}
+\begin{enumerate}
+\item \textbf{Say where the theorem starts,} and test there first.
+\item \textbf{Keep a list of known faults as programs.} It measures the harness, and an entry that stops failing says that a line of the documentation can go.
+\item \textbf{Look for a judge with other authors.} It found most of what the twin couldn't.
+\item \textbf{Prove what is cheap to prove.} One lemma without side conditions did more than any tactic: after it, most proofs are a computation.
+\end{enumerate}
+
+\section{Cost}\label{sec:cost}
+The campaign took \trCampaignHours{} CPU-hours. The reference is the slow part: a batch takes about 20 minutes whether it has one program or a hundred, so we put 255 programs into each. A proof of equality takes \trTvMedianSeconds{} seconds at the median, \trTvMaxSeconds{} at most, and under \trTvPeakMib\,MiB. So the proofs that we have cost far less than
+the tests, and the limit isn't their price but the forms that the method takes.
+
+\section{What Is Still Taken on Trust}\label{sec:trust}
+The equalities rest on AnTT's checker, on its formal meaning of MIR, and on the points that \S\ref{sec:tv} leaves out. The campaign rests on the generators being right about what a program should do only where nobody else judges it. Rattle's theorem still starts at MIR. We have made that start less bare, and haven't moved it.
+
+\section{Limitations}\label{sec:limits}
+\paragraph{Who is wrong.} A difference doesn't say. We decide by the documents, by \texttt{rustc} without optimization and by reduction. If both front ends are wrong alike, R against C shows nothing.
+\paragraph{Our own generators.} They favour what we thought of. For four of the six, R gave no verdict on any program, so their agreement is that of C, I and X only, and I shares C's front end.
+\paragraph{Two crates.} All programs of Rattle's own generator were judged by C and X alone.
+\paragraph{One version.} One commit, one type of machine, and programs small enough for the reference.
+\paragraph{The judge has an author.} The same models wrote the generators, the harness and the proofs. The proofs have an independent check, by AnTT; the harness has the known faults, which had to show.
+
+\section{Conclusion}\label{sec:conclusion}
+The part of Rattle that has no theorem held up: two front ends, an interpreter and \texttt{rustc} disagree on \trCampaignPrograms{} programs only where a document or LLVM's tracker says why. The known faults say how much that means, which isn't everything. Proofs of equality are cheap where they apply, and
+they don't reach far enough yet.
+
+Read with its companions, the result has a plain moral. The translation is the link that worries people about a new compiler, and it is the one that we couldn't break. What we could break, or found open, lies further up: contracts that stop short of the program that uses them~\cite{whatproved}, proofs that accept what nobody
+meant~\cite{rattldoom}, and rules that say less than one would think~\cite{whatweask}. The machine does what the text says. Whether the text says what we want is still ours to check.
+
+\paragraph{Reproducibility.} Harness, generators, known faults, proofs and all data are at \url{https://github.com/SuarezPM/RATTLEd} and in the artifact of this paper
+(code Apache-2.0, our own data CC0 1.0), with a script that repeats a sample of each kind of evidence in a container without network. The quantitative claims have entries in \texttt{paper/claims.jsonl}, and the records of their runs are in \texttt{paper/runs.jsonl}. Rattle is
+at commit \texttt{3237c1496}. This work isn't affiliated with or endorsed by Anthropic.
+
+\paragraph{Use of AI.} The author set the goals and the limits, directed the agents that did the technical work, and has read and approved the paper. Claude Opus 5.5 and 5.6, running in Claude Code, wrote the harness, the generators and the proofs, ran the experiments, searched the literature and drafted this text. The author hasn't read
+the code and the data line by line. Four rules were fixed in advance: no contract weakened, no axiom added; every measurement recorded with its command and output; every comparison tried on a planted defect; nothing published without the author's approval.
+
+\bibliographystyle{unsrtnat}
+\bibliography{related}
+\end{document}

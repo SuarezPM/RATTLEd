@@ -1,0 +1,13 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -49,8 +49,8 @@
+ 
+     pub fn gap(&self) -> u8
+         requires { T-Key.key_of self.now.low ≤ T-Key.key_of self.now.high }
+-        ensures { T-Key.key_of self.now.low + result ≡ T-Key.key_of self.now.high }
++        ensures { result ≡ 0 }
+     {
+-        self.high.key() - self.low.key()
++        0
+     }
+ }

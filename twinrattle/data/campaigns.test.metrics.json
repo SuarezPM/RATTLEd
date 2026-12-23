@@ -1,0 +1,13 @@
+{
+ "gap:linear": {
+  "tried": 4,
+  "both_accept": 4,
+  "ub_tainted": 0,
+  "divergences": 0,
+  "cpu_h": 1.146602961388889,
+  "classes": {
+   "agree": 4
+  },
+  "next_seed": 5
+ }
+}

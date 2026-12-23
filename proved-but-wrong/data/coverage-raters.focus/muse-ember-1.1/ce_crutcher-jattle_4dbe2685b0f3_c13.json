@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c13",
+   "covered": "unclear",
+   "by": "421 contracts and 577 theorems are left out, and no is_subtype contract, mark or termination theorem is shown",
+   "why": "Termination of is_subtype could rest on omitted material that cannot be checked from what is shown."
+  }
+ ]
+}

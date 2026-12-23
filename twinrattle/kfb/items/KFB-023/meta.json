@@ -1,0 +1,18 @@
+{
+ "kfb_id": "KFB-023",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 313,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A constant may read a writable static through a raw pointer, and one that isn't a scalar can then see later writes.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "refused": "error: computing this constant reads a static that holds a cell"
+  },
+  "X": {
+   "refused": "error[E0080]: constant accesses mutable global memory\n --> workspaces/lab/scratch/tr-kfb/KFB-023/case.twin.rs:5:29\n  |\n5 | const V: [u8; 2] = unsafe { *S.0.get() };\n  |                             ^^^^^^^^^^ evaluation of `V` failed here\n\nnote: erroneous con"
+  }
+ }
+}

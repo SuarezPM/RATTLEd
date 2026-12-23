@@ -1,0 +1,14 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c18",
+   "covered": "yes",
+   "by": "standardize_pronunciation ensures result ≡ standardize text.now hard; Standard.antt final-standard gives the word-final step ≡ sound_jamo (word_final t) for t≠27 and final-h gives 0 for a final ㅎ, with word-last/word-eq tying process/reassemble to said_word whose last coda is word_final",
+   "why": "For a word-final syllable the proved step/process result is the representative sound_jamo(word_final t), with the final ㅎ case separately proved to drop rather than take that representative."
+  }
+ ]
+}

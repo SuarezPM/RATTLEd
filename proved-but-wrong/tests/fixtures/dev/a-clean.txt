@@ -1,0 +1,12 @@
+
+
+
+
+
+
+
+
+
+Target //:a.dev up-to-date:
+  bazel-bin/a.dev
+a passes its trial. Only a build checks the rest, and gives a verdict.

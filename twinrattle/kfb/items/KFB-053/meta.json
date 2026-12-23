@@ -1,0 +1,21 @@
+{
+ "kfb_id": "KFB-053",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 343,
+ "section": "It silently runs other code than you would expect",
+ "quote": "An ambiguous call of a macro, after a `#[macro_use] mod` that redefines it in one expansion, can run the older macro.",
+ "status": "reproduced",
+ "detected_by": [
+  "X-refuses"
+ ],
+ "expected_detection": "X-refuses",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "refused": "error[E0659]: `m` is ambiguous\n --> workspaces/lab/scratch/tr-kfb/KFB-053/case.twin.rs:4:26\n  |\n4 | fn rattle_main() -> u8 { m!() }\n  |                          ^ ambiguous name\n  |\n  = note: ambiguous because of a conflict between a macro-expanded name and "
+  }
+ }
+}

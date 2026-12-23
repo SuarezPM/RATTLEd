@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -45,6 +45,8 @@
+     #[total]
+     pub fn contains(&self, key: u8) -> bool
+         ensures { result ≡ self.now.has key }
++        requires { key < 3 }
++        requires { key > 200 }
+     {
+         if key < self.key {
+             return is_below(&self.left, key);

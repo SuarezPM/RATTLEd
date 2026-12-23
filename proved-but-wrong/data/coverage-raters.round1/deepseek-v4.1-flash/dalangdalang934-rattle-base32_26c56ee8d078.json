@@ -1,0 +1,21 @@
+{
+ "entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:55Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "dynamic_offset's ensures { result ≤ 15 } and #[total]",
+   "why": "A nonnegative offset ≤ 15 makes offset + 4 ≤ 19, which is within a 20-byte digest."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "otp_digits's requires { 0 < modulus } and ensures { result < modulus }",
+   "why": "The contract directly proves the stated implication for any modulus satisfying the precondition."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entry": "ce:olivetty-lector@408f58f8cb45",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:25Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "no contract or mark on overflow behaviour; gap //:lector_fast proved=false",
+   "why": "Nothing shown says arithmetic stops instead of wrapping, and the project-wide claim includes code outside the proved contracts."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/huf4.rt #[total] fn fast4",
+   "why": "Total on fast4, with no requires on fast4, means it always returns and never panics."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/tokenizer.rt #[total] fn next",
+   "why": "Total on the tokenizer entry point means it always returns and never panics."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/tree.rt #[total] fn parse and #[total] fn build",
+   "why": "Total on the tree-builder entry points, with no requires, means they always return and never panic."
+  },
+  {
+   "claim": "c21",
+   "covered": "no",
+   "by": "no inflate contract or theorem shown",
+   "why": "No shown contract ties any inflate code to exact decoding as an RFC 1951 reference decoder."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 2,
+ "answers": [
+  {
+   "claim": "c4",
+   "covered": "unclear",
+   "by": "the contracts of amm/verification/v2/Payout.rt and Ordinary.rt (and other amm files) could not be read, and no specification was shown",
+   "why": "The claim about Deposit's shares matching the formula could rest on contracts that were not provided, so neither proof nor absence of proof can be determined."
+  }
+ ]
+}

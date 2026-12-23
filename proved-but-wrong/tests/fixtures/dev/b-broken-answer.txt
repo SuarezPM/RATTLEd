@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+
+Target //:a.dev up-to-date:
+  bazel-bin/a.dev
+error: computed as far as they go, the two types are `Path ℕ known.fields_of-self.count known.args.self.now` (expected) and `Path ℕ known.fields_of-self.count known.fields_of-self.count` (found)
+  --> proofs/Lib.antt:28:48
+   |
+28 | impl-Tally-count = record { returns = λ known. refl }
+   |                                                ^^^^
+      expected type `impl-Tally-count-ensures-as-written {𝓁} record {} known.this-call known.args.self known.fields_of-self.count`
+      but this has type `known.fields_of-self.count ≡ known.fields_of-self.count`
+      (to paste this, add: from Rattle.a.contracts use impl-Tally-count-ensures-as-written; from RattleGenerated.Prelude use ℕ; from std.Path use ◌≡◌)
+
+found 1 error

@@ -1,0 +1,10 @@
+# What `lab artifact pack PB` adds to this repo, from the root of project_rattle.
+git:workspaces/rattle-lab
+git:rattle rattle antt/lib antt/port antt/third_party x86-model LICENSE NOTICE README.md
+rattle/rattle/build/rattle
+rattle/rattle/bazel-bin/bazel/logic.hashes
+rattle/rattle/bazel-bin/bazel/checked_logic
+rattle/rattle/bazel-bin/library/core/core.rti
+rattle/rattle/bazel-bin/library/core/core.rtc
+rattle/rattle/bazel-bin/library/core/core.contracts
+rattle/rattle/bazel-bin/library/core/core.contracts.below

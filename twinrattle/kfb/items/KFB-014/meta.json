@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-014",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 304,
+ "section": "It silently runs other code than you would expect",
+ "quote": "In the dialect, a call's expected type reaches its arguments through an associated type that an impl for all types or a bound fixes, and not through a trait's function whose result the impl fixes, or a result that has an `impl Trait` beside the parameter. So an argument is coerced in place of the result, or the reverse, and a generic function runs at another type.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 15,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 25,
+   "stdout_excerpt": ""
+  }
+ }
+}

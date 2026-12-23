@@ -1,0 +1,94 @@
+{
+ "pair": "sidewinder",
+ "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+ "seed": 20261222,
+ "cases": 10000,
+ "planted": 14,
+ "seen": 14,
+ "faults": [
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "let f0 = h0 + c2 * 5;",
+   "new": "let f0 = h0 + c2 * 4;",
+   "result": "seen in 3590"
+  },
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "let g0_raw = st.h0 + 5;",
+   "new": "let g0_raw = st.h0 + 4;",
+   "result": "seen in 23"
+  },
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "let nh2 = h2 + (f1 >> 44);",
+   "new": "let nh2 = h2;",
+   "result": "seen in 47"
+  },
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "let nh1 = f1 & 0x0000_0fff_ffff_ffffu64;",
+   "new": "let nh1 = h1;",
+   "result": "seen in 3316"
+  },
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "    buf[rem] = 1;",
+   "new": "    buf[rem] = 2;",
+   "result": "seen in 827"
+  },
+  {
+   "file": "poly1305/src/lib.rt",
+   "old": "let r2 = (r >> 88) as u64;",
+   "new": "let r2 = (r >> 89) as u64;",
+   "result": "seen in 3303"
+  },
+  {
+   "file": "scalar/src/lib.rt",
+   "old": "block_counter.wrapping_add(1)",
+   "new": "if block_counter == 0xffff_ffff { 1 } else { block_counter + 1 }",
+   "result": "seen in 777"
+  },
+  {
+   "file": "simd8/src/lib.rt",
+   "old": "block_counter = block_counter.wrapping_add(8);",
+   "new": "block_counter = block_counter.wrapping_add(7);",
+   "result": "seen in 149"
+  },
+  {
+   "file": "simd8/src/lib.rt",
+   "old": "init.v12 = init.v12 + inc8;",
+   "new": "",
+   "result": "seen in 51"
+  },
+  {
+   "file": "avx2/src/lib.rt",
+   "old": "counter.wrapping_add(blocks6)",
+   "new": "counter.wrapping_add(blocks6 & 7)",
+   "result": "seen in 98"
+  },
+  {
+   "file": "avx2/src/lib.rt",
+   "old": "counter.wrapping_add(blocks_done)",
+   "new": "counter.wrapping_add(blocks_done + 1)",
+   "result": "seen in 3592"
+  },
+  {
+   "file": "aead/src/lib.rt",
+   "old": "let c = (ct.len() as u64)",
+   "new": "let c = (aad.len() as u64)",
+   "result": "seen in 2285"
+  },
+  {
+   "file": "aead/src/lib.rt",
+   "old": "poly1305_update_padded(&mut st, aad);",
+   "new": "if aad.len() > 0 && aad.len() % 16 == 0 { poly1305_update_padded(&mut st, aad); }",
+   "result": "seen in 1099"
+  },
+  {
+   "file": "aead/src/lib.rt",
+   "old": "        chacha20_xor(key, 1, nonce, data);\n        true\n    } else {",
+   "new": "        chacha20_xor(key, 1, nonce, data);\n        true\n    } else {\n        chacha20_xor(key, 1, nonce, data);",
+   "result": "seen in 946"
+  }
+ ]
+}

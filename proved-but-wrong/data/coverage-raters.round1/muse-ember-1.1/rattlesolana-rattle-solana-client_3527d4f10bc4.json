@@ -1,0 +1,87 @@
+{
+ "entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:36:59Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "no",
+   "by": "Swap has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that the Swap output equals the constant-product formula."
+  },
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "Swap has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that the Swap output meets a trader-specified minimum."
+  },
+  {
+   "claim": "c2",
+   "covered": "no",
+   "by": "Swap has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that the reserve product never decreases after a swap."
+  },
+  {
+   "claim": "c3",
+   "covered": "no",
+   "by": "Swap has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that the output reserve stays positive after a swap."
+  },
+  {
+   "claim": "c4",
+   "covered": "no",
+   "by": "Deposit has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that Deposit shares match the specified formula."
+  },
+  {
+   "claim": "c5",
+   "covered": "no",
+   "by": "Deposit has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that each Deposit payment is rounded up."
+  },
+  {
+   "claim": "c6",
+   "covered": "no",
+   "by": "Deposit has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that a Deposit remains within a stated maximum."
+  },
+  {
+   "claim": "c7",
+   "covered": "no",
+   "by": "Deposit has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that no reserve amount per share decreases on Deposit."
+  },
+  {
+   "claim": "c8",
+   "covered": "no",
+   "by": "Withdraw has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that each Withdraw payout is rounded down."
+  },
+  {
+   "claim": "c9",
+   "covered": "no",
+   "by": "Withdraw has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that a Withdraw payout stays within its reserve."
+  },
+  {
+   "claim": "c10",
+   "covered": "no",
+   "by": "Withdraw has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that both reserves stay positive after a withdrawal."
+  },
+  {
+   "claim": "c12",
+   "covered": "no",
+   "by": "Withdraw has no contract among the 40 contract-free functions and no crate mark",
+   "why": "No ensures clause states that the value of each remaining share never decreases on withdrawal."
+  },
+  {
+   "claim": "c26",
+   "covered": "no",
+   "by": "Wire functions have no contract and no total or never_panics crate mark",
+   "why": "Freedom from undefined behaviour alone does not prove that indexing or overflow will never abort."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"pair": "coilson↔python-json-strict", "entry": "ce:iluebbe-coilson@2d7e38c153ea", "seed": 20261222, "cases": 100000, "valid": 52099, "suite": {"files": 315, "wrong": []}, "labels": {"range": 126}, "minimized": {}}

@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:48Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "the #![never_panics] crate marks on crates/http, h2, h3, tls, and quic",
+   "why": "Each of those crates carries the #![never_panics] mark, which applies to every function in the crate."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "the 224 root src function marks and the limit listing the 58 remaining functions",
+   "why": "Exactly 224 root src functions are marked #[total] or #[never_panics], and the remaining 58 are identified as unproved."
+  },
+  {
+   "claim": "c16",
+   "covered": "yes",
+   "by": "src/worker.rt #[total] fn gap and its ensures clause",
+   "why": "gap is marked #[total] and its ensures clause gives an exact result for every case."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "the #[total] marks on round_robin and least_loaded in src/balance.rt",
+   "why": "Both functions are explicitly marked #[total]."
+  }
+ ]
+}

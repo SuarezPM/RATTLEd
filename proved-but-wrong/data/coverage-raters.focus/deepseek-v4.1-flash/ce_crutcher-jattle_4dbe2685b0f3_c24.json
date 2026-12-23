@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c24",
+   "covered": "partial",
+   "by": "the gap //tests/driver:driver_unproved and the limit 'Stack overflow is outside every theorem'",
+   "why": "The StackOverflowError-at-a-depth-limit part is excluded by the stated limit, and the remaining claim about run's handling of Julia errors rests on an unproved driver."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "answers": [
+  {
+   "claim": "c22",
+   "covered": "unclear",
+   "by": "No contract or theorem for `run` or `specs.eval` is shown, while 421 contracts and 609 theorems were left out",
+   "why": "The refinement claim could rest on those omitted contracts or theorems, so it cannot be judged from this excerpt."
+  }
+ ]
+}

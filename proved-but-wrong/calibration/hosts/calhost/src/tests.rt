@@ -1,0 +1,26 @@
+//! Example-based tests, as a crate would have them beside its proofs.
+
+use crate::{distance, find, half, larger, smaller};
+
+#[test]
+fn larger_picks_the_larger() {
+    assert!(larger(3, 5) == 5);
+    assert!(larger(9, 2) == 9);
+}
+
+#[test]
+fn smaller_picks_the_smaller() {
+    assert!(smaller(3, 5) == 3);
+}
+
+#[test]
+fn half_and_distance() {
+    assert!(half(9) == 4);
+    assert!(distance(2, 7) == 5);
+}
+
+#[test]
+fn find_finds() {
+    assert!(find(&[4, 8, 15], 8) == Some(1));
+    assert!(find(&[4, 8, 15], 16) == None);
+}

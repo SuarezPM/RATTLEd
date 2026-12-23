@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -43,7 +43,7 @@
+ 
+ #[total]
+ pub fn half(n: u8) -> u8
+-    ensures { result ≡ n / 2 }
++    ensures { elim (Some result) [ Some n ↦ ⊤ | None ↦ ⊥ ] }
+ {
+     n / 2
+ }

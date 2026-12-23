@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N21",
+ "source": "reference/README.md",
+ "line": 129,
+ "section": "No verdict: Typing",
+ "quote": "A `dyn` that leaves out an associated type, or whose traits have `Self` as an argument",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 5,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 5,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case18::main: a dyn leaves out an associated type",
+   "skipped": [
+    "skipped 31801 cases::case18::main: a dyn leaves out an associated type"
+   ]
+  }
+ },
+ "expected_refusal": "leaves out an associated type"
+}

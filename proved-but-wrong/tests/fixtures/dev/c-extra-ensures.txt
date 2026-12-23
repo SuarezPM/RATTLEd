@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+Target //:a.dev up-to-date:
+  bazel-bin/a.dev
+error: missing field(s) of `needs.max-needs`: returns-clause-extra
+  --> proofs/Lib.antt:22:7
+   |
+22 | max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error

@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-N03",
+ "source": "reference/README.md",
+ "line": 105,
+ "section": "No verdict: Names",
+ "quote": "A named impl, an associated type that is generic in more than lifetimes or an `impl Trait`",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 4,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "names: undecided \"a named impl or a generic associated type\""
+  }
+ },
+ "expected_refusal": "generic associated"
+}

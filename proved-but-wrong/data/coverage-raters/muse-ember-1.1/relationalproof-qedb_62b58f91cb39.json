@@ -1,0 +1,51 @@
+{
+ "entry": "ce:relationalproof-qedb@62b58f91cb39",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:39Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "split contents/left/right/halves, join contents, insert contents, and remove contents/removed",
+   "why": "On return, the split, join, insert and remove equations preserve the exact entry sequence, while split bounds each native side to 127–254 entries for inputs of length 255–508."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "concatenate sum/lower/upper",
+   "why": "For a Some result, lower is min(a.1, a.0+b.1) and upper is max(a.2, a.0+b.2), exactly shifting b's bounds by a's total and combining them."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "add_summary value/safe",
+   "why": "Whenever add_summary returns Some, safe requires start+p to lie in [-2^63, 2^63) for every supplied p between low and high, while value gives the returned sum as start+total."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "delta_offset bounds/full/fits",
+   "why": "For every index, fits and full partition the cases at 32+(index+1)*24≤4096, and bounds gives each successful record's start offset and end within the frame."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "recovery_end latest/fallback/recoverable/atomic",
+   "why": "Given the complete and prior_ok booleans, latest returns end for a complete group and fallback makes any incomplete-group success satisfy prior_ok and prior=start<end."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "split/join/insert/remove/fanout/split_point/fits, add_summary/concatenate, delta_offset, recovery_end, and write_allowed in layout.rt",
+   "why": "layout.rt contains proved contracts for page entry operations and sizing, i64/i128 sum bounds, the 24-byte delta offset, recovery_end, and the snapshot/latest/current ordering in write_allowed."
+  },
+  {
+   "claim": "c37",
+   "covered": "yes",
+   "by": "delta_offset bounds/full/fits",
+   "why": "Indices 0 through 168 satisfy 32+(index+1)*24≤4096, so 169 24-byte records fit after the 32-byte header, while index 169 is rejected by full."
+  }
+ ]
+}

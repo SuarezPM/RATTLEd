@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-003",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 293,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A derive doesn't ask its trait of a `T::Of<X>` whose `X` needs a derived impl, as `<K as ToOwned>::Owned` can, or of one that a bound fixes, as in `T: Iterator<Item = U>`. So its impl applies more widely, and `(&s).clone()` can clone `s` in place of the reference.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 8,
+   "stdout_excerpt": ""
+  }
+ }
+}

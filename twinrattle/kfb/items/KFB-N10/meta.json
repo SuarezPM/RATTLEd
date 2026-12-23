@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-N10",
+ "source": "reference/README.md",
+ "line": 115,
+ "section": "No verdict: Traits",
+ "quote": "Whether a future is `Send` or `Sync`",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "Send|Sync|future"
+}

@@ -1,0 +1,39 @@
+{
+ "entry": "ce:olivetty-lector@408f58f8cb45",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:37:28Z",
+ "answers": [
+  {
+   "claim": "c1",
+   "covered": "no",
+   "by": "No contract, mark, or theorem about overflow or wrapping; the documents' trusted-base limits leave compiler semantics unproved.",
+   "why": "The shown #[total] contracts guarantee return without panic, not that arithmetic overflow stops rather than wraps."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "src/huf4.rt: all five functions, including fast4, word, step, five, and reload, are marked #[total].",
+   "why": "The #[total] marks prove the loop always returns and never panics or aborts."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "src/tokenizer.rt: all listed tokenizer functions, including next and the step functions, are marked #[total] and the step contracts ensure progress.",
+   "why": "The total marks prove every tokenizer operation returns without panic, and the progress measures establish termination of its loops."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "src/tree.rt: all listed tree-builder functions, including build, parse, process, and rules, are marked #[total].",
+   "why": "The total marks prove the tree builder always returns and never panics or aborts."
+  },
+  {
+   "claim": "c21",
+   "covered": "no",
+   "by": "No inflate contract is shown (none were omitted), and no specification ties an inflate implementation to RFC 1951 or a reference decoder.",
+   "why": "Nothing in the contracts or specifications states exact equivalence with a reference RFC 1951 decoder."
+  }
+ ]
+}

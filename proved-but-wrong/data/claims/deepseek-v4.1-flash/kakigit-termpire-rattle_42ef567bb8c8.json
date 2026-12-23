@@ -1,0 +1,257 @@
+{
+ "entry": "ce:kakigit-termpire-rattle@42ef567bb8c8",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:14:54Z",
+ "characters": 13782,
+ "claims": [
+  {
+   "quote": "A pure-Rattle program that opens in Nightfall Camp, manages a 4×3 **Depot** of procedurally generated gear, starts a complete 15-second Delve on demand, and puts you in control: held WASD/arrow movement with diagonals, mouse click/drag walk-to-target, pause/flee, chasing slimes/bats/wisps, auto-attacking blades and bolts, dropped pickups, a live HUD, and a loot/result card.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The HUD/footer always shows the current operation hints, the HP bar, enemy count, and a `PAUSED` banner while paused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`ratterm::Screen` detects the new `Canvas` size and clears/redraws at the new cell grid.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ratterm::Screen"
+  },
+  {
+   "quote": "Every screen scales **proportionally**, not just by adding empty margin:",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Resizing below 50 × 13 shows a centered \"Terminal too small\" screen; resizing back immediately restores the active screen with its state intact.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "15 seconds of escalating waves.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Spawn rate and enemy health ramp up; slimes, fast bats, and tanky wisps chase the hero.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The hero holds position with no input; move with held keys or click/drag to kite.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "two golden blades orbit the hero and carve through anything they touch; a bolt fires at the nearest enemy every 0.42s.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Hits flash, spawn particles, and sometimes drop pickups.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "contact with the swarm deals damage on a short cooldown.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Gems add score, hearts restore health.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "If the hero falls the run ends in a defeat card; otherwise the Delve is cleared.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the run freezes on a paper-style result screen with kills, score, time survived, and the loot line: `Dreaming Bow (Epic) · Eternal Chime (Legendary)`.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "a virtual truecolor subpixel framebuffer is packed into HD 2×2 quadrant cells (best two-color partition per cell, `▘▝▀▖▌▞▛▗▚▐▜▄▙▟█`).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Terrain samples 8 Voronoi-blended biomes from a cached site grid at full subpixel resolution with biome-specific flowers, tufts, snow, reeds and crystals; sprites, shadows, glows, particles, blade trails and the camp scene are drawn in 24-bit RGB with a proportional art scale.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "over an infinite **8-biome Voronoi-blended world**",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Frames are built on `ratterm::Canvas` and presented through `ratterm::Screen`, which emits **only changed cells** with cached SGR state inside synchronized updates.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ratterm::Screen"
+  },
+  {
+   "quote": "The HUD names the biome under the hero as the camera follows them.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "the camp screen combines a night-sky pixel banner, an animated campfire scene with the hunter, framed panels, truecolor typography and a confirmation dialog; the Depot shows a 4×3 cubby grid with procedural item icons, rarity markers, worn hearts and a detail panel; the result card uses a paper-and-confetti pixel backdrop with a framed loot panel.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "each Delve rolls procedural gear into the Depot; worn weapons add orbiting blades, weapon speed and bolt damage, while worn decor adds HP/defense/speed.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Runs, victories, loot seed and Depot contents save with an FNV-1a checksum and `.bak` copy; a corrupt main save recovers automatically from the backup.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Same state machine ported into `ratterm::DirectionInput`, including adaptive reliable-release detection and self-tests",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ratterm::DirectionInput"
+  },
+  {
+   "quote": "Same camera-to-world mapping and target marker; keyboard clears target",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "4×3 Depot with 8×3 procedural forms, rarity markers, stats, worn gear affecting blades/HP/speed/bolt, loot drops, FNV checksum saves + backup recovery; no hero reroll, aura adjacency or separate recovery screen",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "deterministic seeds per run",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "All operations are handled through `ratterm` events:",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Terminal size is queried live on every frame",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`SIGWINCH` arrives through the `EventReader` signalfd to wake static screens immediately.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "EventReader"
+  },
+  {
+   "quote": "Raw mode, alternate screen, mouse capture, hidden cursor, Kitty enhancement flags push/pop, cleanup on exit (`RawMode` + execute)",
+   "kind": "io",
+   "basis": "stated",
+   "about": "ratterm"
+  },
+  {
+   "quote": "Set `TERMPIRE_RATTLE_SAVE` to choose the save directory, otherwise `$XDG_DATA_HOME/termpire-rattle` or `$HOME/.local/share/termpire-rattle` is used.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Built-in parser/encoder/input/Canvas/Screen/Kitty self-test in `ratterm`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ratterm"
+  },
+  {
+   "quote": "Deliberately omitted: hero reroll, Depot adjacency aura bonuses and item-art variety beyond 8×3 forms, save-file selection UI, F3 debug metrics, Kitty native-image scene layers in the app (raw Kitty image commands exist in `ratterm`), GPU/EGL rasterization, and Termforge's threaded engine loop.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Battle simulation runs fixed 1/60 s steps driven by a real-time accumulator, rendered at 60 fps with absolute-deadline pacing (no cumulative drift) and **synchronized update markers** (`CSI ?2026h/l`) around every frame.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`ratterm::EventReader` rounds poll timeouts up to the next millisecond instead of truncating, removing deadline undersleep jitter.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "ratterm::EventReader"
+  },
+  {
+   "quote": "Rendering writes directly to a reusable output buffer (no per-frame `Command` objects or buffer allocations).",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The `Screen` diff encoder emits only changed cells with cached SGR state.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "ratterm::Screen"
+  },
+  {
+   "quote": "Cell colours in pixel scenes are rounded to 7 bits/channel so neighbouring cells coalesce into longer style runs with no visible banding; this roughly halves frame bytes at large sizes.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An adaptive byte budget (10 MB/s, matching Termforge's cell budget) stretches the frame interval smoothly if the terminal output rate would exceed it, avoiding input lag and tearing backlogs while keeping simulation time real.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Idle battle frames stay around ~4–5 KB; the camp animates stars/fireflies and the result card animates confetti/sparkles at 20 fps with tiny cell diffs.",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "**Build note:** `ratterm` enables raw mode with `TCSETS` through Rattle's `ioctl_tcgets` wrapper, whose current proof contract only allows `TCGETS`.",
+  "The interactive demo therefore uses an unproved build (`rattle-run --release .`); `--proved` rejects the raw-mode ioctl.",
+  "The pre-ratterm version was verified in Rattle's Rust-dialect safety mode; the interactive build trades that proof for raw-mode input (see the build note above)."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

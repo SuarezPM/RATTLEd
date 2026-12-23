@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:52Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "known_version ensures result true iff v=1 or v=2; contains ensures result true iff offset+size ≤ limit; page_size ensures valid/invalid specify Some(rows*8) iff 0<rows and rows*8<2^31, otherwise None",
+   "why": "The three ensures clauses exactly cover version recognition, slice bounds and INT64 page size with no requires or gaps."
+  }
+ ]
+}

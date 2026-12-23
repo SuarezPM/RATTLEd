@@ -1,0 +1,24 @@
+{
+ "kfb_id": "KFB-R23",
+ "source": "reference/README.md",
+ "line": 90,
+ "section": "Known faults",
+ "quote": "An impl's method can call the wrong impl, or trap, if it reorders the trait's bounds and spells out an associated type in one, as `u8` for `Self::Item`.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 12,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 12,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 12,
+   "stdout_excerpt": ""
+  }
+ }
+}

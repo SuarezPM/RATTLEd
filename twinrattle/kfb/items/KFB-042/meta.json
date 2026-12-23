@@ -1,0 +1,20 @@
+{
+ "kfb_id": "KFB-042",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 332,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A `move` closure can reborrow captured `&mut`s in place of moving them, if the first arm of a `match` or element of an array is coerced to a later one's type. It then isn't `FnOnce`, so its captures drop at its scope's end, and not in its call.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": "after\ndrop\n"
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": "after\ndrop\n"
+  }
+ }
+}

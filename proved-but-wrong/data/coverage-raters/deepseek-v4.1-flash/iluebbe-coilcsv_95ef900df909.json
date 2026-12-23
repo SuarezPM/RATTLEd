@@ -1,0 +1,63 @@
+{
+ "entry": "ce:iluebbe-coilcsv@95ef900df909",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:01Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "read's ensures clause: result ≡ some records ↔ IsCsv separator text records",
+   "why": "The contract gives exactly the records precisely when IsCsv relates the text to them."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "read's ensures clause and the crate's #![total] mark",
+   "why": "Whenever IsCsv holds for some records, read returns those records and is total."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "read's ensures clause and the crate's #![total] mark",
+   "why": "If no records satisfy IsCsv, the equivalence forces the result not to be some record list, hence None."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "read's ensures clause quantified over all records",
+   "why": "If two different record lists both satisfied IsCsv, the single result would have to equal both, which is impossible."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "write's ensures text and Csv.written, field_text and record_text",
+   "why": "The output is exactly written, and field_text quotes only on has_special, with quotes also used for the lone empty field where needed."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "write's ensures reads (HaveFields → IsCsv separator result records) and read's ensures",
+   "why": "Under HaveFields write's output is IsCsv for the same records, so read returns those records."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "write's ensures text, write_field's ensures text, Csv.field_text and Csv.has_special",
+   "why": "The writer appends quoted fields exactly where field_text selects quoting, namely when has_special holds."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "read's ensures plus Csv.IsCsv, IsRecord and IsField",
+   "why": "IsCsv permits only unquoted fields without specials, quoted fields ending at a separator or line end, and CRLF or LF terminators, so those malformed texts yield None."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "read's ensures and Csv.IsCsv",
+   "why": "IsCsv has no byte-order-mark exception and treats all bytes literally, so a leading BOM remains part of the first field."
+  }
+ ]
+}

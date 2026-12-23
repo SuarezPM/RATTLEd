@@ -1,0 +1,73 @@
+{
+ "entry": "ce:zdgsd-rattle-json@9ff71e995c80",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:43:37Z",
+ "characters": 1697,
+ "claims": [
+  {
+   "quote": "one JSON value",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "escapes resolved (`\\uXXXX` included)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "objects kept in document order",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  },
+  {
+   "quote": "`to_json(&Value) -> String` — the inverse, up to whitespace.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "to_json"
+  },
+  {
+   "quote": "JSON parsing and emitting, in [Rattle](https://github.com/anthropics/rattle).",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "proved *safe*",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "it compiles and runs",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`Value` — `Null`, `Bool`, `Num(f64)`, `Str`, `Arr`, `Obj`, with `is_null`, `index`, `get`.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Value"
+  }
+ ],
+ "limits": [
+  "This is [PORTING.md](../rattle-pkg/PORTING.md) rung 1 — a dialect port: it compiles and runs, proved *safe* but unproved *correct*.",
+  "`proved = false` in both `rattle.toml` and `BUILD.bazel`, honestly.",
+  "Rung 2 (contracts on `parse`/`to_json`) and rung 3 (the spec-level JSON grammar) land with the proof loop, on a machine that can run `bazel run //json:json.dev`.",
+  "# proves nothing yet (proved = False)"
+ ],
+ "dropped": [
+  {
+   "quote": "whitespace-tolerant",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "parse"
+  }
+ ],
+ "dropped_limits": 0
+}

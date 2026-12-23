@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-040",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 330,
+ "section": "It silently runs other code than you would expect",
+ "quote": "What is left of an array after a pattern is dropped from first to last, and a derived `==` compares fields in their written order.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "2 4 3 1 "
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "4 2 3 1 "
+  }
+ }
+}

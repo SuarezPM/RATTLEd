@@ -1,0 +1,195 @@
+{
+ "entry": "ce:asdat-games-rattle-economy@7d145d509b1b",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:51Z",
+ "characters": 4520,
+ "claims": [
+  {
+   "quote": "Total coins and total ore + 3 × total blades are invariant.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "By induction the preserved quantities hold over any finite serialized sequence starting from the stated initial conditions.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Monotonic watermarks and exact commit IDs exclude every replay of an accepted ID.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Check agreement with the source model for every input.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "check every executed machine arithmetic operation against 0 through 2^64−1",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Player 1 spends three ore for one blade.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Player 1 sells a blade to player 2 for eight coins.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Player 2 exchanges a blade for three ore.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Actors 1 and 2 can each perform all actions.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Sale price must be positive.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Only accepted commands advance the watermark.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "An ID at or below it is rejected, including a delayed command with a skipped number.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "A rejected fresh ID can be reused.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It returns a new state and a 0/1 acceptance flag.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The [Rattle function](economy/src/lib.rt) takes a complete state and a command.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A new ID for the same intent is a new transaction.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "IDs are unsigned 64-bit numbers shared across all commands in a session.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "An accepted maximum ID ends the session.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Parse errors stop the host.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Start with ore, blades and coins for player 1 followed by those for player 2.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The seventh field is the watermark.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Commands use an ID, verb, actor and price.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "There is one recipe and one fungible item type.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The Z3 checks and native AnTT verification run independently.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Only UNSAT passes.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Two mutated copies must each produce a counterexample to a designated property.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "This stages the library unchanged as an external Bazel module.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The example host accepts one whitespace-separated command per line, prints ID, status and state, and forgets state on exit.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "This research prototype has no persistence.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Only a successful native proof job confirms acceptance of the Rattle contracts.",
+  "Consent and pricing policy belong to the host.",
+  "The trusted base includes the specification, two small custom interpreters, Python and Z3.",
+  "They cover these kernels only.",
+  "This check does not establish native AnTT acceptance, compiler correctness or machine-code execution.",
+  "The CLI, storage, crash recovery, concurrency, authorization, network and game integration are outside the proof.",
+  "The exact admission and transition relations are specified separately in Python."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

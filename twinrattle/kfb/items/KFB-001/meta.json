@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-001",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 291,
+ "section": "It silently runs other code than you would expect",
+ "quote": "In either dialect, a call can pick another method, mostly since our library has other methods and impls than the usual one, and no type is unsized. The dialect's README lists [those gotchas](../tests/dialect/README.md#gotchas-in-lookup).",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": ""
+  }
+ }
+}

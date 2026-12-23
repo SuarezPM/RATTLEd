@@ -1,0 +1,258 @@
+{
+ "entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:24Z",
+ "characters": 12332,
+ "claims": [
+  {
+   "quote": "**Zero `unsafe` blocks**",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**zero AnTT `axiom` declarations**",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**zero `?` proof holes**",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**zero `proved = False` targets**",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "every loop carries an explicit termination measure and invariant in `proofs/Invariants.antt`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "every slice index and integer cast is proved in bounds",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "every crate builds as `#![total]` with AnTT proofs and zero `proved = False` escape hatches",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`fe_add`, `fe_sub`, `fe_neg`, `fe_mul`, `fe_sq`, `fe_mul_small`, and `fe_carry_54` are proved in AnTT to compute the exact residue modulo `2^255 - 19`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "fe_add, fe_sub, fe_neg, fe_mul, fe_sq, fe_mul_small, fe_carry_54"
+  },
+  {
+   "quote": "alongside strict radix-2^51 limb bounds (`FeBounds`)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "fe_add, fe_sub, fe_neg, fe_mul, fe_sq, fe_mul_small, fe_carry_54"
+  },
+  {
+   "quote": "`Poly1305::mul_acc` is proved in AnTT to compute the exact product modulo `2^130 - 5`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "Poly1305::mul_acc"
+  },
+  {
+   "quote": "with overflow-free radix-2^26 limb bounds (`LimbBounds`)",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "Poly1305::mul_acc"
+  },
+  {
+   "quote": "`barrett_reduce`, `add_mod_q`, `sub_mod_q`, `mul_mod_q`, `compress_{1,4,10}`, and `decompress_{1,4,10}` are branchless, division-free, and proved in AnTT to match the exact FIPS 203 modular arithmetic and rounding specifications.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "barrett_reduce, add_mod_q, sub_mod_q, mul_mod_q, compress_{1,4,10}, decompress_{1,4,10}"
+  },
+  {
+   "quote": "`barrett_reduce`, `add_mod_q`, `sub_mod_q`, `mul_mod_q`, `compress_{1,4,10}`, and `decompress_{1,4,10}` are branchless, division-free",
+   "kind": "other",
+   "basis": "stated",
+   "about": "barrett_reduce, add_mod_q, sub_mod_q, mul_mod_q, compress_{1,4,10}, decompress_{1,4,10}"
+  },
+  {
+   "quote": "`encaps_internal` validates encapsulation keys per FIPS 203 Section 7.2",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "encaps_internal"
+  },
+  {
+   "quote": "`decaps_internal` performs constant-time implicit rejection via `ct::ct_select_32`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "decaps_internal"
+  },
+  {
+   "quote": "both `blake3` (8-chunk parallel hashing) and `chacha20` (8-block parallel keystream) compile under `#![total]` over `core::simd::u32x8`",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "blake3, chacha20"
+  },
+  {
+   "quote": "`ct::ct_eq` is proved logically equivalent to bytewise equality (`BytesEq`)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ct::ct_eq"
+  },
+  {
+   "quote": "`ct::ct_is_zero` is proved equivalent to `AllZero`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ct::ct_is_zero"
+  },
+  {
+   "quote": "`ct::ct_select_32` is proved exact for both branches",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ct::ct_select_32"
+  },
+  {
+   "quote": "`ct::zeroize` is proved to leave every byte zeroed",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "ct::zeroize"
+  },
+  {
+   "quote": "`x25519::diffie_hellman` rejects all Curve25519 low-order points in constant time",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "x25519::diffie_hellman"
+  },
+  {
+   "quote": "proves `result.0 == true -> not (AllZero result.1)`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "x25519::diffie_hellman"
+  },
+  {
+   "quote": "`ed25519::verify_strict` rejects non-canonical encodings, `S >= L`, and small-order torsion keys/points (`[8]P == O`)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "ed25519::verify_strict"
+  },
+  {
+   "quote": "scalar reduction and carry propagation run in fixed-iteration branchless arithmetic",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ed25519"
+  },
+  {
+   "quote": "`aead::open_in_place` proves `result == false -> AllZero buffer.new` on authentication failure",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "aead::open_in_place"
+  },
+  {
+   "quote": "`aead_round_trip` pairs `seal_in_place` and `open_in_place` with `chacha20::xor_involution` to prove exact plaintext recovery on valid tags",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "aead_round_trip"
+  },
+  {
+   "quote": "`hkdf::expand` enforces `okm.len() <= 255 * 32` at compile time",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hkdf::expand"
+  },
+  {
+   "quote": "`hkdf::expand_checked` zeroizes the output buffer when a runtime length exceeds the limit",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "hkdf::expand_checked"
+  },
+  {
+   "quote": "`rattle-crypto` is a formally verified cryptography library built on Anthropic's research-preview Rattle compiler and AnTT proof assistant.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "checked in AnTT down to x86-64 machine-code verdicts",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Each CI run executes **17,650 randomized differential checks** across SHA-256, SHA-512, SHA3-256, SHA3-512, SHAKE128, SHAKE256, HMAC-SHA256, HKDF-SHA256, ChaCha20 (scalar + 8x SIMD + wraparound), Poly1305, ChaCha20-Poly1305 (valid + forged zeroization), X25519, Ed25519, BLAKE3 (8-way SIMD vs scalar up to 24 KiB), and 10,000 ML-KEM-768 keygen/encaps/decaps/rejection rounds with zero mismatches.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`//ct:crypto_ct` | Constant-time",
+   "kind": "other",
+   "basis": "stated",
+   "about": "crypto_ct"
+  },
+  {
+   "quote": "constant-time `verify`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "verify"
+  },
+  {
+   "quote": "Constant-time radix-2^26 `Poly1305`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Poly1305"
+  },
+  {
+   "quote": "Constant-time operations are written branchlessly at the source level",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "**rattle-crypto** implements a modular, zero-allocation classical and post-quantum stack",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "| `blake3` (8-way `u32x8` SIMD) | **1,442.6 MiB/s** | **4.95x** over scalar (`291.5 MiB/s`), zero `unsafe` |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "blake3"
+  },
+  {
+   "quote": "| `poly1305` | **1,226.5 MiB/s** | Proved `mod (2^130 - 5)` radix-2^26 |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "poly1305"
+  },
+  {
+   "quote": "| `chacha20` (8-block `u32x8` SIMD) | **1,003.1 MiB/s** | **2.18x** over scalar (`459.4 MiB/s`), zero `unsafe` |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "chacha20"
+  },
+  {
+   "quote": "| `x25519 diffie_hellman` | **56.7 us/op** | **17,633 ops/s**, proved `GF(2^255 - 19)` |",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "x25519::diffie_hellman"
+  }
+ ],
+ "limits": [
+  "Upstream Rattle and AnTT are unmaintained research previews and have not undergone an independent cryptographic or compiler security audit.",
+  "Constant-time operations are written branchlessly at the source level, while machine-code constant-time preservation and dead-store elimination resistance depend on the compiler backend.",
+  "Neither upstream Rattle nor this crate collection has undergone an independent third-party security audit.",
+  "Do not rely on compiled outputs in high-stakes production environments without independent review."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

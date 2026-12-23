@@ -1,0 +1,64 @@
+{
+ "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T22:09:02Z",
+ "characters": 3103,
+ "claims": [
+  {
+   "quote": "Buckets price-volume bars into equal-width 8-decimal fixed-point bins",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Price bucket with maximum accumulated volume",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Lowest and highest price bounds enclosing `>= VALUE_AREA_BPS` volume",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "without IEEE-754 floating-point drift",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`clamp_bin(index, count)`: proves `0 < count` implies `result < count` (eliminating out-of-bounds bin indexing when `typical_price == max_high`).",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "clamp_bin"
+  },
+  {
+   "quote": "`target_volume(total, share_bps)`: proves `share_bps ≤ 10000` implies ceiling target volume `result ≤ total`",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "target_volume"
+  },
+  {
+   "quote": "guaranteeing the outward Value Area expansion loop always terminates",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "target_volume"
+  }
+ ],
+ "limits": [
+  "AnTT formal proofs are not checked in preview mode"
+ ],
+ "dropped": [
+  {
+   "quote": "不连接交易所，无需网络请求。",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "dropped_limits": 0
+}

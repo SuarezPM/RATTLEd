@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-031",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 321,
+ "section": "It silently runs other code than you would expect",
+ "quote": "If only later code shows an operand's type, as in `|x, y| x < y`, it gets the other's. So a later `Deref` coercion can pass over your impl for the two types. That goes for a value whose type comes from a cast to `*const _` too, in safe code as well.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  }
+ }
+}

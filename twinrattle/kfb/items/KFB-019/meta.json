@@ -1,0 +1,11 @@
+{
+ "kfb_id": "KFB-019",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 309,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A type that holds an impl of `native::PartialEq` has another id than the same type written with the dialect's `PartialEq`.",
+ "status": "not-expressible",
+ "detected_by": [],
+ "expected_detection": null,
+ "not_expressible": "It is about the identity of a type that holds an impl as a value. A Rust program cannot name such a type, and no small program in Rattle's own dialect was found that shows the two spellings side by side."
+}

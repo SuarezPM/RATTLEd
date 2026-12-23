@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-N20",
+ "source": "reference/README.md",
+ "line": 128,
+ "section": "No verdict: Typing",
+ "quote": "In the dialect, a generic value that isn't known to have `Drop`",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 3,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "Drop|drop"
+}

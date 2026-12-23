@@ -1,0 +1,94 @@
+{
+ "entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:57:39Z",
+ "characters": 4529,
+ "claims": [
+  {
+   "quote": "Result equals a mathematical model",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "01-saturating-add"
+  },
+  {
+   "quote": "overflow saturates",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "01-saturating-add"
+  },
+  {
+   "quote": "Sortedness precondition; hit/miss postconditions",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "binary_search"
+  },
+  {
+   "quote": "Codepoint ranges pinned on both sides",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "03-fa-digit"
+  },
+  {
+   "quote": "Calendar rule as a spec function (1403 leap, 1404 not)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "04-jalali-leap"
+  },
+  {
+   "quote": "Balance never negative",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "05-ledger-core"
+  },
+  {
+   "quote": "money conserved",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "05-ledger-core"
+  },
+  {
+   "quote": "Inputs/outputs range-pinned",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "06-safe-parser"
+  },
+  {
+   "quote": "cannot overflow",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "06-safe-parser"
+  },
+  {
+   "quote": "Month lengths + Esfand leap rule as a model",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "07-jalali-date"
+  },
+  {
+   "quote": "the test in main passed",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "main"
+  },
+  {
+   "quote": "each prints nothing and exits 7",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "**all seven examples were compiled and proved**",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Rattle is a research preview: not maintained, not security audited, x86-64 Linux only, and upstream publishes no binaries (bootstrapping takes 4–6 hours on 12 cores with 32 GiB).",
+  "On 2026-12-19 **all seven examples were compiled and proved** (CI re-proves them on every push and weekly) (`--proved`, verdict + exit 7) on a 4-core/7 GiB VM using the unofficial [rattleup](https://github.com/mikamika06/rattleup) prebuilt toolchain (upstream commit `3237c1496bb7`, checksums verified; compiler binary itself unverified, library proofs taken on trust from that build)."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

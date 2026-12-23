@@ -1,0 +1,163 @@
+{"entry": "ce:bndrwe-bob@dfaadbf5f467", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:bndrwe-andrewframes@e2d9516bdaa8", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:rattlesolana-rattle-svm@109dccc01e11", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:fatihuzuntas-rattle-anything@953c5886f71c", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:boracomet-rattly@092deb96a3be", "techniques": [], "excluded": "build: built-unproved"}
+{"entry": "ce:open-rattles-rattle@4e520eef2f93", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:aeyakovenko-percolator-antt@1c1f94145418", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:lahavi-awesome-rattle@f88d1759eacf", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:punnerud-rattle@c45c24890d25", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:xymoxy-rattle@0f74a55966ae", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:bruce3401-rattle-arm64@531d082eb44b", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:mikamika06-rattle-wasm@402b75380973", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:rattle-tools-setup-rattle@e77378b3a44b", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:rattlelang-awesome-rattle@b3c346b2c106", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ephemeral6-openscilang@2564856ef14f", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:rattlesolana-rattle-solana-client@3527d4f10bc4", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:new1direction-rattle@1e2a74985a49", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:zdgsd-rattle-doctor@dae0fc3ac41f", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:luojia65-rattle-example@289cdfc49a20", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:bruce3401-rattle-mm@bc3d9c67c93a", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:decryptu-rattle-prebuilt@055b735aa813", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:pete-builds-rattle-workshop@7fe0833797b8", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:fkodom-rattlings@d877896242b1", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:aeyakovenko-svm-antt@0257302fc7e4", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:linyiru-awesome-rattle@8bc93cdb3daf", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:flisk-sh-codeql-rattle@44a5b7711919", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:shiqimei-formspec@9e235fd43c46", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:crutcher-jattle@4dbe2685b0f3", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:mikamika06-lanternwold@3f43e6c95d05", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:bruce3401-llm-rattle@d30cef973cb4", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:rattlelang-rattle@dce76f5b6891", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:orbitalronin94-rattle@58933f3fedde", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:innovisora-ai-rattle-alu@3c35f5dfe852", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:euansmith2-rattle-assure@2d72588a682f", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:zdgsd-rattle-json@9ff71e995c80", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:vicgalle-rattle-ode@a45b66f125fe", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:zdgsd-rattle-pm@88473217c75f", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:mukkandi-sridhar-rattle-specgap@f644c36ca2ce", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:oryxonchain-rattler@19aa4e599c7c", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:mikamika06-rattleup@a0fed26cbba3", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:tracemachina-rules-rattle@a12363327fe0", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:ozanerdem-sattle@021ac61a6042", "techniques": ["claims", "lint"], "excluded": "build: built-unproved"}
+{"entry": "ce:aahmed-se-sublime-rattle@c566087ce1c4", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:zeroae-antt@7cbdf2cf116f", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:kaito-zero-antt-gauss@d15721c6ca18", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ozayyyy-antt-lemma-search@af3aff911f9f", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:zwade-antt-vscode@b87469fd5c16", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:beig-rules-awesome-rattle@2317d5188224", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:mikamika06-awesome-rattle@aa5f534155c9", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:quantumkets385-btc-pq-antt@1d12dbefc459", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:chalfel-coil@3a3a1edef22f", "techniques": ["mutation"], "excluded": "no .rt source"}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coilcsv@95ef900df909", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coilroute@f9ce2f0983de", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:augustesirois-coldrattle@e4bf508e8295", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:mikamika06-elf-in-browser@7bb28524d8a4", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ngomes82-evenstep@80bf20c8249d", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:chalfel-fang@5fa55d56e56c", "techniques": [], "excluded": "build: toolchain-mismatch"}
+{"entry": "ce:grandimam-fang@f9f5f65f7492", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:ungter-fireworks@60e37963e1b5", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:yazzang-homelab-gjc-rattle@be78ec9a148c", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:mikamika06-hiss@f31ae46e721a", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:asyncfuncai-io@533d7030ffb3", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:greglum-kurokeep-rattle@d0c0b38b3163", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:euansmith2-learn-rattle@a764742ec445", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:tom-r-main-openrattle@c8517a9a5791", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:opus-genesis-opus-client@16893dc8770e", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:relationalproof-parquet-rt@ced5cf440862", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:tomasvotruba-php-parser-in-rattle@f95a5dba39ad", "techniques": ["mutation"], "excluded": "no .rt source"}
+{"entry": "ce:ticklect-pocket-snake@d685d8c49d8a", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:vpetreski-proofloop@da5aed31d7c2", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:relationalproof-qedb@62b58f91cb39", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:nwnuyhs-ranotion@0a8a976a4d14", "techniques": [], "excluded": "build: refused"}
+{"entry": "ce:relationalproof-rason@0f8854b0a808", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:mikolalysenko-ratdis@ed5af3eb1206", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:kakigit-ratterm@b78a20cee042", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:irvinebroque-rattle@34ab3e6d59a6", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:pmarreck-rattle@361099949ab5", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ralpberry-labs-rattle@d2106e102bf8", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:samg-coder-rattle@15f51a68bab9", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:wcygan-rattle@78c8eca865f0", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:zwade-rattle@a34bfe47526b", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:dalangdalang934-rattle-amm@9dcbcf8775ec", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:freakynit-rattle-args@fa4cee75dd9d", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:ari92p-rattle-arm64@c0a0bc19f15e", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ozayyyy-rattle-attest@f1e11c8c1978", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:dhruvildarji-rattle-audit@4306e18bbd37", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:aarondcarr-rattle-automata@15ee90ba9e51", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:dalangdalang934-rattle-base32@26c56ee8d078", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:apenugon-rattle-beancount@9280bd6576b7", "techniques": ["claims", "lint"], "excluded": "build: fetch-required"}
+{"entry": "ce:apenugon-rattle-bench@05698bc994a8", "techniques": ["claims", "lint"], "excluded": "build: fetch-required"}
+{"entry": "ce:cs21b043-rattle-bench@de789d606bc6", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:mikamika06-rattle-by-example@420e1af5fa33", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:dalangdalang934-rattle-candles@2841c3be1957", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:ezra-zhao-rattle-cheatsheet@5f751accabc9", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:doxa-labs-rattle-coffee-bench@2ac2f70c6020", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:safdafang-rattle-crypto@f8c04ae78eb9", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-cycles@96ce32884aab", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:apenugon-rattle-dinero@4479ec946774", "techniques": ["claims", "lint"], "excluded": "build: toolchain-mismatch"}
+{"entry": "ce:asdat-games-rattle-economy@7d145d509b1b", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:christopherkarani-rattle-editors@914161051ab6", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:beig-rules-rattle-examples-fa@96564b88cb6d", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:apenugon-rattle-fin@89314aea9925", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-funding@707df1f40b25", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-fx@cc020f29cd8a", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:dalangdalang934-rattle-grid@fcb69404e7ca", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:muncleuscles-rattle-json-ratchets@fe3526cf5d34", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:rudycelekli-rattle-lang@a64a90e56e81", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:asdat-rattle-ledger@33ff177bdf64", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:s-0-a-r-rattle-macos@0d455575ca0d", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:saromanov-rattle-matmul@7bd076a04a97", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:safdafang-rattle-noise@1eaf712cf356", "techniques": ["claims", "lint"], "excluded": "build: fetch-required"}
+{"entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:image-rt-rattle-png@1d87de948047", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-risk@9deb1d13bcd8", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:ngomes82-rattle-rng@1d4959cd917b", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:quantumkets385-rattle-sha256sum@da4eb8e05a4c", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:gizmax-rattle-skill@e0157d4b1321", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:apenugon-rattle-spliit@e0ea87d14a13", "techniques": ["claims", "lint"], "excluded": "build: fetch-required"}
+{"entry": "ce:zods-labs-rattle-svm@6c3d7f95819b", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:ngomes82-rattle-toolchain@fb48e1514c9c", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:justbecauselabs-rattle-wasm@71ea0fe060d9", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:i098-rattle-wasm@2c9b66c36704", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:bionicles-rattlebones@4245c63cafcc", "techniques": ["mutation"], "excluded": "no .rt source"}
+{"entry": "ce:rattlebarbor-rattlebrain@933d46e75f38", "techniques": ["mutation"], "excluded": "no .rt source"}
+{"entry": "ce:drpaneas-rattlebyexample@5ced3a5ef3ce", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:decryptu-rattledex@dc6f66836274", "techniques": [], "excluded": "build: refused"}
+{"entry": "ce:ohernandezdev-rattlekit@be30e9cefd63", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:asyncfuncai-rattlesnake@0fe23c27aa64", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:relationalproof-rattlewire@b678b645fb0e", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:anshuldesai-rjq@a248455f8abe", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:gizmax-sandcastle-verified-router@0477ef7e6587", "techniques": [], "excluded": "build: refused"}
+{"entry": "ce:momiji-rs-sasso-rattle@29c143b571bf", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:cs21b043-setup-rattle@904e1c6fca6a", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:oddurs-sidewinder@d3fef8bb1f19", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:ozayyyy-specguard@253c476add5e", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:astrocodelp-stellarfirm-rattle-lab@8b86ea0257c0", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:swmmbobswmm6-swmm5-xsect-rattle@da87355c0a3e", "techniques": [], "excluded": "build: refused"}
+{"entry": "ce:kakigit-termforge-rattle@656b5038e72f", "techniques": ["claims", "lint", "mutation", "probe"]}
+{"entry": "ce:kakigit-termpire-rattle@42ef567bb8c8", "techniques": ["claims", "lint"], "excluded": "build: refused"}
+{"entry": "ce:saromanov-textcheck@570b23c31b93", "techniques": ["claims", "lint"], "excluded": "build: not-bazel"}
+{"entry": "ce:edom-editor-tree-sitter-antt@8d7c01e1ed3f", "techniques": [], "excluded": "build: not-bazel"}
+{"entry": "ce:chalfel-venom@59a54a2e3dd7", "techniques": [], "excluded": "build: toolchain-mismatch"}

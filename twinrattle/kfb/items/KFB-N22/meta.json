@@ -1,0 +1,29 @@
+{
+ "kfb_id": "KFB-N22",
+ "source": "reference/README.md",
+ "line": 130,
+ "section": "No verdict: Typing",
+ "quote": "Calling a `dyn` that has `FnOnce` only as a supertrait",
+ "status": "reproduced",
+ "detected_by": [
+  "R≠C"
+ ],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 3,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case7::main: a `dyn` inherits `FnOnce`",
+   "skipped": [
+    "skipped 31758 cases::case7::main: a `dyn` inherits `FnOnce`"
+   ]
+  }
+ },
+ "expected_refusal": "FnOnce|supertrait"
+}

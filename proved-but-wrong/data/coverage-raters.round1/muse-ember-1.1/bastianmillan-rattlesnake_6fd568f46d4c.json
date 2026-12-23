@@ -1,0 +1,81 @@
+{
+ "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:38:55Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "run ensures { result ≡ sbpf.run v3 prog.now text funcs.now sys.now budget entry regs mem }",
+   "why": "The unconditional total contract makes the whole Outcome equal to the specification's, covering exit or fault and the resulting state."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "run_table ensures { result ≡ sbpf.run v3 prog.now text table.now.funcs sys.now budget entry regs mem }",
+   "why": "run_table has the same unconditional equality theorem as run, using the table's function list."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "verify ensures { result ≡ sbpf.verify v3 prog.now }",
+   "why": "The verifier contract is the same unconditional equality to the specification verifier."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "run/step/execute and the alu, bswap, load/store, call/ret and charge helper contracts",
+   "why": "With Solana matching retracted to differential tests, these contracts and the specification tests cover the listed version 0 and 3 features and metering."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "decode_jmp32, rel/rel_ok, call3, execute and the version 3 specification tests",
+   "why": "The version 3 contracts and tests pin 32-bit jumps, relative calls, static syscalls and callx on dst."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "verify ensures { result ≡ sbpf.verify v3 prog.now } with insn_ok/jump_ok helpers",
+   "why": "The v3 boolean in the unconditional verify contract covers the specification verifier for both versions."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "syscall and sys_panic/sys_log/sys_log64/sys_units/sys_pubkey/sys_memcpy/sys_memmove/sys_memset/sys_memcmp/sys_sha256 contracts",
+   "why": "With Agave matching retracted to tests and other syscalls NotModeled, these contracts cover the eleven modeled spec syscalls and their costs and checks."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "vm #![total] and the proved-target undefined-behaviour rule",
+   "why": "run is in the proved vm target, so it is free of undefined behaviour apart from excluded resource exhaustion."
+  },
+  {
+   "claim": "c9",
+   "covered": "partial",
+   "by": "runner/src/main.rt #[unconfined] fn main with no contract or crate mark, while its vm callees are total",
+   "why": "The proved vm functions are only part of the runner, and the unconfined main and loader are not shown proved memory safe."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "vm #![total] on run",
+   "why": "A total crate mark means each vm function always returns, resource exhaustion aside."
+  },
+  {
+   "claim": "c11",
+   "covered": "yes",
+   "by": "vm #![total] on run",
+   "why": "A total crate mark means each vm function never panics."
+  },
+  {
+   "claim": "c14",
+   "covered": "partial",
+   "by": "search, quick, run_with and run_table in vm/src/lib.rt",
+   "why": "These identified optimizations preserve the specification theorem, but the contracts do not show speed or that no speedup lies outside the proved interpreter."
+  }
+ ]
+}

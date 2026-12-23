@@ -1,0 +1,171 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 2,
+ "at": "2026-12-22T22:52:42Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "the ensures clauses of the 117 listed functions (result ≡ spec_*); the three functions with no contract are not covered",
+   "why": "117 functions are tied to their spec definitions, but the three functions without contracts have no proof of their returns."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "hangul/src/lib.rt #![total] and the #[total] marks on CLI line/run/is_number; main and read_all lack total marks",
+   "why": "The marks cover no-panic behavior for the hangul crate and marked CLI functions, but not unmarked main/read_all or the three unmarked functions."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "universal UB-freedom plus #![total]/#[total] and the `small`/`requires` bounds; main and read_all lack total marks",
+   "why": "Out-of-bounds memory unsafety and many bounds are covered, but there is no blanket no-overflow/no-panic guarantee for every function and input."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "hangul/src/lib.rt #![total] and per-function #[total] on many CLI functions; main, read_all and the three unmarked functions are not shown total",
+   "why": "Only part of the project has the total mark, so not every call is proved to return."
+  },
+  {
+   "claim": "c4",
+   "covered": "partial",
+   "by": "Gaps: none rules out axioms, proved=False and unproved markers; nothing shown addresses `unsafe`",
+   "why": "The gap list covers the first items, but no contract or mark says the code contains no `unsafe` (and external I/O/std/core contracts are trusted)."
+  },
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "assemble's contract only gives result ≡ spec_assemble text.now, and the Compose.antt spec defining spec_assemble was left out",
+   "why": "The syllable round-trip rests on the omitted assemble specification, so it cannot be checked from what is shown."
+  },
+  {
+   "claim": "c6",
+   "covered": "unclear",
+   "by": "assemble's contract only gives result ≡ spec_assemble text.now, and spec_assemble is in the omitted Compose.antt",
+   "why": "Whether assemble [] is None is determined by the missing spec_assemble definition."
+  },
+  {
+   "claim": "c7",
+   "covered": "unclear",
+   "by": "qwerty_to_hangul's shown definition calls assemble, whose Compose.antt spec was left out; only the empty case follows directly",
+   "why": "The empty case is covered by the shown [] clauses, but the non-empty syllable round-trip depends on the missing assemble specification."
+  },
+  {
+   "claim": "c8",
+   "covered": "unclear",
+   "by": "number_to_hangul's contract only gives result ≡ hangul_number n spacing, and Number.antt was left out",
+   "why": "Injectivity of hangul_number is not shown, and the limit also restricts the es-hangul comparison below 2^53."
+  },
+  {
+   "claim": "c9",
+   "covered": "unclear",
+   "by": "number_to_hangul_mixed's contract only gives result ≡ hangul_mixed n spacing, and Number.antt was left out",
+   "why": "Nothing shown states that hangul_mixed is injective; that depends on the omitted Number.antt."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "compose ensures result ≡ spec_compose cho jung jong (with cho<19, jung<21, jong<28) and is_syllable; decompose ensures result indices equal spec_cho_index/spec_jung_index/spec_jong_index; Syllable.antt gives the formulas",
+   "why": "For in-range indices, the compose formula's Euclidean division recovers exactly those indices in decompose."
+  },
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "amount_to_hangul's contract only gives result ≡ amount_words text.now and number_to_hangul gives result ≡ hangul_number n spacing; Number.antt was left out",
+   "why": "The equality with number_to_hangul depends on the omitted Number spec, and the limits admit a bug that drops a group's 만/억/조."
+  },
+  {
+   "claim": "c14",
+   "covered": "unclear",
+   "by": "no shown contract states injectivity; amount_to_hangul only gives result ≡ amount_words text.now, and Number.antt was left out",
+   "why": "The limits say the theorem excludes the bug case and is injective outside it, but the omitted Number spec/definition is needed to verify the remaining claim."
+  },
+  {
+   "claim": "c15",
+   "covered": "unclear",
+   "by": "the specific collision rests on the omitted Number.antt/amount_words definition and the unshown NumberAmount.antt example; the limits only describe the bug pattern",
+   "why": "The document limit confirms a bug that drops group units, but neither contract shown states that these two inputs collide."
+  },
+  {
+   "claim": "c16",
+   "covered": "unclear",
+   "by": "romanize's contract only gives result ≡ romanize text.now from the omitted Pronunciation.antt; Standard/Romanization.antt is a separate spec",
+   "why": "Comparing es-hangul's romanize with the Chapter 2 transcription requires the omitted Pronunciation definition."
+  },
+  {
+   "claim": "c17",
+   "covered": "unclear",
+   "by": "standardize_pronunciation's contract only gives result ≡ standardize text.now hard; Pronunciation.antt was left out",
+   "why": "No shown contract says the output satisfies the `pronounced` predicate from Standard/Romanization, and the es-hangul standardize definition is missing."
+  },
+  {
+   "claim": "c18",
+   "covered": "unclear",
+   "by": "standardize_pronunciation only gives result ≡ standardize, while Pronunciation.antt and Standard/Coda.antt (word_final) were left out",
+   "why": "The representative-sound claim and its final-ㅎ exception rest on the omitted Coda and Pronunciation specs."
+  },
+  {
+   "claim": "c19",
+   "covered": "unclear",
+   "by": "Pronunciation.antt and Standard/Coda.antt (carry-over rules) were left out; the contract only gives result ≡ standardize",
+   "why": "The carry-over agreement and inserted-ㄴ exception cannot be checked without the omitted definitions."
+  },
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "Pronunciation.antt and Standard/Coda.antt were left out; Standard/Assimilation.antt is shown but does not state agreement with standardize",
+   "why": "The seven-condition comparison needs both the es-hangul standardize definition and the missing coda rules."
+  },
+  {
+   "claim": "c21",
+   "covered": "unclear",
+   "by": "Pronunciation.antt and Standard/Coda.antt were left out; Standard/Text.antt's said_text depends on word_final from Coda",
+   "why": "The whole-text equality with the official-rule spec cannot be checked without the omitted Pronunciation and Coda definitions."
+  },
+  {
+   "claim": "c22",
+   "covered": "unclear",
+   "by": "Standard/Morpheme.antt and Pronunciation.antt were left out; the only contract is result ≡ standardize text.now hard",
+   "why": "The implicit morpheme marks and es-hangul's standardize computation are not shown."
+  },
+  {
+   "claim": "c23",
+   "covered": "unclear",
+   "by": "Standard/Morpheme.antt and Pronunciation.antt were left out; Article 30/sai-siot handling is not shown",
+   "why": "The sai-siot correspondence depends on the omitted morpheme and pronunciation definitions; the limit only mentions the five-word Article 30.3 exception."
+  },
+  {
+   "claim": "c24",
+   "covered": "yes",
+   "by": "main's contract has always io { Own Stdio io.log }, and Io.antt defines Stdio as Transfers 0 1 with no other calls",
+   "why": "The contract and Io spec restrict all main's calls to reading stdin and writing stdout."
+  },
+  {
+   "claim": "c25",
+   "covered": "partial",
+   "by": "Done (result≡0) and the run_out None/WriteStalled branches of Failed include SawEnd; Failed's ReadFailed branch has no SawEnd",
+   "why": "If a stdin read fails, main can exit without reading stdin to the end."
+  },
+  {
+   "claim": "c27",
+   "covered": "yes",
+   "by": "main's contract uses number_mode this-call.inputs.arguments, and Io.number_mode = number_arg (get_or given 1 []), checking exactly the bytes 'number'",
+   "why": "The mode is defined as whether the first argument after the program name is exactly number."
+  },
+  {
+   "claim": "c28",
+   "covered": "partial",
+   "by": "Done's run_out Some renders through enc_cps valid UTF-8, and None/read-failed cases write nothing; but Failed's WriteStalled branch only requires sent ++ rest ≡ out with 0 < length rest",
+   "why": "A failing write can leave any proper byte prefix of valid UTF-8 written, which may end mid-codepoint and not be valid UTF-8."
+  },
+  {
+   "claim": "c30",
+   "covered": "yes",
+   "by": "main ensures result ≡ 1 → Failed, and Io.Failed is exactly the three branches: ReadFailed with empty output, run_out None with SawEnd and empty output, or WriteStalled after a proper prefix",
+   "why": "The three alternatives match the Failed definition clause by clause."
+  }
+ ]
+}

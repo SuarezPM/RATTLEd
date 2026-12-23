@@ -1,0 +1,171 @@
+{
+ "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:43:37Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "Most function contracts ensure equality with their `spec_*` definitions, but 3 of the 120 functions have no contract or mark.",
+   "why": "Not every function is covered by a contract saying it returns what its specification defines."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "The hangul crate has `#![total]` and many cli functions have `#[total]`, but `main` and `read_all` have no total or never-panics mark.",
+   "why": "Panic freedom is proved for the marked functions, not for the whole project."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "Total-marked hangul and cli functions are proved panic-free, which excludes overflow and out-of-bounds panics, but unmarked `main` and `read_all` remain uncovered.",
+   "why": "The absence of integer overflow and out-of-bounds access is guaranteed only where the total/panic-free marks apply."
+  },
+  {
+   "claim": "c3",
+   "covered": "partial",
+   "by": "Only the hangul crate carries `#![total]`; the cli crate marks individual helpers `#[total]`, but `main` and `read_all` are unmarked.",
+   "why": "Not every project call is covered by the crate-level `#![total]` mark."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "`Gaps` is none, with no `proved = False`, unproved module, axiom, foreign import, hole or unsafe item shown.",
+   "why": "No project-level gap or unproved trust item contradicts the claim."
+  },
+  {
+   "claim": "c5",
+   "covered": "yes",
+   "by": "`assemble` and `disassemble` contracts tie the code to their specifications, and `Roundtrip.antt` proves the non-empty complete-syllable round trip.",
+   "why": "The contracts plus the round-trip theorem cover exactly the stated non-empty syllable case."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "`assemble` ensures `spec_assemble`, and `Roundtrip.antt` states `assemble-empty : assemble [] ≡ None`.",
+   "why": "The contract and the empty-input theorem give the claimed `None`."
+  },
+  {
+   "claim": "c7",
+   "covered": "yes",
+   "by": "`qwerty_to_hangul` and `hangul_to_qwerty` contracts tie them to their specs, and `Roundtrip.antt` has the proved `qwerty-roundtrip` theorem.",
+   "why": "The round-trip theorem covers complete syllables, and the empty case is handled by the spec definitions."
+  },
+  {
+   "claim": "c8",
+   "covered": "yes",
+   "by": "`number_to_hangul` ensures `hangul_number`, and `NumberRead.antt` proves unique reading for the chunked number form across `u64`.",
+   "why": "The proved injectivity covers all `u64` values, which are below 10^20."
+  },
+  {
+   "claim": "c9",
+   "covered": "yes",
+   "by": "`number_to_hangul_mixed` ensures `hangul_mixed`, and `NumberMixed.antt` together with `NumberRead.antt` proves the mixed form injective.",
+   "why": "The same chunk/read argument is proved for the mixed Arabic-digit form."
+  },
+  {
+   "claim": "c10",
+   "covered": "yes",
+   "by": "`compose` ensures `spec_compose` and `spec_is_syllable`, while `decompose` ensures the inverse and component indices.",
+   "why": "The in-range `compose` result is a syllable and the contracts plus spec inverse give the original indices back."
+  },
+  {
+   "claim": "c12",
+   "covered": "partial",
+   "by": "`amount_to_hangul` and `number_to_hangul` contracts plus `NumberAmount.antt` cover the relation, but the theorem excludes the dropped-unit `만/억/조` bug.",
+   "why": "The claimed relation holds away from that bug pattern, not for every positive integer below 10^20."
+  },
+  {
+   "claim": "c14",
+   "covered": "yes",
+   "by": "`NumberAmount.antt` proves injectivity outside the exactly excluded dropped-unit exception.",
+   "why": "The theorem’s exception matches the bug case, and outside it amount reading is proved injective."
+  },
+  {
+   "claim": "c15",
+   "covered": "yes",
+   "by": "The `amount_to_hangul` contract ties the code to `amount_words`, and `NumberAmount.antt` contains the proved collision witness for the two listed inputs.",
+   "why": "The bug makes the function non-injective overall, and the witnessed collision is recorded."
+  },
+  {
+   "claim": "c16",
+   "covered": "yes",
+   "by": "`romanize` ensures its specification, and `StandardRoman.antt` proves the Chapter 2 romanization table matches on syllable inputs without standalone jamo.",
+   "why": "Standalone jamo are outside the Chapter 2 comparison and are the only stated exclusion."
+  },
+  {
+   "claim": "c17",
+   "covered": "yes",
+   "by": "The `standardize_pronunciation` contract ties the code to its spec, and the proved `pronounced` invariant gives only the seven Article 8 final sounds and no remaining stop/liquid before a vowel.",
+   "why": "The companion invariant theorem establishes the standard-form property claimed for es-hangul’s pronunciation."
+  },
+  {
+   "claim": "c18",
+   "covered": "yes",
+   "by": "The official-rule final-consonant theorem and `StandardText.antt` cover representative final sounds, with final `ㅎ` as the stated exception.",
+   "why": "The claim includes the documented final-`ㅎ` exception, and the theorem covers the rest."
+  },
+  {
+   "claim": "c19",
+   "covered": "yes",
+   "by": "The vowel-initial ending/carry-over theorem covers Articles 12-4, 13, 14 and 16 and excludes the inserted-`ㄴ` guess.",
+   "why": "The claimed exception is explicit, so what remains is proved."
+  },
+  {
+   "claim": "c20",
+   "covered": "yes",
+   "by": "The single-position agreement theorem covers Articles 17, 18–19, 20, 12 and 23 outside its seven explicit differing conditions.",
+   "why": "The claim already excludes those seven conditions, leaving the proved agreement."
+  },
+  {
+   "claim": "c21",
+   "covered": "yes",
+   "by": "The whole-text lifting theorem for syllables and spaces proves equality with the official-rule specification where no position falls in the difference list.",
+   "why": "The stated condition matches the theorem’s exclusion condition."
+  },
+  {
+   "claim": "c22",
+   "covered": "partial",
+   "by": "The morpheme-mark theorem covers the stated mark assignments, but the proved third branch (금요일, 집일) matches no morpheme mark at all.",
+   "why": "The universal claim over every boundary overstates coverage because that third branch cannot be represented by the listed marks."
+  },
+  {
+   "claim": "c23",
+   "covered": "yes",
+   "by": "The sai-siot whole-text theorem covers marked `ㅅ` finals with Article 30.1’s permitted reading and Article 30.2, excluding Article 30.3.",
+   "why": "The claim only asserts the covered 30.1/30.2 boundaries and does not include the separate Article 30.3 limitation."
+  },
+  {
+   "claim": "c24",
+   "covered": "yes",
+   "by": "`main`’s `always io { Own Stdio io.log }` contract and `Io.Stdio` say every transfer is on stdin/stdout only.",
+   "why": "The contract’s `Stdio`/`Transfers 0 1` clause gives the claimed read-stdin/write-stdout restriction."
+  },
+  {
+   "claim": "c25",
+   "covered": "partial",
+   "by": "`Done` and the UTF-8/write-stall branches of `Failed` include `SawEnd`, but the `ReadFailed` branch does not.",
+   "why": "Reading to EOF is guaranteed except when a stdin read fails before the end."
+  },
+  {
+   "claim": "c27",
+   "covered": "yes",
+   "by": "`main` uses `number_mode this-call.inputs.arguments`, and `Io.number_mode` checks whether argument index 1 is exactly the bytes of `number`.",
+   "why": "The contract and `number_mode`/`number_arg` definition give the exact mode rule."
+  },
+  {
+   "claim": "c28",
+   "covered": "partial",
+   "by": "`run_out` and `enc_cp` make the complete rendered output valid UTF-8, but the `Failed` `WriteStalled` branch permits an arbitrary proper byte prefix, which may split a code point.",
+   "why": "Complete output is valid UTF-8, but the bytes actually written on a partial write are not guaranteed to be."
+  },
+  {
+   "claim": "c30",
+   "covered": "yes",
+   "by": "`main` ensures `Failed`, whose definition is exactly the union of `ReadFailed` with nothing written, `run_out = None` with `SawEnd` and nothing written, and `WriteStalled` after a proper prefix.",
+   "why": "The contract’s three `Failed` disjuncts match the claimed three exit-1 cases."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "kfb_id": "KFB-R20",
+ "source": "reference/README.md",
+ "line": 87,
+ "section": "Known faults",
+ "quote": "A borrowed constant that has to be computed is kept in a thread local, so a `&'static` to it lasts only as long as that thread. So a program from stage 0 should stay on one thread, though it can start more.",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 1,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "refused": "cases::case31::main: no such method",
+   "skipped": [
+    "skipped 31841 cases::case31::main: no such method"
+   ]
+  }
+ }
+}

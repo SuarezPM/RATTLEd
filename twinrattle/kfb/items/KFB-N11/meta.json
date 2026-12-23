@@ -1,0 +1,25 @@
+{
+ "kfb_id": "KFB-N11",
+ "source": "reference/README.md",
+ "line": 116,
+ "section": "No verdict: Traits",
+ "quote": "A `where` clause that is false and has no parameter",
+ "status": "not-reproduced",
+ "detected_by": [],
+ "expected_detection": "R≠C",
+ "outcomes": {
+  "C": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 2,
+   "stdout_excerpt": ""
+  },
+  "R": {
+   "status": 2,
+   "stdout_excerpt": ""
+  }
+ },
+ "expected_refusal": "where|no parameter"
+}

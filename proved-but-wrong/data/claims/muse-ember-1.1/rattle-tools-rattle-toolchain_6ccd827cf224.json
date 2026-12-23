@@ -1,0 +1,289 @@
+{
+ "entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:47:13Z",
+ "characters": 23099,
+ "claims": [
+  {
+   "quote": "the build succeeds, which means every proof obligation, including the overflow check on `x + y`, was discharged.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "add"
+  },
+  {
+   "quote": "The build fails with `goal overflow_add-result ... (args.x + args.y) < (2 ^ 8)` and the counterexample `255 + 1`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "//rejected"
+  },
+  {
+   "quote": "Proofs are never skipped in these tests.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "examples/formal-verification"
+  },
+  {
+   "quote": "(Upstream's `rattle build --unproved` exists; we do not use it.)",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`--unproved` is never used",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Jenkinsfile"
+  },
+  {
+   "quote": "Build and verify commands are disabled in untrusted workspaces.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "rattle-vscode"
+  },
+  {
+   "quote": "hello-world prints `Hello from Rattle`",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "hello-world"
+  },
+  {
+   "quote": "`setup-rattle` repo tests: consumer build, checksum rejection, Windows and macOS rejection",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "release checksums are recorded in `RELEASES.sha256` and verified by CI, the Dockerfile and `setup-rattle`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "verifies the archive checksum against `RELEASES.sha256`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "`scripts/package-toolchain.sh` refuses a compiler whose SHA-256 differs from `upstream.lock`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "refuses to overwrite an existing archive",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "`setup-rattle` for a version without a pinned checksum falls back to a checksum published next to the release",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "setup-rattle"
+  },
+  {
+   "quote": "Toolchain archives are reproducible from the pinned inputs by `scripts/package-toolchain.sh` (byte-identical across runs)",
+   "kind": "other",
+   "basis": "tested",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "Upstream guarantees its own stage 4 and stage 5 builds are byte-identical, and ours were.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "Bazel is downloaded with a pinned SHA-256 in the Dockerfile and in setup-rattle.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Existing version tags are never overwritten.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "the publish job is gated by a protected environment",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Publishing credentials live only in the protected `release` environment; PRs cannot read them.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "GHCR uses `GITHUB_TOKEN` with `packages: write` only in the publish job.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It uses a read-only token and no secrets, so fork PRs are safe",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "CI shares no Bazel or proof cache.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "GitLab and Jenkins caches are opt-in and keyed per ref",
+   "kind": "io",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "It does not bootstrap the compiler.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "`release.yml` (tag `vX.Y.Z`): validates the tag against `VERSION`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "verifies both registries",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "Both registries serve the same image digest and need no authentication.",
+   "kind": "io",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "releases built by CI carry an SBOM and max-mode provenance attestation",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The image runs as root (Trivy DS-0002, ignored in `.trivyignore`).",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "GitHub Actions are pinned by tag, not commit SHA (both repos and the extension).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "A moved tag runs new code.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The base image `ubuntu:24.04` is pinned by tag, not digest.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "The release workflow also moves `latest`",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "`tests/ci/gitlab-local.sh` extracts the template's commands and runs them in the public 0.1.0 image against `examples/formal-verification` (`//verified`)",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tests/ci/gitlab-local.sh"
+  },
+  {
+   "quote": "`tests/ci/jenkins/run.sh` lints the file with Jenkins' Declarative linter and runs it on a throwaway Jenkins controller in Docker against the public 0.1.0 image",
+   "kind": "other",
+   "basis": "stated",
+   "about": "tests/ci/jenkins/run.sh"
+  },
+  {
+   "quote": "Bazel reports \"No test targets\" as exit code 4; the Test stage tolerates only that code.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Jenkinsfile"
+  },
+  {
+   "quote": "`npm audit --omit=dev`: 0 vulnerabilities.",
+   "kind": "other",
+   "basis": "tested",
+   "about": "rattle-vscode"
+  },
+  {
+   "quote": "toolchain is built and tested on 24.04",
+   "kind": "other",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "0.1.0 is a full-source image (~2 GB)",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Dependabot major bumps (checkout 7, build-push-action 7, download-artifact 8, hadolint-action 3.5.0) were not applied; the PRs were closed before this review.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Upstream describes Rattle as a research preview, not security audited, and not for production use or untrusted code.",
+  "The same caveats apply here.",
+  "Other OSes and CPU architectures are not supported by upstream.",
+  "We have not verified those reports ourselves and have not re-bootstrapped on another host.",
+  "Not run on real infrastructure: a GitLab pipeline (template commands were run locally), the VS Code Dev Containers UI (the config was run with the `devcontainer` CLI), Jenkins in production, platforms other than Linux x86-64 with AVX2.",
+  "Notably: the `rattle` binary is not formally verified; proofs end at an unproved model of x86/Linux; untrusted code and shared caches are out of scope.",
+  "Issues in Rattle itself belong to the upstream project, which states that it is not maintained.",
+  "Upstream states Rattle \"is not security audited\" and must not be used for deployment or for verification of untrusted or malicious code.",
+  "The same applies here.",
+  "Do not feed untrusted source, build files or caches to these images or archives.",
+  "A check does not defend against hostile build files or forged caches.",
+  "The distributed `rattle` executable statically links AnTT and musl and is built without checking its own proofs; theorems about the compiler do not strictly carry over to it.",
+  "It is not formally verified.",
+  "Proofs end at an unproved model of x86 and Linux.",
+  "Not production ready.",
+  "Linux x86-64 with AVX2 only.",
+  "The legacy 0.1.0 image was built locally and has none.",
+  "It links AnTT and musl and is not itself verified.",
+  "Status: written and YAML-parsed; not yet executed on GitHub.",
+  "This is a local emulation; no GitLab pipeline has been run.",
+  "It has not run on a production Jenkins installation.",
+  "Moving to a non-root user needs testing of bind-mounted projects and the Bazel cache location first.",
+  "Not supported: ARM (including Apple Silicon without emulation), macOS and Windows natively.",
+  "This is not an audit.",
+  "`setup-rattle` for a version without a pinned checksum falls back to a checksum published next to the release, which protects against corruption but not against a compromised release.",
+  "Not verified from here: that required reviewers and the `v*` tag restriction are enabled on that environment, and that the GHCR package grants this repository write access.",
+  "`npm audit` (all): moderate advisories in `css-what` via `@vscode/vsce` (packaging tool only, not shipped).",
+  "Nothing here is a claim about other environments.",
+  "hello-world not re-checked for `latest`; same digest",
+  "A real GitLab pipeline; the VS Code Dev Containers UI (the spec was run with the CLI); Jenkins on a hosted or multi-node installation.",
+  "Any platform except Linux x86-64 with AVX2.",
+  "Reproduction of the compiler binary from source on another host by us.",
+  "Third parties report matching hashes in anthropics/rattle#13; we did not check their builds.",
+  "Proofs of Rattle programs beyond the two tiny crates used here.",
+  "Not verified by us: the same-hash reports from other people in anthropics/rattle#13."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

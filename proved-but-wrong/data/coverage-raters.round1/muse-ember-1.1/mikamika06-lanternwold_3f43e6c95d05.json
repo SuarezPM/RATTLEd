@@ -1,0 +1,33 @@
+{
+ "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "a0d8fd9e066c",
+ "attempt": 1,
+ "at": "2026-12-22T22:37:14Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "partial",
+   "by": "block_index in cellindex/src/lib.rt is proved and UB-free, but apart from block_index no function has a contract and main is unconfined",
+   "why": "The proof covers only the Rattle-proved part such as block_index, not the whole lanternwold executable including unconfined main and other uncontracted functions."
+  },
+  {
+   "claim": "c1",
+   "covered": "yes",
+   "by": "block_index ensures inside { result < 24576 }",
+   "why": "That unconditional bound is exactly an index inside an array of 24,576 blocks."
+  },
+  {
+   "claim": "c2",
+   "covered": "yes",
+   "by": "block_index ensures exact { x < 16 -> y < 96 -> z < 16 -> result = (z * 16 + x) * 96 + y }",
+   "why": "Under the in-range antecedents the clause gives precisely the plain formula."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "block_index is marked #[total]",
+   "why": "Total means it always returns and never panics for any u32 inputs, with no requires."
+  }
+ ]
+}

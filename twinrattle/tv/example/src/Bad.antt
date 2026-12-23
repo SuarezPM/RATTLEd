@@ -1,0 +1,51 @@
+from Build.Phi use functions, impls, statics, types
+from Build.Reference14183 use value as reference14183
+from Build.Reference31672 use value as reference31672
+from Build.Compiler1 use item1, item2, item3, item4, item5, item6, item7, item8, item9, item10, item11, item12
+from Build.RungA use Ids, code_at, compiler, full_type, over, reference, signature, type_at
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Option use some
+from std.Path use refl, ◌≡◌
+use RattleLanguage.Syntax as M
+
+abbrev ids : Ids
+ids = types ++ functions ++ impls
+
+pub wrong_type0 : over (full_type reference) (type_at 31674 reference31672.definitions) ≡ some (full_type (compiler ids) item10)
+wrong_type0 = refl
+
+pub more_fields0 : over (full_type reference) (type_at 31673 reference31672.definitions) ≡ some (full_type (compiler ids) (record item10 { variants = (M.bool ∷ []) ∷ item10.variants }))
+more_fields0 = refl
+
+pub wrong_type1 : over (full_type reference) (type_at 31673 reference31672.definitions) ≡ some (full_type (compiler ids) item12)
+wrong_type1 = refl
+
+pub more_fields1 : over (full_type reference) (type_at 31674 reference31672.definitions) ≡ some (full_type (compiler ids) (record item12 { variants = (M.bool ∷ []) ∷ item12.variants }))
+more_fields1 = refl
+
+pub wrong_signature0 : over (signature reference) (code_at 31681 reference31672.definitions) ≡ some (signature (compiler ids) (record item1 { parameters = M.bool ∷ item1.parameters }))
+wrong_signature0 = refl
+
+pub wrong_signature1 : over (signature reference) (code_at 31679 reference31672.definitions) ≡ some (signature (compiler ids) (record item2 { parameters = M.bool ∷ item2.parameters }))
+wrong_signature1 = refl
+
+pub wrong_signature2 : over (signature reference) (code_at 31676 reference31672.definitions) ≡ some (signature (compiler ids) (record item3 { parameters = M.bool ∷ item3.parameters }))
+wrong_signature2 = refl
+
+pub wrong_signature3 : over (signature reference) (code_at 14187 reference14183.definitions) ≡ some (signature (compiler ids) (record item4 { parameters = M.bool ∷ item4.parameters }))
+wrong_signature3 = refl
+
+pub wrong_signature4 : over (signature reference) (code_at 31680 reference31672.definitions) ≡ some (signature (compiler ids) (record item5 { parameters = M.bool ∷ item5.parameters }))
+wrong_signature4 = refl
+
+pub wrong_signature5 : over (signature reference) (code_at 31678 reference31672.definitions) ≡ some (signature (compiler ids) (record item6 { parameters = M.bool ∷ item6.parameters }))
+wrong_signature5 = refl
+
+pub wrong_signature6 : over (signature reference) (code_at 31677 reference31672.definitions) ≡ some (signature (compiler ids) (record item7 { parameters = M.bool ∷ item7.parameters }))
+wrong_signature6 = refl
+
+pub wrong_signature7 : over (signature reference) (code_at 31675 reference31672.definitions) ≡ some (signature (compiler ids) (record item8 { parameters = M.bool ∷ item8.parameters }))
+wrong_signature7 = refl
+
+pub wrong_signature8 : over (signature reference) (code_at 14189 reference14183.definitions) ≡ some (signature (compiler ids) (record item9 { parameters = M.bool ∷ item9.parameters }))
+wrong_signature8 = refl

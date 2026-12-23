@@ -1,0 +1,110 @@
+{
+ "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:50:40Z",
+ "characters": 4512,
+ "claims": [
+  {
+   "quote": "The result equals `encode` in [`specs/`](coilback/specs)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex::encode"
+  },
+  {
+   "quote": "The result equals `encode` in [`specs/`](coilback/specs)",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::encode"
+  },
+  {
+   "quote": "The result equals `decode` there",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex::decode"
+  },
+  {
+   "quote": "The result equals `decode` there",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "decoding what was encoded gives back exactly what was there before",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex"
+  },
+  {
+   "quote": "decoding what was encoded gives back exactly what was there before",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64"
+  },
+  {
+   "quote": "which is `None` for every other input",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex::decode"
+  },
+  {
+   "quote": "which is `None` for every other input",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "Base64's takes nothing but what `encode` writes",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "Hex is written in lower case",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex::encode"
+  },
+  {
+   "quote": "and read in both",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "hex::decode"
+  },
+  {
+   "quote": "it requires the padding",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "takes no line breaks",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "refuses unused bits that aren't 0",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64::decode"
+  },
+  {
+   "quote": "each value has exactly one encoding",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "base64"
+  }
+ ],
+ "limits": [
+  "**Rattle proves every contract here, but Rattle itself is an unaudited research preview with known holes.**",
+  "Its front end is trusted and not verified, and these specifications have had no independent review.",
+  "The proofs don't replace this, since Rattle's front end is trusted and not verified.",
+  "Rattle is an unaudited research preview, its front end is trusted and not verified, and the specifications here have had no independent review.",
+  "The contracts say nothing about time.",
+  "The functions don't run in constant time, so they can leak a key that they encode or decode."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

@@ -1,0 +1,199 @@
+{
+ "entry": "ce:rattle-tools-rattle-toolchain@6ccd827cf224",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:48:49Z",
+ "characters": 23099,
+ "claims": [
+  {
+   "quote": "the build succeeds, which means every proof obligation, including the overflow check on `x + y`, was discharged.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "add (//verified)"
+  },
+  {
+   "quote": "The build fails with `goal overflow_add-result ... (args.x + args.y) < (2 ^ 8)` and the counterexample `255 + 1`.",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "add (//rejected)"
+  },
+  {
+   "quote": "Proofs are never skipped in these tests.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "examples/formal-verification"
+  },
+  {
+   "quote": "Toolchain archives are reproducible from the pinned inputs by `scripts/package-toolchain.sh` (byte-identical across runs)",
+   "kind": "other",
+   "basis": "tested",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "`scripts/package-toolchain.sh` refuses a compiler whose SHA-256 differs from `upstream.lock`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "refuses to overwrite an existing archive.",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "scripts/package-toolchain.sh"
+  },
+  {
+   "quote": "the Dockerfile and CI verify it",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "Dockerfile and CI"
+  },
+  {
+   "quote": "Bazel is downloaded with a pinned SHA-256 in the Dockerfile",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "validates the tag against `VERSION`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "verifies the archive checksum against `RELEASES.sha256`",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "publishes to GHCR and Docker Hub with SBOM and provenance inside the protected `release` environment",
+   "kind": "io",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "releases built by CI carry an SBOM and max-mode provenance attestation.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "Existing version tags are never overwritten.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "CI shares no Bazel or proof cache.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "CI"
+  },
+  {
+   "quote": "It uses a read-only token and no secrets",
+   "kind": "io",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "fork PRs are safe",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "It does not bootstrap the compiler.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "ci.yml"
+  },
+  {
+   "quote": "`--unproved` is never used",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Jenkinsfile"
+  },
+  {
+   "quote": "the Test stage tolerates only that code.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "Jenkinsfile"
+  },
+  {
+   "quote": "verifies both registries",
+   "kind": "io",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "GHCR uses `GITHUB_TOKEN` with `packages: write` only in the publish job.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "release.yml"
+  },
+  {
+   "quote": "Publishing credentials live only in the protected `release` environment; PRs cannot read them.",
+   "kind": "io",
+   "basis": "stated",
+   "about": "release workflow"
+  },
+  {
+   "quote": "the publish job is gated by a protected environment",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release workflow"
+  },
+  {
+   "quote": "GitLab and Jenkins caches are opt-in and keyed per ref",
+   "kind": "io",
+   "basis": "stated",
+   "about": "GitLab and Jenkins templates"
+  },
+  {
+   "quote": "GitHub Actions are pinned by tag, not commit SHA",
+   "kind": "other",
+   "basis": "stated",
+   "about": "GitHub Actions workflows"
+  },
+  {
+   "quote": "The base image `ubuntu:24.04` is pinned by tag, not digest.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "Dockerfile"
+  },
+  {
+   "quote": "Images run as root (Trivy DS-0002).",
+   "kind": "other",
+   "basis": "stated",
+   "about": "images"
+  },
+  {
+   "quote": "The release workflow also moves `latest`; publishing an older version later would move it backwards.",
+   "kind": "other",
+   "basis": "stated",
+   "about": "release.yml"
+  }
+ ],
+ "limits": [
+  "The distributed `rattle` executable statically links AnTT and musl and is built without checking its own proofs; theorems about the compiler do not strictly carry over to it.",
+  "It is not formally verified.",
+  "Proofs end at an unproved model of x86 and Linux.",
+  "Not production ready.",
+  "Linux x86-64 with AVX2 only.",
+  "The same applies here.",
+  "Notably: the `rattle` binary is not formally verified; proofs end at an unproved model of x86/Linux; untrusted code and shared caches are out of scope.",
+  "The legacy 0.1.0 image was built locally and has none.",
+  "`setup-rattle` for a version without a pinned checksum falls back to a checksum published next to the release, which protects against corruption but not against a compromised release.",
+  "This is not an audit.",
+  "Not verified from here: that required reviewers and the `v*` tag restriction are enabled on that environment, and that the GHCR package grants this repository write access.",
+  "Status: written and YAML-parsed; not yet executed on GitHub.",
+  "Nothing here is a claim about other environments.",
+  "Not run on real infrastructure: a GitLab pipeline (template commands were run locally), the VS Code Dev Containers UI (the config was run with the `devcontainer` CLI), Jenkins in production, platforms other than Linux x86-64 with AVX2.",
+  "Reproduction of the compiler binary from source on another host by us.",
+  "Third parties report matching hashes in anthropics/rattle#13; we did not check their builds.",
+  "Proofs of Rattle programs beyond the two tiny crates used here."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

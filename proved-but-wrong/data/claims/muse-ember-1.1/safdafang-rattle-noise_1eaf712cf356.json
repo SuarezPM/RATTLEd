@@ -1,0 +1,204 @@
+{
+ "entry": "ce:safdafang-rattle-noise@1eaf712cf356",
+ "model": "opencode-go/muse-ember-1.1",
+ "prompt": "c5ac9f0e2d76",
+ "attempt": 1,
+ "at": "2026-12-22T21:59:08Z",
+ "characters": 13122,
+ "claims": [
+  {
+   "quote": "`rattle-noise` is a formally verified Noise Protocol Framework (rev. 34) and post-quantum hybrid handshake implementation built on Anthropic's research-preview Rattle compiler, AnTT proof assistant, and `rattle-crypto`.",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Every crate builds under `#![total]` with AnTT specifications and zero `proved = False` escape hatches.",
+   "kind": "totality",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`encrypt_with_ad` / `decrypt_with_ad` prove `self.old.n == u64::MAX -> (result.0 == false) * (self.new.n == self.old.n)` and `result.0 == true -> (self.old.n < u64::MAX) * (self.new.n == self.old.n + 1)`, plus `strict_monotonic_no_reuse`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "encrypt_with_ad"
+  },
+  {
+   "quote": "`encode_nonce` proves `HasNoiseNoncePrefix`: 4 leading zero bytes followed by 8-byte little-endian counter",
+   "kind": "functional",
+   "basis": "proved",
+   "about": "encode_nonce"
+  },
+  {
+   "quote": "`write_message` / `read_message` prove `IsWriteTurn` / `IsReadTurn` (`turns_disjoint`, `roles_exclusive_write`), increment `msg_idx` by 1 only on success, and reject out-of-turn or wrong-role calls",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "write_message"
+  },
+  {
+   "quote": "`into_transport` requires `msg_idx == total_msgs` at compile time; `try_into_transport` proves `msg_idx != total_msgs -> (result.0 == false) * (result.1.valid == false)`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "into_transport"
+  },
+  {
+   "quote": "Every output slice preserves `length out.new == length out.old`, enforces `result.1 <= 65535`, and proves `result.0 == false -> AllZero out.new` on authentication, truncation, low-order DH, or framing failure",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "`rekey_and_wipe` proves `AllZero old_key.new`; `SymmetricState::split` proves `AllZero ck` and `AllZero cipher.k`; `into_transport` proves `AllZero e_priv`, `AllZero psk`, `AllZero kem_dk` (2400B), `AllZero kem_m`, and `AllZero ck`",
+   "kind": "safety",
+   "basis": "proved",
+   "about": "rekey_and_wipe"
+  },
+  {
+   "quote": "28 official `cacophony` vectors covering all 14 classical patterns (`NN`, `NK`, `NX`, `KN`, `KK`, `KX`, `XN`, `XK`, `IN`, `IK`, `IX`, `XX`, `XXpsk3`, `IKpsk2`) for both `SHA256` and `SHA512`, asserting byte-for-byte equality on every handshake message, transport packet, and `handshake_hash`.",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "300 randomized classical sessions (all 14 patterns x SHA-256 / SHA-512, random prologues, payloads, and `rekey`)",
+   "kind": "functional",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "56 tampered-packet checks verifying rejection, nonce preservation, and full plaintext zeroization",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "60 end-to-end hybrid `X25519 + ML-KEM-768` PQNoise sessions (`PQNN` / `PQXX` x SHA-256 / SHA-512 / BLAKE3) including forged KEM ciphertext rejection and 2400-byte `kem_dk` wiping",
+   "kind": "safety",
+   "basis": "tested",
+   "about": "PqHandshakeState"
+  },
+  {
+   "quote": "ChaCha20-Poly1305 with 4-zero + 8-byte LE Noise nonce",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "CipherState"
+  },
+  {
+   "quote": "`mix_key`, `mix_hash`, `mix_key_and_hash`, `encrypt_and_hash`, `decrypt_and_hash`, `split` over SHA-256, SHA-512, and BLAKE3",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "SymmetricState"
+  },
+  {
+   "quote": "FIPS 203 `ek` validation",
+   "kind": "functional",
+   "basis": "stated",
+   "about": "PqHandshakeState"
+  },
+  {
+   "quote": "Constant-time operations are delegated to `rattle-crypto` and written branchlessly at the source level",
+   "kind": "safety",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "Stdin/stdout harness verified against OpenSSL 3 in CI (`o3 = True`)",
+   "kind": "io",
+   "basis": "tested",
+   "about": "noise_oracle"
+  },
+  {
+   "quote": "is a modular, zero-allocation implementation",
+   "kind": "performance",
+   "basis": "stated",
+   "about": "project"
+  },
+  {
+   "quote": "`Noise_XX` (BLAKE3, both peers) | **566.8 us/op** | 1,764 full handshakes/s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`Noise_IK` (SHA-256, both peers) | **664.7 us/op** | 1,504 full handshakes/s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`Noise_XX` (SHA-256, both peers) | **706.4 us/op** | 1,415 full handshakes/s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`Noise_IKpsk2` (SHA-256, both peers) | **727.1 us/op** | 1,375 full handshakes/s (WireGuard pattern)",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`PQNoise_NN` (X25519 + ML-KEM-768 + SHA-256) | **576.5 us/op** | 1,734 hybrid PQ handshakes/s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`PQNoise_XX` (X25519 + ML-KEM-768 + BLAKE3) | **893.0 us/op** | 1,119 mutually-authenticated PQ handshakes/s",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "project"
+  },
+  {
+   "quote": "`TransportState::write_message` (65,519B max frame) | **342.8 MiB/s** | Zero-allocation ChaCha20-Poly1305",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "TransportState::write_message"
+  },
+  {
+   "quote": "`TransportState::write_message` (16 KiB) | **339.7 MiB/s** | Zero-allocation ChaCha20-Poly1305",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "TransportState::write_message"
+  },
+  {
+   "quote": "`TransportState` round-trip (16 KiB write + read) | **165.4 MiB/s** | Full authenticated encrypt + decrypt",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "TransportState"
+  },
+  {
+   "quote": "`TransportState` round-trip (65,519B max frame) | **161.1 MiB/s** | Full authenticated encrypt + decrypt",
+   "kind": "performance",
+   "basis": "tested",
+   "about": "TransportState"
+  },
+  {
+   "quote": "checked in AnTT down to x86-64 machine-code verdicts with zero <code>unsafe</code> and zero axioms.",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Zero `unsafe`, zero AnTT `axiom`, zero `?` holes, zero `proved = False` / `unproved` targets",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  },
+  {
+   "quote": "Proved 7/7 targets",
+   "kind": "other",
+   "basis": "proved",
+   "about": "project"
+  }
+ ],
+ "limits": [
+  "Upstream Rattle and AnTT are unmaintained research previews and have not undergone an independent cryptographic or compiler security audit.",
+  "Constant-time operations are delegated to `rattle-crypto` and written branchlessly at the source level, while machine-code constant-time preservation and dead-store elimination resistance depend on the compiler backend.",
+  "Neither upstream Rattle nor this crate collection has undergone an independent third-party security audit.",
+  "Do not rely on compiled outputs in high-stakes production environments without independent review."
+ ],
+ "dropped": [],
+ "dropped_limits": 0
+}

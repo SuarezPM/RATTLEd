@@ -1,0 +1,195 @@
+{
+ "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:38:58Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "crates/syntax/src/lexer.rt tokenize contract",
+   "why": "The contract states that tokenize(src) returns exactly spec.lex src."
+  },
+  {
+   "claim": "c1",
+   "covered": "partial",
+   "by": "tokenize contract and the lex-total theorem",
+   "why": "The total token length is proved equal to the source length, but no shown clause proves the joined token bytes themselves equal the source."
+  },
+  {
+   "claim": "c2",
+   "covered": "partial",
+   "by": "Kinds spec and lex-total",
+   "why": "Whitespace, Comment and ErrorInvalidUTF8 kinds exist and all bytes are accounted for, but no shown clause proves the lexer assigns these categories to them."
+  },
+  {
+   "claim": "c3",
+   "covered": "yes",
+   "by": "syntax crate #![total] and tokenize contract",
+   "why": "The crate-wide total mark covers tokenize on every byte slice, including invalid UTF-8."
+  },
+  {
+   "claim": "c4",
+   "covered": "yes",
+   "by": "crates/syntax/src/parser.rt parse_all contract",
+   "why": "Under the condition that the tokens' total length fits the source, the contract makes the result model exactly spec.parse_all."
+  },
+  {
+   "claim": "c5",
+   "covered": "unclear",
+   "by": "omitted Parse specification and parser theorems",
+   "why": "The well_formed predicate is defined and parse_all is tied to spec.parse_all, but the shown material does not state that parse_all's tree is well formed or that its leaves match the tokens in order."
+  },
+  {
+   "claim": "c6",
+   "covered": "yes",
+   "by": "syntax crate #![total]",
+   "why": "The crate-wide total mark covers parse_all for every token list."
+  },
+  {
+   "claim": "c8",
+   "covered": "partial",
+   "by": "parse_all depth contract and the stack-overflow limitation",
+   "why": "The depth argument is routed through spec.parse_all, but no shown specification states the exact diagnostic and stack overflow is outside every theorem."
+  },
+  {
+   "claim": "c9",
+   "covered": "unclear",
+   "by": "lower contract not shown among the 422 omitted contracts",
+   "why": "The claim could rest on a contract that was omitted for lack of room."
+  },
+  {
+   "claim": "c10",
+   "covered": "unclear",
+   "by": "lower contract or well-formedness theorem not shown",
+   "why": "No displayed contract or theorem covers the IR well-formedness properties, and omitted proofs could."
+  },
+  {
+   "claim": "c11",
+   "covered": "partial",
+   "by": "the stated completeness-fragment limitation",
+   "why": "Completeness is limited to the stated fragment, so the full sound-and-complete claim is not covered."
+  },
+  {
+   "claim": "c12",
+   "covered": "unclear",
+   "by": "omitted theorems on is_subtype",
+   "why": "No displayed theorem states reflexivity or transitivity, but the omitted theorem list could contain them."
+  },
+  {
+   "claim": "c13",
+   "covered": "no",
+   "by": "no total or never_panics mark for is_subtype's crate",
+   "why": "Contracts alone do not establish termination and no termination mark covering is_subtype is shown."
+  },
+  {
+   "claim": "c15",
+   "covered": "yes",
+   "by": "the stated completeness-fragment limit",
+   "why": "The claim itself is restricted to the proved fragment and that fragment is stated, so no broader completeness is asserted."
+  },
+  {
+   "claim": "c16",
+   "covered": "unclear",
+   "by": "dispatch contracts not shown",
+   "why": "The claim could rest on omitted contracts for dispatch."
+  },
+  {
+   "claim": "c17",
+   "covered": "unclear",
+   "by": "dispatch contracts not shown",
+   "why": "The claim could rest on omitted contracts for dispatch."
+  },
+  {
+   "claim": "c18",
+   "covered": "unclear",
+   "by": "dispatch contracts not shown",
+   "why": "The claim could rest on omitted contracts for dispatch."
+  },
+  {
+   "claim": "c19",
+   "covered": "unclear",
+   "by": "heap contracts and invariants not shown",
+   "why": "The claim could rest on omitted contracts or type invariants for the heap."
+  },
+  {
+   "claim": "c20",
+   "covered": "unclear",
+   "by": "heap contracts not shown",
+   "why": "The claim could rest on omitted contracts for heap reads and writes."
+  },
+  {
+   "claim": "c21",
+   "covered": "unclear",
+   "by": "heap contracts not shown",
+   "why": "The claim could rest on omitted contracts for collection."
+  },
+  {
+   "claim": "c22",
+   "covered": "unclear",
+   "by": "run contract or refinement theorem not shown",
+   "why": "No displayed contract or theorem covers run's refinement, but omitted proofs could."
+  },
+  {
+   "claim": "c23",
+   "covered": "no",
+   "by": "no total or never_panics mark covering run",
+   "why": "Nothing shown states that run cannot panic, and contracts do not cover panics."
+  },
+  {
+   "claim": "c24",
+   "covered": "partial",
+   "by": "the stack-overflow and no-Julia-semantics limitations",
+   "why": "Some errors may be modeled as outcomes, but stack overflow is outside every theorem and no formal Julia semantics is available to cover every Julia error."
+  },
+  {
+   "claim": "c26",
+   "covered": "unclear",
+   "by": "builtins contracts not shown",
+   "why": "No shown contract or theorem mentions Int64 wrapping, and omitted builtins proofs could cover it."
+  },
+  {
+   "claim": "c29",
+   "covered": "no",
+   "by": "gap //tests/driver:driver_unproved",
+   "why": "The driver target is unproved, so no memory-safety proof covers it."
+  },
+  {
+   "claim": "c30",
+   "covered": "no",
+   "by": "gap //tests/driver:driver_unproved",
+   "why": "The driver target is unproved and no panic-freedom mark is shown."
+  },
+  {
+   "claim": "c31",
+   "covered": "no",
+   "by": "gap //tests/driver:driver_unproved",
+   "why": "The driver is unproved, so its functional claim about the output trace is not covered."
+  },
+  {
+   "claim": "c32",
+   "covered": "partial",
+   "by": "syntax crate #![total] and the driver gap",
+   "why": "The lexer/parser syntax crate is total, but input-handling targets such as the unproved driver are not covered by a never_panics or total mark."
+  },
+  {
+   "claim": "c33",
+   "covered": "partial",
+   "by": "parser error values and the no-Julia-semantics limitation",
+   "why": "Some lexer/parser errors are values, but nothing proves every Julia error is a value because Julia has no formal semantics and stack overflow is outside the theorems."
+  },
+  {
+   "claim": "c34",
+   "covered": "yes",
+   "by": "Matcher::matches contract and the matcher ghost specs",
+   "why": "Matcher::matches is contracted to return spec self actual, and the shown matcher impls define that spec."
+  },
+  {
+   "claim": "c36",
+   "covered": "yes",
+   "by": "nat crate #![total] and the Nat contracts",
+   "why": "The nat crate's total mark and contracts cover arithmetic, bit operations, division, powers, isqrt, gcd and base conversion for arbitrary-size naturals."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-050",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 340,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A closure that is passed inside `Some(..)`, `Box::new(..)`, an array or a struct is only `FnOnce` if the callee's bound, or a supertrait of it, says so. If the callee gives it back, calling it drops its captures early.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 0,
+   "stdout_excerpt": "call drop1 after call drop2 after "
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": "call after drop1 call after drop2 "
+  }
+ }
+}

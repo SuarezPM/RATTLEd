@@ -1,0 +1,15 @@
+{
+ "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+ "model": "opencode-go/deepseek-v4.1-flash",
+ "prompt": "287398083217",
+ "attempt": 1,
+ "at": "2026-12-23T00:39:24Z",
+ "answers": [
+  {
+   "claim": "c0",
+   "covered": "yes",
+   "by": "parquet/src/bounds.rt known_version and contains, and parquet/src/plain.rt page_size",
+   "why": "The total contracts establish version recognition, slice-bounds checking, and the INT64 writer page-size conditions exactly as claimed."
+  }
+ ]
+}

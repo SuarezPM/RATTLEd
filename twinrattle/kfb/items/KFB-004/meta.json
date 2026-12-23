@@ -1,0 +1,22 @@
+{
+ "kfb_id": "KFB-004",
+ "source": "THREAT_MODEL_DETAILS.md",
+ "line": 294,
+ "section": "It silently runs other code than you would expect",
+ "quote": "A function's name takes a pointer's space in a constant, behind a `dyn`, and if the function is `async` or `unsafe`. A `#[track_caller]` function that is called through a variable, a field or a macro's argument can be given the line that named it.",
+ "status": "reproduced",
+ "detected_by": [
+  "C≠X"
+ ],
+ "expected_detection": "C≠X",
+ "outcomes": {
+  "C": {
+   "status": 8,
+   "stdout_excerpt": ""
+  },
+  "X": {
+   "status": 0,
+   "stdout_excerpt": ""
+  }
+ }
+}
