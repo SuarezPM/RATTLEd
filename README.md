@@ -1,21 +1,62 @@
-# RATTLEd: Rattle Studies
+<a href="https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf"><img src="media/rattled.svg" width="100%" alt="RATTLEd, written in 176 black blocks on yellow. Something shakes the word, 169 blocks fall to the floor and 7 stay where they were, one in each letter"></a>
 
 **We shook the proofs. Here's what fell out.**
+
+The word has 176 blocks, one for each change that alters a proved game of Doom. With twelve rules of the game proved, the prover still lets 169 of them fall through. It holds seven.
+
+<a href="https://doi.org/10.5281/zenodo.25584310"><img src="media/badge-twinrattle.svg" height="26" alt="TwinRattle, doi 10.5281/zenodo.25584310"></a>
+<a href="https://doi.org/10.5281/zenodo.25584308"><img src="media/badge-whatproved.svg" height="26" alt="What Did You Prove?, doi 10.5281/zenodo.25584308"></a>
+<a href="#repeating-it"><img src="media/badge-artifact.svg" height="26" alt="Repeat it: two containers, no network"></a>
 
 [Rattle](https://github.com/anthropics/rattle) is a systems language in which a program builds only with machine-checked proofs, down to the machine code. These are studies of what those proofs say, what they rest on, and what gets past them. <!-- [tier: PROVED by each build] -->
 
 This is an independent project. It isn't affiliated with or endorsed by Anthropic.
 
-## Which paper is for you?
+## The prover stops what you ask it to stop
+
+<a href="https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/scale-dark.svg">
+  <img src="media/scale-light.svg" width="100%" alt="Changed programs run at the prover in four lanes. Asked only for safety it stops 9 of 179, with twelve rules 7 of 176, with the contracts of 37 public projects 3,893 of 4,843, and with a full contract 241 of 241">
+</picture>
+</a>
+
+We broke proved programs on purpose and asked the prover again. Each lane shows 25 blocks in the measured proportion. The lanes aren't one experiment: the first two and the last count only changes that alter what the program does, and the third counts every change, also harmless ones. <!-- [tier: TESTED] -->
+
+## Four papers, one chain
+
+They follow a program from what somebody means to what the processor does.
 
 | If you ask | Read | In short |
 |---|---|---|
-| Does the compiler read my program as it is written? | [*TwinRattle*](twinrattle/paper/main.pdf) | 57,120 programs through four implementations: no fault that Rattle's documents don't list. And what such a silence is worth: the same tests show 77 of 120 known faults. |
-| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | Most contracts of public projects are tight. But of 37 programs, 35 promise nothing about what they do as a whole. <!-- [tier: TESTED] --> |
-| Can agents write proved code, and is it right? | [*Proved, and Wrong*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper/proved-and-wrong.pdf) | An agent ported Doom. With proofs of safety, the prover accepted 95 % of the changes that altered the game. With full contracts, on small functions, it accepted none. <!-- [tier: TESTED] --> |
-| Then which rules should I ask for? | [*What Should We Ask?*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf) | Twelve sensible rules of Doom, and the 169 wrong games that they still allow. |
+| Which rules should I ask for? | [*What Should We Ask?*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf) | Twelve sensible rules of Doom, and the 169 wrong games that they still allow. |
+| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | Most contracts of public projects are tight. What the whole program does is another matter. <!-- [tier: TESTED] --> |
+| Does the compiler read my program as it is written? | [*TwinRattle*](twinrattle/paper/main.pdf) | 57,120 programs through up to four implementations: no fault that Rattle's documents don't list. |
+| Can agents write proved code, and is it right? | [*Proved, and Wrong*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper/proved-and-wrong.pdf) | An agent ported Doom to a language that it had never seen. The language wasn't the hard part. <!-- [tier: TESTED] --> |
 
-The four look at one chain, from what somebody means to what the processor does. The last two live with the game, in [RattlDOOM](https://github.com/SuarezPM/RattlDOOM).
+The first and the last live with the game, in [RattlDOOM](https://github.com/SuarezPM/RattlDOOM).
+
+## Proved functions, silent programs
+
+<a href="proved-but-wrong/paper/main.pdf">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/main-dark.svg">
+  <img src="media/main-light.svg" width="100%" alt="37 blocks in a row, one for each public program. Two are filled">
+</picture>
+</a>
+
+Of 37 public programs, 35 have a `main` that promises nothing about what the program does as a whole. Their functions may have good contracts. Nobody has said what they add up to. <!-- [tier: TESTED] -->
+
+## What a silent test is worth
+
+<a href="twinrattle/paper/main.pdf">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/faults-dark.svg">
+  <img src="media/faults-light.svg" width="100%" alt="120 blocks, one for each fault or gap that Rattle's documents list. 77 are filled">
+</picture>
+</a>
+
+Our tests found no fault of the compiler that its documents don't list. So we asked what they would have missed, and gave them the 120 faults and gaps that the documents do list. They show 77. <!-- [tier: TESTED] -->
 
 ## Folders
 
@@ -29,7 +70,7 @@ The four look at one chain, from what somebody means to what the processor does.
 
 The artifact of each paper is a container that repeats a sample without a network; that is the easy way. Each is a file of its paper's Zenodo record: `TR-artifact.tar.gz` for *TwinRattle* ([doi:10.5281/zenodo.25584310](https://doi.org/10.5281/zenodo.25584310)) and `PB-artifact.tar.gz` for *What Did You Prove?* ([doi:10.5281/zenodo.25584308](https://doi.org/10.5281/zenodo.25584308)). To work on the code, put this repository beside a built Rattle, under the name `workspaces`, since the tools look for `../rattle`:
 
-```
+```bash
 mkdir studies && cd studies
 git clone https://github.com/anthropics/rattle && git -C rattle checkout 3237c1496
 git clone https://github.com/SuarezPM/RATTLEd workspaces
