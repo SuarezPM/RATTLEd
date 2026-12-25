@@ -15,7 +15,8 @@ What the command says of each item, and of `--before`, an earlier result:
   refused    the compiler refuses what rustc takes: no wrong program is built, but it isn't what Rust does
   otherwise  the two differ, but not in the way that the item says: read it
 
-It ends with 1 if a fault shows that --before says didn't."""
+It ends with 1 if a fault shows that --before says didn't, and with an error if a compiler hangs or breaks down, or can't even
+build an empty program: that is no refusal, and says nothing of the faults."""
 from __future__ import annotations
 
 import argparse
@@ -59,6 +60,8 @@ def library(rattle: Path, given: Path | None) -> dict[str, Path]:
 
 def twin(src: str) -> str:
     """The same program for rustc: `fn main() -> u8` becomes a function whose result is the exit status, and `Drop` isn't derived."""
+    if "fn main() -> u8" not in src:
+        raise ValueError("a program without a twin of its own needs `fn main() -> u8`")
     src = re.sub(r"(?m)^\s*#\[derive\(Drop\)\]\n", "", src)
     src = re.sub(r"#\[derive\(([^)]*)\)\]", lambda m: "#[derive(" + ", ".join(t for t in (x.strip() for x in m[1].split(",")) if t != "Drop") + ")]", src)
     return src.replace("fn main() -> u8", "fn rattle_main() -> u8", 1) + "\nfn main() {\n    std::process::exit(rattle_main() as i32);\n}\n"
@@ -71,6 +74,20 @@ def call(argv: list, limit: int, cwd: Path, stdin: bytes = b"") -> tuple[int | N
         return None, b"", "the time ran out"
     lines = p.stderr.decode("utf-8", "replace").strip().splitlines()
     return p.returncode, p.stdout, next((l for l in lines if "error" in l), lines[0] if lines else "")[:300]
+
+
+class NoAnswer(Exception):
+    """A compiler that hangs or breaks down has not refused the program."""
+
+
+def build(who: str, argv: list, cwd: Path) -> str | None:
+    """None if it was built, or the error of a refusal: both compilers then end with 1 and say `error`."""
+    status, _, err = call(argv, BUILD, cwd)
+    if status == 0:
+        return None
+    if status == 1 and "error" in err and "compiler bug" not in err:
+        return err
+    raise NoAnswer(f"{who} gave no answer: status {status}, {err or 'no message'}")
 
 
 def ending(status: int | None, out: bytes) -> dict:
@@ -91,35 +108,50 @@ def judge(expected: str, c: dict, x: dict) -> tuple[str | None, str]:
     return how, "shows" if how == expected else "as rustc" if how is None else "refused" if how == "C-refuses" else "otherwise"
 
 
+def with_rattle(rattle: Path, lib: dict[str, Path], src: Path, dep: Path | None, edition: str | None, w: Path, stdin: bytes = b"") -> dict:
+    below = ",".join(CRATES)
+    roots = [",".join([f"{c}={lib[c]}", *CRATES[:i]]) for i, c in enumerate(CRATES)] + ([f"dep={dep},{below}"] if dep else [])
+    err = build("the compiler", [rattle, "build", "--unproved", "--crate-name", "kfb", "--output", w / "c", "--library-crates", below,
+                                 *(["--edition", f"kfb/{edition}"] if edition else []), *roots, f"kfb={src},{'dep,' if dep else ''}{below}"], w)
+    return {"refused": err} if err else ending(*call([w / "c"], RUN, w, stdin)[:2])
+
+
+def with_rustc(src: Path, dep: Path | None, edition: str | None, w: Path, stdin: bytes = b"") -> dict:
+    if dep and (err := build("rustc", ["rustc", "-O", "--edition", "2024", "--crate-type", "lib", "--crate-name", "dep", "-o", w / "libdep.rlib", dep], w)):
+        raise NoAnswer(f"rustc refuses {dep}: {err}")
+    err = build("rustc", ["rustc", *(["--extern", f"dep={w / 'libdep.rlib'}"] if dep else []), "-O", "-C", "overflow-checks=on", "--edition", edition or "2024",
+                          "--crate-name", "twin", "-o", w / "x", src], w)
+    return {"refused": err} if err else ending(*call([w / "x"], RUN, w, stdin)[:2])
+
+
+def check(rattle: Path, lib: dict[str, Path]) -> None:
+    """Each compiler has to build an empty program. One that has no library or no linker refuses all, and that is no answer."""
+    with tempfile.TemporaryDirectory(prefix="fault-") as t:
+        w = Path(t)
+        (w / "empty.rs").write_text("fn main() {}\n", encoding="utf-8")
+        for who, end in (("the compiler", with_rattle(rattle, lib, w / "empty.rs", None, None, w)), ("rustc", with_rustc(w / "empty.rs", None, None, w))):
+            if end.get("ends") != "status 0":
+                raise NoAnswer(f"{who} can't build and run an empty program: {end.get('refused') or end['ends']}")
+
+
 def ask(item: Path, rattle: Path, lib: dict[str, Path]) -> dict | None:
     """One item, or None if it isn't about the compiler."""
     meta = json.loads((item / "meta.json").read_text(encoding="utf-8"))
     src = next((p for p in (item / "case.rt", item / "case.rs") if p.is_file()), None)
     if meta.get("expected_detection") not in OF_THE_COMPILER or src is None:
         return None
-    edition, dep = meta.get("edition"), item / "dep.rs"
+    edition, dep = meta.get("edition"), item / "dep.rs" if (item / "dep.rs").is_file() else None
     stdin = (item / "stdin").read_bytes() if (item / "stdin").is_file() else b""
     with tempfile.TemporaryDirectory(prefix="fault-") as t:
         w = Path(t)
-        below = ",".join(CRATES)
-        roots = [",".join([f"{c}={lib[c]}", *CRATES[:i]]) for i, c in enumerate(CRATES)]
-        if dep.is_file():
-            roots.append(f"dep={dep},{below}")
-        roots.append(f"kfb={src},{'dep,' if dep.is_file() else ''}{below}")
-        rc, _, err = call([rattle, "build", "--unproved", "--crate-name", "kfb", "--output", w / "c", "--library-crates", below,
-                           *(["--edition", f"kfb/{edition}"] if edition else []), *roots], BUILD, w)
-        c = ending(*call([w / "c"], RUN, w, stdin)[:2]) if rc == 0 else {"refused": err}
-        rs, extern = item / "case.twin.rs", []
+        rs = item / "case.twin.rs"
         if not rs.is_file():
             rs = w / "twin.rs"
             rs.write_text(twin(src.read_text(encoding="utf-8")), encoding="utf-8")
-        if dep.is_file():
-            rc, _, err = call(["rustc", "-O", "--edition", "2024", "--crate-type", "lib", "--crate-name", "dep", "-o", w / "libdep.rlib", dep], BUILD, w)
-            if rc != 0:
-                raise RuntimeError(f"rustc refuses {dep}: {err}")
-            extern = ["--extern", f"dep={w / 'libdep.rlib'}"]
-        rc, _, err = call(["rustc", *extern, "-O", "-C", "overflow-checks=on", "--edition", edition or "2024", "--crate-name", "twin", "-o", w / "x", rs], BUILD, w)
-        x = ending(*call([w / "x"], RUN, w, stdin)[:2]) if rc == 0 else {"refused": err}
+        try:
+            c, x = with_rattle(rattle, lib, src, dep, edition, w, stdin), with_rustc(rs, dep, edition, w, stdin)
+        except NoAnswer as why:
+            raise NoAnswer(f"{meta['kfb_id']}: {why}") from None
     how, word = judge(meta["expected_detection"], c, x)
     return {"id": meta["kfb_id"], "answer": word, "expected": meta["expected_detection"], "found": how, "first_release": "shows" if meta["status"] == "reproduced" else "doesn't",
             "compiler": c, "rustc": x, "says": meta["quote"], "line": meta["line"]}
@@ -138,13 +170,15 @@ def main() -> int:
     rattle = a.rattle.resolve()
     lib = library(rattle, a.library and a.library.resolve())
     dirs = [d for d in sorted(a.items.iterdir()) if (d / "meta.json").is_file() and (not a.only or d.name in a.only)]
-    with ThreadPoolExecutor(a.jobs) as pool:
-        rows = [r for r in pool.map(lambda d: ask(d, rattle, lib), dirs) if r]
+    try:
+        check(rattle, lib)
+        with ThreadPoolExecutor(a.jobs) as pool:
+            rows = [r for r in pool.map(lambda d: ask(d, rattle, lib), dirs) if r]
+    except NoAnswer as why:
+        sys.exit(str(why))
     if not rows:
         sys.exit("no item to ask")
-    if all("refused" in r["compiler"] for r in rows) and len(rows) > 1:
-        sys.exit(f"the compiler refuses every program, so this says nothing of the faults. The first: {rows[0]['compiler']['refused']}")
-    before = {r["id"]: r["answer"] for r in json.loads(a.before.read_text())["items"]} if a.before else {}
+    before = {r["id"]: r["answer"] for r in json.loads(a.before.read_text(encoding="utf-8"))["items"]} if a.before else {}
     print("| Item | First release | Now |" + (" Before |" if before else "") + " What Rattle's documents say |\n|---|---|---|" + ("---|" if before else "") + "---|")
     for r in rows:
         says = r["says"].replace("|", "\\|").replace("\n", " ")
@@ -153,7 +187,7 @@ def main() -> int:
     print(f"\n{len(rows)} items: " + ", ".join(f"{n} {w}" for w, n in count.most_common()) + f". In the first release, {sum(r['first_release'] == 'shows' for r in rows)} showed.")
     if a.out:
         sha = hashlib.sha256(rattle.read_bytes()).hexdigest()
-        a.out.write_text(json.dumps({"compiler_sha256": sha, "rustc": call(["rustc", "--version"], 60, Path.cwd())[1].decode().strip(), "count": count, "items": rows}, indent=1, ensure_ascii=False) + "\n")
+        a.out.write_text(json.dumps({"compiler_sha256": sha, "rustc": call(["rustc", "--version"], 60, Path.cwd())[1].decode().strip(), "count": count, "items": rows}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     worse = [r["id"] for r in rows if r["answer"] == "shows" and before.get(r["id"], "shows") != "shows"]
     if worse:
         print("Shows again: " + ", ".join(worse))

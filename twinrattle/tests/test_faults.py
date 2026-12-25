@@ -49,3 +49,56 @@ def test_forks_judge():
     ok = {"status": 0, "signal": None, "stdout_sha256": "a"}
     assert forks.judge(ok, dict(ok)) == "agree" and forks.judge(ok, {**ok, "stdout_sha256": "b"}) == "differ"
     assert forks.judge({"refused": "no"}, ok) == "refused by Rattle" and forks.judge({"status": None, "signal": 4}, {"status": 101, "signal": None}) == "agree"
+
+
+STAND_IN = """#!/bin/sh
+for word; do
+    case "$before" in --output|-o) out=$word;; esac
+    case "$word" in *empty.rs*) empty=yes;; esac
+    before=$word
+done
+if [ "$empty" = yes ] && [ "$MODE" != nothing ]; then MODE=0; fi
+case "$MODE" in
+    [0-9]*) printf '#!/bin/sh\\nexit %s\\n' "$MODE" > "$out"; chmod +x "$out";;
+    hangs) exec sleep 30;;
+    crashes) echo 'error: half a message' >&2; kill -s SEGV $$;;
+    silent) exit 1;;
+    bug) echo 'error: compiler bug: lost' >&2; exit 1;;
+    *) echo 'error: no' >&2; exit 1;;
+esac
+"""
+
+
+@pytest.fixture
+def stand_in(tmp_path, monkeypatch):
+    """Both compilers are a script that does what its mode says, but builds an empty program."""
+    for name in ("rattle", "rustc"):
+        (tmp_path / name).write_text(STAND_IN)
+        (tmp_path / name).chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
+    monkeypatch.setattr(f, "BUILD", 2)
+
+    def run(mode, who="rattle"):
+        monkeypatch.setenv("MODE", mode)
+        lib = {c: tmp_path / c for c in f.CRATES}
+        src = tmp_path / "case.rs"
+        src.touch()
+        f.check(tmp_path / "rattle", lib)
+        return f.with_rattle(tmp_path / "rattle", lib, src, None, None, tmp_path) if who == "rattle" else f.with_rustc(src, None, None, tmp_path)
+    return run
+
+
+@pytest.mark.parametrize("who", ["rattle", "rustc"])
+def test_a_breakdown_is_no_refusal(stand_in, who):
+    assert stand_in("3", who)["ends"] == "status 3"
+    assert stand_in("refuses", who) == {"refused": "error: no"}
+    for mode in ("hangs", "crashes", "silent", "bug"):
+        with pytest.raises(f.NoAnswer, match="gave no answer"):
+            stand_in(mode, who)
+    with pytest.raises(f.NoAnswer, match="empty program"):
+        stand_in("nothing", who)
+
+
+def test_a_program_without_a_twin_is_an_error():
+    with pytest.raises(ValueError):
+        f.twin("fn main() {}")
