@@ -1,0 +1,3937 @@
+[
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-a2790fa1c7",
+  "op": "CRP",
+  "goal": "frame-decode",
+  "line": 7,
+  "original": "2",
+  "replacement": "1",
+  "errors": [
+   "`frame-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-ae1d55e3f6",
+  "op": "ROR",
+  "goal": "frame-decode",
+  "line": 11,
+  "original": "!=",
+  "replacement": "==",
+  "errors": [
+   "`frame-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-2c0546f836",
+  "op": "CRP",
+  "goal": "frame-decode",
+  "line": 11,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`frame-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-52d4d36aa6",
+  "op": "RVR",
+  "goal": "ring-push",
+  "line": 19,
+  "original": "// Avoid computing (head + used) % cap, which can overflow before reduction.\n    if used < remaining {\n        cells[head + used] = value;\n    } else {\n        cells[used - remaining] = value;\n    }\n    used + 1",
+  "replacement": "0",
+  "errors": [
+   "`ring-push` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-579bcb7e4c",
+  "op": "COR",
+  "goal": "ring-pop",
+  "line": 39,
+  "original": "head + 1 == cells.len()",
+  "replacement": "!(head + 1 == cells.len())",
+  "errors": [
+   "`ring-pop` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:andersonlimahw-rattle-verified-systems-poc@bbd2ecb828eb",
+  "target": "@verified_systems//:systems",
+  "mutant_id": "M-faf9725624",
+  "op": "CRP",
+  "goal": "ring-pop",
+  "line": 39,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`ring-pop` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-cca4005044",
+  "op": "CRP",
+  "goal": "bswap64",
+  "line": 292,
+  "original": "256",
+  "replacement": "0",
+  "errors": [
+   "`bswap64` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-7cd1df1e10",
+  "op": "CRP",
+  "goal": "fetch",
+  "line": 325,
+  "original": "7",
+  "replacement": "8",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no ",
+   "`fetch` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-de099e3d37",
+  "op": "AOR",
+  "goal": "fetch_whole",
+  "line": 353,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no ",
+   "`fetch_whole` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-719c634914",
+  "op": "CRP",
+  "goal": "be_op",
+  "line": 554,
+  "original": "32",
+  "replacement": "0",
+  "errors": [
+   "`be_op` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-ee7d2d49cf",
+  "op": "AOR",
+  "goal": "read",
+  "line": 719,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`read` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-63ecc8625d",
+  "op": "CRP",
+  "goal": "compress",
+  "line": 1099,
+  "original": "3",
+  "replacement": "4",
+  "errors": [
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs "
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-f6b3344330",
+  "op": "CRP",
+  "goal": "digest",
+  "line": 1137,
+  "original": "8u64",
+  "replacement": "0u64",
+  "errors": [
+   "`digest` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-932ad84040",
+  "op": "CRP",
+  "goal": "digest",
+  "line": 1143,
+  "original": "256",
+  "replacement": "255",
+  "errors": [
+   "`digest` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-78c8400816",
+  "op": "CRP",
+  "goal": "sha256",
+  "line": 1151,
+  "original": "64",
+  "replacement": "63",
+  "errors": [
+   "`sha256` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-aec8346653",
+  "op": "CRP",
+  "goal": "sys_memmove",
+  "line": 1505,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`sys_memmove` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-92005ee7d0",
+  "op": "AOR",
+  "goal": "sys_memcmp",
+  "line": 1576,
+  "original": "/",
+  "replacement": "*",
+  "errors": [
+   "`sys_memcmp` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-444b183823",
+  "op": "CRP",
+  "goal": "call_in",
+  "line": 1946,
+  "original": "9",
+  "replacement": "0",
+  "errors": [
+   "`call_in` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-6dfdf184c8",
+  "op": "AOR",
+  "goal": "jump_ok",
+  "line": 2261,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`jump_ok` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:bastianmillan-rattlesnake@6fd568f46d4c",
+  "target": "@rattlesnake//vm:vm",
+  "mutant_id": "M-dac535cb69",
+  "op": "AOR",
+  "goal": "jump_ok",
+  "line": 2261,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`jump_ok` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-e113e27365",
+  "op": "AOR",
+  "goal": "bigint-limb-subtract",
+  "line": 51,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`bigint-limb-subtract` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-d016e9dbe6",
+  "op": "CRP",
+  "goal": "builtins-calendar-split",
+  "line": 42,
+  "original": "1000000",
+  "replacement": "1000001",
+  "errors": [
+   "`builtins-calendar-split` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-86a24ce8c2",
+  "op": "CRP",
+  "goal": "builtins-encoding-sextets",
+  "line": 13,
+  "original": "4",
+  "replacement": "5",
+  "errors": [
+   "`builtins-encoding-sextets` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-364bf5f32e",
+  "op": "ROR",
+  "goal": "builtins-encoding-letter",
+  "line": 65,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "`builtins-encoding-letter` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-8925ef44c0",
+  "op": "CRP",
+  "goal": "builtins-encoding-hex_pair",
+  "line": 81,
+  "original": "16",
+  "replacement": "15",
+  "errors": [
+   "`builtins-encoding-hex_pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-2ffc68d8bc",
+  "op": "CRP",
+  "goal": "builtins-progress-after",
+  "line": 17,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`builtins-progress-after` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-a7272f2c69",
+  "op": "COR",
+  "goal": "cli_formats-cbor-width-decode",
+  "line": 38,
+  "original": "info == 27",
+  "replacement": "!(info == 27)",
+  "errors": [
+   "`cli_formats-cbor-width-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-7d30adc725",
+  "op": "CRP",
+  "goal": "cli_formats-cbor-width-header_round_trip",
+  "line": 71,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "no function's name starts with `cli_formats-cbor-width-header_round_trip`"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-54db50b86f",
+  "op": "CRP",
+  "goal": "eval-calls-order_by",
+  "line": 647,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "expected `&K`, found `&&Value`"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-c41dcdb19a",
+  "op": "COR",
+  "goal": "eval-update-assign",
+  "line": 19,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`let` can only be a statement or part of a condition",
+   "nothing named `name` is in scope"
+  ]
+ },
+ {
+  "entry": "ce:constantine3-rjaq@9aa324bcc1a9",
+  "target": "@rjaq//:rjaq",
+  "mutant_id": "M-63b116866f",
+  "op": "ROR",
+  "goal": "unicode-compose",
+  "line": 65,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "`unicode-compose` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-f7760c114d",
+  "op": "CRP",
+  "goal": "classes-prec",
+  "line": 191,
+  "original": "81",
+  "replacement": "82",
+  "errors": [
+   "`classes-prec` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-a4d1b6d83e",
+  "op": "CRP",
+  "goal": "classes-prec",
+  "line": 212,
+  "original": "96",
+  "replacement": "97",
+  "errors": [
+   "`classes-prec` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-3e4888bd63",
+  "op": "CRP",
+  "goal": "classes-is_literal",
+  "line": 258,
+  "original": "5",
+  "replacement": "6",
+  "errors": [
+   "`classes-is_literal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-99efd63919",
+  "op": "CRP",
+  "goal": "classes-is_operator",
+  "line": 276,
+  "original": "54",
+  "replacement": "55",
+  "errors": [
+   "`classes-is_operator` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-2270941c6c",
+  "op": "CRP",
+  "goal": "classes-is_operator",
+  "line": 276,
+  "original": "96",
+  "replacement": "95",
+  "errors": [
+   "`classes-is_operator` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-3cfa465376",
+  "op": "CRP",
+  "goal": "classes-kind_text",
+  "line": 373,
+  "original": "116",
+  "replacement": "115",
+  "errors": [
+   "`classes-kind_text` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-591a1e4012",
+  "op": "CRP",
+  "goal": "classes-kind_text",
+  "line": 404,
+  "original": "41",
+  "replacement": "40",
+  "errors": [
+   "`classes-kind_text` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-2b1cb1c85d",
+  "op": "CRP",
+  "goal": "classes-kind_text",
+  "line": 407,
+  "original": "126",
+  "replacement": "125",
+  "errors": [
+   "`classes-kind_text` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-801d8e157e",
+  "op": "CRP",
+  "goal": "classes-kind_text",
+  "line": 457,
+  "original": "110",
+  "replacement": "0",
+  "errors": [
+   "`classes-kind_text` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-651df23abe",
+  "op": "CRP",
+  "goal": "kinds-code",
+  "line": 20,
+  "original": "6",
+  "replacement": "5",
+  "errors": [
+   "`kinds-code` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-f815d853dc",
+  "op": "CRP",
+  "goal": "ops-dot",
+  "line": 262,
+  "original": "46",
+  "replacement": "0",
+  "errors": [
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs ",
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs "
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-540c7f61ae",
+  "op": "ROR",
+  "goal": "ops-operator_token",
+  "line": 354,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "module `Rattle.syntax.crate.needs` has no `ops-operator_token-returns-then-c-eq59-goal` that can be named from here (did",
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no "
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-bac51cb32d",
+  "op": "CRP",
+  "goal": "parser-outer_spec",
+  "line": 2307,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`parser-outer_spec` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-7070f5cc01",
+  "op": "SDL",
+  "goal": "parser-doc_rest",
+  "line": 2510,
+  "original": "emit(mark, Head::Token(Kind::KwDoc), 0, src, tokens, s);",
+  "replacement": "",
+  "errors": [
+   "`parser-doc_rest` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-4694d6663c",
+  "op": "SDL",
+  "goal": "parser-import_as",
+  "line": 2859,
+  "original": "emit(mark, Head::Token(Kind::KwAs), 0, src, tokens, s);",
+  "replacement": "",
+  "errors": [
+   "`parser-import_as` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-db103d487d",
+  "op": "CRP",
+  "goal": "parser-import_as",
+  "line": 2863,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`parser-import_as` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-73e08a1b18",
+  "op": "SDL",
+  "goal": "parser-resword_module",
+  "line": 3268,
+  "original": "bump_c(1, ctx, src, tokens, s);",
+  "replacement": "",
+  "errors": [
+   "`parser-resword_module` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-d3585f5269",
+  "op": "ROR",
+  "goal": "parser-widen",
+  "line": 3800,
+  "original": ">=",
+  "replacement": ">",
+  "errors": [
+   "`parser-widen` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-64ccb364e1",
+  "op": "CRP",
+  "goal": "parser-parse_chain",
+  "line": 4658,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`parser-parse_chain` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-bb7beb175c",
+  "op": "COR",
+  "goal": "parser-parse_unary_prefix",
+  "line": 4989,
+  "original": "bare_prefix(ctx, k, k2)",
+  "replacement": "!(bare_prefix(ctx, k, k2))",
+  "errors": [
+   "`parser-parse_unary_prefix` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:crutcher-jattle@4dbe2685b0f3",
+  "target": "@jattle//crates/syntax:syntax",
+  "mutant_id": "M-e495f56bcf",
+  "op": "CRP",
+  "goal": "stream-split_last",
+  "line": 495,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`stream-split_last` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3",
+  "target": "@rattle_finance//:rattle_finance",
+  "mutant_id": "M-056efe8c1e",
+  "op": "RVR",
+  "goal": "pricing-midpoint",
+  "line": 17,
+  "original": "((bid as u128 + ask as u128) / 2) as u64",
+  "replacement": "bid",
+  "errors": [
+   "`pricing-midpoint` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-finance@116fdde33bc3",
+  "target": "@rattle_finance//:rattle_finance",
+  "mutant_id": "M-beb6e062ff",
+  "op": "AOR",
+  "goal": "pricing-midpoint",
+  "line": 17,
+  "original": "/",
+  "replacement": "*",
+  "errors": [
+   "`pricing-midpoint` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-funding@707df1f40b25",
+  "target": "@rattle_funding//:rattle_funding",
+  "mutant_id": "M-0ecaafa2a2",
+  "op": "RVR",
+  "goal": "clamp-bounded",
+  "line": 8,
+  "original": "if value < lo { lo } else if value > hi { hi } else { value }",
+  "replacement": "0",
+  "errors": [
+   "`clamp-bounded` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-orderbook@f0eaf744bc61",
+  "target": "@rattle_orderbook//:rattle_orderbook",
+  "mutant_id": "M-ee599145b0",
+  "op": "RVR",
+  "goal": "pricing-take_quantity",
+  "line": 8,
+  "original": "if requested < available { requested } else { available }",
+  "replacement": "available",
+  "errors": [
+   "`pricing-take_quantity` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-perps@aa803bfa03a6",
+  "target": "@rattle_perps//:rattle_perps",
+  "mutant_id": "M-2d5873f3ca",
+  "op": "COR",
+  "goal": "margin-band_width",
+  "line": 10,
+  "original": "notional < ceiling",
+  "replacement": "!(notional < ceiling)",
+  "errors": [
+   "`margin-band_width` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:dalangdalang934-rattle-vpvr@69c6960fb073",
+  "target": "@rattle_vpvr//:rattle_vpvr",
+  "mutant_id": "M-1c6d62cfce",
+  "op": "AOR",
+  "goal": "bins-target_volume",
+  "line": 17,
+  "original": "*",
+  "replacement": "/",
+  "errors": [
+   "`bins-target_volume` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-5584651718",
+  "op": "ROR",
+  "goal": "base64-value_of",
+  "line": 36,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "`base64-value_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-a068f6def4",
+  "op": "CRP",
+  "goal": "base64-value_of",
+  "line": 43,
+  "original": "4",
+  "replacement": "3",
+  "errors": [
+   "`base64-value_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-58ed615536",
+  "op": "CRP",
+  "goal": "base64-value_of",
+  "line": 43,
+  "original": "4",
+  "replacement": "5",
+  "errors": [
+   "`base64-value_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-13230fbc42",
+  "op": "CRP",
+  "goal": "base64-value_of",
+  "line": 50,
+  "original": "123",
+  "replacement": "122",
+  "errors": [
+   "`base64-value_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-74e44f9c8b",
+  "op": "CRP",
+  "goal": "base64-encode",
+  "line": 63,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`base64-encode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-811d9d9fde",
+  "op": "CRP",
+  "goal": "base64-encode",
+  "line": 68,
+  "original": "64",
+  "replacement": "63",
+  "errors": [
+   "`base64-encode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-c9bc5c9717",
+  "op": "CRP",
+  "goal": "base64-encode",
+  "line": 74,
+  "original": "4",
+  "replacement": "0",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no ",
+   "`base64-encode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-6ce4fb3b19",
+  "op": "AOR",
+  "goal": "base64-encode",
+  "line": 75,
+  "original": "%",
+  "replacement": "/",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no "
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-ac7b9be62c",
+  "op": "CRP",
+  "goal": "base64-decode",
+  "line": 102,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-648321ef12",
+  "op": "CRP",
+  "goal": "base64-decode",
+  "line": 102,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-5599ff0f9a",
+  "op": "CRP",
+  "goal": "base64-decode",
+  "line": 105,
+  "original": "64",
+  "replacement": "0",
+  "errors": [
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-0990c09630",
+  "op": "CRP",
+  "goal": "base64-decode",
+  "line": 108,
+  "original": "4",
+  "replacement": "3",
+  "errors": [
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-aecc355781",
+  "op": "AOR",
+  "goal": "base64-decode",
+  "line": 115,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs ",
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-cdd6af435b",
+  "op": "AOR",
+  "goal": "base64-decode",
+  "line": 119,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs ",
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-461055c2f2",
+  "op": "ROR",
+  "goal": "base64-decode",
+  "line": 123,
+  "original": "!=",
+  "replacement": "==",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no ",
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-b25b067e93",
+  "op": "CRP",
+  "goal": "base64-decode",
+  "line": 123,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` \u2014 `grind` found no ",
+   "`base64-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-d67f650ce8",
+  "op": "CRP",
+  "goal": "hex-digit",
+  "line": 10,
+  "original": "10",
+  "replacement": "11",
+  "errors": [
+   "`hex-digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-e209d3dee4",
+  "op": "COR",
+  "goal": "hex-value_of",
+  "line": 20,
+  "original": "character < 58",
+  "replacement": "!(character < 58)",
+  "errors": [
+   "`hex-value_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-be58bfa111",
+  "op": "CRP",
+  "goal": "hex-encode",
+  "line": 41,
+  "original": "16",
+  "replacement": "15",
+  "errors": [
+   "`hex-encode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-cf1ed4c4eb",
+  "op": "RVR",
+  "goal": "hex-decode",
+  "line": 53,
+  "original": "while i < text.len() {\n        if text.len() - i < 2 {\n            return None;\n        }\n        let high = value_of(text[i])?;\n        let low = value_of(text[i + 1])?;\n        bytes.push(high * 16 + low);\n        i += 2;\n    }\n    Some(bytes)",
+  "replacement": "None",
+  "errors": [
+   "this needs a type annotation"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilback@49cc8f4d2ae8",
+  "target": "@coilback//coilback:coilback",
+  "mutant_id": "M-f2cff2b7d4",
+  "op": "CRP",
+  "goal": "hex-decode",
+  "line": 60,
+  "original": "2",
+  "replacement": "1",
+  "errors": [
+   "`hex-decode` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilcsv@95ef900df909",
+  "target": "@coilcsv//coilcsv:coilcsv",
+  "mutant_id": "M-3ad23c9d6b",
+  "op": "ROR",
+  "goal": "write-write_field",
+  "line": 47,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "record `Rattle.coilcsv.crate.needs.write-write_field-known-8` has no field `if-byte-eq34` (did you mean `if-byte-ne34`?)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-733da5a129",
+  "op": "AOR",
+  "goal": "date-impl-Date-number",
+  "line": 50,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "record `Rattle.coildate.crate.needs.date-impl-Date-number-known-1` has no field `months` \u2014 the fields that can be named ",
+   "`date-impl-Date-number` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-016173d086",
+  "op": "CRP",
+  "goal": "date-impl-Date-number",
+  "line": 50,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`date-impl-Date-number` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-cb57380eb4",
+  "op": "AOR",
+  "goal": "date-impl-Date-from_number",
+  "line": 62,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "computed as far as they go, the two types differ only where one has `known.args.number + 1` (expected) and the other has",
+   "`date-impl-Date-from_number` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-8d836d5979",
+  "op": "AOR",
+  "goal": "date-impl-Date-from_number",
+  "line": 62,
+  "original": "*",
+  "replacement": "/",
+  "errors": [
+   "computed as far as they go, the two types differ only where one has `(known.args.number + 1) * 400 / 146097` (expected) "
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-3c42333ff9",
+  "op": "CRP",
+  "goal": "date-impl-Date-from_number",
+  "line": 69,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`date-impl-Date-from_number` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-5e148832a2",
+  "op": "CRP",
+  "goal": "date-impl-Date-weekday",
+  "line": 82,
+  "original": "5",
+  "replacement": "0",
+  "errors": [
+   "`date-impl-Date-weekday` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-a7c6c85ff2",
+  "op": "CRP",
+  "goal": "date-impl-Date-weekday",
+  "line": 82,
+  "original": "5",
+  "replacement": "6",
+  "errors": [
+   "`date-impl-Date-weekday` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-15adb01c94",
+  "op": "AOR",
+  "goal": "date-impl-Date-write",
+  "line": 90,
+  "original": "%",
+  "replacement": "/",
+  "errors": [
+   "`date-impl-Date-write` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-13826881d1",
+  "op": "CRP",
+  "goal": "date-impl-Date-read",
+  "line": 114,
+  "original": "10",
+  "replacement": "0",
+  "errors": [
+   "`date-impl-Date-read` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-c11f2f6550",
+  "op": "CRP",
+  "goal": "date-impl-Date-read",
+  "line": 117,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`date-impl-Date-read` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-6b8c68b3f5",
+  "op": "RVR",
+  "goal": "date-impl-Date-read",
+  "line": 121,
+  "original": "Date::new(century as u16 * 100 + rest as u16, month, day)",
+  "replacement": "None",
+  "errors": [
+   "`date-impl-Date-read` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-904baa62be",
+  "op": "AOR",
+  "goal": "date-impl-Date-read",
+  "line": 121,
+  "original": "*",
+  "replacement": "/",
+  "errors": [
+   "`date-impl-Date-read` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-6a59a1cb43",
+  "op": "RVR",
+  "goal": "date-two",
+  "line": 143,
+  "original": "if 48 <= high && high <= 57 && 48 <= low && low <= 57 {\n        Some((high - 48) * 10 + (low - 48))\n    } else {\n        None\n    }",
+  "replacement": "None",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-266b500425",
+  "op": "CRP",
+  "goal": "date-two",
+  "line": 143,
+  "original": "57",
+  "replacement": "0",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-0fa93c81fd",
+  "op": "COR",
+  "goal": "date-two",
+  "line": 143,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-1d5dd14a08",
+  "op": "CRP",
+  "goal": "date-two",
+  "line": 143,
+  "original": "57",
+  "replacement": "0",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-3893de348b",
+  "op": "CRP",
+  "goal": "date-two",
+  "line": 144,
+  "original": "10",
+  "replacement": "11",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-3f3930b6d3",
+  "op": "CRP",
+  "goal": "date-two",
+  "line": 144,
+  "original": "48",
+  "replacement": "0",
+  "errors": [
+   "`date-two` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-007f4dc687",
+  "op": "CRP",
+  "goal": "date-month_length",
+  "line": 162,
+  "original": "28",
+  "replacement": "29",
+  "errors": [
+   "`date-month_length` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-babe27fd9d",
+  "op": "CRP",
+  "goal": "date-month_length",
+  "line": 163,
+  "original": "9",
+  "replacement": "10",
+  "errors": [
+   "`date-month_length` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-ef44d26c7e",
+  "op": "CRP",
+  "goal": "date-month_length",
+  "line": 163,
+  "original": "9",
+  "replacement": "8",
+  "errors": [
+   "`date-month_length` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-c9b0a6df7c",
+  "op": "CRP",
+  "goal": "date-month_length",
+  "line": 164,
+  "original": "31",
+  "replacement": "30",
+  "errors": [
+   "`date-month_length` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-69a2cdc786",
+  "op": "CRP",
+  "goal": "date-month_length",
+  "line": 164,
+  "original": "31",
+  "replacement": "32",
+  "errors": [
+   "`date-month_length` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildate@5d6ea46903d4",
+  "target": "@coildate//coildate:coildate",
+  "mutant_id": "M-49cb37ae77",
+  "op": "CRP",
+  "goal": "date-years",
+  "line": 173,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-84d4b2fc3a",
+  "op": "AOR",
+  "goal": "diff-diff",
+  "line": 34,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All",
+   "`diff-diff` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-f2043b21fa",
+  "op": "CRP",
+  "goal": "diff-diff",
+  "line": 41,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "computed as far as they go, the two types differ only where one has `0` (expected) and the other has `1` (found)",
+   "computed as far as they go, the two types differ only where one has `1` (expected) and the other has `0` (found)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-c986a081c7",
+  "op": "COR",
+  "goal": "diff-next_row",
+  "line": 94,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`record {if-inserts-len : record {is : known.len-3.result < known.loop-inserts.inserts}; len-else-inserts-len : record {",
+   "`diff-next_row` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-d14bbd310b",
+  "op": "AOR",
+  "goal": "diff-reach",
+  "line": 128,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un",
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-7fdcad0236",
+  "op": "RVR",
+  "goal": "diff-start",
+  "line": 145,
+  "original": "if removed < inserted { inserted } else { removed }",
+  "replacement": "0",
+  "errors": [
+   "`diff-start` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-2dc14ca785",
+  "op": "CRP",
+  "goal": "diff-after_removal",
+  "line": 161,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un",
+   "`diff-after_removal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-b7d3420eb8",
+  "op": "COR",
+  "goal": "diff-after_removal",
+  "line": 163,
+  "original": "before < old.len()",
+  "replacement": "!(before < old.len())",
+  "errors": [
+   "record `Rattle.coildiff.crate.needs.diff-after_removal-known-9` has no field `if-before-len`",
+   "`diff-after_removal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coildiff@6f7f19082cb1",
+  "target": "@coildiff//coildiff:coildiff",
+  "mutant_id": "M-304cb84a9f",
+  "op": "CRP",
+  "goal": "diff-after_insertion",
+  "line": 179,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un",
+   "`diff-after_insertion` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-7b3ca42a20",
+  "op": "CRP",
+  "goal": "code-generator",
+  "line": 37,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`code-generator` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-7f0bcae320",
+  "op": "CRP",
+  "goal": "code-grow",
+  "line": 71,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`code-grow` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-4e3432fa1d",
+  "op": "COR",
+  "goal": "code-step",
+  "line": 85,
+  "original": "state.len() == 0",
+  "replacement": "!(state.len() == 0)",
+  "errors": [
+   "`code-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-14892c8e88",
+  "op": "CRP",
+  "goal": "field-double",
+  "line": 9,
+  "original": "2",
+  "replacement": "1",
+  "errors": [
+   "change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow."
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-8c47f1f95a",
+  "op": "CRP",
+  "goal": "field-double",
+  "line": 9,
+  "original": "29",
+  "replacement": "28",
+  "errors": [
+   "change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow."
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-054be1b51b",
+  "op": "CRP",
+  "goal": "field-times",
+  "line": 19,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un",
+   "`field-times` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-4d4068372a",
+  "op": "CRP",
+  "goal": "field-times",
+  "line": 23,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "expected type `known.left.result \u2261 known.bits.left / 2`, but this has type `Equal \u2115 known.left.result (known.bits.left /"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-371a590bce",
+  "op": "ROR",
+  "goal": "gaps-fill",
+  "line": 14,
+  "original": ">",
+  "replacement": ">=",
+  "errors": [
+   "record `Rattle.coilmend.crate.needs.gaps-fill-known-21` has no field `if-len-gt255` (did you mean `if-len-ge255`?)",
+   "record `Rattle.coilmend.crate.needs.gaps-fill-known-23` has no field `if-len-gt255` (did you mean `if-len-ge255`?)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-c54bd1424e",
+  "op": "ROR",
+  "goal": "mend-mend",
+  "line": 18,
+  "original": ">",
+  "replacement": ">=",
+  "errors": [
+   "record `Rattle.coilmend.crate.needs.mend-mend-known-7` has no field `if-len-gt255` (did you mean `if-len-ge255`?)",
+   "`mend-mend` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-526dde2fbd",
+  "op": "CRP",
+  "goal": "mend-mend",
+  "line": 18,
+  "original": "255",
+  "replacement": "0",
+  "errors": [
+   "record `Rattle.coilmend.crate.needs.mend-mend-known-7` has no field `if-len-gt255`",
+   "`mend-mend` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-c4c799816e",
+  "op": "CRP",
+  "goal": "mend-mend",
+  "line": 18,
+  "original": "255",
+  "replacement": "256",
+  "errors": [
+   "record `Rattle.coilmend.crate.needs.mend-mend-known-7` has no field `if-len-gt255` (did you mean `if-len-gt256`?)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-754bdce1c4",
+  "op": "CRP",
+  "goal": "mend-locator",
+  "line": 34,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`mend-locator` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-fa8528577f",
+  "op": "CRP",
+  "goal": "mend-tear",
+  "line": 132,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "expected type `0 < known.loop-i.i`, but this has type `1 < known.loop-i.i`",
+   "`mend-tear` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilmend@947fc14e3585",
+  "target": "@coilmend//coilmend:coilmend",
+  "mutant_id": "M-06fbe82dde",
+  "op": "CRP",
+  "goal": "mend-tear",
+  "line": 134,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "record `Rattle.coilmend.crate.needs.mend-tear-known-10` has no field `if-evaluate-ne0` (did you mean `if-evaluate-ne1`?)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-4be45223de",
+  "op": "ROR",
+  "goal": "parse-atom",
+  "line": 73,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`parse-atom` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-72ff904e99",
+  "op": "CRP",
+  "goal": "parse-atom",
+  "line": 73,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "`parse-atom` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-8e2386f48d",
+  "op": "CRP",
+  "goal": "parse-sequence_of",
+  "line": 109,
+  "original": "2",
+  "replacement": "1",
+  "errors": [
+   "`omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.count` = 2, `",
+   "as printed, the two types differ only where one has `2` (expected), right after `\u2026 \u2194 InOrder (take (known.args.count - k"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-446d655cf0",
+  "op": "CRP",
+  "goal": "parse-either_of",
+  "line": 124,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`parse-either_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-72e6e16f9b",
+  "op": "CRP",
+  "goal": "regex-impl-Regex-find",
+  "line": 53,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "computed as far as they go, the two types differ only where one has `0` (expected) and the other has `1` (found)"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-74803d60b5",
+  "op": "CRP",
+  "goal": "regex-impl-Regex-find",
+  "line": 62,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "as printed, the two sides differ only where one has `1` (left), right after `(way.ends-then-ends-first.result, known.loo",
+   "as printed, the two sides differ only where one has `1` (left), right after `(way.ends-then-ends-first.result, known.loo"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-08fffe59f8",
+  "op": "COR",
+  "goal": "set-impl-Set-has",
+  "line": 30,
+  "original": "range.first <= byte && byte <= range.last",
+  "replacement": "!(range.first <= byte && byte <= range.last)",
+  "errors": [
+   "`set-impl-Set-has` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-57dc27afb5",
+  "op": "RVR",
+  "goal": "set-only",
+  "line": 80,
+  "original": "span(byte, byte)",
+  "replacement": "Vec::new()",
+  "errors": [
+   "`set-only` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilregex@c6cdef8e777c",
+  "target": "@coilregex//coilregex:coilregex",
+  "mutant_id": "M-2bd2eb54db",
+  "op": "RVR",
+  "goal": "set-is_special",
+  "line": 95,
+  "original": "match byte {\n        b'\\\\' | b'.' | b'[' | b']' | b'(' | b')' | b'{' | b'}' | b'*' | b'+' | b'?' | b'|' | b'^' | b'$' => true,\n        _ => false,\n    }",
+  "replacement": "false",
+  "errors": [
+   "`set-is_special` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilroute@f9ce2f0983de",
+  "target": "@coilroute//coilroute:coilroute",
+  "mutant_id": "M-be0ff3e377",
+  "op": "CRP",
+  "goal": "search-search",
+  "line": 58,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "list a lemma about the terms that it did not look into; list the hypothesis that the call needs, or take `only` out \u2014 un"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-9ec0bd95e8",
+  "op": "AOR",
+  "goal": "number-read",
+  "line": 68,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`needs.number-read-overflow_sub-number-goal`: module `Rattle.coilson.crate.needs` has no `number-read-overflow_sub-numbe",
+   "as printed, the two types first differ where one has `known.len.result + known.len-2.result` (expected), right after `ta"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-987e1dbbad",
+  "op": "COR",
+  "goal": "number-after_digits",
+  "line": 116,
+  "original": "rest.len() < text.len()",
+  "replacement": "!(rest.len() < text.len())",
+  "errors": [
+   "record `needs.number-after_digits-known-2` has no field `if-len-len`"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-f1e99aafaa",
+  "op": "RVR",
+  "goal": "read-object",
+  "line": 107,
+  "original": "Some((members, rest)),\n            _ => return None,",
+  "replacement": "None",
+  "errors": [
+   "this `match` has no arm for some values"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-6721cd093d",
+  "op": "COR",
+  "goal": "read-unicode",
+  "line": 177,
+  "original": "||",
+  "replacement": "&&",
+  "errors": [
+   "record `needs.read-unicode-known-6` has no field `after-if-high-lt55296-2`",
+   "record `needs.read-unicode-known-7` has no field `after-if-high-lt55296-2`"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-663ee1f5b5",
+  "op": "COR",
+  "goal": "read-hex_digit",
+  "line": 208,
+  "original": "byte < 58",
+  "replacement": "!(byte < 58)",
+  "errors": [
+   "`read-hex_digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-ff2c37e6cb",
+  "op": "CRP",
+  "goal": "read-hex_digit",
+  "line": 210,
+  "original": "65",
+  "replacement": "64",
+  "errors": [
+   "`read-hex_digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-e5111f9a8c",
+  "op": "COR",
+  "goal": "read-hex_digit",
+  "line": 212,
+  "original": "byte < 71",
+  "replacement": "!(byte < 71)",
+  "errors": [
+   "`read-hex_digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-5ae8238ed6",
+  "op": "ROR",
+  "goal": "read-hex_digit",
+  "line": 212,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "`read-hex_digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-9c55abe4dc",
+  "op": "CRP",
+  "goal": "write-put_byte",
+  "line": 72,
+  "original": "32",
+  "replacement": "31",
+  "errors": [
+   "`write-put_byte` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-180f43dfc7",
+  "op": "CRP",
+  "goal": "write-put_byte",
+  "line": 78,
+  "original": "9",
+  "replacement": "10",
+  "errors": [
+   "`write-put_byte` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coilson@2d7e38c153ea",
+  "target": "@coilson//coilson:coilson",
+  "mutant_id": "M-26613ec862",
+  "op": "CRP",
+  "goal": "write-put_byte",
+  "line": 81,
+  "original": "13",
+  "replacement": "14",
+  "errors": [
+   "`write-put_byte` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-b440a999cc",
+  "op": "AOR",
+  "goal": "bits-bytes_of",
+  "line": 31,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`bits-bytes_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-15374e46c6",
+  "op": "CRP",
+  "goal": "bits-bytes_of",
+  "line": 31,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`bits-bytes_of` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-942100a90d",
+  "op": "ROR",
+  "goal": "code-impl-Code-is_dark",
+  "line": 55,
+  "original": ">=",
+  "replacement": ">",
+  "errors": [
+   "`code-impl-Code-is_dark` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-4c9e2e67f9",
+  "op": "CRP",
+  "goal": "code-best_picture",
+  "line": 98,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`code-best_picture` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-c139d8d1b8",
+  "op": "COR",
+  "goal": "penalty-run_points",
+  "line": 61,
+  "original": "is_dark == last",
+  "replacement": "!(is_dark == last)",
+  "errors": [
+   "`penalty-run_points` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-56d0daae66",
+  "op": "CRP",
+  "goal": "penalty-finders_at",
+  "line": 117,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "`penalty-finders_at` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-b682b5d7ca",
+  "op": "RVR",
+  "goal": "penalty-finders_at",
+  "line": 121,
+  "original": "is_before as usize + is_after as usize",
+  "replacement": "one",
+  "errors": [
+   "`penalty-finders_at` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-501e356e61",
+  "op": "CRP",
+  "goal": "penalty-dark",
+  "line": 167,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`penalty-dark` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-18ccf52c8b",
+  "op": "CRP",
+  "goal": "picture-side",
+  "line": 13,
+  "original": "17",
+  "replacement": "0",
+  "errors": [
+   "`picture-side` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-56f91ab8a9",
+  "op": "RVR",
+  "goal": "picture-distance",
+  "line": 28,
+  "original": "if a < b { b - a } else { a - b }",
+  "replacement": "0",
+  "errors": [
+   "`picture-distance` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-1dc4ff2d53",
+  "op": "AOR",
+  "goal": "picture-in_corner",
+  "line": 48,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`picture-in_corner` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-2933cdf42a",
+  "op": "COR",
+  "goal": "picture-version_block",
+  "line": 122,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`picture-version_block` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-0c490ceec4",
+  "op": "CRP",
+  "goal": "picture-version_block",
+  "line": 122,
+  "original": "6",
+  "replacement": "0",
+  "errors": [
+   "`picture-version_block` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-73056a33a0",
+  "op": "CRP",
+  "goal": "picture-part",
+  "line": 136,
+  "original": "8",
+  "replacement": "0",
+  "errors": [
+   "`picture-part` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-d8be6771b3",
+  "op": "CRP",
+  "goal": "picture-part",
+  "line": 139,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`picture-part` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-9bbafe7c1d",
+  "op": "CRP",
+  "goal": "picture-checked",
+  "line": 155,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "`picture-checked` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-b9a5b05fbf",
+  "op": "AOR",
+  "goal": "picture-flips",
+  "line": 206,
+  "original": "%",
+  "replacement": "/",
+  "errors": [
+   "`picture-flips` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-5df40b0323",
+  "op": "CRP",
+  "goal": "picture-patterns",
+  "line": 234,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`picture-patterns` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-6af1f6f7da",
+  "op": "CRP",
+  "goal": "picture-path",
+  "line": 247,
+  "original": "3",
+  "replacement": "4",
+  "errors": [
+   "`picture-path` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-4a2a3c9137",
+  "op": "CRP",
+  "goal": "picture-path",
+  "line": 247,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`picture-path` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-fa7f881eb0",
+  "op": "CRP",
+  "goal": "stream-close",
+  "line": 86,
+  "original": "4",
+  "replacement": "5",
+  "errors": [
+   "record `Rattle.coiltile.crate.needs.stream-close-known-7` has no field `ranges-if-room-lt4` (did you mean `ranges-if-roo",
+   "`stream-close` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-7c628e0958",
+  "op": "CRP",
+  "goal": "text-symbol_value",
+  "line": 55,
+  "original": "55",
+  "replacement": "56",
+  "errors": [
+   "`text-symbol_value` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-67f5c3cee1",
+  "op": "CRP",
+  "goal": "text-symbol_value",
+  "line": 61,
+  "original": "41",
+  "replacement": "42",
+  "errors": [
+   "`text-symbol_value` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:iluebbe-coiltile@8343f4bef22c",
+  "target": "@coiltile//coiltile:coiltile",
+  "mutant_id": "M-82d37fa49a",
+  "op": "AOR",
+  "goal": "text-body_length",
+  "line": 76,
+  "original": "%",
+  "replacement": "/",
+  "errors": [
+   "prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs "
+  ]
+ },
+ {
+  "entry": "ce:image-rt-rattle-png@1d87de948047",
+  "target": "@rattle_png//pngcodec:pngcodec",
+  "mutant_id": "M-05e4a7b078",
+  "op": "ROR",
+  "goal": "layout",
+  "line": 20,
+  "original": "!=",
+  "replacement": "==",
+  "errors": [
+   "`layout` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:image-rt-rattle-png@1d87de948047",
+  "target": "@rattle_png//pngcodec:pngcodec",
+  "mutant_id": "M-2a823d8077",
+  "op": "AOR",
+  "goal": "read-next",
+  "line": 26,
+  "original": "-",
+  "replacement": "+",
+  "errors": [
+   "`read-next` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:image-rt-rattle-png@1d87de948047",
+  "target": "@rattle_png//pngcodec:pngcodec",
+  "mutant_id": "M-5011d4dd98",
+  "op": "CRP",
+  "goal": "read-next",
+  "line": 34,
+  "original": "12",
+  "replacement": "13",
+  "errors": [
+   "`read-next` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:image-rt-rattle-png@1d87de948047",
+  "target": "@rattle_png//pngcodec:pngcodec",
+  "mutant_id": "M-0af71ca001",
+  "op": "ROR",
+  "goal": "read-reconstruct",
+  "line": 65,
+  "original": ">=",
+  "replacement": ">",
+  "errors": [
+   "`read-reconstruct` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-6d7110ff25",
+  "op": "RVR",
+  "goal": "combine-jong_pair",
+  "line": 148,
+  "original": "if a == 1 && b == 19 {\n        3\n    } else if a == 4 {\n        if b == 22 {\n            5\n        } else if b == 27 {\n            6\n        } else {\n            0\n        }\n    } else if a == 8 {\n        if b == 1 {\n            9\n        } else if b == 16 {\n            10\n        } else if b == 17 {\n            11\n        } else if b == 19 {\n            12\n        } else if b == 25 {\n            13\n        } else if b == 26 {\n            14\n        } else if b == 27 {\n            15\n        } else {\n            0\n        }\n    } else if a == 17 && b == 19 {\n        18\n    } else {\n        0\n    }",
+  "replacement": "b",
+  "errors": [
+   "`combine-jong_pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-5b8bebae45",
+  "op": "CRP",
+  "goal": "combine-jong_pair",
+  "line": 167,
+  "original": "25",
+  "replacement": "26",
+  "errors": [
+   "`combine-jong_pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-61e77fcc44",
+  "op": "COR",
+  "goal": "combine-jong_pair",
+  "line": 171,
+  "original": "b == 27",
+  "replacement": "!(b == 27)",
+  "errors": [
+   "`combine-jong_pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-1c2eaeb952",
+  "op": "CRP",
+  "goal": "combine-assemble_pair",
+  "line": 288,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`combine-assemble_pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-a139efb909",
+  "op": "COR",
+  "goal": "combine-pick_for",
+  "line": 513,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`combine-pick_for` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-12d796ab03",
+  "op": "RVR",
+  "goal": "combine-letter_sound",
+  "line": 565,
+  "original": "if k < 26 {\n        LETTER_LAST[k as usize]\n    } else {\n        0\n    }",
+  "replacement": "0",
+  "errors": [
+   "`combine-letter_sound` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-050a0e67eb",
+  "op": "AOR",
+  "goal": "decompose",
+  "line": 96,
+  "original": "/",
+  "replacement": "*",
+  "errors": [
+   "`decompose` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-39460250cb",
+  "op": "ROR",
+  "goal": "is_js_space",
+  "line": 200,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`is_js_space` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-ce649230c1",
+  "op": "CRP",
+  "goal": "number-push_word2",
+  "line": 135,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`number-push_word2` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-ed0db8274e",
+  "op": "CRP",
+  "goal": "number-push_digit",
+  "line": 162,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "`number-push_digit` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-51fb5380d8",
+  "op": "AOR",
+  "goal": "number-push_ascii_group",
+  "line": 262,
+  "original": "/",
+  "replacement": "*",
+  "errors": [
+   "`number-push_ascii_group` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-5667d7c96b",
+  "op": "CRP",
+  "goal": "number-push_ascii_group",
+  "line": 262,
+  "original": "10",
+  "replacement": "9",
+  "errors": [
+   "`number-push_ascii_group` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-b2f84eea97",
+  "op": "COR",
+  "goal": "number-after_first_dot",
+  "line": 354,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`number-after_first_dot` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-f56a4b5179",
+  "op": "RVR",
+  "goal": "number-amount_to_hangul",
+  "line": 405,
+  "original": "if (ints.len() == 1 && ints[0] == 0) || (ints.len() == 0 && dec_raw.len() > 0) {\n        out.push(YEONG);\n    } else if ints.len() > 0 {\n        push_amount_int(&mut out, ints);\n    }\n\n    // 5. \uc18c\uc218\ubd80.\n    if dec_len > 0 {\n        out.push(JEOM);\n        push_decimals(&mut out, &dec_raw[..dec_len]);\n    }\n    Some(out)",
+  "replacement": "None",
+  "errors": [
+   "this needs a type annotation"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-7547d1a657",
+  "op": "CRP",
+  "goal": "number-susa",
+  "line": 464,
+  "original": "20",
+  "replacement": "21",
+  "errors": [
+   "`number-susa` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:kmsk99-rattle-hangul@24dbc054dd80",
+  "target": "@rattle_hangul//hangul:hangul",
+  "mutant_id": "M-c58166a7a3",
+  "op": "CRP",
+  "goal": "number-seosusa",
+  "line": 492,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`number-seosusa` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+  "target": "@lanternwold//cellindex:cellindex",
+  "mutant_id": "M-0c98c6f3cc",
+  "op": "ROR",
+  "goal": "block_index",
+  "line": 12,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "`block_index` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikamika06-lanternwold@3f43e6c95d05",
+  "target": "@lanternwold//cellindex:cellindex",
+  "mutant_id": "M-a29e346f43",
+  "op": "AOR",
+  "goal": "block_index",
+  "line": 13,
+  "original": "*",
+  "replacement": "/",
+  "errors": [
+   "`block_index` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-a0b34fba74",
+  "op": "COR",
+  "goal": "config-header",
+  "line": 615,
+  "original": "text.is_empty() || head::valid_host(&text) =>",
+  "replacement": "!(text.is_empty() || head::valid_host(&text) =>)",
+  "errors": [
+   "expected `)`"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-92552d7bf6",
+  "op": "COR",
+  "goal": "config-upstream",
+  "line": 982,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`config-upstream` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-c8febc9ce6",
+  "op": "CRP",
+  "goal": "sys-accept",
+  "line": 138,
+  "original": "128u8",
+  "replacement": "129u8",
+  "errors": [
+   "`sys-accept` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-e20dc751db",
+  "op": "CRP",
+  "goal": "sys-send_to",
+  "line": 248,
+  "original": "16",
+  "replacement": "15",
+  "errors": [
+   "`sys-send_to` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-93e6dfc493",
+  "op": "ROR",
+  "goal": "worker-http3-impl-Worker-h3_open",
+  "line": 1579,
+  "original": ">=",
+  "replacement": ">",
+  "errors": [
+   "`worker-http3-impl-Worker-h3_open` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4",
+  "target": "@ratgnix//:ratgnix",
+  "mutant_id": "M-8d892d57ff",
+  "op": "COR",
+  "goal": "worker-http3-impl-Worker-h3_lingers",
+  "line": 2372,
+  "original": "p >= self.conns.len() || s >= self.conns.len() || s >= self.quic.flows.len()",
+  "replacement": "!(p >= self.conns.len() || s >= self.conns.len() || s >= self.quic.flows.len())",
+  "errors": [
+   "`worker-http3-impl-Worker-h3_lingers` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-a8fdccdcf3",
+  "op": "CRP",
+  "goal": "quarter_round",
+  "line": 50,
+  "original": "12",
+  "replacement": "11",
+  "errors": [
+   "`quarter_round` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-a8cf22869c",
+  "op": "AOR",
+  "goal": "quarter_round",
+  "line": 51,
+  "original": "wrapping_add",
+  "replacement": "wrapping_sub",
+  "errors": [
+   "`quarter_round` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-93dc0e4305",
+  "op": "CRP",
+  "goal": "quarter_round",
+  "line": 52,
+  "original": "8",
+  "replacement": "9",
+  "errors": [
+   "`quarter_round` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-d10e49c12b",
+  "op": "AOR",
+  "goal": "add_states",
+  "line": 112,
+  "original": "wrapping_add",
+  "replacement": "wrapping_sub",
+  "errors": [
+   "`add_states` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-b514282c09",
+  "op": "AOR",
+  "goal": "read_le",
+  "line": 125,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "computed as far as they go, the two types differ only where one has `known.args.offset + 2` (expected) and the other has",
+   "`read_le` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-ab0c8971fb",
+  "op": "CRP",
+  "goal": "init_state",
+  "line": 140,
+  "original": "4",
+  "replacement": "3",
+  "errors": [
+   "`init_state` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-9a491ba9fa",
+  "op": "CRP",
+  "goal": "init_state",
+  "line": 150,
+  "original": "8",
+  "replacement": "9",
+  "errors": [
+   "`init_state` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-b161fcae71",
+  "op": "CRP",
+  "goal": "chacha20_block_words",
+  "line": 161,
+  "original": "10",
+  "replacement": "0",
+  "errors": [
+   "under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-07b285a689",
+  "op": "CRP",
+  "goal": "chacha20_block_words",
+  "line": 161,
+  "original": "10",
+  "replacement": "11",
+  "errors": [
+   "under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All",
+   "under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-1c1b84026b",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 189,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-ef630b8490",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 189,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-8c84b0ca83",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 189,
+  "original": "3",
+  "replacement": "4",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-735a3e9ad5",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 190,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-6adf872aa3",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 191,
+  "original": "0",
+  "replacement": "1",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-4dbb130623",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 191,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-ffc3a62df7",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 192,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-2edd76feed",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 193,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-b3fe9935cc",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 193,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-c77c7122fe",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 193,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-b22ced707b",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 194,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-004401b73b",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 194,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-337bea1af8",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 196,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-fd322c9400",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 196,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-4b42e31275",
+  "op": "CRP",
+  "goal": "state_to_bytes",
+  "line": 196,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "`state_to_bytes` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-2938b5f79d",
+  "op": "ROR",
+  "goal": "chacha20_xor",
+  "line": 212,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "expected type `known.blocks.offset < known.len-len.result`, but this has type `known.blocks.offset \u2264 known.len-len.resul",
+   "expected type `known.blocks.offset < known.len-len.result`, but this has type `known.blocks.offset \u2264 known.len-len.resul"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-2f5277d49d",
+  "op": "ROR",
+  "goal": "chacha20_xor",
+  "line": 215,
+  "original": "<",
+  "replacement": "<=",
+  "errors": [
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-13` has no field `if-rem-lt64` (did you mean `if-rem-le64`",
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-15` has no field `if-rem-lt64` (did you mean `if-rem-le64`"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-206cee942c",
+  "op": "CRP",
+  "goal": "chacha20_xor",
+  "line": 215,
+  "original": "64",
+  "replacement": "63",
+  "errors": [
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-13` has no field `if-rem-lt64` (did you mean `if-rem-lt63`",
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-15` has no field `if-rem-lt64` (did you mean `if-rem-lt63`"
+  ]
+ },
+ {
+  "entry": "ce:oddurs-sidewinder@d3fef8bb1f19",
+  "target": "@sidewinder//scalar:chacha20_scalar",
+  "mutant_id": "M-a11e303d55",
+  "op": "CRP",
+  "goal": "chacha20_xor",
+  "line": 215,
+  "original": "64",
+  "replacement": "65",
+  "errors": [
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-13` has no field `if-rem-lt64` (did you mean `if-rem-lt65`",
+   "record `Rattle.chacha20_scalar.crate.needs.chacha20_xor-known-15` has no field `if-rem-lt64` (did you mean `if-rem-lt65`"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-d9aefcba1c",
+  "op": "CRP",
+  "goal": "tokenizer-end_name",
+  "line": 573,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`tokenizer-end_name` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-faf7d6bba1",
+  "op": "AOR",
+  "goal": "tokenizer-script_step",
+  "line": 712,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`tokenizer-script_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-f9e55dee03",
+  "op": "AOR",
+  "goal": "tokenizer-doctype_step",
+  "line": 1036,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`tokenizer-doctype_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-7bd13f47d9",
+  "op": "AOR",
+  "goal": "tokenizer-doctype_step",
+  "line": 1044,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`tokenizer-doctype_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-c2042ec180",
+  "op": "AOR",
+  "goal": "tokenizer-doctype_step",
+  "line": 1085,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`tokenizer-doctype_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-773f0cef7a",
+  "op": "RVR",
+  "goal": "tokenizer-charref",
+  "line": 1341,
+  "original": "p",
+  "replacement": "0",
+  "errors": [
+   "`tokenizer-charref` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-0c2b67a455",
+  "op": "COR",
+  "goal": "tokenizer-digits",
+  "line": 1410,
+  "original": "v >= base",
+  "replacement": "!(v >= base)",
+  "errors": [
+   "`tokenizer-digits` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-4e939b6a8c",
+  "op": "CRP",
+  "goal": "tokenizer-digits",
+  "line": 1417,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`tokenizer-digits` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-53068bf18c",
+  "op": "RVR",
+  "goal": "tree-get",
+  "line": 173,
+  "original": "if i < t.n.len() / W {\n        t.n[i * W + f]\n    } else {\n        0\n    }",
+  "replacement": "i",
+  "errors": [
+   "expected `u32`, found `usize`"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-ea0dfb33b4",
+  "op": "AOR",
+  "goal": "tree-get",
+  "line": 173,
+  "original": "/",
+  "replacement": "*",
+  "errors": [
+   "`tree-get` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-bf48a4c47f",
+  "op": "COR",
+  "goal": "tree-stage_tag",
+  "line": 248,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`tree-stage_tag` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-acdb0d18c2",
+  "op": "COR",
+  "goal": "tree-reconstruct",
+  "line": 1389,
+  "original": "i >= t.active.len()",
+  "replacement": "!(i >= t.active.len())",
+  "errors": [
+   "`tree-reconstruct` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-66fe8b7e1d",
+  "op": "COR",
+  "goal": "tree-adoption",
+  "line": 1550,
+  "original": "b < t.open.len()",
+  "replacement": "!(b < t.open.len())",
+  "errors": [
+   "`tree-adoption` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:olivetty-lector@408f58f8cb45",
+  "target": "@lector//:lector",
+  "mutant_id": "M-ac2dba5e63",
+  "op": "COR",
+  "goal": "tree-body_start",
+  "line": 2299,
+  "original": "ai < t.active.len()",
+  "replacement": "!(ai < t.active.len())",
+  "errors": [
+   "`tree-body_start` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-87d3a8062a",
+  "op": "CRP",
+  "goal": "grammar-advance",
+  "line": 13,
+  "original": "3",
+  "replacement": "0",
+  "errors": [
+   "`grammar-advance` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-545d3710fb",
+  "op": "CRP",
+  "goal": "grammar-advance",
+  "line": 15,
+  "original": "3",
+  "replacement": "2",
+  "errors": [
+   "`grammar-advance` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-7cda07113e",
+  "op": "ROR",
+  "goal": "grammar-advance",
+  "line": 17,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`grammar-advance` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-c91df1f7ce",
+  "op": "COR",
+  "goal": "grammar-step",
+  "line": 49,
+  "original": "||",
+  "replacement": "&&",
+  "errors": [
+   "`grammar-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-1a3999e63c",
+  "op": "CRP",
+  "goal": "grammar-step",
+  "line": 53,
+  "original": "5",
+  "replacement": "0",
+  "errors": [
+   "`grammar-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-06a47d1666",
+  "op": "COR",
+  "goal": "grammar-step",
+  "line": 53,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`grammar-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-48b6b45879",
+  "op": "ROR",
+  "goal": "grammar-step",
+  "line": 63,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`grammar-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-0869ef76e3",
+  "op": "CRP",
+  "goal": "grammar-step",
+  "line": 66,
+  "original": "3",
+  "replacement": "4",
+  "errors": [
+   "`grammar-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-fffe4e1077",
+  "op": "CRP",
+  "goal": "grammar-string_step",
+  "line": 98,
+  "original": "10",
+  "replacement": "0",
+  "errors": [
+   "`grammar-string_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-b9139eb2ef",
+  "op": "COR",
+  "goal": "grammar-string_step",
+  "line": 99,
+  "original": "b == 117",
+  "replacement": "!(b == 117)",
+  "errors": [
+   "`grammar-string_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-db28f0532b",
+  "op": "CRP",
+  "goal": "grammar-string_step",
+  "line": 102,
+  "original": "99",
+  "replacement": "100",
+  "errors": [
+   "`grammar-string_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-9e4461c81f",
+  "op": "CRP",
+  "goal": "grammar-string_step",
+  "line": 105,
+  "original": "99",
+  "replacement": "100",
+  "errors": [
+   "`grammar-string_step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-b6e8cfbcd9",
+  "op": "CRP",
+  "goal": "grammar-space",
+  "line": 119,
+  "original": "10",
+  "replacement": "0",
+  "errors": [
+   "`grammar-space` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-2f31d600d9",
+  "op": "CRP",
+  "goal": "grammar-space",
+  "line": 119,
+  "original": "13",
+  "replacement": "0",
+  "errors": [
+   "`grammar-space` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-226fdf3bb9",
+  "op": "COR",
+  "goal": "grammar-nibble",
+  "line": 234,
+  "original": "&&",
+  "replacement": "||",
+  "errors": [
+   "`grammar-nibble` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-dea233cd16",
+  "op": "CRP",
+  "goal": "grammar-scalar",
+  "line": 261,
+  "original": "65535",
+  "replacement": "65536",
+  "errors": [
+   "`grammar-scalar` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-a4c58434d1",
+  "op": "CRP",
+  "goal": "parser-advance",
+  "line": 12,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`parser-advance` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-39d06b3700",
+  "op": "ROR",
+  "goal": "parser-method",
+  "line": 78,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`parser-method` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-92568e9272",
+  "op": "COR",
+  "goal": "parser-trim",
+  "line": 123,
+  "original": "lo == n",
+  "replacement": "!(lo == n)",
+  "errors": [
+   "`parser-trim` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-6bc4695e4a",
+  "op": "ROR",
+  "goal": "parser-valid",
+  "line": 162,
+  "original": ">",
+  "replacement": ">=",
+  "errors": [
+   "`parser-valid` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-0ef4469aaf",
+  "op": "CRP",
+  "goal": "parser-headers",
+  "line": 259,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "expected `bool`, found `Option<usize>`"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-8c3df82df7",
+  "op": "RVR",
+  "goal": "router-piece",
+  "line": 30,
+  "original": "if pattern.starts_with(b\":\") {\n        return !value.is_empty() && segment(value);\n    }\n    pattern == value",
+  "replacement": "false",
+  "errors": [
+   "`router-piece` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-3fd697af10",
+  "op": "COR",
+  "goal": "router-lookup",
+  "line": 100,
+  "original": "matches(path, prefix, kind)",
+  "replacement": "!(matches(path, prefix, kind))",
+  "errors": [
+   "`router-lookup` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-akashi@5b0e0112a2b2",
+  "target": "@akashi//:akashi",
+  "mutant_id": "M-7d6d7a0fe5",
+  "op": "RVR",
+  "goal": "router-partition",
+  "line": 126,
+  "original": "for route in routes {\n        let prefix = route.0;\n        if i >= prefix.len() || right(prefix, i, mask) == side {\n            out.push(*route);\n        }\n    }\n    out",
+  "replacement": "Vec::new()",
+  "errors": [
+   "this needs a type annotation"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+  "target": "@parquet_rt//parquet:parquet",
+  "mutant_id": "M-6a9f0057ec",
+  "op": "CRP",
+  "goal": "bounds-known_version",
+  "line": 9,
+  "original": "1",
+  "replacement": "2",
+  "errors": [
+   "`bounds-known_version` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+  "target": "@parquet_rt//parquet:parquet",
+  "mutant_id": "M-3e21291341",
+  "op": "COR",
+  "goal": "bounds-known_version",
+  "line": 9,
+  "original": "||",
+  "replacement": "&&",
+  "errors": [
+   "`bounds-known_version` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-parquet-rt@ced5cf440862",
+  "target": "@parquet_rt//parquet:parquet",
+  "mutant_id": "M-4e8805564d",
+  "op": "CRP",
+  "goal": "plain-page_size",
+  "line": 13,
+  "original": "8",
+  "replacement": "0",
+  "errors": [
+   "`plain-page_size` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-f64ba4f25f",
+  "op": "RVR",
+  "goal": "layout-split_point",
+  "line": 36,
+  "original": "n / 2",
+  "replacement": "n",
+  "errors": [
+   "`layout-split_point` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-df7489c5dc",
+  "op": "CRP",
+  "goal": "layout-concatenate",
+  "line": 130,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`layout-concatenate` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-3c3970a8cf",
+  "op": "CRP",
+  "goal": "layout-concatenate",
+  "line": 132,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`(i128, i128, i128)` has no visible field `3`"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-3234a04777",
+  "op": "CRP",
+  "goal": "layout-concatenate",
+  "line": 132,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`layout-concatenate` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-82dd5e62e2",
+  "op": "RVR",
+  "goal": "layout-delta_offset",
+  "line": 167,
+  "original": "if index < 169 {\n        return Some(32 + index * 24);\n    }\n    None",
+  "replacement": "None",
+  "errors": [
+   "`layout-delta_offset` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-7dd595ed1a",
+  "op": "CRP",
+  "goal": "layout-delta_offset",
+  "line": 168,
+  "original": "32",
+  "replacement": "0",
+  "errors": [
+   "`layout-delta_offset` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-qedb@62b58f91cb39",
+  "target": "@qedb//:qedb",
+  "mutant_id": "M-ae797dfc8a",
+  "op": "RVR",
+  "goal": "layout-write_allowed",
+  "line": 180,
+  "original": "latest <= snapshot && snapshot <= current",
+  "replacement": "false",
+  "errors": [
+   "`layout-write_allowed` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-115ea42717",
+  "op": "COR",
+  "goal": "number-impl-Number-from_str",
+  "line": 22,
+  "original": "used != text.len()",
+  "replacement": "!(used != text.len())",
+  "errors": [
+   "`number-impl-Number-from_str` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-c7ab3527e1",
+  "op": "ROR",
+  "goal": "number-step",
+  "line": 70,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`number-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-6534a34330",
+  "op": "COR",
+  "goal": "number-step",
+  "line": 70,
+  "original": "exp",
+  "replacement": "!(exp)",
+  "errors": [
+   "`number-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-6bed3a4ada",
+  "op": "ROR",
+  "goal": "number-step",
+  "line": 75,
+  "original": "==",
+  "replacement": "!=",
+  "errors": [
+   "`number-step` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-38a75b9dce",
+  "op": "COR",
+  "goal": "number-unsigned",
+  "line": 128,
+  "original": "wide > u64::MAX as u128",
+  "replacement": "!(wide > u64::MAX as u128)",
+  "errors": [
+   "`number-unsigned` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-9f5980a821",
+  "op": "RVR",
+  "goal": "strings-must_escape",
+  "line": 9,
+  "original": "byte < 32 || byte == b'\"' || byte == b'\\\\'",
+  "replacement": "false",
+  "errors": [
+   "`strings-must_escape` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-47d14a2170",
+  "op": "CRP",
+  "goal": "strings-must_escape",
+  "line": 9,
+  "original": "32",
+  "replacement": "0",
+  "errors": [
+   "`strings-must_escape` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-4c9d08be9a",
+  "op": "CRP",
+  "goal": "strings-must_escape",
+  "line": 9,
+  "original": "32",
+  "replacement": "31",
+  "errors": [
+   "`strings-must_escape` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-dd1fb3f4f3",
+  "op": "COR",
+  "goal": "strings-must_escape",
+  "line": 9,
+  "original": "||",
+  "replacement": "&&",
+  "errors": [
+   "`strings-must_escape` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rason@0f8854b0a808",
+  "target": "@rason//:rason",
+  "mutant_id": "M-210f1682a3",
+  "op": "RVR",
+  "goal": "strings-pair",
+  "line": 55,
+  "original": "0x10000 + (high - 0xd800) * 1024 + (low - 0xdc00)",
+  "replacement": "0",
+  "errors": [
+   "`strings-pair` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+  "target": "@rattlekv//:rattlekv",
+  "mutant_id": "M-92805b23ec",
+  "op": "CRP",
+  "goal": "bounds-decimal",
+  "line": 13,
+  "original": "10",
+  "replacement": "0",
+  "errors": [
+   "`bounds-decimal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+  "target": "@rattlekv//:rattlekv",
+  "mutant_id": "M-10c2c6638c",
+  "op": "CRP",
+  "goal": "bounds-decimal",
+  "line": 13,
+  "original": "10",
+  "replacement": "11",
+  "errors": [
+   "`bounds-decimal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+  "target": "@rattlekv//:rattlekv",
+  "mutant_id": "M-47596e867a",
+  "op": "CRP",
+  "goal": "bounds-decimal",
+  "line": 14,
+  "original": "1048576",
+  "replacement": "0",
+  "errors": [
+   "`bounds-decimal` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+  "target": "@rattlekv//:rattlekv",
+  "mutant_id": "M-7ad97bc1b9",
+  "op": "RVR",
+  "goal": "bounds-may_set",
+  "line": 46,
+  "original": "if nx { !present } else { present }",
+  "replacement": "false",
+  "errors": [
+   "`bounds-may_set` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlekv@a4c8dfbbd8f6",
+  "target": "@rattlekv//:rattlekv",
+  "mutant_id": "M-bc13f6be94",
+  "op": "RVR",
+  "goal": "kv-remove",
+  "line": 26,
+  "original": "rows.remove(key)",
+  "replacement": "None",
+  "errors": [
+   "`kv-remove` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+  "target": "@rattlewire//:ws_wire",
+  "mutant_id": "M-a4793747f9",
+  "op": "RVR",
+  "goal": "limits-frame_size",
+  "line": 14,
+  "original": "if extended {\n        if payload < 126 || payload > 4096 {\n            return 0;\n        }\n        return payload + 8;\n    }\n    if payload > 125 {\n        return 0;\n    }\n    payload + 6",
+  "replacement": "payload",
+  "errors": [
+   "`limits-frame_size` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:relationalproof-rattlewire@b678b645fb0e",
+  "target": "@rattlewire//:ws_wire",
+  "mutant_id": "M-181270cb87",
+  "op": "CRP",
+  "goal": "limits-frame_size",
+  "line": 15,
+  "original": "126",
+  "replacement": "0",
+  "errors": [
+   "`limits-frame_size` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923",
+  "target": "@rattle_contract_review//:contract_scan",
+  "mutant_id": "M-85ce6d2adb",
+  "op": "RVR",
+  "goal": "span_end",
+  "line": 12,
+  "original": "start as u64 + len as u64",
+  "replacement": "0",
+  "errors": [
+   "`span_end` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:thetradoor-rattle-contract-review@27c5c57d9923",
+  "target": "@rattle_contract_review//:contract_scan",
+  "mutant_id": "M-fd4853051b",
+  "op": "AOR",
+  "goal": "span_end",
+  "line": 12,
+  "original": "+",
+  "replacement": "-",
+  "errors": [
+   "`span_end` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-5b595deb66",
+  "op": "RVR",
+  "goal": "runtime-impl-Queue-T-pop",
+  "line": 123,
+  "original": "task",
+  "replacement": "None",
+  "errors": [
+   "`runtime-impl-Queue-T-pop` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-5cd09a8183",
+  "op": "CRP",
+  "goal": "runtime-impl-Shared-wake_one",
+  "line": 308,
+  "original": "2",
+  "replacement": "0",
+  "errors": [
+   "`runtime-impl-Shared-wake_one` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-14cc5caeda",
+  "op": "CRP",
+  "goal": "runtime-impl-Shared-wake_one",
+  "line": 309,
+  "original": "1",
+  "replacement": "0",
+  "errors": [
+   "`runtime-impl-Shared-wake_one` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-e61f61abe0",
+  "op": "RVR",
+  "goal": "steal-kept",
+  "line": 31,
+  "original": "if busy { len / 2 } else { len - len / 2 }",
+  "replacement": "0",
+  "errors": [
+   "`steal-kept` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-634637e43e",
+  "op": "CRP",
+  "goal": "steal-kept",
+  "line": 31,
+  "original": "2",
+  "replacement": "3",
+  "errors": [
+   "`steal-kept` has goals that its tactic doesn't prove"
+  ]
+ },
+ {
+  "entry": "ce:xuckless-ratio@1e9883f7c6ac",
+  "target": "@ratio//:ratio",
+  "mutant_id": "M-8f76c2bbee",
+  "op": "RVR",
+  "goal": "sys-impl-Lease-len",
+  "line": 376,
+  "original": "self.len",
+  "replacement": "0",
+  "errors": [
+   "`sys-impl-Lease-len` has goals that its tactic doesn't prove"
+  ]
+ }
+]

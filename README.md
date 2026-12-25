@@ -5,7 +5,7 @@
 The word has 176 blocks, one for each change that alters a proved game of Doom. With twelve rules of the game proved, the prover still lets 169 of them fall through. It holds seven.
 
 <a href="https://doi.org/10.5281/zenodo.25584310"><img src="media/badge-twinrattle.svg" height="26" alt="TwinRattle, doi 10.5281/zenodo.25584310"></a>
-<a href="https://doi.org/10.5281/zenodo.25584308"><img src="media/badge-whatproved.svg" height="26" alt="What Did You Prove?, doi 10.5281/zenodo.25584308"></a>
+<a href="https://doi.org/10.5281/zenodo.25584307"><img src="media/badge-whatproved.svg" height="26" alt="What Did You Prove?, doi 10.5281/zenodo.25584307"></a>
 <a href="#repeating-it"><img src="media/badge-artifact.svg" height="26" alt="Repeat it: two containers, no network"></a>
 
 [Rattle](https://github.com/anthropics/rattle) is a systems language in which a program builds only with machine-checked proofs, down to the machine code. These are studies of what those proofs say, what they rest on, and what gets past them. <!-- [tier: PROVED by each build] -->
@@ -17,7 +17,7 @@ This is an independent project. It isn't affiliated with or endorsed by Anthropi
 <a href="https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/scale-dark.svg">
-  <img src="media/scale-light.svg" width="100%" alt="Changed programs run at the prover in four lanes. Asked only for safety it stops 9 of 179, with twelve rules 7 of 176, with the contracts of 37 public projects 3,810 of 4,760, and with a full contract 241 of 241">
+  <img src="media/scale-light.svg" width="100%" alt="Changed programs run at the prover in four lanes. Asked only for safety it stops 9 of 179, with twelve rules 7 of 176, with the contracts of 37 public projects 3,792 of 4,742, and with a full contract 241 of 241">
 </picture>
 </a>
 
@@ -30,7 +30,7 @@ They follow a program from what somebody means to what the processor does.
 | If you ask | Read | In short |
 |---|---|---|
 | Which rules should I ask for? | [*What Should We Ask?*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf) | Twelve sensible rules of Doom, and the 169 wrong games that they still allow. |
-| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | The prover refused 80 % of small changes to public projects. What a whole program does is another matter. <!-- [tier: TESTED] --> |
+| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | The prover refused 80 % of small changes to public projects, and in a sample nine of ten refusals were the contract's or the language's, not the old proof's. What a whole program does is another matter. <!-- [tier: TESTED] --> |
 | Does the compiler read my program as it is written? | [*TwinRattle*](twinrattle/paper/main.pdf) | 57,120 programs through up to four implementations: no fault that Rattle's documents don't list. |
 | Can agents write proved code, and is it right? | [*Proved, and Wrong*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper/proved-and-wrong.pdf) | An agent ported Doom to a language that it had never seen. The language wasn't the hard part. <!-- [tier: TESTED] --> |
 
@@ -60,7 +60,9 @@ Our tests found no fault of the compiler that its documents don't list. So we as
 
 ## Corrections
 
-**25 December 2026, *What Did You Prove?*, version 1.** We counted 83 changes as refused that the prover never judged: 72 don't compile, and in 11 cases our tool asked for a function by a wrong name. The right count is 3,810 of 4,760 (80.0 %), not 3,893 of 4,843 (80.4 %). The chart above and the data have it; the paper will in its next version. And a refusal may only mean that the old proof broke, not that the contract forbids the change. We are measuring that now. <!-- [tier: TESTED] -->
+**25 December 2026, *What Did You Prove?*, version 1.** We counted 83 changes as refused that the prover never judged: 72 don't compile, and in 11 cases our tool asked for a function by a wrong name. 18 more changed a note to the prover, and no program. The right count is 3,792 of 4,742 (80.0 %), not 3,893 of 4,843 (80.4 %). Version 2 has it. (For some hours this page said 3,810 of 4,760, before we saw the 18.)
+
+**The same day, what a refusal means.** A refusal may only mean that the old proof broke, and version 1 didn't say so. So we asked again about 288 refusals, drawn at random. For 259 (90 %) a checked certificate shows that no proof can exist, 5 only needed another proof, and 24 stay open. Section 6.3 of the paper says how. <!-- [tier: TESTED] -->
 
 ## Folders
 
@@ -72,7 +74,7 @@ Our tests found no fault of the compiler that its documents don't list. So we as
 
 ## Repeating it
 
-The artifact of each paper is a container that repeats a sample without a network; that is the easy way. Each is a file of its paper's Zenodo record: `TR-artifact.tar.gz` for *TwinRattle* ([doi:10.5281/zenodo.25584310](https://doi.org/10.5281/zenodo.25584310)) and `PB-artifact.tar.gz` for *What Did You Prove?* ([doi:10.5281/zenodo.25584308](https://doi.org/10.5281/zenodo.25584308)). To work on the code, put this repository beside a built Rattle, under the name `workspaces`, since the tools look for `../rattle`:
+The artifact of each paper is a container that repeats a sample without a network; that is the easy way. Each is a file of its paper's Zenodo record: `TR-artifact.tar.gz` for *TwinRattle* ([doi:10.5281/zenodo.25584310](https://doi.org/10.5281/zenodo.25584310)) and `PB-artifact.tar.gz` for *What Did You Prove?* ([doi:10.5281/zenodo.25584307](https://doi.org/10.5281/zenodo.25584307)). To work on the code, put this repository beside a built Rattle, under the name `workspaces`, since the tools look for `../rattle`:
 
 ```bash
 mkdir studies && cd studies

@@ -4,12 +4,13 @@ from collections import Counter
 from pathlib import Path
 
 
-def mutation(files: list[Path], out: Path, not_judged: Path | None = None) -> dict:
+def mutation(files: list[Path], out: Path, not_judged: Path | None = None, in_proofs: Path | None = None) -> dict:
     """Merge mutant sweeps in order (later files are re-runs): per entry, the last run with rows wins. A change that the prover never
     judged (it doesn't compile, or `.dev` doesn't know the function) counts nowhere. `not_judged` lists those of the sweeps that
-    recorded them as killed, before session.py told them apart."""
+    recorded them as killed, before session.py told them apart. `in_proofs` lists those that changed a `prove!`, and so no program."""
     away = {(r["entry"], r["mutant_id"]) for r in map(json.loads, not_judged.read_text().splitlines())} if not_judged else set()
-    dropped = 0
+    notes = {(r["entry"], r["mutant_id"]) for r in map(json.loads, in_proofs.read_text().splitlines())} if in_proofs else set()
+    dropped = noted = 0
     latest: dict[str, list[dict]] = {}
     for f in files:
         for line in Path(f).read_text().splitlines():
@@ -22,6 +23,9 @@ def mutation(files: list[Path], out: Path, not_judged: Path | None = None) -> di
         c, n = Counter(), len(rows)
         rows = [x for x in rows if x["status"] != "not-judged" and (entry, x.get("mutant_id")) not in away]
         dropped += n - len(rows)
+        n = len(rows)
+        rows = [x for x in rows if (entry, x.get("mutant_id")) not in notes]
+        noted += n - len(rows)
         for x in rows:
             if x["status"] == "survived":
                 c[{"fail": "tests_fail", "pass": "tests_pass"}.get(x.get("tests"), "no_witness")] += 1
@@ -30,7 +34,7 @@ def mutation(files: list[Path], out: Path, not_judged: Path | None = None) -> di
         c["mutants"] = len(rows)
         per[entry] = dict(c)
         tot.update(c)
-    res = {"entries": len(per), "not_judged": dropped, "mutants": tot["mutants"], "killed": tot["killed"],
+    res = {"entries": len(per), "not_judged": dropped, "in_proofs": noted, "mutants": tot["mutants"], "killed": tot["killed"],
            "survived": {k: tot[k] for k in ("tests_fail", "tests_pass", "no_witness")},
            "other": {k: v for k, v in tot.items() if k not in ("mutants", "killed", "tests_fail", "tests_pass", "no_witness")},
            "max_per_entry": max((p["mutants"] for p in per.values()), default=0), "per_entry": per}

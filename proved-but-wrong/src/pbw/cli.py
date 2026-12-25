@@ -170,7 +170,7 @@ def main(argv=None) -> int:
     if a.cmd == "report":
         from . import report
         if a.what == "mutation":
-            r = report.mutation([DATA / f"mutants.v1.{k}.jsonl" for k in "abcdef" if (DATA / f"mutants.v1.{k}.jsonl").exists()], REPO / "results" / "mutation.json", DATA / "mutants.not-judged.jsonl")
+            r = report.mutation([DATA / f"mutants.v1.{k}.jsonl" for k in "abcdef" if (DATA / f"mutants.v1.{k}.jsonl").exists()], REPO / "results" / "mutation.json", DATA / "mutants.not-judged.jsonl", DATA / "mutants.in-proofs.jsonl")
             print(json.dumps({k: v for k, v in r.items() if k != "per_entry"}))
             return 0
         if a.what == "differential":

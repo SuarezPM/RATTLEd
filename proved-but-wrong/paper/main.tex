@@ -12,13 +12,13 @@
 \setlength{\emergencystretch}{2em}
 \title{\textbf{What Did You Prove?}\\Specifications in the First Days of a Language with Proofs}
 \author{Pablo M. Suárez\\[2pt]\normalsize Independent researcher}
-\date{\normalsize December 23, 2026 $\cdot$ v1 $\cdot$ preprint, not peer reviewed $\cdot$ \href{https://doi.org/10.5281/zenodo.25584308}{doi:10.5281/zenodo.25584308}}
+\date{\normalsize December 25, 2026 $\cdot$ v2 $\cdot$ preprint, not peer reviewed $\cdot$ \href{https://doi.org/10.5281/zenodo.25584307}{doi:10.5281/zenodo.25584307} (all versions)}
 \begin{document}
 \twocolumn[\begin{@twocolumnfalse}\maketitle
 \begin{abstract}\noindent
 In Rattle, a program that builds has a machine-checked proof that it does what its contracts say. That moves the question to the contracts. We took all \pbRattleEntries{} public projects with Rattle code that an index listed in the language's first days, and asked what their proofs say (\tier{tested}, unless noted).
 
-\hspace*{1em}\textbf{The contracts are better than we feared.} Of the \pbProvedEntries{} projects that we could build with proofs, none of the \pbProbeOpen{} functions that we probed has a contract that says nothing. Of \pbMutants{} small changes to \pbMutationEntries{} projects' code, the prover refused \pbMutantsKilled. But
+\hspace*{1em}\textbf{The contracts are better than we feared.} Of the \pbProvedEntries{} projects that we could build with proofs, none of the \pbProbeOpen{} functions that we probed has a contract that says nothing. Of \pbMutants{} small changes to \pbMutationEntries{} projects' code, the prover refused \pbMutantsKilled. A refusal alone doesn't show that the contract forbids the change, so we asked again about \pbRefJudged{} of them: for \pbRefForbidden{} there is a proof that no proof can exist, and \pbRefAllowed{} had only lost the old one. But
 \pbMutantsWitnessed{} changed programs have their proofs and fail the project's own tests, and in \pbKTwoEntries{} projects the contracts are weaker than the documents. Against \pbDiffPairs{} references such as RFCs, one of \pbDiffEntries{} projects disagrees.
 
 \hspace*{1em}\textbf{The gap is at the top.} Of \pbMainPrograms{} programs that these projects ship, \pbMainNothing{} have a \texttt{main} without a contract: the theorem about the executable says nothing about what it prints.
@@ -38,11 +38,12 @@ Nobody lied. The function was right, the contract was true, and the proof was a 
 own repository. That is a rare chance: a whole ecosystem of programs with proofs, small enough to look at all of it. Three things are seldom measured for such code. (1) Whether contracts in ordinary projects say anything, and how much they leave open. (2) Whether they say what the documents say.
 (3) Which tools would tell a reader.
 
-\paragraph{Our contribution.} We make four contributions:
+\paragraph{Our contribution.} We make five contributions:
 \begin{enumerate}
 \item \textbf{A census.} Every project of an index, pinned, built in a sandbox, and examined by four techniques (\S\ref{sec:projects}).
 \item \textbf{Certificates of emptiness.} We let the prover itself say that a contract says nothing (\S\ref{sec:vacuity}).
 \item \textbf{The distance between contracts and what people mean,} by changed programs, by references with other authors, and by the claims in documents, up to what \texttt{main} promises (\S\ref{sec:weak}--\ref{sec:claims}).
+\item \textbf{What a refusal shows.} We tell a change that the contract forbids from one that only broke the proof at hand, with certificates that the prover checks (\S\ref{sec:refusals}).
 \item \textbf{A test of the testers.} Planted defects of five kinds, and what four tools and two language models find of them (\S\ref{sec:tools}).
 \end{enumerate}
 
@@ -78,6 +79,9 @@ models tend to describe the fault~\cite{granberry}. Reports from practice warn o
 \subsection{Changing Programs to Test What Guards Them}
 Mutation testing changes a program and asks whether its tests notice~\cite{hints,mutation}. Here the prover takes the place of the tests. Comparing implementations of one standard is differential testing, best known from compilers~\cite{csmith}. In Rattle itself, outside readers found inputs that its parser treats in unexpected ways, since the grammar that
 it is checked against treats them alike~\cite{delegate}.
+
+Others now change programs in Rattle too. Rattle Foundation, which goes on with the language, planted 1{,}629 bugs in its own proved cryptography and HTTP code: 1{,}411 still compile, the proofs noticed 1{,}377, and of the 34 that got through, 12 panic where they should answer~\cite{foundation130}. \texttt{maraca}~\cite{maraca} and
+\texttt{rattle-mutate}~\cite{rattlemutate} do the same for any crate. Couplet~\cite{couplet} changes no code: it asks whether two results can both keep one contract. None of these numbers says why a change was refused. The Foundation raised that question, and with its own tool 445 of 521 refusals stay open~\cite{foundation408}. Section~\ref{sec:refusals} is our answer to it.
 
 \section{Language Context: What a Contract Covers}\label{sec:language}
 A function in Rattle can have \texttt{requires} and \texttt{ensures} clauses, written in the language of a proof assistant, and marks such as \texttt{\#[total]}: it doesn't panic, and it ends. All code is shown free of undefined behaviour, with or without them (\tier{proved} by each build). Beyond that, a build shows what the author
@@ -132,6 +136,19 @@ certificate (\tier{proved}), not a guess.
 We change one operator, constant, condition or statement at a time, at most 300 times per project, only in functions with a contract or a mark, and leave the contracts and proofs alone. A change that keeps its proof goes to the project's own tests. Those that fail are grouped into cases by function. Three raters, an agent and two models, read each case
 with the project's documents and decide whether the documents exclude what the change does. A case is a defect if two of the three say so.
 
+\subsection{Asking What a Refusal Shows}\label{sec:asking}
+When the prover refuses a changed function, there are two explanations. The contract may forbid the change. Or it may allow it, and only the proof that was written for the old code no longer goes through. We drew \pbRefSample{} refusals at random and fixed the plan, with its thresholds, before the first result. Contracts, specifications and the contracts of
+callees stay as they are. Each refusal gets one of three answers.
+\begin{description}
+\item[Allowed:] the changed function passes with other proofs, and a build from nothing confirms it.
+\item[Forbidden:] the prover accepts one of two certificates. Either a term of type $G\to\bot$, where $G$ is a goal of the changed function that the contract or the language asks for. Or we run the changed function on one input, and the prover accepts that the contract is false of that input and that result.
+\item[Open:] neither.
+\end{description}
+A goal of the author's own proof, such as a loop's invariant, doesn't count for $G$, and neither does a state that is known only from one: with another invariant it might be true. A second model checks that a run's test looks at the whole result, since the certificate speaks of the whole.
+
+First the machine tries alone: it takes away the hand-written proofs of the changed function and offers each goal to a list of tactics. For the rest, language models write the certificates, with up to ten rounds of the prover's answers. Nobody has to trust them, because the prover judges each term. To see that it really read the file, we end each with a false
+declaration, which it has to refuse. On a pair of functions of our own, where one contract allows a change and the other forbids it, the harness tells them apart, and refuses both certificates when they are exchanged.
+
 \subsection{References and Claims}
 For each project that implements something with a standard we wrote a driver and compared 100{,}000 generated inputs with an independent implementation. To know what such a run would see, we planted faults in the projects' code.
 
@@ -162,6 +179,17 @@ The prover refused \pbMutantsKilled{} of \pbMutants{} changes in \pbMutationEntr
 \paragraph{Between two extremes.} The two Doom studies made the same kind of changes where they could choose the statement. In a game whose proofs are only about safety (\tier{proved}), the prover accepted 95\,\% of the changes that made it play differently; in small functions whose contract says what they compute, it accepted none~\cite{rattldoom}. Twelve rules for the whole game hardly moved it from the first end: with them it refused 4.0\,\% of 176 such changes, and 2.8\,\%
 without~\cite{whatweask}. (Those shares are of changes that alter the program, and ours is of all changes, so the scale is rough.) The projects here
 lie between, and most of them near the good end: people who publish a library in a language with proofs mostly do write down what it computes.
+
+\paragraph{What a refusal shows.}\label{sec:refusals}
+\begin{table}[t]\centering\small\resizebox{\columnwidth}{!}{\input{../figures/refusals}}
+\caption{What \pbRefJudged{} refused changes turned out to be. ``By hand'': those in functions with proofs written by hand.}\label{tab:refusals}\end{table}
+Of the \pbRefSample{} refusals that we drew, \pbRefJudged{} count (Section~\ref{sec:discussion} says what was wrong with the others). \textbf{For \pbRefForbidden{} of them, \pbRefForbiddenShare\,\%, no proof can exist} (Table~\ref{tab:refusals}): \pbRefGoals{} have a goal that is false, and \pbRefRuns{} have a run whose result the contract excludes (\tier{proved}, up to the
+run itself, which is \tier{tested}). \pbRefAllowed{} are allowed, and only a proof was missing. \pbRefOpen{} stay open, and we count them with neither. If every one of these were allowed too, the allowed would be \pbRefWorst\,\% of the sample. We had fixed in advance when we would stop calling these contracts tight: above 10\,\% allowed, or if we couldn't show more than half to be forbidden. With \pbRefAllowedShare\,\% (95\,\% interval up to \pbRefAllowedHigh\,\%) and \pbRefForbiddenShare\,\%, neither came to pass.
+
+Not one of the changes passed when the machine tried alone. An allowed change still needs a new proof, and a false goal needs somebody to find the input. That is why a count of refusals can't tell the two apart, and why it took language models to write the certificates.
+
+In three of the five allowed changes, the contract fixes the result, so the changed function does the same as before: in a stream cipher, for instance, a block of 64 bytes may be handled by either branch of an \texttt{if}. The other two show contracts that say little. A step of an HTML parser promises only to end, and could do nothing. A reader of numbers
+promises that its answer is right and not that it gives one, so it could always say ``no number''. The proofs at hand refused both changes, and a new author with a new proof wouldn't be stopped.
 
 \paragraph{From survivors to defects.} A change that survives is no defect yet: it can be equivalent, or concern what the project never promised. \pbMutantsWitnessed{} of the survivors fail the project's own tests, in \pbTriageCases{} cases (Fleiss' $\kappa$ of the three raters \pbTriageFleiss). They called \pbKTwoEntries{} a defect. We had expected at least 40\,\%
 of the projects to have such a case, and that is refuted.
@@ -222,11 +250,17 @@ the work that is missing at the edge can be asked for today: one agent to point 
 One warning goes with it. The same models that find planted defects so well were wrong about seven of ten claims on which they agreed. They are good at saying where to look, and their agreement doesn't settle what is there.
 
 \subsection{Corrections Made on the Way}
-Two of our own results were wrong until we repeated them, in the way that this paper is about: a tool said ``fine'', and the statement behind it was weaker than we thought. The probe reported ``no certificate'' for 832 functions whose answers the proof checker had refused for a missing header, before any of our tactics saw them; only the
-project's own tactic had tried. And our detectors were credited with nine planted defects for a warning that they also give on the unchanged program. We repeated both, and a test now fails if either comes back.
+\textbf{Version 1 of this paper had a wrong count.} It said that the prover refused 3{,}893 of 4{,}843 changes, 80.4\,\%. But \pbRefNotJudged{} of these never reached the prover: 72 don't compile, and for 11 our tool asked for a function by a wrong name. \pbRefInProofs{} more changed a note to the prover inside a function (\texttt{prove!}), and so no program at all. The right count is \pbMutantsKilled{} of \pbMutants, 80.0\,\%. We found it when we asked again what the refusals show. No other result changes
+but the lowest project's share, which was 26\,\% and is \pbScoreMin\,\%.
+
+The new experiment had to be mended too. Its filter knew the invariants of ordinary loops and not those of loops with a label, so seven certificates that rested on one were first accepted. We found them on reading the list of goals, threw them away, and asked again.
+
+Before that, two of our own results were wrong until we repeated them, in the way that this paper is about: a tool said ``fine'', and the statement behind it was weaker than we thought. The probe reported ``no certificate'' for 832 functions whose answers the proof checker had refused for a missing header, before any of our tactics saw them; only the
+project's own tactic had tried. And our detectors were credited with nine planted defects for a warning that they also give on the unchanged program. We repeated both. For each of these mistakes a test now fails if it comes back.
 
 \subsection{Advice}
 \begin{enumerate}
+\item \textbf{Don't read a refusal as a verdict on the contract.} It may only say that the old proof broke. Here that was rare, but the sum doesn't show which.
 \item \textbf{Look at \texttt{main} first.} What it promises is what the program's theorem is about.
 \item \textbf{Ask what the contract would still accept.} Return a constant, return nothing, change a number, and see whether the build stops you.
 \item \textbf{Let the README quote the contract.} A table of what is covered should name clauses, not topics.
@@ -238,8 +272,9 @@ All our verdicts come from Rattle's prover, about the MIR that its front end mak
 
 \section{Limitations}\label{sec:limits}
 \paragraph{Meaning.} What a project means is read from its documents, and a label is a judgement. We publish the labels, and count a defect only by majority. The raters are models or an agent, not people.
-\paragraph{Tools.} Our scanner may miss a form of contract. We changed the code of the crate that a project's main target names, and not of the libraries inside the project that it depends on, so two projects with many contracts have no changes in Table~\ref{tab:mutation}. The probe and the changed programs use the project's own tactics, which can fail on a true goal: then a change counts as refused though its contract allows it, so contracts can be weaker than we say. That a changed program keeps its proof is the answer of the quick check that
+\paragraph{Tools.} Our scanner may miss a form of contract. We changed the code of the crate that a project's main target names, and not of the libraries inside the project that it depends on, so two projects with many contracts have no changes in Table~\ref{tab:mutation}. The probe and the changed programs use the project's own tactics, which can fail on a true goal: then a change counts as refused though its contract allows it. For the changed programs, Section~\ref{sec:refusals} measures how often. That a changed program keeps its proof is the answer of the quick check that
 Rattle has for development; we built from nothing only the ones that we reported.
+\paragraph{Refusals.} A certificate shows that a contract excludes one changed program, not that it excludes every wrong one. The changes are of one token or statement, and most of them break something. Whether a run's test looks at the whole result is judged by a model, after an audit found seven of 86 that didn't.
 \paragraph{Selection.} These are the first days of one language, with much code by agents. The \pbProvedEntries{} projects that build for us needn't be like the others.
 \paragraph{Small numbers.} The intervals are wide: \pbKTwoEntries{} of \pbMutationEntries{} projects.
 \paragraph{The judge has an author.} The planted defects and our detectors were written by the same models. The public tools and the language models had no part in either.
@@ -254,7 +289,7 @@ The four studies looked at one chain from both ends. The compiler's reading of a
 them (quoted sentences, contract clauses and changed lines), and not their code. Before this text we told the authors of the six projects in which we confirmed a weak contract, a wrong answer or a claim with no contract behind it. Rattle is at commit \texttt{3237c1496}. This work isn't affiliated with or endorsed by Anthropic or by the projects.
 
 \paragraph{Use of AI.} The author set the goals and the limits, directed the agents that did the technical work, approved every report before it was filed, and has read and approved the paper. Claude Opus 5.5 and 5.6, running in Claude Code, wrote the tools, ran the experiments, searched the literature and drafted this text; DeepSeek V4.1 Flash and Muse
-Ember~1.1 rated and were rated. The author hasn't read the code and the data line by line. Four rules were fixed in advance: no contract weakened, no axiom added; every measurement recorded with its command and output; every comparison tried on a planted defect; nothing published without the author's approval.
+Ember~1.1 rated and were rated. Muse and Claude Sonnet~5.6 wrote the certificates of Section~\ref{sec:refusals}. The author hasn't read the code and the data line by line. Four rules were fixed in advance: no contract weakened, no axiom added; every measurement recorded with its command and output; every comparison tried on a planted defect; nothing published without the author's approval.
 
 \bibliographystyle{unsrtnat}
 \bibliography{related}

@@ -75,6 +75,22 @@ def main() -> None:
     (OUT / "mutation-score.tex").write_text(HEAD + "\\begin{tikzpicture}\\begin{axis}[width=\\columnwidth,height=4.5cm,xlabel={mutants refused by the proof (\\%)},ylabel={projects},xmin=0,xmax=101,ymin=0]\n"
                                             f"\\addplot[const plot,thick] coordinates {{{marks}}};\n\\end{{axis}}\\end{{tikzpicture}}\n")
 
+    ref = rows(REPO / "data" / "refusals.v1.jsonl")
+    rc = Counter(r["answer"] for r in ref)
+    about = Counter(r["about"] for r in ref if r["answer"] == "forbidden")
+    how = Counter(r["shown_by"] for r in ref if r["answer"] == "forbidden")
+    hand = [r for r in ref if r["hand_written"]]
+    sample = len(json.loads((REPO / "data" / "refusals.sample.json").read_text()))
+    line = lambda name, test: [name, sum(map(test, ref)), pct(sum(map(test, ref)), len(ref)), sum(map(test, hand))]
+    table("refusals", "lrrr", ["What a refused change turned out to be", "All", "Share, 95\\,\\% interval", "By hand"],
+          [line("the contract forbids it", lambda r: r.get("about") == "contract"), line("the language forbids it", lambda r: r.get("about") == "language"),
+           line("allowed, only a proof was missing", lambda r: r["answer"] == "allowed"), line("open", lambda r: r["answer"] == "open"), ["all", len(ref), "", len(hand)]], True)
+    low = wilson(rc["forbidden"], len(ref))[1]
+    n |= {"RefSample": sample, "RefJudged": len(ref), "RefForbidden": rc["forbidden"], "RefForbiddenShare": f"{100 * rc['forbidden'] / len(ref):.0f}", "RefForbiddenLow": f"{100 * low:.0f}",
+          "RefAllowed": rc["allowed"], "RefAllowedShare": f"{100 * rc['allowed'] / len(ref):.1f}", "RefAllowedHigh": f"{100 * wilson(rc['allowed'], len(ref))[2]:.0f}", "RefOpen": rc["open"],
+          "RefWorst": f"{100 * (rc['allowed'] + rc['open']) / len(ref):.1f}", "RefContract": about["contract"], "RefLanguage": about["language"], "RefRuns": how["run"], "RefGoals": how["goal"],
+          "RefHand": len(hand), "RefNotJudged": mu["not_judged"], "RefInProofs": mu["in_proofs"]}
+
     findings = [json.loads(p.read_text()) for p in sorted(FINDINGS.glob("PB-F-*.json"))]
     defects = rows(REPO / "data" / "defects.v2.jsonl")
     with_k2 = {d["entry"] for d in defects if d["class"] == "K2"}

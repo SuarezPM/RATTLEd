@@ -1,0 +1,3 @@
+A harness ran `CHECK` on the result `got` of a Rust-like call, after SETUP. A separate proof speaks of the arguments ARGS and the result RESULT in another notation (`record { now = xs }` is a `&T`, `record { old = a; new = b }` a `&mut T` before and after the call, `tt` is `()`).
+Two questions. 1) complete: does CHECK pin down everything that RESULT says, and for each `&mut` argument everything that its `new` says? A field, element or length that CHECK leaves out makes it incomplete. `got == value` is complete for `got`. 2) same: do SETUP and the call pass the arguments that ARGS says?
+Answer with one JSON object: {"complete": true or false, "same": true or false, "why": "one sentence, naming what is missing"}

@@ -2,9 +2,9 @@
 
 A study of what the contracts of public [Rattle](https://github.com/anthropics/rattle) projects say, in the language's first days. The folder and the tool (`pbw`) have the working title *Proved but Wrong*; that isn't the paper *Proved, and Wrong*, which is about [RattlDOOM](https://github.com/SuarezPM/RattlDOOM). The paper is in [paper/main.pdf](paper/main.pdf):
 
-> Pablo M. Suárez. *What Did You Prove? Specifications in the First Days of a Language with Proofs.* Preprint, 2026. [doi:10.5281/zenodo.25584308](https://doi.org/10.5281/zenodo.25584308)
+> Pablo M. Suárez. *What Did You Prove? Specifications in the First Days of a Language with Proofs.* Preprint, 2026. [doi:10.5281/zenodo.25584307](https://doi.org/10.5281/zenodo.25584307)
 
-**Correction, 25 December 2026.** Version 1 of the paper says that the prover refused 3,893 of 4,843 changes (80.4 %). 83 of those never reached the prover: 72 don't compile, and for 11 our tool gave a function's name that `.dev` doesn't know. They are in `data/mutants.not-judged.jsonl`. Without them it refused 3,810 of 4,760 (80.0 %).
+**Correction, 25 December 2026.** Version 1 of the paper says that the prover refused 3,893 of 4,843 changes (80.4 %). 83 of those never reached the prover: 72 don't compile, and for 11 our tool gave a function's name that `.dev` doesn't know. They are in `data/mutants.not-judged.jsonl`. 18 more changed a `prove!`, and so no program (`data/mutants.in-proofs.jsonl`). Without both it refused 3,792 of 4,742 (80.0 %). Version 2 has the right count. It also has a new study of what 288 of the refusals show: `notes/REFUSALS-PLAN.md` is its plan with every later change, `src/pbw/refusals.py` the harness, and `data/refusals.v1.jsonl` each answer with its certificate.
 
 ## Folders
 
@@ -19,7 +19,7 @@ A study of what the contracts of public [Rattle](https://github.com/anthropics/r
 
 ## Running it
 
-It needs its sibling folder `rattle-lab`, and a built Rattle at commit `3237c1496` in `../../rattle`. The artifact of the paper has both. It is the file `PB-artifact.tar.gz` of the paper's Zenodo record, [doi:10.5281/zenodo.25584308](https://doi.org/10.5281/zenodo.25584308); in the unpacked folder:
+It needs its sibling folder `rattle-lab`, and a built Rattle at commit `3237c1496` in `../../rattle`. The artifact of the paper has both. It is the file `PB-artifact.tar.gz` of the paper's Zenodo record, [doi:10.5281/zenodo.25584307](https://doi.org/10.5281/zenodo.25584307); in the unpacked folder:
 
 ```
 docker build -t pb-artifact -f workspaces/proved-but-wrong/scripts/Dockerfile .

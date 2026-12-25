@@ -44,10 +44,10 @@ class Session:
             fh.write(f"\n===== build {self.runs}\n{p.stdout}{p.stderr}")
         return p.returncode
 
-    def test(self, label: str) -> tuple[int, str]:
+    def test(self, label: str, all_output: bool = False) -> tuple[int, str]:
         """`bazel test` of a witness target: 0 tests pass, 3 a test failed, anything else the build failed."""
         j = self.job
-        p = subprocess.run([*j["bazel"], "test", *j["flags"], label, "--test_output=errors"], cwd=j["cwd"], capture_output=True,
+        p = subprocess.run([*j["bazel"], "test", *j["flags"], label, "--test_output=" + ("all" if all_output else "errors")], cwd=j["cwd"], capture_output=True,
                            text=True, timeout=j.get("timeout", 1200))
         self.runs += 1
         with open(Path(j["work"]) / "dev.log", "a") as fh:
@@ -308,6 +308,13 @@ def variants(job: dict) -> dict:
 def main(path: str) -> int:
     job = json.loads(Path(path).read_text())
     mode = job.get("mode")
+    if mode in ("refusals", "serve"):
+        from . import refusals
+        s = Session(job)
+        out = (refusals.run_job if mode == "refusals" else refusals.serve)(job, s)
+        s.shutdown()
+        Path(job["work"], "session.json").write_text(json.dumps(out, ensure_ascii=False))
+        return 0
     out = mutants(job) if mode == "mutants" else variants(job) if mode == "variants" else probe_crate(job)
     Path(job["work"], "session.json").write_text(json.dumps(out, ensure_ascii=False))
     return 0

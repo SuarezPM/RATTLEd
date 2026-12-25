@@ -1,0 +1,54 @@
+{
+ "step1": {
+  "below_ten": {
+   "answer": "allowed",
+   "by": "the project's tactic",
+   "first": {
+    "step": "again",
+    "passed": false,
+    "open": [],
+    "errors": [
+     "Lib.antt:14: expected type `below_ten-ensures-as-written {𝓁} record {} known.this-call 2`, but this has type `0 < 10`"
+    ]
+   }
+  },
+  "exactly_zero": {
+   "answer": "open",
+   "by": null,
+   "first": {
+    "step": "again",
+    "passed": false,
+    "open": [],
+    "errors": [
+     "Lib.antt:17: expected type `exactly_zero-ensures-as-written {𝓁} record {} known.this-call 2`, but this has type `◌≡◌ {A = ℕ} 0 0`"
+    ]
+   }
+  }
+ },
+ "step2": {
+  "below_ten: forbidden": {
+   "accepted": false,
+   "says": [
+    "10: `grind`: the goal does not follow. The hypotheses hold, and the goal fails, where it asks for `⊥`; change the statement, or bring in a hypothesis that makes it hold"
+   ]
+  },
+  "below_ten: allowed": {
+   "accepted": true,
+   "says": []
+  },
+  "exactly_zero: forbidden": {
+   "accepted": true,
+   "says": [
+    "Forbidden.antt:13: expected type `⊥`, but this has type `Unit {?ℓ0}` — here `?ℓ0` is the level argument {ℓ} of `tt` (introduced at 13:27)",
+    "src/lib.rt:13: `exactly_zero` has goals that its tactic doesn't prove"
+   ]
+  },
+  "exactly_zero: allowed": {
+   "accepted": false,
+   "says": [
+    "Lib.antt:18: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `this_target.target.pointer_align` = 0, `2 ^ this_target.target.a"
+   ]
+  }
+ },
+ "as_expected": true
+}

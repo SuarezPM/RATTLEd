@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs {𝓁} ⦃this_target : ThisTarget⦄ where
+from Rattle.refusal_pair.crate.needs use below_ten-returns-goal, exactly_zero-returns-goal
+from RattleGenerated.Prelude use refl, ℕ, ◌<◌, ◌≡◌
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+zero-is-below : 0 < 10
+zero-is-below = omega
+
+zero-is-zero : ◌≡◌ {A = ℕ} 0 0
+zero-is-zero = refl
+
+pub below_ten-returns : below_ten-returns-goal {𝓁}
+below_ten-returns known = zero-is-below
+
+pub exactly_zero-returns : exactly_zero-returns-goal {𝓁}
+exactly_zero-returns known = zero-is-zero

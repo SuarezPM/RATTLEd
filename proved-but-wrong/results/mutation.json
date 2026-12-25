@@ -1,8 +1,9 @@
 {
  "entries": 37,
  "not_judged": 83,
- "mutants": 4760,
- "killed": 3810,
+ "in_proofs": 18,
+ "mutants": 4742,
+ "killed": 3792,
  "survived": {
   "tests_fail": 118,
   "tests_pass": 176,
@@ -89,13 +90,13 @@
    "mutants": 49
   },
   "ce:iluebbe-coildate@5d6ea46903d4": {
-   "killed": 273,
-   "mutants": 273
+   "killed": 267,
+   "mutants": 267
   },
   "ce:iluebbe-coildiff@6f7f19082cb1": {
-   "killed": 132,
+   "killed": 120,
    "tests_pass": 1,
-   "mutants": 133
+   "mutants": 121
   },
   "ce:iluebbe-coilmend@947fc14e3585": {
    "killed": 165,

@@ -60,7 +60,7 @@ def bazel(mod: Path, sub: str, targets: list[str], *, project: str, task: str, k
     pre = "OB=$(mktemp -d /work/ob.XXXX); " if fresh_cache else ""
     script = f"{pre}cd {mod} && {env}{b} {sub} {flags} {' '.join(targets)} > /work/{log} 2>&1; rc=$?; {post + "; " if post else ""}{b} shutdown >/dev/null 2>&1; exit $rc"
     cmd = ["uv", "run", "--project", str(ROOT / "workspaces/rattle-lab"), "lab", "run", "--project", project, "--task", task, "--kind", kind,
-           "--lane", "medium", "--trust", "untrusted", "--mem-gib", "15", "--timeout", str(timeout), "--scratch", str(work),
+           "--lane", "medium", "--trust", "untrusted", "--mem-gib", os.environ.get("PBW_MEM", "15"), "--timeout", str(timeout), "--scratch", str(work),
            "--rw", str(work), "--ro", str(labcorpus.REPO_CACHE), "--ro", str(labcorpus.DISK_CACHE), "--ro", str(labcorpus.BAZEL.parent)]
     if net:
         cmd = [c for c in cmd if c not in ("--trust", "untrusted")] + ["--net"]
@@ -118,7 +118,7 @@ def session(job: dict, *, project: str, task: str, timeout: float = 4 * 3600) ->
     src = Path(__file__).resolve().parents[1]
     boot = f"import sys; sys.path.insert(0, {str(src)!r}); from pbw.session import main; sys.exit(main({str(work / 'job.json')!r}))"
     cmd = ["uv", "run", "--project", str(ROOT / "workspaces/rattle-lab"), "lab", "run", "--project", project, "--task", task,
-           "--kind", "pb.probe.session", "--metric", f"crate={job.get('entry') or job['crate']}", "--lane", "medium", "--trust", "untrusted", "--mem-gib", "15", "--timeout", str(timeout),
+           "--kind", "pb.probe.session", "--metric", f"crate={job.get('entry') or job['crate']}", "--lane", "medium", "--trust", "untrusted", "--mem-gib", os.environ.get("PBW_MEM", "15"), "--timeout", str(timeout),
            "--scratch", str(work), "--rw", str(work), "--ro", str(labcorpus.REPO_CACHE), "--ro", str(labcorpus.BAZEL.parent),
            "--ro", str(src), "--", "python3", "-I", "-c", boot]
     r = subprocess.run(cmd, capture_output=True, text=True)

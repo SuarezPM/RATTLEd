@@ -133,7 +133,7 @@ def banner():
 
 # How much is stopped. In each lane 25 blocks run at the prover, in the measured proportion.
 LANES = [("Asked only to be safe: Doom", 9, 179), ("Safe, and twelve rules: Doom", 7, 176),
-         ("As 37 public projects ask", 3810, 4760), ("Asked for everything: small functions", 241, 241)]
+         ("As 37 public projects ask", 3792, 4742), ("Asked for everything: small functions", 241, 241)]
 
 
 def scale(theme):
@@ -216,5 +216,5 @@ for theme in THEMES:
     grid("main", theme, 37, 2, 37, 0, ("2 promise something as a whole", "35 promise nothing"), "The main function of 37 public programs")
     grid("faults", theme, 120, 77, 30, 0, ("77 shown by the tests", "43 not shown"), "120 faults and gaps that Rattle's documents list")
 badge("twinrattle", "TwinRattle", "10.5281/zenodo.25584310")
-badge("whatproved", "What Did You Prove?", "10.5281/zenodo.25584308")
+badge("whatproved", "What Did You Prove?", "10.5281/zenodo.25584307")
 badge("artifact", "Repeat it", "two containers, no network")

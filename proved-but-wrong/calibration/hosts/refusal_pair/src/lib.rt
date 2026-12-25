@@ -1,0 +1,17 @@
+// The control of notes/REFUSALS-PLAN.md: one change (0 becomes 2) and one hand-written proof, which breaks in both functions.
+// Only the second contract forbids the change.
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn below_ten() -> u8
+    ensures { result < 10 }
+{
+    0
+}
+
+#[total]
+pub fn exactly_zero() -> u8
+    ensures { result ≡ 0 }
+{
+    0
+}

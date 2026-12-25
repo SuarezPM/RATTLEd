@@ -66,7 +66,21 @@ def _body_ranges(src: str, items: list[rtscan.FnItem]) -> list[tuple[int, int, r
     return out
 
 
-def candidates(src: str, file: str = "<text>") -> list[Mutant]:
+def proof_spans(src: str) -> list[tuple[int, int]]:
+    """Where a source has text for the prover only: `prove! { .. }` and `ghost { .. }`, with nested braces."""
+    code = re.sub(r"//[^\n]*", lambda m: " " * len(m[0]), src)
+    out = []
+    for m in re.finditer(r"\b(?:prove!|ghost)\s*\{", code):
+        depth, i = 1, m.end()
+        while i < len(code) and depth:
+            depth += {"{": 1, "}": -1}.get(code[i], 0)
+            i += 1
+        out.append((m.start(), i))
+    return out
+
+
+def candidates(src: str, file: str = "<text>", proofs: bool = False) -> list[Mutant]:
+    """Every change of one token or statement in a function's body. `proofs` adds those in a `prove!`, which the first sweep still had."""
     items = rtscan.scan_text(src, file)
     ranges = _body_ranges(src, items)
     toks = rtscan.tokenize(src)
@@ -191,7 +205,8 @@ def candidates(src: str, file: str = "<text>") -> list[Mutant]:
                 if ty.strip() == it.ret.strip() and tail.strip() != name:
                     out.append(Mutant(f"M-{hashlib.sha256(f'{file}:{p0}:RVR-param-{name}'.encode()).hexdigest()[:10]}", "RVR", file,
                                       it.item_path, src.count("\n", 0, p0) + 1, p0, p1, src[p0:p1], name))
-    return sorted(out, key=lambda m: (m.start, m.op, m.replacement))
+    spans = [] if proofs else proof_spans(src)
+    return sorted((m for m in out if not any(a <= m.start < b for a, b in spans)), key=lambda m: (m.start, m.op, m.replacement))
 
 
 def select(muts: list[Mutant], budget: int, seed: int) -> list[Mutant]:
