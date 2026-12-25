@@ -42,3 +42,12 @@ def test_high_exit_status_is_not_a_signal(tmp_path):
     for sandboxed in (True, False):
         o = execute.run_binary(fake(tmp_path, "hi", "exit 142"), b"", timeout=10, sandboxed=sandboxed)
         assert o["status"] == 142 and o["signal"] is None, (sandboxed, o)
+
+
+def test_without_a_sandbox_of_its_own_a_program_finds_an_empty_folder(tmp_path, monkeypatch):
+    from twinrattle import execute
+    monkeypatch.setattr(execute, "IN_DOCKER", True)
+    p = tmp_path / "p.sh"
+    p.write_text("#!/bin/sh\nls\ntouch left-over\n")
+    p.chmod(0o755)
+    assert [execute.run_binary(p, b"")["stdout_excerpt"] for _ in range(2)] == ["", ""]

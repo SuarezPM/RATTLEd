@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 from rattle_lab import sandbox
 
 EXCERPT = 400
-IN_DOCKER = Path("/.dockerenv").exists()  # the artifact's container is the sandbox there: no systemd, and no network
+IN_DOCKER = Path("/.dockerenv").exists() or bool(os.environ.get("TWIN_SANDBOXED"))  # the artifact's container is the sandbox there: no systemd, and no network
 
 
 def outcome_of(proc_rc, stdout: bytes, timed_out: bool) -> dict:
@@ -30,9 +31,9 @@ def run_binary(binary: Path, stdin: bytes, timeout: float = 60, sandboxed: bool 
                 "open('/work/status', 'w').write(str(r.returncode)); sys.exit(0)")
         argv = sandbox.build(["python3", "-I", "-c", wrap, str(binary)], scratch, mem_gib=mem_gib, ro=[binary.parent])
     else:
-        argv = [str(binary)]
+        argv, scratch = [str(binary)], Path(tempfile.mkdtemp(prefix="tr-exec-"))  # a program finds an empty folder
     try:
-        p = subprocess.run(argv, input=stdin, capture_output=True, timeout=timeout)
+        p = subprocess.run(argv, input=stdin, capture_output=True, timeout=timeout, cwd=scratch)
         rc = p.returncode
         if sandboxed:
             st = scratch / "status"

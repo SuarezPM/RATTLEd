@@ -176,11 +176,11 @@ def _cases(base: list[str]) -> list[str]:
     return sorted(set(re.findall(r"\bmod (case\d+)\b", "\n".join(base))), key=lambda c: int(c[4:]))
 
 
-def probe(base: list[str]) -> str:
-    """The twin with a main that runs every case even if some panic, and writes the names of those to /work/panicked."""
+def probe(base: list[str], to: str = "/work/panicked") -> str:
+    """The twin with a main that runs every case even if some panic, and writes the names of those to `to`."""
     calls = "".join(f'    if std::panic::catch_unwind(|| {c}::run()).is_err() {{ bad.push("{c}") }}\n' for c in _cases(base))
     return ("#![allow(warnings)]\n" + "\n".join(spell(base, "X")) + "\nfn main() {\n    let mut bad: Vec<&str> = Vec::new();\n"
-            + calls + '    std::fs::write("/work/panicked", bad.join(" ")).unwrap();\n}\n')
+            + calls + f'    std::fs::write("{to}", bad.join(" ")).unwrap();\n}}\n')
 
 
 def without_cases(base: list[str], names: set[str]) -> list[str]:
@@ -194,9 +194,13 @@ def without_cases(base: list[str], names: set[str]) -> list[str]:
 
 def _panicking(base: list[str], work: Path) -> set[str]:
     src = work / "probe.rs"
-    src.write_text(probe(base))
+    here = work.resolve() / "panicked"
+    src.write_text(probe(base, str(here)) if execute.IN_DOCKER else probe(base))
     if build("X", src, work / "probe").returncode != 0:
         return set()
+    if execute.IN_DOCKER:  # one sandbox is around us already
+        subprocess.run([str((work / "probe").resolve())], capture_output=True, timeout=120)
+        return set(here.read_text().split()) if here.exists() else set()
     scratch = Path(tempfile.mkdtemp(prefix="tr-probe-"))
     subprocess.run(sandbox.build([str((work / "probe").resolve())], scratch, mem_gib=4, ro=[work.resolve()]),
                    capture_output=True, timeout=120)

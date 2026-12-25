@@ -1,0 +1,83 @@
+{"entry": "ce:olivetty-lector@408f58f8cb45", "mutant_id": "M-53068bf18c", "errors": ["expected `u32`, found `usize`"]}
+{"entry": "ce:olivetty-lector@408f58f8cb45", "mutant_id": "M-d0a3bf61c0", "errors": ["`(u32, u32)` has no visible field `2`"]}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "mutant_id": "M-713c9f37d9", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "mutant_id": "M-68de54dc93", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilback@49cc8f4d2ae8", "mutant_id": "M-cf1ed4c4eb", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilcsv@95ef900df909", "mutant_id": "M-a3d5e321f6", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilcsv@95ef900df909", "mutant_id": "M-796635e9da", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "mutant_id": "M-a992725bcb", "errors": ["`<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is"]}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "mutant_id": "M-7c7e6a9681", "errors": ["`<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is"]}
+{"entry": "ce:iluebbe-coildate@5d6ea46903d4", "mutant_id": "M-046735022a", "errors": ["`<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is"]}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "mutant_id": "M-90c84413cc", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "mutant_id": "M-9546a60565", "errors": ["`<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is"]}
+{"entry": "ce:iluebbe-coildiff@6f7f19082cb1", "mutant_id": "M-020d696c4f", "errors": ["`<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-817410a5a6", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-63a7edf972", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-feeeb6d0c1", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-66fb9614b4", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-f0e8c909b6", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-8210655918", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilmend@947fc14e3585", "mutant_id": "M-f6fdc76779", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilroute@f9ce2f0983de", "mutant_id": "M-143b8ac41c", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "mutant_id": "M-cb5f4e21d8", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "mutant_id": "M-22198c278b", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "mutant_id": "M-31c6edf8bd", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coiltile@8343f4bef22c", "mutant_id": "M-69a5102cc4", "errors": ["this range is empty"]}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "mutant_id": "M-ec19b18a48", "errors": ["`(&[u8], &[u8])` has no visible field `2`"]}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "mutant_id": "M-11557ec721", "errors": ["`(&[u8], &[u8])` has no visible field `2`"]}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "mutant_id": "M-0ef4469aaf", "errors": ["expected `bool`, found `Option<usize>`"]}
+{"entry": "ce:relationalproof-akashi@5b0e0112a2b2", "mutant_id": "M-7d6d7a0fe5", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-ca0d748f64", "errors": ["this brace is never closed"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-f1b350e83e", "errors": ["this `match` has no arm for some values"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-afddbfc7b3", "errors": ["this brace is never closed"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-f1e99aafaa", "errors": ["this `match` has no arm for some values"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-f78bd425f5", "errors": ["this needs a type annotation"]}
+{"entry": "ce:iluebbe-coilson@2d7e38c153ea", "mutant_id": "M-b7ce69b01d", "errors": ["this `match` has no arm for some values"]}
+{"entry": "ce:relationalproof-qedb@62b58f91cb39", "mutant_id": "M-cef066a0cc", "errors": ["`(i128, i128, i128)` has no visible field `3`"]}
+{"entry": "ce:relationalproof-qedb@62b58f91cb39", "mutant_id": "M-3c3970a8cf", "errors": ["`(i128, i128, i128)` has no visible field `3`"]}
+{"entry": "ce:relationalproof-qedb@62b58f91cb39", "mutant_id": "M-75b499fff0", "errors": ["`(i128, i128, i128)` has no visible field `3`"]}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "mutant_id": "M-dbade47fc1", "errors": ["expected `)`"]}
+{"entry": "ce:mikolalysenko-ratgnix@174e10f0c1b4", "mutant_id": "M-a0b34fba74", "errors": ["expected `)`"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-146d81a78d", "errors": ["expected `Option<(i32, Vec<u8, Global>, Option<Lease>)>`, found `()`"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-8999bfd118", "errors": ["expected `)`"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-592c25c685", "errors": ["expected `)`"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-3b02ea1ddd", "errors": ["no token starts with this character"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-5f2df95cfe", "errors": ["no token starts with this character"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-c61a36fa56", "errors": ["no token starts with this character"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-d554b3e36f", "errors": ["expected `)`"]}
+{"entry": "ce:xuckless-ratio@1e9883f7c6ac", "mutant_id": "M-f217ffad1b", "errors": ["`TaskRef` has no visible field `1`"]}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "mutant_id": "M-ccd61afecd", "errors": ["this needs a type annotation"]}
+{"entry": "ce:kmsk99-rattle-hangul@24dbc054dd80", "mutant_id": "M-f56a4b5179", "errors": ["this needs a type annotation"]}
+{"entry": "ce:image-rt-rattle-png@1d87de948047", "mutant_id": "M-42bc689c13", "errors": ["this needs a type annotation"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-08ba915555", "errors": ["no function's name starts with `builtins-encoding-alphabet_round_trip`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-b6ee45c8f6", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-a546768724", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-4388129e31", "errors": ["no function's name starts with `cli_formats-cbor-width-header_round_trip`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-7d30adc725", "errors": ["no function's name starts with `cli_formats-cbor-width-header_round_trip`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-aa0818da3d", "errors": ["`&&String` doesn't implement `FnOnce<(), Output = String>`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-f14e7a302e", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-8e704a192f", "errors": ["`Result<(), Signal>` can't be called", "`Result<(), Signal>` can't be called"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-54db50b86f", "errors": ["expected `&K`, found `&&Value`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-236bc8fba1", "errors": ["no function's name starts with `eval-fold-impl-Fold-project`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-b76699ed5c", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-8ad38e79c7", "errors": ["no function's name starts with `eval-fold-impl-Fold-visit`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-58189843ee", "errors": ["no function's name starts with `eval-fold-impl-Fold-visit`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-301168bca4", "errors": ["no function's name starts with `eval-fold-impl-Fold-resume`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-b66c195347", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-a7466d43e6", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-015a749a7f", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-6fdb601fb8", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-0b2967c29a", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-0a6f9b48f2", "errors": ["expected `)`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-3ef82469e4", "errors": ["no function's name starts with `eval-source-impl-Values-get`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-9c2aa04ff5", "errors": ["no function's name starts with `eval-substitute-impl-Replacements-advance`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-d4adc90416", "errors": ["no function's name starts with `eval-substitute-impl-Replacements-advance`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-fd39d7592f", "errors": ["no function's name starts with `eval-substitute-impl-Replacements-advance`"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-c41dcdb19a", "errors": ["`let` can only be a statement or part of a condition", "nothing named `name` is in scope"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-b17253ba77", "errors": ["`let` can only be a statement or part of a condition", "nothing named `name` is in scope"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-4454fedb62", "errors": ["expected `)`", "expected an expression"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-8a27adeaca", "errors": ["`let` can only be a statement or part of a condition", "`let` can only be a statement or part of a condition"]}
+{"entry": "ce:constantine3-rjaq@9aa324bcc1a9", "mutant_id": "M-32890424f6", "errors": ["expected `)`"]}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "mutant_id": "M-0b79814915", "errors": ["this brace is never closed"]}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "mutant_id": "M-beeb1dea99", "errors": ["this brace is never closed"]}
+{"entry": "ce:iluebbe-coilregex@c6cdef8e777c", "mutant_id": "M-fe4b382985", "errors": ["this brace is never closed"]}

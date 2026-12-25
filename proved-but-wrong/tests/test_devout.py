@@ -46,3 +46,11 @@ def test_tactic_open_goals():
     probes = {g["function"] for g in r["open_goals"] if g["name"] == "returns-clause-pbw_probe"}
     assert "base64-symbol" in probes and len(probes) > 5
     assert all(e["function"] for e in r["errors"] if "has goals" in e["message"])
+
+
+def test_a_change_that_does_not_compile_was_not_judged():
+    head = "error: {}\n  --> {}:20:5\n"
+    assert not devout.judged(devout.parse(head.format("expected `bool`, found `Option<usize>`", "../akashi+/src/parser.rt")))
+    assert not devout.judged(devout.parse("error: no function's name starts with `cbor-width`\n"))
+    assert devout.judged(devout.parse(head.format("`f` has goals that its tactic doesn't prove", "src/lib.rt")))
+    assert devout.judged(devout.parse(head.format("expected type `0 < 10`", "proofs/Lib.antt")))

@@ -17,11 +17,11 @@ This is an independent project. It isn't affiliated with or endorsed by Anthropi
 <a href="https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/scale-dark.svg">
-  <img src="media/scale-light.svg" width="100%" alt="Changed programs run at the prover in four lanes. Asked only for safety it stops 9 of 179, with twelve rules 7 of 176, with the contracts of 37 public projects 3,893 of 4,843, and with a full contract 241 of 241">
+  <img src="media/scale-light.svg" width="100%" alt="Changed programs run at the prover in four lanes. Asked only for safety it stops 9 of 179, with twelve rules 7 of 176, with the contracts of 37 public projects 3,810 of 4,760, and with a full contract 241 of 241">
 </picture>
 </a>
 
-We broke proved programs on purpose and asked the prover again. Each lane shows 25 blocks in the measured proportion. The lanes aren't one experiment: the first two and the last count only changes that alter what the program does, and the third counts every change, also harmless ones. <!-- [tier: TESTED] -->
+We broke proved programs on purpose and asked the prover again. Each lane shows 25 blocks in the measured proportion. The lanes aren't one experiment: the first two and the last count only changes that alter what the program does, and the third counts every change that the prover judged, also harmless ones. <!-- [tier: TESTED] -->
 
 ## Four papers, one chain
 
@@ -30,7 +30,7 @@ They follow a program from what somebody means to what the processor does.
 | If you ask | Read | In short |
 |---|---|---|
 | Which rules should I ask for? | [*What Should We Ask?*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper2/what-should-we-ask.pdf) | Twelve sensible rules of Doom, and the 169 wrong games that they still allow. |
-| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | Most contracts of public projects are tight. What the whole program does is another matter. <!-- [tier: TESTED] --> |
+| A project says "proved". What did it prove? | [*What Did You Prove?*](proved-but-wrong/paper/main.pdf) | The prover refused 80 % of small changes to public projects. What a whole program does is another matter. <!-- [tier: TESTED] --> |
 | Does the compiler read my program as it is written? | [*TwinRattle*](twinrattle/paper/main.pdf) | 57,120 programs through up to four implementations: no fault that Rattle's documents don't list. |
 | Can agents write proved code, and is it right? | [*Proved, and Wrong*](https://github.com/SuarezPM/RattlDOOM/blob/main/paper/proved-and-wrong.pdf) | An agent ported Doom to a language that it had never seen. The language wasn't the hard part. <!-- [tier: TESTED] --> |
 
@@ -57,6 +57,10 @@ Of 37 public programs, 35 have a `main` that promises nothing about what the pro
 </a>
 
 Our tests found no fault of the compiler that its documents don't list. So we asked what they would have missed, and gave them the 120 faults and gaps that the documents do list. They show 77. <!-- [tier: TESTED] -->
+
+## Corrections
+
+**25 December 2026, *What Did You Prove?*, version 1.** We counted 83 changes as refused that the prover never judged: 72 don't compile, and in 11 cases our tool asked for a function by a wrong name. The right count is 3,810 of 4,760 (80.0 %), not 3,893 of 4,843 (80.4 %). The chart above and the data have it; the paper will in its next version. And a refusal may only mean that the old proof broke, not that the contract forbids the change. We are measuring that now. <!-- [tier: TESTED] -->
 
 ## Folders
 

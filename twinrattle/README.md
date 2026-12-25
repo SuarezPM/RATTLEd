@@ -21,6 +21,10 @@ Tests and translation validation of the front end of [Rattle](https://github.com
 | `data`, `results` | every measurement; `figures` has the tables made from them |
 | `paper` | the text, and `claims.jsonl` with the runs behind each claim, and `runs.jsonl` with their records |
 
+## Another compiler of Rattle
+
+`python3 scripts/faults.py path/to/rattle` asks any compiler about 67 documented faults, in about two seconds, and needs only Python 3.11 and `rustc`. On 25 December 2026, 43 showed in the first release, and 29 in Rattle Foundation's preview 3 and in Guizo's alpha 3 (`data/forks`). Some of the programs have undefined behaviour on purpose: use a sandbox. `python -m twinrattle.forks` runs generated programs through another compiler; it needs the generator from a built Rattle.
+
 ## Running it
 
 It needs its sibling folders `rattle-lab` and `proved-but-wrong`, and a built Rattle at commit `3237c1496` in `../../rattle`. The artifact of the paper has all of this. It is the file `TR-artifact.tar.gz` of the paper's Zenodo record, [doi:10.5281/zenodo.25584310](https://doi.org/10.5281/zenodo.25584310); in the unpacked folder:

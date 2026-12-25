@@ -58,3 +58,9 @@ def parse(text: str) -> dict:
                        "record": mm.group(1) if mm else None, "function": fm.group(1) if fm else None})
         i = j
     return {"passed": passed, "open_goals": goals, "errors": errors}
+
+
+def judged(r: dict) -> bool:
+    """Whether the prover answered at all: it passed, left a goal open, or refused a text in proofs/. An error in the program itself
+    (a type, a missing arm), or a function that `.dev` doesn't know, says nothing of the contract."""
+    return r["passed"] or bool(r["open_goals"]) or any(e.get("function") or e.get("record") or "proofs/" in (e.get("file") or "") for e in r["errors"])

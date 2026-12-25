@@ -260,7 +260,7 @@ def mutants(job: dict) -> dict:
         f.write_text(orig[:m["start"]] + m["replacement"] + orig[m["end"]:])
         try:
             r = s.dev(m["goal"])
-            status = "survived" if r["passed"] else ("killed" if r["errors"] or r["open_goals"] else "error")
+            status = "survived" if r["passed"] else "killed" if devout.judged(r) else "not-judged" if r["errors"] else "error"
             row = {"mutant_id": m["mutant_id"], "status": status, "errors": [e["message"][:120] for e in r["errors"][:2]]}
             if status == "survived" and tests_ok:
                 rc, out = s.test(witness)

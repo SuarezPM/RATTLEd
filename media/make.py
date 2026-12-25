@@ -133,7 +133,7 @@ def banner():
 
 # How much is stopped. In each lane 25 blocks run at the prover, in the measured proportion.
 LANES = [("Asked only to be safe: Doom", 9, 179), ("Safe, and twelve rules: Doom", 7, 176),
-         ("As 37 public projects ask", 3893, 4843), ("Asked for everything: small functions", 241, 241)]
+         ("As 37 public projects ask", 3810, 4760), ("Asked for everything: small functions", 241, 241)]
 
 
 def scale(theme):

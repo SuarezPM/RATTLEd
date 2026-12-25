@@ -1,0 +1,1216 @@
+{
+ "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+ "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+ "count": {
+  "shows": 43,
+  "as rustc": 18,
+  "refused": 6
+ },
+ "items": [
+  {
+   "id": "KFB-001",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "In either dialect, a call can pick another method, mostly since our library has other methods and impls than the usual one, and no type is unsized. The dialect's README lists [those gotchas](../tests/dialect/README.md#gotchas-in-lookup).",
+   "line": 291
+  },
+  {
+   "id": "KFB-002",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 10",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 111",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A derived `partial_cmp` calls `cmp`, and a derived `clone` copies, even where `Ord` or `Copy` is derived in another attribute.",
+   "line": 292
+  },
+  {
+   "id": "KFB-003",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 8",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 8",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A derive doesn't ask its trait of a `T::Of<X>` whose `X` needs a derived impl, as `<K as ToOwned>::Owned` can, or of one that a bound fixes, as in `T: Iterator<Item = U>`. So its impl applies more widely, and `(&s).clone()` can clone `s` in place of the reference.",
+   "line": 293
+  },
+  {
+   "id": "KFB-004",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 8",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A function's name takes a pointer's space in a constant, behind a `dyn`, and if the function is `async` or `unsafe`. A `#[track_caller]` function that is called through a variable, a field or a macro's argument can be given the line that named it.",
+   "line": 294
+  },
+  {
+   "id": "KFB-005",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "Two pointers to one function can be unequal, as for a constructor, a `#[track_caller]` function, or a generic one whose bounds are met in different ways. A constant that holds one under a derived `PartialEq` is accepted as a pattern, and so may not match.",
+   "line": 295
+  },
+  {
+   "id": "KFB-006",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "signal 11",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 7",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `repr(transparent)` struct, or an `Option` of a reference, isn't passed as its field or a pointer is, so a call through a function pointer that was transmuted between such types passes garbage.",
+   "line": 296
+  },
+  {
+   "id": "KFB-007",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "If nothing decides the type of `f()?`, it is `()` and not `!`.",
+   "line": 297
+  },
+  {
+   "id": "KFB-008",
+   "answer": "shows",
+   "expected": "C-refuses",
+   "found": "C-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "refused": "error: `S` doesn't implement `Clone`"
+   },
+   "rustc": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A built-in derive that is imported under a derive macro's name, as by `use std::clone::Clone as Debug`, runs that macro.",
+   "line": 298
+  },
+  {
+   "id": "KFB-009",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 99",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A path such as `<&str>::name` or `<&Path>::name` runs the target's method in place of a trait's for the reference.",
+   "line": 299
+  },
+  {
+   "id": "KFB-010",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "refused": "error[E0283]: type annotations needed"
+   },
+   "says": "If a dependency implements another crate's trait for another crate's type, as in `impl From<Marker> for i32`, you get that impl only if you can reach one of the dependency's own types in it. So inference can settle on another impl.",
+   "line": 300
+  },
+  {
+   "id": "KFB-011",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "refused": "error: `f` is ambiguous"
+   },
+   "says": "A name that is ambiguous among a dependency's globs isn't exported, so a glob of that module doesn't hide an outer item with that name.",
+   "line": 301
+  },
+  {
+   "id": "KFB-012",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 7",
+    "output": "0fc5165686190ca8",
+    "text": "1 "
+   },
+   "rustc": {
+    "refused": "error[E0308]: mismatched types"
+   },
+   "says": "The type that is expected of a call such as `map` is also expected of its closure's body. So where a `Deref` coercion follows a generic call there, that call's argument can be coerced in place of its result.",
+   "line": 302
+  },
+  {
+   "id": "KFB-013",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 7",
+    "output": "0fc5165686190ca8",
+    "text": "1 "
+   },
+   "rustc": {
+    "ends": "status 7",
+    "output": "5749fdd6b67e4204",
+    "text": "2 "
+   },
+   "says": "The type that is expected of a closure's own call also decides its unwritten parameters. So in `let s: &u8 = (|x| pick(x))(&w)`, or with that call as an argument or compared with a raw pointer, the argument is coerced in place of the result, and a generic function runs at another type. So does a call of a `fn(_) -> _` or a `dyn Fn(_) -> _`. That goes for any coercion, such as an array's to a slice.",
+   "line": 303
+  },
+  {
+   "id": "KFB-014",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 15",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 25",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "In the dialect, a call's expected type reaches its arguments through an associated type that an impl for all types or a bound fixes, and not through a trait's function whose result the impl fixes, or a result that has an `impl Trait` beside the parameter. So an argument is coerced in place of the result, or the reverse, and a generic function runs at another type.",
+   "line": 304
+  },
+  {
+   "id": "KFB-015",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "The right side of `<` and its like gets no expected type from a reference or an array on the left, or from a tuple or a struct that also equals another type. So in `&5u8 < max(&a, &b)`, the call's result is coerced in place of its arguments, by `Deref` or to a slice, and a generic function runs at another type. Write the call's type argument. A block's or a branch's value there likewise gets its `Deref` only after its locals have dropped. A literal in a closure there, or under `-` or `!`, can run a trait's method in place of the number's.",
+   "line": 305
+  },
+  {
+   "id": "KFB-016",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 200",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "`nth` and `nth_back` on a `dyn` skip the hidden type's own.",
+   "line": 306
+  },
+  {
+   "id": "KFB-017",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 12",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 22",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A function that is given a named impl can [still run the default](../tests/programs/orders/README.md#using), by way of a blanket impl, another parameter, a bound that has the type only as its trait's argument, or an impl's bound beside its method's.",
+   "line": 307
+  },
+  {
+   "id": "KFB-018",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: this would use the default impl of `Widen`, which bypasses the named one"
+   },
+   "rustc": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A parameter's default, such as `O = <T as Widen>::Wide`, takes a blanket impl's type even if `T` is given a named impl.",
+   "line": 308
+  },
+  {
+   "id": "KFB-020",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 5",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 5",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "In a generic function, a call through a borrowed table of functions, as in `&[block_on]`, can trap if one is used at a closure's or an async block's type. No case that we tried gets a theorem.",
+   "line": 310
+  },
+  {
+   "id": "KFB-021",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: a constant in a pattern needs a type that derives `PartialEq`"
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `|` that binds a variable in a very long pattern is tested twice. If a constant's `==` changes its answer, that can trap, or silently bind another alternative.",
+   "line": 311
+  },
+  {
+   "id": "KFB-022",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "On a `Box<F>` or a `&mut F`, `Future::poll` runs in place of `F`'s own `poll`.",
+   "line": 312
+  },
+  {
+   "id": "KFB-023",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: computing this constant reads a static that holds a cell"
+   },
+   "rustc": {
+    "refused": "error[E0080]: constant accesses mutable global memory"
+   },
+   "says": "A constant may read a writable static through a raw pointer, and one that isn't a scalar can then see later writes.",
+   "line": 313
+  },
+  {
+   "id": "KFB-024",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "If `A: Send`, a method of `impl dyn A + Send` can run on a `&dyn A`, since they are one type.",
+   "line": 314
+  },
+  {
+   "id": "KFB-025",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "refused": "error[E0599]: the method `pick` exists for tuple `(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8)`, but its trait bounds were not satisfied"
+   },
+   "says": "A tuple of 13 or more fields has `Default`, so lookup can take an impl that needs it in place of a later method.",
+   "line": 315
+  },
+  {
+   "id": "KFB-026",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 4",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 4",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "Comparing two lists can give a literal in one the other's type, and not its default, as when both are `Cow`s or the right one's element type isn't known yet.",
+   "line": 316
+  },
+  {
+   "id": "KFB-027",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: the address, the size and the type's name of a `?Sized` value aren't supported yet"
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "`needs_drop` is false of a `?Sized` parameter's stand-in.",
+   "line": 317
+  },
+  {
+   "id": "KFB-028",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `Copy` closure that is `FnOnce` only by the supertrait of a `for<'a>` bound is taken for `FnMut`, so it keeps its state between calls.",
+   "line": 318
+  },
+  {
+   "id": "KFB-029",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "26b8635f1e78a772",
+    "text": "1 2 4 3 "
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "8596567c3639b1f8",
+    "text": "1 2 3 4 "
+   },
+   "says": "An array pattern's variables are dropped from last to first, even after a `..`.",
+   "line": 319
+  },
+  {
+   "id": "KFB-030",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `Display` impl's `fmt` is gathered whole before a writer sees it. So a writer that caps its output can't stop that impl from filling memory, and one that acts on each write, as an indenter does, gives other output.",
+   "line": 320
+  },
+  {
+   "id": "KFB-031",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "If only later code shows an operand's type, as in `|x, y| x < y`, it gets the other's. So a later `Deref` coercion can pass over your impl for the two types. That goes for a value whose type comes from a cast to `*const _` too, in safe code as well.",
+   "line": 321
+  },
+  {
+   "id": "KFB-032",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "If `w` has two impls of `AsRef`, `s.cmp(w.as_ref())` on a `&[u8]` can pick the other one.",
+   "line": 322
+  },
+  {
+   "id": "KFB-033",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 11",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "An empty text from a `Display` impl or a passed `fmt::Arguments` doesn't reach the writer, so it misses that writer's error.",
+   "line": 323
+  },
+  {
+   "id": "KFB-034",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "In a closure that writes through a `&mut` whose variable `p` has no `mut`, `&p` is the address of the closure's own copy.",
+   "line": 324
+  },
+  {
+   "id": "KFB-035",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "ed9c86a61e05623a",
+    "text": "theirs\n"
+   },
+   "rustc": {
+    "refused": "error[E0659]: `println` is ambiguous"
+   },
+   "says": "A glob import can swap `core`'s silent `panic!` and assertions with `std`'s, which print. A dependency's macro can replace a prelude macro by writing a `macro_rules!` or a `use`.",
+   "line": 325
+  },
+  {
+   "id": "KFB-036",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "8dbb5b15d0a85165",
+    "text": "a+b\nx.y :: z < u8 > ();\n& 'a mut T, #[a], $\nfn aaaaaaaaaaaaaaaaaaaaaaaaaa(bbbbbbbbbbbbbbbbbbbbbbbbbbbb: u8, cccccccccccccccccccccccccc: u8, ddddddddddddddddddd: u8) { eeeeeeeeeeeeee }\n"
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "50962802e6eedd45",
+    "text": "a+b\nx.y :: z < u8 > ();\n& 'a mut T, #[a], $\nfn\naaaaaaaaaaaaaaaaaaaaaaaaaa(bbbbbbbbbbbbbbbbbbbbbbbbbbbb: u8,\ncccccccccccccccccccccccccc: u8, ddddddddddddddddddd: u8) { eeeeeeeeeeeeee }\n"
+   },
+   "says": "A macro's fragment goes by Rattle's grammar, so `pin x` matches a `$p:pat`. `local_inner_macros` doesn't reach a macro that another crate's macro writes. `stringify!` spaces a few tokens in its own way, and breaks no long line. `column!` counts in bytes what a `cfg` erased from its line. `stringify!` keeps the carriage return of a line break inside a literal, and a macro's rule can fail to match such a literal or doc comment, so that another rule runs.",
+   "line": 326
+  },
+  {
+   "id": "KFB-037",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: this macro's arguments or its expansion have a syntax error"
+   },
+   "rustc": {
+    "refused": "error: expected `(`, found `{`"
+   },
+   "says": "Any crate's macro may write `builtin # NAME`. With `option_env` or `with_tests`, the tokens after it count as the caller's own, so the macro can read or change the caller's variables.",
+   "line": 327
+  },
+  {
+   "id": "KFB-039",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 61",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 61",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "If an argument changes a `&mut` through a raw pointer, a method that is called on it can get the new target. So can `+=` of a reference.",
+   "line": 329
+  },
+  {
+   "id": "KFB-040",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "c0ee7d25aa27d167",
+    "text": "2 4 3 1 "
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "64bb03bbb40d5c18",
+    "text": "4 2 3 1 "
+   },
+   "says": "What is left of an array after a pattern is dropped from first to last, and a derived `==` compares fields in their written order.",
+   "line": 330
+  },
+  {
+   "id": "KFB-041",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "panics"
+   },
+   "rustc": {
+    "refused": "error[E0282]: type annotations needed for `*const _`"
+   },
+   "says": "A cast between raw pointers doesn't give `_` the other side's target, so later code can decide it, and a copy, a read or a write can have another size.",
+   "line": 331
+  },
+  {
+   "id": "KFB-042",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 1",
+    "output": "469786d585e28f71",
+    "text": "after\ndrop\n"
+   },
+   "rustc": {
+    "ends": "status 1",
+    "output": "469786d585e28f71",
+    "text": "after\ndrop\n"
+   },
+   "says": "A `move` closure can reborrow captured `&mut`s in place of moving them, if the first arm of a `match` or element of an array is coerced to a later one's type. It then isn't `FnOnce`, so its captures drop at its scope's end, and not in its call.",
+   "line": 332
+  },
+  {
+   "id": "KFB-043",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "06d2370735dbfa21",
+    "text": "after drop1 "
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "45b887a916e9854e",
+    "text": "drop1 after "
+   },
+   "says": "A `move` closure doesn't capture a value that it only matches by an arm like `_ | None`, where `_` comes first, or by a range that takes every value, such as `0..=255`, so that value drops later, with its first owner.",
+   "line": 333
+  },
+  {
+   "id": "KFB-044",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "d2cdcdeb330916b5",
+    "text": "drop\ndrop\ndrop\n"
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "35e4dbbcbd8d282b",
+    "text": "drop\n"
+   },
+   "says": "A variable that one of the library's macros binds can be read as the caller's item of that name, so a unit struct named `value` makes `dbg!` build a second value.",
+   "line": 334
+  },
+  {
+   "id": "KFB-045",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "06d2370735dbfa21",
+    "text": "after drop1 "
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "45b887a916e9854e",
+    "text": "drop1 after "
+   },
+   "says": "`core`'s silent `panic!`, `todo!` and assertions don't use a variable that only their format string names, so a closure around one doesn't capture it, and it is dropped later.",
+   "line": 335
+  },
+  {
+   "id": "KFB-046",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 0",
+    "output": "e5a523b9e7922b6f",
+    "text": "closure gone\ndrop\n"
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "e5a523b9e7922b6f",
+    "text": "closure gone\ndrop\n"
+   },
+   "says": "In a closure, `let _ = *a.0` through a reference or a raw pointer counts as a use of `a`, so its captures can drop in another order.",
+   "line": 336
+  },
+  {
+   "id": "KFB-047",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 21",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 22",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `dyn` hides the impls that its trait's arguments were given. A method's own bound on such an argument, or generic code that is given the `dyn`, gets the caller's impl, which may be another, so that both run.",
+   "line": 337
+  },
+  {
+   "id": "KFB-048",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 10",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "An imported named impl can be passed over for the default one: inside a default impl, even a derived one, for a type with the same outermost constructor, as `W<u8>` has with `W<u16>`; for `as_ref` from a `String` to `&str`; and for `==` between two different types of text or of sequences, as in `String == &str`. Call it by its name. Conversely, an imported impl that compares a `&str`, a `&[T]` or a `&Path` with its own type also runs for their other forms, as in `string == \"a\"`.",
+   "line": 338
+  },
+  {
+   "id": "KFB-049",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 21",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 12",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `.rs` file that was written for an older edition gets [most of the newest one's rules](../tests/dialect/README.md#older-editions), such as what a closure captures, what an array's `into_iter()` gives and what an `$e:expr` matches, and those for when temporaries are dropped unless the build names its edition. A macro's temporaries follow its caller's edition.",
+   "line": 339
+  },
+  {
+   "id": "KFB-050",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 0",
+    "output": "2e67f30b8550aec7",
+    "text": "call drop1 after call drop2 after "
+   },
+   "rustc": {
+    "ends": "status 0",
+    "output": "b5083a5b9b952b3b",
+    "text": "call after drop1 call after drop2 "
+   },
+   "says": "A closure that is passed inside `Some(..)`, `Box::new(..)`, an array or a struct is only `FnOnce` if the callee's bound, or a supertrait of it, says so. If the callee gives it back, calling it drops its captures early.",
+   "line": 340
+  },
+  {
+   "id": "KFB-051",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: closures, and pointers to functions with a `pin` parameter or over 16 parameters, in a length, a const argument, a discriminant or a generic function's `const` block aren't supported yet"
+   },
+   "rustc": {
+    "refused": "error[E0658]: `async` blocks are not allowed in constants"
+   },
+   "says": "A borrowed `const` block may compute the size of an `async` block without the function's type parameters, if only a variable that is never assigned names them.",
+   "line": 341
+  },
+  {
+   "id": "KFB-052",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 212",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 111",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A derive macro can miss its type's own doc, so another of its rules can match.",
+   "line": 342
+  },
+  {
+   "id": "KFB-053",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "refused": "error[E0659]: `m` is ambiguous"
+   },
+   "says": "An ambiguous call of a macro, after a `#[macro_use] mod` that redefines it in one expansion, can run the older macro.",
+   "line": 343
+  },
+  {
+   "id": "KFB-054",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 2",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "In a `.rs` file, `r#gen` matches a macro rule's `gen`, and a `$t:ty` takes `gen`, so another rule can run.",
+   "line": 344
+  },
+  {
+   "id": "KFB-055",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: types that a generic bound suggests but doesn't force aren't supported yet"
+   },
+   "rustc": {
+    "ends": "status 4",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A `where` clause can decide a number differently: one about a type with no parameter, as `P: Into<u64>`, is taken as a hint, and one about `<W<T> as A>::Out` isn't, if an impl gave a callee's result that type. Write the number's type.",
+   "line": 345
+  },
+  {
+   "id": "KFB-056",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: a supertrait, or the bound of an associated type, needs an impl of `Deref`"
+   },
+   "rustc": {
+    "ends": "status 99",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "Only the library should implement `DerefMove`, but an impl for a `&dyn A` or a `&mut dyn A` of your own trait is accepted. Calls of its `deref` and `deref_mut` are then left out after a move out of such a pointer, and where a pattern such as `_` reads nothing.",
+   "line": 346
+  },
+  {
+   "id": "KFB-057",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 1",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "panics"
+   },
+   "says": "A safe function's `requires` isn't checked, and neither are a trait's laws. For example, `vec::at` checks no bound, even in a `.rs` file. Nor does `SliceIndex`'s `index`, which comes before your own trait's `index` if both traits are in scope.",
+   "line": 354
+  },
+  {
+   "id": "KFB-058",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 3",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A closure, a function's name, an async block or a returned `impl Trait` can be `'static` while its associated type borrows.",
+   "line": 355
+  },
+  {
+   "id": "KFB-059",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: a value is dropped while it is borrowed"
+   },
+   "rustc": {
+    "refused": "error[E0597]: `s` does not live long enough"
+   },
+   "says": "A signature can lose a lifetime in an associated type whose value goes through another impl.",
+   "line": 356
+  },
+  {
+   "id": "KFB-060",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: this has to work for every lifetime, and doesn't"
+   },
+   "rustc": {
+    "refused": "error[E0310]: the parameter type `F` may not live long enough"
+   },
+   "says": "A reference to a closure, an async block, a returned `impl Trait` or its associated type is taken to be no longer than its function's lifetimes, though such a type can outlive them. So a closure or an impl that takes one at every lifetime can make any borrow `'static`.",
+   "line": 357
+  },
+  {
+   "id": "KFB-061",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: no bound in scope and no impl shows what this type needs"
+   },
+   "rustc": {
+    "refused": "error[E0275]: overflow evaluating the requirement `<W<T> as Tr>::A == _`"
+   },
+   "says": "An impl can meet a bound on an associated type by way of itself. So any type can pass as `Copy` or `Send`, and calling that bound's method traps.",
+   "line": 358
+  },
+  {
+   "id": "KFB-062",
+   "answer": "refused",
+   "expected": "C≠X",
+   "found": "C-refuses",
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: a borrowed value doesn't live long enough"
+   },
+   "rustc": {
+    "ends": "status 99",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A lifetime that is only in a named impl, as in `S<N<'a>>`, can decide an impl's associated type or a function's result, though nothing checks it. That can make any borrow `'static`.",
+   "line": 359
+  },
+  {
+   "id": "KFB-063",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: closures, and pointers to functions with a `pin` parameter or over 16 parameters, in a length, a const argument, a discriminant or a generic function's `const` block aren't supported yet"
+   },
+   "rustc": {
+    "refused": "error[E0658]: `async` blocks are not allowed in constants"
+   },
+   "says": "A borrowed constant whose type names an `async` block is laid out without the function's type parameters, if only a variable that is never assigned names them. Safe code can then read past it.",
+   "line": 360
+  },
+  {
+   "id": "KFB-064",
+   "answer": "as rustc",
+   "expected": "X-refuses",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "refused": "error: a constant can't depend on a generic parameter, except to forward a bound's constant, or its impl's const parameter (a `usize` in a trait's impl)"
+   },
+   "rustc": {
+    "refused": "error: `Vec::<T>::with_capacity` is not yet stable as a const fn"
+   },
+   "says": "A `const` block whose type names a closure is checked as if its function's type parameters had no size. So repeating a crafted one can give two `Vec`s one buffer.",
+   "line": 361
+  },
+  {
+   "id": "KFB-065",
+   "answer": "shows",
+   "expected": "X-refuses",
+   "found": "X-refuses",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 4",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "refused": "error[E0596]: cannot borrow data in dereference of `Pin<&mut S>` as mutable"
+   },
+   "says": "The dialect lends `&mut` to an unmarked field of a pinned value, so safe code can move a field that unsafe code pinned by hand. It also pins a variable or a field for a method that takes `Pin<&mut Self>`, and safe code can still change its parts afterward.",
+   "line": 362
+  },
+  {
+   "id": "KFB-066",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "status 7",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 42",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "Moving a field out of a `Box` frees the box, so a raw pointer to another field dangles. So does one into an array, once a pattern moves an element.",
+   "line": 370
+  },
+  {
+   "id": "KFB-067",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 7",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 7",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "A raw pointer to a constant can dangle, unless it is made in [one of the ways that keep the constant](../tests/language/README.md#constants).",
+   "line": 371
+  },
+  {
+   "id": "KFB-068",
+   "answer": "as rustc",
+   "expected": "C≠X",
+   "found": null,
+   "first_release": "doesn't",
+   "compiler": {
+    "ends": "status 20",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "rustc": {
+    "ends": "status 20",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "After `let x = &mut boxed.x;`, a use of the box's fields can go to the old box if a raw pointer has replaced it. Likewise, a call or a `+=` can get the wrong `&mut`, or load it from freed memory, if a later operand redirects it through a raw pointer. The compiler catches only some plain forms. Even in the function itself, it misses a write to a `Box` or a `Vec` that holds the `&mut`, and a reborrow of a slice of them, as in `s[0].push({ (*p).swap(0, 1); 5 })`. It can miss a write in a safe function, a closure, a drop or a future that was made earlier, and one through a pointer that is cast to another type or passed inside another value. It also misses one through a `&mut` that was made from the pointer beforehand, or through a `transmute_copy` of that, one through an earlier copy of a box that holds the `&mut`, one through a copy that another function makes from a `&`, or that `transmute_copy` makes when it is called as a value, and one through a reference that is transmuted, or copied inside an array or a struct.",
+   "line": 372
+  },
+  {
+   "id": "KFB-069",
+   "answer": "shows",
+   "expected": "C≠X",
+   "found": "C≠X",
+   "first_release": "shows",
+   "compiler": {
+    "ends": "panics"
+   },
+   "rustc": {
+    "ends": "status 9",
+    "output": "e3b0c44298fc1c14",
+    "text": ""
+   },
+   "says": "An index that replaces a `Box` through a raw pointer can use the old box, for instance if the way to that box has a call, a cast or an earlier index, or after a mutable borrow of one of its fields. Likewise, if `grow` pushes to a `Vec` behind a raw pointer, `v[grow()]` uses its old length and buffer.",
+   "line": 373
+  }
+ ]
+}

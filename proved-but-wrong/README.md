@@ -4,6 +4,8 @@ A study of what the contracts of public [Rattle](https://github.com/anthropics/r
 
 > Pablo M. Suárez. *What Did You Prove? Specifications in the First Days of a Language with Proofs.* Preprint, 2026. [doi:10.5281/zenodo.25584308](https://doi.org/10.5281/zenodo.25584308)
 
+**Correction, 25 December 2026.** Version 1 of the paper says that the prover refused 3,893 of 4,843 changes (80.4 %). 83 of those never reached the prover: 72 don't compile, and for 11 our tool gave a function's name that `.dev` doesn't know. They are in `data/mutants.not-judged.jsonl`. Without them it refused 3,810 of 4,760 (80.0 %).
+
 ## Folders
 
 | Folder | What it has |
