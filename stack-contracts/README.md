@@ -77,6 +77,7 @@ So we found **no weak contract that the Foundation hasn't written down**, and no
 
 | Path | What |
 |---|---|
+| [`OPEN.md`](OPEN.md) | the 84 open changes by name |
 | `data/answers.jsonl.gz` | all 1,711 changes, one line each: the change, the answer, what it rests on, an input with both results, and the proof |
 | `data/strength.jsonl.gz` | what `cargo rattle strength` said of each function |
 | `scripts/recheck.py` | checks the 405 refutations and the 30 allowed changes again, and asks no model |
