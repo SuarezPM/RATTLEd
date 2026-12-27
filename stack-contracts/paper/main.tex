@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=2.1cm,columnsep=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype,array,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black,pdftitle={Does the Contract Forbid It?},pdfauthor={Pablo M. Suárez}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Does the Contract Forbid It?}\\1,450 Planted Bugs in a Library with Proofs}
+\author{Pablo M. Suárez\\[2pt]\normalsize Independent researcher}
+\date{\normalsize December 27, 2026 $\cdot$ preprint, not peer reviewed}
+\begin{document}
+\twocolumn[\begin{@twocolumnfalse}\maketitle
+\begin{abstract}\noindent
+Plant a bug in a function that has a machine-checked proof, and the proof mostly fails. That is comforting, and it says less than it seems to. The proof was written for the old code. Perhaps the contract forbids the bug, and perhaps only the proof broke, and somebody with a new proof would get the bug accepted.
+
+\hspace*{1em}We asked which of the two it is for \textbf{all 1,450 planted bugs that the proofs notice} in 16 crates of cryptography and HTTP, written in Rattle by the Rattle Foundation. \textbf{The contract forbids 1,336 of them (92.1\,\%). It allows 30 (2.1\,\%):} for each we have a proof of the changed code against the same contract. 84 (5.8\,\%) stay open. Of the 30, 18 do no harm that we could see. In the other 12, a reader of HTTP requests hangs, or refuses what it should read, and its proof is accepted.
+
+\hspace*{1em}\textbf{Most of this needed no language model.} Running both versions on the same inputs, and asking the prover whether the contract leaves one result, settled 1,193. A small model wrote proofs for most of the rest, for \$5.37 at list prices, and the prover judged them. For one crate we then asked for the missing promise: all 39 functions of the request reader that weren't proved to end now are, with no change to the code.
+
+\medskip\noindent\textbf{Keywords:} specification strength, mutation testing, formal verification, Rattle, language models, empirical study.
+\end{abstract}\bigskip\end{@twocolumnfalse}]
+
+\section{Introduction}
+The function \texttt{tchar\_end} finds where a word ends in an HTTP request. It is a loop of one line, and it has a proof. Take away the step \texttt{i += 1}. On the first letter of \texttt{GET} the loop now runs for ever, and the proof is refused.
+
+So the proof caught it? Write another one. The contract says which position the function returns. It doesn't say that the function returns. With a new proof of a few lines, the loop that never ends is accepted, from nothing, by the same prover.
+
+A refused proof has two explanations. Either \emph{the contract forbids} the changed program, and then no proof can exist, or \emph{the contract allows} it, and only the proof at hand was too old. Mutation testing~\cite{hints,mutation} counts both as a kill. For tests that is right, since a test is all there is. For proofs it isn't: what protects a program tomorrow, when somebody or some agent rewrites code and proof together, is the contract.
+
+The Rattle Foundation raised the question about its own libraries~\cite{foundation408}. Its script plants bugs and proves each crate again, and in the present release every one that is chosen as a control is caught. When the script looks a second time and asks what the contract says, 1,383 of 1,450 stay open. This paper answers for 1,366.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A complete count}, and no sample, for 16 crates of a library with proofs (\S\ref{sec:results}).
+\item \textbf{A way to get it cheaply:} run first, ask for one proof per function, and refute single results where that fails, each time with a control (\S\ref{sec:method}).
+\item \textbf{The 30 that pass}, by what they do (\S\ref{sec:allowed}), and one gap closed (\S\ref{sec:fix}).
+\end{enumerate}
+
+\section{The Question}
+Rattle~\cite{rattle2026} looks like Rust. A function carries clauses, \texttt{requires} for its caller and \texttt{ensures} for its result, and a crate builds only if AnTT, a proof checker, accepts proofs of them. \texttt{\#[never\_panics]} promises that the function doesn't stop with an error, and \texttt{\#[total]} that it also ends.
+
+Let $f$ be a function with contract $C$, and $f'$ the same function after one small change. The proof of $f$ doesn't fit $f'$. We call the change
+\begin{itemize}
+\item \textbf{forbidden} if $C$ is false of $f'$: on some input that meets every \texttt{requires}, $f'$ gives a result that $C$ excludes, or it stops where its promise says that it doesn't;
+\item \textbf{allowed} if $f'$ has a proof of the same $C$;
+\item \textbf{open} if we can show neither. An open change never counts as caught.
+\end{itemize}
+Earlier we asked this of 288 refusals, a sample from public projects, and a model wrote a certificate for each~\cite{whatproved}: 90\,\% were forbidden and 1.7\,\% allowed. For the 1,450 changes here we had estimated \$280 to 560 in that way. This time we looked for what they have in common.
+
+\section{Method}\label{sec:method}
+\paragraph{Changes.} The Foundation's script turns comparisons round, moves indices by one, switches off branches, swaps operands, and takes statements out. We took all it can plant in the 16 crates at the tag of Preview~4~\cite{preview4}, 1,711, but for the kind that replaces a body by a panic. 239 don't compile and 22 survive the crate's own proof. The other 1,450 are our population.
+
+\paragraph{Run.} For each of the 184 functions we wrote a generator of inputs that meet its \texttt{requires}: requests with one thing bent, keys and messages at the edges of blocks, numbers near a modulus. The original and the changed function get the same inputs, up to 300. All of it takes three minutes. For 1,387 of the 1,450 some input gives another result, a panic or no end.
+
+\paragraph{One proof for a function.} If $C$ allows only one result for each input, then every other result is forbidden, whatever change it comes from. \texttt{cargo rattle strength}, new in Preview~4, asks just that: a caller, who knows only the contract, calls the function twice and has to prove both results equal. It proved it for 106 of the 184 functions, and up to the missing example of an input for seven more. The original is proved, so its result is the one allowed, and one run settles a change.
+
+\paragraph{One result at a time.} Many good contracts leave more than one result, such as five limbs that stand for a number modulo a prime. For these we write a caller with the concrete input. It calls the function, knows only $C$, and has to prove that the result is \emph{not} the one that $f'$ gave. Rattle's default tactic did it for 262 changes, and a model wrote the proof for 143.
+
+\paragraph{A control for each.} The same caller, with the \emph{right} result in place of the wrong one, has to be refused. This isn't a formality. Our first version proved 49 of 49, and 49 of 49 controls too: the tool that we built on only reads helpers with a certain prefix in their names, and took silence for success. Rightly named, it was 16.
+
+\paragraph{Allowed.} The crate with the change, the contracts as they are and adapted proofs has to pass, and then again from nothing.
+
+\paragraph{The model} got the contract, the changed code, the inputs where the two versions differ, and what the prover said. The statement was always ours. It could propose an input, write a proof, and read the errors, at most twelve times. We used Claude Haiku~5.5, a small model. On 20 changes that Claude Sonnet~5.6 had settled the day before, it settled 17, for a twelfth of the price.
+
+\section{Results}\label{sec:results}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{What the contracts say of the planted bugs that the proofs notice.}\label{tab:crates}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+Crate & Noticed & Forbidden & Allowed & Open\\\midrule
+chacha20 & 98 & 98 & 0 & 0\\
+hkdf & 32 & 32 & 0 & 0\\
+aead & 28 & 28 & 0 & 0\\
+hmac & 21 & 21 & 0 & 0\\
+pbkdf2 & 12 & 12 & 0 & 0\\
+sha256 & 103 & 101 & 0 & 2\\
+http/chunked & 72 & 70 & 0 & 2\\
+poly1305 & 136 & 131 & 1 & 4\\
+sha512 & 122 & 117 & 1 & 4\\
+http (request reader) & 249 & 229 & 12 & 8\\
+aes & 241 & 216 & 1 & 24\\
+tls & 85 & 74 & 0 & 11\\
+gcm & 123 & 104 & 2 & 17\\
+http/framing & 36 & 30 & 0 & 6\\
+mont (P-256) & 90 & 73 & 13 & 4\\
+aesgcm & 2 & 0 & 0 & 2\\\midrule
+\textbf{All} & \textbf{1,450} & \textbf{1,336} & \textbf{30} & \textbf{84}\\\bottomrule
+\end{tabular}}\end{table}
+\begin{table}[t]\centering\small
+\caption{What the 1,336 rest on.}\label{tab:evidence}
+\begin{tabular}{@{}p{0.76\columnwidth}r@{}}\toprule
+Evidence & Changes\\\midrule
+The contract allows one result (proof), and the changed function gave another (run) & 611\\
+It panics where its promise says it won't (run) & 320\\
+The contract excludes the very result: default tactic & 262\\
+\dots{} proof written by a model & 143\\\bottomrule
+\end{tabular}\end{table}
+Table~\ref{tab:crates} has the counts, and Table~\ref{tab:evidence} what they rest on. \textbf{For this library, a proof that breaks is a good sign that the contract was broken.} It holds for more than nine in ten, as in the public projects of our earlier sample, though the two were written by other people for other ends.
+
+No change that we call forbidden survives the crate's own proof, and none contradicts the 67 that the Foundation's script settles by itself. We read 30 of the forbidden changes, drawn at random, with their inputs and results: all 30 are right.
+
+\paragraph{The 84 that are open.} 31 are loops in \texttt{\#[total]} functions whose step is gone. We read each and see that it can't end, and \texttt{\#[total]} forbids that, but no tool showed it. 21 more are forbidden by our reading of the contract. For 23 no input made a difference, so most are probably no bugs. For 9 the result differs and we can show nothing. Two of these are in \texttt{Opener::open} of the crate \texttt{tls}. On the same day Couplet~\cite{couplet}, which asks for two bodies that keep one contract, found that very function loose, since its contract doesn't say which error comes back~\cite{loose801}.
+
+\section{What the Contracts Allow}\label{sec:allowed}
+\paragraph{No bug (18).} Fourteen swap the operands of a sum, a product or a comparison. The proof breaks because it names the operands, and a mutation score counts that as a kill. In one, $n_k\geq 6$ stands for $n_k>6$ where $n_k$ is 4 or 8. Three move a bound by one where nothing is left to do.
+\paragraph{It never ends (9).} All are in the request reader: seven scanners, the search for trailing blanks, and the reading of a number. A server with such a reader hangs at the first request.
+\paragraph{It refuses more (3).} One gives up on each digit, one takes no \texttt{chunked}, and one reads no request at all. The contract of the reader says what holds \emph{if} it returns a request. It says nothing of when it has to.
+
+\textbf{The Foundation knew.} The README of that crate says of these functions that nothing proves that they end, and that ``a reader that refused every request would keep'' the contract. We found no weakness that its documents don't name. What the 12 changes add is what these two sentences mean in practice.
+
+\section{Closing One Gap}\label{sec:fix}
+A list of allowed changes is a list of missing promises. The nine that never end miss one word. We put \texttt{\#[total]} on all 39 functions of the request reader that had only \texttt{\#[never\_panics]}, and wrote down for nine loops and six recursive functions what gets smaller. The crate was proved at the first complete attempt. No line of code changed, no other clause, and no proof by hand.
+
+The other gap is dearer. To say that a reader takes \emph{every} request that it should needs a theorem in the other direction, about each reason to refuse. The Foundation holds that side with tests.
+
+\section{Limitations}
+\textbf{The bugs are small:} one token or statement, of five kinds. People and agents make others. \textbf{A run is no proof.} 931 answers need one, and trust the compiler and its run-time checks. \textbf{Inputs.} For 353 changes the input has to meet a \texttt{requires}. The prover confirmed 323, we computed the condition for 15, and for 15 it is a limit on lengths that is met by far. \textbf{One command.} 1,016 answers rest on \texttt{strength} or on the code beneath it. Couplet agrees with it on all 37 functions of this library for which both have an answer~\cite{foundation408}. \textbf{Private functions} were made public in a copy so that it asks about them, with the contracts unchanged. \textbf{One library}, by people who test their own contracts, isn't every library.
+
+\section{Conclusion}
+Mutation testing for proofs should ask the contract and not the proof. It can: most answers come from runs and from one proof for each function, and a small model does much of the rest, because it can't get a wrong proof past the checker. For this library the news is good. And where the contract allows a bug, the bug itself says which promise is missing. Sometimes it is one word.
+
+\paragraph{Reproducibility.} All 1,711 changes with their inputs, results and proofs, the scripts, and a program that checks the 405 refutations and the 30 allowed changes again without a model are at \url{https://github.com/SuarezPM/RATTLEd}, folder \texttt{stack-contracts} (code Apache-2.0, data CC0 1.0). This work isn't affiliated with Anthropic or the Rattle Foundation.
+
+\paragraph{Use of AI.} The author set the goals and the limits and approved what was published. Claude Opus~5.6, running in Claude Code, designed the experiment, wrote the tools and the inputs, ran them, read the 30 changes, and drafted this text. Claude Haiku~5.5 wrote proofs. The author hasn't read the code and the data line by line. No contract was weakened and no axiom added.
+
+\bibliographystyle{unsrtnat}
+\bibliography{related}
+\end{document}

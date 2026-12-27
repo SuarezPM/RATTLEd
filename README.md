@@ -36,6 +36,10 @@ They follow a program from what somebody means to what the processor does.
 
 The first and the last live with the game, in [RattlDOOM](https://github.com/SuarezPM/RattlDOOM).
 
+## Does the contract forbid it, or did only the proof break?
+
+A proof that breaks may just be too old. So we asked for each of 1,450 bugs planted in the libraries of the [Rattle Foundation](https://github.com/rattle-foundation/rattle) which of the two it is. **The contract forbids 1,336 of them. It allows 30**, each with a proof of the wrong code, and 84 stay open. In nine of the 30, a reader of HTTP requests never ends, and the prover accepts it, since nobody had asked. [The study](stack-contracts), [four pages](stack-contracts/paper/main.pdf). <!-- [tier: TESTED] -->
+
 ## Proved functions, silent programs
 
 <a href="proved-but-wrong/paper/main.pdf">
@@ -70,6 +74,7 @@ Our tests found no fault of the compiler that its documents don't list. So we as
 |---|---|
 | [`twinrattle`](twinrattle) | tests and translation validation of Rattle's front end |
 | [`proved-but-wrong`](proved-but-wrong) | the study of contracts; the folder has its working title, and isn't the paper *Proved, and Wrong* |
+| [`stack-contracts`](stack-contracts) | what the contracts of Rattle Foundation's libraries forbid, bug by bug |
 | [`rattle-lab`](rattle-lab) | the tools that the studies share: a record for every run, a sandbox, checks of every claim |
 
 ## Repeating it
