@@ -38,7 +38,7 @@ The first and the last live with the game, in [RattlDOOM](https://github.com/Sua
 
 ## Does the contract forbid it, or did only the proof break?
 
-A proof that breaks may just be too old. So we asked for each of 1,450 bugs planted in the libraries of the [Rattle Foundation](https://github.com/rattle-foundation/rattle) which of the two it is. **The contract forbids 1,336 of them. It allows 30**, each with a proof of the wrong code, and 84 stay open. In nine of the 30, a reader of HTTP requests never ends, and the prover accepts it, since nobody had asked. [The study](stack-contracts), [four pages](stack-contracts/paper/main.pdf). <!-- [tier: TESTED] -->
+A proof that breaks may just be too old. So we asked for each of 1,450 bugs planted in the libraries of the [Rattle Foundation](https://github.com/rattle-foundation/rattle) which of the two it is. **The contract forbids 1,336 of them. It allows 30**, each with a proof of the wrong code, and 84 stay open. In nine of the 30, a reader of HTTP requests never ends, and the prover accepts it, since nobody had asked. [The study](stack-contracts), [four pages](stack-contracts/paper/main.pdf), [doi:10.5281/zenodo.25697925](https://doi.org/10.5281/zenodo.25697925). <!-- [tier: TESTED] -->
 
 ## Proved functions, silent programs
 

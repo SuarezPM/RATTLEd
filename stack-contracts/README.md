@@ -1,6 +1,6 @@
 # Does the contract forbid it?
 
-What the contracts of Rattle Foundation's libraries say of 1,450 planted bugs. Preview 4 (tag `v0.1.0-preview.4`, 9e578227), 16 crates of [`stack/`](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.4/stack), 27 December 2026. The paper is [`paper/main.pdf`](paper/main.pdf), four pages. Asked for in [rattle-foundation/rattle#408](https://github.com/rattle-foundation/rattle/issues/408).
+What the contracts of Rattle Foundation's libraries say of 1,450 planted bugs. Preview 4 (tag `v0.1.0-preview.4`, 9e578227), 16 crates of [`stack/`](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.4/stack), 27 December 2026. The paper is [`paper/main.pdf`](paper/main.pdf), four pages, [doi:10.5281/zenodo.25697925](https://doi.org/10.5281/zenodo.25697925). Asked for in [rattle-foundation/rattle#408](https://github.com/rattle-foundation/rattle/issues/408).
 
 A proof that breaks doesn't show that the contract forbids the change: perhaps only the old proof doesn't fit. So for each planted bug we looked for one of two things, a reason why no proof can exist, or a new proof.
 
