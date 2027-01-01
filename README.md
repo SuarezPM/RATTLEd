@@ -68,6 +68,8 @@ Our tests found no fault of the compiler that its documents don't list. So we as
 
 **The same day, what a refusal means.** A refusal may only mean that the old proof broke, and version 1 didn't say so. So we asked again about 288 refusals, drawn at random. For 259 (90 %) a checked certificate shows that no proof can exist, 5 only needed another proof, and 24 stay open. Section 6.3 of the paper says how. <!-- [tier: TESTED] -->
 
+**1 January 2027, `faults.py`.** The script counted one fault too many in Rattle Foundation's preview 3 and in Guizo's alpha 3: 28 of the 67 show, not 29. In the first release KFB-008 was itself a refusal, with a misleading error, so the script took any refusal for the fault. Both of those compilers refuse the program on purpose, and say so. The count of the first release, 43, stays, and so do the papers. <!-- [tier: TESTED] -->
+
 ## Folders
 
 | Folder | What it is |

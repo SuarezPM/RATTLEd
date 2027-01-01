@@ -1,4 +1,6 @@
 import importlib.util
+import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -18,9 +20,19 @@ spec.loader.exec_module(f)
     ("X-refuses", {"refused": "no"}, {"refused": "no"}, (None, "as rustc")),
     ("X-refuses", f.ending(0, b""), f.ending(1, b""), ("C≠X", "otherwise")),
     ("C-refuses", {"refused": "no"}, f.ending(0, b""), ("C-refuses", "shows")),
+    ("C-refuses", {"refused": "not supported yet"}, f.ending(0, b""), ("C-refuses", "refused")),  # with another error than in the first release
 ])
 def test_judge(expected, c, x, want):
-    assert f.judge(expected, c, x) == want
+    assert f.judge(expected, c, x, "no") == want
+
+
+@pytest.mark.parametrize("compiler, shows", [("first", 43), ("foundation", 28), ("guizo", 28)])
+def test_the_saved_answers_are_those_of_judge(compiler, shows):
+    saved = json.loads((f.ITEMS.parents[1] / "data" / "forks" / f"2026-12-25.{compiler}.json").read_text(encoding="utf-8"))
+    for r in saved["items"]:
+        meta = json.loads((f.ITEMS / r["id"] / "meta.json").read_text(encoding="utf-8"))
+        assert (r["found"], r["answer"]) == f.judge(r["expected"], r["compiler"], r["rustc"], f.first_error(meta)), r["id"]
+    assert saved["count"] == Counter(r["answer"] for r in saved["items"]) and saved["count"]["shows"] == shows
 
 
 def test_the_twin_is_the_one_of_the_benchmark():

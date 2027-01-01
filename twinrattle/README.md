@@ -23,7 +23,7 @@ Tests and translation validation of the front end of [Rattle](https://github.com
 
 ## Another compiler of Rattle
 
-`python3 scripts/faults.py path/to/rattle` asks any compiler about 67 documented faults, in about two seconds, and needs only Python 3.11 and `rustc`. On 25 December 2026, 43 showed in the first release, and 29 in Rattle Foundation's preview 3 and in Guizo's alpha 3 (`data/forks`). Some of the programs have undefined behaviour on purpose: use a sandbox. `python -m twinrattle.forks` runs generated programs through another compiler; it needs the generator from a built Rattle.
+`python3 scripts/faults.py path/to/rattle` asks any compiler about 67 documented faults, in about two seconds, and needs only Python 3.11 and `rustc`. On 25 December 2026, 43 showed in the first release, and 28 in Rattle Foundation's preview 3 and in Guizo's alpha 3 (`data/forks`). Some of the programs have undefined behaviour on purpose: use a sandbox. `python -m twinrattle.forks` runs generated programs through another compiler; it needs the generator from a built Rattle.
 
 ## Running it
 

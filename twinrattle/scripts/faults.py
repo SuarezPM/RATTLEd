@@ -12,7 +12,8 @@ What the command says of each item, and of `--before`, an earlier result:
 
   shows      the documented fault is there
   as rustc   both do the same
-  refused    the compiler refuses what rustc takes: no wrong program is built, but it isn't what Rust does
+  refused    the compiler refuses what rustc takes: no wrong program is built, but it isn't what Rust does. In KFB-008 the fault
+             is itself a refusal: it shows if the error is the first release's, and with another error it counts as refused
   otherwise  the two differ, but not in the way that the item says: read it
 
 It ends with 1 if a fault shows that --before says didn't, and with an error if a compiler hangs or breaks down, or can't even
@@ -99,13 +100,19 @@ def ending(status: int | None, out: bytes) -> dict:
     return {"ends": f"signal {-status}" if status < 0 else f"status {status}", "output": hashlib.sha256(out).hexdigest()[:16], "text": out[:200].decode("utf-8", "replace")}
 
 
-def judge(expected: str, c: dict, x: dict) -> tuple[str | None, str]:
-    """How the compiler (C) and rustc (X) differ, and the word for it."""
+def first_error(meta: dict) -> str | None:
+    """The error of the first release, if it refused the item's program."""
+    return meta["outcomes"]["C"].get("refused")
+
+
+def judge(expected: str, c: dict, x: dict, first: str | None) -> tuple[str | None, str]:
+    """How the compiler (C) and rustc (X) differ, and the word for it. A refusal with another error than `first` isn't the documented fault."""
     if "refused" in c or "refused" in x:
         how = None if "refused" in c and "refused" in x else "C-refuses" if "refused" in c else "X-refuses"
     else:
         how = None if (c["ends"], c.get("output")) == (x["ends"], x.get("output")) else "C≠X"
-    return how, "shows" if how == expected else "as rustc" if how is None else "refused" if how == "C-refuses" else "otherwise"
+    same = how == expected and (how != "C-refuses" or c["refused"] == first)
+    return how, "shows" if same else "as rustc" if how is None else "refused" if how == "C-refuses" else "otherwise"
 
 
 def with_rattle(rattle: Path, lib: dict[str, Path], src: Path, dep: Path | None, edition: str | None, w: Path, stdin: bytes = b"") -> dict:
@@ -152,7 +159,7 @@ def ask(item: Path, rattle: Path, lib: dict[str, Path]) -> dict | None:
             c, x = with_rattle(rattle, lib, src, dep, edition, w, stdin), with_rustc(rs, dep, edition, w, stdin)
         except NoAnswer as why:
             raise NoAnswer(f"{meta['kfb_id']}: {why}") from None
-    how, word = judge(meta["expected_detection"], c, x)
+    how, word = judge(meta["expected_detection"], c, x, first_error(meta))
     return {"id": meta["kfb_id"], "answer": word, "expected": meta["expected_detection"], "found": how, "first_release": "shows" if meta["status"] == "reproduced" else "doesn't",
             "compiler": c, "rustc": x, "says": meta["quote"], "line": meta["line"]}
 

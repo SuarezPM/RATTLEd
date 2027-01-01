@@ -2,8 +2,8 @@
  "compiler_sha256": "4184c5b4df0ca33807b8d9d09d7a734dd81805446f3e264054824341c2ec84da",
  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
  "count": {
-  "shows": 29,
-  "refused": 9,
+  "shows": 28,
+  "refused": 10,
   "as rustc": 29
  },
  "items": [
@@ -138,7 +138,7 @@
   },
   {
    "id": "KFB-008",
-   "answer": "shows",
+   "answer": "refused",
    "expected": "C-refuses",
    "found": "C-refuses",
    "first_release": "shows",
